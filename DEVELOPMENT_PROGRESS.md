@@ -1,6 +1,9 @@
 # Development Progress
 
-Last updated: 2026-11-27. Keep this file current: completed features, work in progress, known bugs, next steps.
+Last updated: 2026-11-27 (end of session). Keep this file current: completed features, work in progress, known bugs, next steps.
+
+**Start with `Docs/HANDOFF.md`**: where everything stands, the code audit (what exists but isn't used) and
+the plan for the next session.
 
 ## Roadmap status
 
@@ -10,11 +13,11 @@ Last updated: 2026-11-27. Keep this file current: completed features, work in pr
 | 2 | Two-slot save selection, CONFIRM gating, loading screen, real save system | **Done** |
 | 3 | City design: map layout, districts, roads, landmarks, architecture | **Done** (design); see `Docs/CITY_DESIGN.md` |
 | 3b | Story bible: plot, cast, antagonist, conflict, missions, heist, endings | **Done**; see `Docs/STORY.md` |
-| 4 | City assets in Blender | **In progress**: the pawn shop block + 320 m of Avenida Flores (19 buildings, 2 cross streets) |
+| 4 | City assets in Blender | **Done**: all of Port Alamar (later expanded in the overhaul and Expansion 2) |
 | 5 | Starting building: Quintero Pawn & Loan (exterior, interior, furniture, lighting) | **Done (first pass)** |
 | 6 | Import to Unreal, streaming and optimisation | **Done for the first block** (World Partition map, LODs, culling) |
 | 7 | Initial playable experience (spawn, objective box, controls, Rosa, interactions, pause menu) | **Done** |
-| 8 | Two gameplay modes + storyline | **Started**: Free Roam / Storyline switch, NEXT MISSION, Mission 1 playable; missions 2-15 outlined |
+| 8 | Two gameplay modes + storyline | **Done**: Free Roam / Storyline; Chapters 1-3 playable; Chapters 4-5 outlined |
 
 ## Expansion 2 status and handoff
 
@@ -38,6 +41,7 @@ old backup, which would have lost newer progress).
 | 13 Traffic, traffic lights | `stage-13-traffic` | **Done** (see below) |
 | 14 City polish | `stage-14-city-polish` | **Done** (see below) |
 | 15 Interstate | `stage-15-interstate` | **Done** (see below) |
+| Chapters 2-3 | `chapter-2-phase-two` | **Done** (see below). Contains stages 10-15 too. Not merged into `main` |
 | 16 Second island | - | **Parked by the owner** (2026-11-27). Layout and Blender code written but not hooked in: `Tools/City/Island.py`, `island_kit.py` |
 | 17 Streaming and performance | - | Paused (owner: chapters first). Known: street-level downtown views ~30 fps (GPU) |
 | 18 UI polish | - | Paused |
@@ -416,17 +420,13 @@ HIGH 27-30 outdoors, 18 in the shop. Earlier in the night the same views measure
 HIGH, so part of the drop is likely thermal throttling; re-measure on a cool machine before optimising.
 
 ## What's next (for the owner)
-- Merge the stage branches into `main` when you're happy (each branch builds on the previous one; `stage-9-qa`
-  contains everything).
-- Chapter 4 (*The Meridian Job*): the heist. Chapters 2 and 3 set it up: invitations (Mara), the camera
-  loop (Kenji), the vault reboot after a power cut (Dominic), the shift times (guard), the boat (Alex), and
-  the split, ledger and buyer decisions.
-- More side jobs (data + a conversation + an NPC placement; the map picks them up automatically).
-- Characters: replace the mannequin stand-ins and the procedural crouch/swim clips (MetaHuman / Mixamo).
-- Traffic and pedestrians; more enterable interiors (with data layers); Route 19, Seabreeze, Harbor districts.
-
-Performance note: a late run measured the pawn shop interior at 37-49 fps on LOW (56 earlier in the night) while
-the city views held ~60; worth re-measuring on a cool machine before optimising.
+See `Docs/HANDOFF.md` → "Plan for the next session". In short:
+1. Your call: merge `chapter-2-phase-two` (stages 10-15 + Chapters 2-3) into `main`; start Chapter 4; the cleanup
+   from the code audit.
+2. Chapter 4, *The Meridian Job*: give the heist planning model a screen and feed it the Chapter 2-3 decisions,
+   gala night in the storm with the 9:40 power cut, the Pavilion interior and vault, getaway by boat or by road.
+3. Paused: island (16), performance (17), UI polish (18), final QA (19).
+4. Overnight work: no schedules exist (the resume task was deleted 2026-11-27); only on the owner's request.
 
 ## Completed
 
