@@ -121,6 +121,7 @@ void FHeistSettings::ApplyGraphics() const
 	SetCVar(TEXT("r.SkylightIntensityMultiplier"), 1.f);
 	SetCVar(TEXT("r.MaxAnisotropy"), bHigh ? 16.f : 8.f);
 	SetCVar(TEXT("r.DistanceFieldAO"), 1.f);
+	SetCVar(TEXT("r.FilmGrain"), 0.f);   // Epic scalability turns film grain on; the look doesn't use it
 	// The Florida sun drives auto exposure to ~EV 14; shift Lumen's and the sky capture's cached
 	// lighting range to [-5.5, 14.5] EV so bright exteriors are not clipped.
 	SetCVar(TEXT("r.EyeAdaptation.CachedLightingPreExposure"), 6.5f);

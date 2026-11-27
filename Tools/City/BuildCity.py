@@ -909,7 +909,7 @@ n_marks = build_tiles(MARKS, "City_Marks", "none", False)
 LX0, LX1, LY0, LY1 = CP.LAND
 WZ = CP.WATER_Z
 water = Asset("City_WaterFar")
-water.span(-12000.0, 12000.0, -12000.0, 12000.0, WZ - 0.45, WZ - 0.4, "Water_Bay")
+water.span(-12000.0, 12000.0, -12000.0, 12000.0, WZ - 0.45, WZ - 0.4, "Water_Far")
 place(finish(water), 0, 0, 0, 0, shadow=False, collision="none", always=True)
 
 

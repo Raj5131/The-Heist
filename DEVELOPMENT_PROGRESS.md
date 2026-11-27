@@ -34,7 +34,7 @@ import, map build, HLOD build and the `-HeistShots` check in one go.
 | 6 Chapter campaign | **Done (system + Chapter 1)**: chapters, givers, decisions, crew. See below. |
 | 7 Save slots and start | **Done**: start screen on Play, slot-bound saves with chapter state, F5. See below. |
 | 8 Map and navigation | **Done**: minimap, full map, waypoints with street routes, NPC markers, side jobs. See below. |
-| 9 Integration and QA | Next |
+| 9 Integration and QA | **Done (first pass)**: everything tested together, fixes below. |
 
 Owner's saves: backed up to `Saved/SaveGames/Backup_2026-11-27_before_stage1_test/` before the automated
 checks (which play Mission 1 in Slot A). Restore them from there if needed.
@@ -186,7 +186,39 @@ checks (which play Mission 1 in Slot A). Restore them from there if needed.
 - Automated check: map data loaded (27 points, 20 streets), markers (1 available giver, 2 locked, 1 side job),
   a 634 m street route to City Hall, map/minimap screenshots, the side job end to end.
 
-**Next (Stage 9)**: integration and QA across everything (see the brief).
+### Stage 9: integration and QA (2026-11-27)
+One automated run (`-game -HeistShots`, 83 screenshots) now covers, in order: title, PLAY hover, CONFIRM gating,
+slot select, vault and loading, world streaming, Mission 1 (talk, lockbox, briefing, avenue), the pause menu,
+settings and the HIGH warning, the Journal, the review-camera tour (46 views with fps), LOW/HIGH preset pairs,
+crouch (idle, walk, low ceiling, stand up), pushing a light and a heavy box, vault -> swim -> tread -> climb out,
+all seven doors, Chapter 1 end to end (including a later giver first), the chapter banner, a save/load round
+trip, the side job, the map (markers, waypoint route) and the minimap, free roam and a final save.
+Also run: a **new game** in an empty slot (passes end to end, starting broke at $85) and **launching the city
+map directly** (redirects to the start screen).
+
+Fixed in this pass:
+- HLOD stand-ins would have used the default material in a packaged game (master materials lacked the
+  instanced-static-mesh usage flag; the editor was silently patching it every launch).
+- HIGH turned on film grain with no grain texture (warning every frame batch).
+- The always-loaded bay plane used the full wave/foam water material; it now has a cheap far-water material
+  (the shore tiles keep the full one).
+- Map markers didn't draw (circle brush radius larger than the markers); "Mrs." prompts; clipped buttons.
+- Earlier in the night (see the stage notes): props marked no-collision kept collision; areas didn't fire when
+  they streamed in around the player; NPCs placed inside palms, piers and benches.
+
+Measured on this machine (MacBook Air M4, fanless, 16 GB, 1600x900) at the end of ~9 hours of continuous
+builds: LOW mean 51 fps over 46 views (60 in most outdoor views, 36-42 inside the pawn shop and two LP views);
+HIGH 27-30 outdoors, 18 in the shop. Earlier in the night the same views measured 56-60 on LOW and 38-43 on
+HIGH, so part of the drop is likely thermal throttling; re-measure on a cool machine before optimising.
+
+## What's next (for the owner)
+- Merge the stage branches into `main` when you're happy (each branch builds on the previous one; `stage-9-qa`
+  contains everything).
+- Chapter 2 (*Phase Two*): Mara, the gala, scouting the Pavilion. The system is ready: add missions with
+  givers and steps in `HeistStorySubsystem::BuildMissions`, conversations, NPC placements in `BuildCity.py`.
+- More side jobs (data + a conversation + an NPC placement; the map picks them up automatically).
+- Characters: replace the mannequin stand-ins and the procedural crouch/swim clips (MetaHuman / Mixamo).
+- Traffic and pedestrians; more enterable interiors (with data layers); Route 19, Seabreeze, Harbor districts.
 
 Performance note: a late run measured the pawn shop interior at 37-49 fps on LOW (56 earlier in the night) while
 the city views held ~60; worth re-measuring on a cool machine before optimising.
@@ -351,6 +383,18 @@ Rosa's prompt, conversation, reply list and objective advance (step 0 -> 1); pau
 succeeded; Journal opens; 9 review camera views captured; average 28.8 fps from a background shell.
 
 ## Known issues / limitations
+
+Added 2026-11-27:
+- Chapters 2-5 are outlined, not built; after Chapter 1 the game says the next chapter isn't out yet.
+- Crouch and swim animations are procedural stand-ins on the mannequin skeleton; climbing out and vaulting
+  move the character without a dedicated animation.
+- The water is opaque (no underwater view, no diving); swimming keeps you at the surface by design.
+- Cars are parked props; there is no traffic or pedestrians yet. Only the pawn shop is enterable.
+- HIGH uses Lumen without mesh cards (lean on memory, approximate far bounce).
+- HLOD stand-ins are instanced copies at their lowest LOD (merged/simplified HLOD layers need material
+  baking, which this Mac can't do headless).
+
+Older notes:
 
 Still open after the fifth-pass bug hunt:
 - In editor (-game) runs, a character can briefly render in the default white material until its

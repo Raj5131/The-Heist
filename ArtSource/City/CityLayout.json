@@ -23,7 +23,7 @@
 2.12,
 1.49
 ],
-"hash": "b1a19aa2e8e66c9aa101961a11c5b5f1"
+"hash": "e08be548eb8cd3d1d76b789328d0556b"
 },
 "SM_Car_SUV": {
 "tris": 1220,
@@ -42,7 +42,7 @@
 2.23,
 1.82
 ],
-"hash": "af948e3fb77c86b524a8224b1f2b013e"
+"hash": "29435d3af9a2f595ad2b035aa115821c"
 },
 "SM_Car_Compact": {
 "tris": 1220,
@@ -61,7 +61,7 @@
 2.04,
 1.49
 ],
-"hash": "2fa92620e82b6193b32a76356169395b"
+"hash": "9114018c5c0e21e9e355aca6724549d3"
 },
 "SM_Car_Pickup": {
 "tris": 1268,
@@ -80,7 +80,7 @@
 2.28,
 1.86
 ],
-"hash": "a3060436c0638ef107a0649e10c9b21a"
+"hash": "ab9faf3c902df72c48f44521c8be4d6c"
 },
 "SM_Car_Taxi": {
 "tris": 1328,
@@ -99,7 +99,7 @@
 2.12,
 1.65
 ],
-"hash": "47a332f966a0d921f22dda26ba3820eb"
+"hash": "79635683220f7e49253078a8eef29279"
 },
 "SM_HouseTile": {
 "tris": 1010,
@@ -272,7 +272,7 @@
 6.467,
 9.509
 ],
-"hash": "bdb77bf330d43cdd13cd6ad52d2cdcc8"
+"hash": "6761ef446ed406709fb22d7a27ac648e"
 },
 "SM_Bench": {
 "tris": 972,
@@ -326,7 +326,7 @@
 0.48,
 4.44
 ],
-"hash": "f114b9a41467206e6b1851dd3b4f4200"
+"hash": "9523be5cbf006f13537e8d53912a9e6d"
 },
 "SM_Boat": {
 "tris": 348,
@@ -404,7 +404,7 @@
 0.24,
 0.96
 ],
-"hash": "ecf22404600b7b29411e4fae83c5b187"
+"hash": "4507344d518ce495ef74b30616fb398c"
 },
 "SM_Seawall_40m": {
 "tris": 652,
@@ -1727,7 +1727,7 @@
 18.469,
 9.866
 ],
-"hash": "93743dae1fcbfd23f98f550bf4384825"
+"hash": "3dee4dae3ad24f1ad6501beb61666241"
 },
 "SM_City_LRb_5_0_1": {
 "tris": 3096,
@@ -1814,7 +1814,7 @@
 17.905,
 8.834
 ],
-"hash": "7f11acc87728462728be951752ce446a"
+"hash": "848d84aa125cec517f5390858fd89555"
 },
 "SM_City_Apts_8_0_S_1": {
 "tris": 11720,
@@ -1842,7 +1842,7 @@
 14.546,
 8.834
 ],
-"hash": "74bbaa7cc56edfe7b4b45577659c9531"
+"hash": "bfcd1d9db62620b00383e15ca71c0670"
 },
 "SM_City_Apts_8_0_S_2": {
 "tris": 9264,
@@ -1871,7 +1871,7 @@
 19.553,
 8.834
 ],
-"hash": "ffbd8298872fe6dda36280f7e3a57950"
+"hash": "4f3d092cbe425d7b8991cf7fddcbfdac"
 },
 "SM_City_Apts_9_0_S_0": {
 "tris": 8012,
@@ -1898,7 +1898,7 @@
 15.05,
 9.4
 ],
-"hash": "d7c299fb92090abed3148683408f609b"
+"hash": "23f540971e294df8fa80262ac31cbb57"
 },
 "SM_City_Apts_9_0_S_1": {
 "tris": 5984,
@@ -1955,7 +1955,7 @@
 16.776,
 9.866
 ],
-"hash": "312f3e815a03ae8620c45845cd6ad0c3"
+"hash": "0384c9608be55ae136dd3c533d3dd466"
 },
 "SM_City_Apts_9_0_S_3": {
 "tris": 9804,
@@ -1986,7 +1986,7 @@
 15.754,
 8.834
 ],
-"hash": "a68cb64e4b29c17a51b0208739507590"
+"hash": "cfcb7f5c4129632d23352e1b70b45ec6"
 },
 "SM_City_Mass_42_48_6_Pink": {
 "tris": 36,
@@ -2093,7 +2093,7 @@
 16.826,
 9.4
 ],
-"hash": "041418105a247f02c7008fdc8f9ab2bc"
+"hash": "7b3cf791318635296f69e32a90864d8a"
 },
 "SM_City_CalusaTrust": {
 "tris": 13908,
@@ -2160,7 +2160,7 @@
 54.3,
 124.45
 ],
-"hash": "0a58843f7e5d793a004501af191dd898"
+"hash": "cce1e9531e3770c33f9d72d5009f9a87"
 },
 "SM_City_Garage_1_1": {
 "tris": 1082,
@@ -2524,7 +2524,7 @@
 19.243,
 8.834
 ],
-"hash": "7750aa0881ab35eb545d08df248606a0"
+"hash": "53fb9ddd11a1445d7e907380b2b47a27"
 },
 "SM_City_Apts_7_1_S_2": {
 "tris": 6884,
@@ -2553,7 +2553,7 @@
 17.755,
 8.834
 ],
-"hash": "31f9c2e13fd18c3e28bbdf727428bf94"
+"hash": "0c1cb0940527ea6870c7b6a7481ad96d"
 },
 "SM_City_Mass_42_48_6_White": {
 "tris": 36,
@@ -2696,7 +2696,7 @@
 54.8,
 54.05
 ],
-"hash": "8da7fc15d065e04c552a6faf3ba7a2f9"
+"hash": "b47a49bc2c047d028f4ff343c1be98df"
 },
 "SM_City_Sandpiper": {
 "tris": 9964,
@@ -2725,7 +2725,7 @@
 49.8,
 47.35
 ],
-"hash": "be2d97e06ee93e93c86294be6d75eb44"
+"hash": "7f838ff216ae5aff79861ea7256bbfb3"
 },
 "SM_City_Garage_2_2": {
 "tris": 914,
@@ -3030,7 +3030,7 @@
 16.242,
 8.834
 ],
-"hash": "da3a0d77e5e855b244bedaee13435adc"
+"hash": "3419be222b0e703d1a3c3ffa9d90d7c9"
 },
 "SM_City_Apts_6_2_S_1": {
 "tris": 5048,
@@ -3057,7 +3057,7 @@
 19.92,
 9.4
 ],
-"hash": "0f85bde36afab5db7a1311deeda2fa4e"
+"hash": "24bbbb0d28e6661db5885fe0eb95c537"
 },
 "SM_City_Apts_6_2_S_2": {
 "tris": 6900,
@@ -3086,7 +3086,7 @@
 15.414,
 8.834
 ],
-"hash": "fd0ba5149e85735638d768b18bb9f4ee"
+"hash": "4ca776cd3e64193a21601da117283a07"
 },
 "SM_City_Apts_6_2_S_3": {
 "tris": 9564,
@@ -3115,7 +3115,7 @@
 17.833,
 8.834
 ],
-"hash": "0c78066365ca8a220dbdd712af9c8ec2"
+"hash": "6c7eecb1b90eb07c9f535f5e2a92d337"
 },
 "SM_City_Apts_6_2_S_4": {
 "tris": 5636,
@@ -3144,7 +3144,7 @@
 20.694,
 8.834
 ],
-"hash": "05b22f078ff0497c56ded576e7857ae1"
+"hash": "3090bd6a2ba735416f245ad4a25319a2"
 },
 "SM_City_Apts_6_2_S_5": {
 "tris": 4912,
@@ -3200,7 +3200,7 @@
 16.427,
 9.866
 ],
-"hash": "a937996013778775b8c1e642685dda39"
+"hash": "e06e53c1a2b224aa42def6c591bd4926"
 },
 "SM_City_Apts_6_2_S_7": {
 "tris": 8988,
@@ -3231,7 +3231,7 @@
 15.571,
 8.834
 ],
-"hash": "e774e4e5fdf96d92960186fbca5949f3"
+"hash": "4703a22b1ede20be9c754957d23464ac"
 },
 "SM_City_Shops_6_2_N_0": {
 "tris": 3894,
@@ -3289,7 +3289,7 @@
 18.293,
 6.666
 ],
-"hash": "bd6508529220cb8204398ab9ee1f69b0"
+"hash": "ebc97fd2ff7b270d4f9c287836bd7223"
 },
 "SM_City_Shops_6_2_N_2": {
 "tris": 8026,
@@ -3362,7 +3362,7 @@
 16.146,
 8.41
 ],
-"hash": "88cb3fc6f217ed8fd97fbeb3fe17bf24"
+"hash": "16830087c65560ef458b9a35aa0b4d8b"
 },
 "SM_City_Shops_6_2_N_4": {
 "tris": 4446,
@@ -3520,7 +3520,7 @@
 19.567,
 9.4
 ],
-"hash": "7a93fe4802d952570de98e84c645824f"
+"hash": "fcf019e01f97e331fd5649c4c256b889"
 },
 "SM_City_Shops_7_2_N_2": {
 "tris": 9190,
@@ -3557,7 +3557,7 @@
 19.591,
 8.41
 ],
-"hash": "dbb6230e2703c55853303e011ba8dca9"
+"hash": "ced8c350b5e9ab2fea5b4cabf266fc79"
 },
 "SM_City_Shops_8_2_N_0": {
 "tris": 3894,
@@ -3699,7 +3699,7 @@
 14.783,
 9.4
 ],
-"hash": "2eb0d82bf96a8aa79c65dc70a8ee0852"
+"hash": "4facdb03e215b8718a7ba1cc150de44e"
 },
 "SM_City_GasStation": {
 "tris": 4004,
@@ -3830,7 +3830,7 @@
 17.087,
 6.666
 ],
-"hash": "10074abe286ad5dee05fd45b7f69d232"
+"hash": "e7ecfede63146497cd7d8dec39fdd279"
 },
 "SM_City_Shops_9_2_N_2": {
 "tris": 9642,
@@ -3899,7 +3899,7 @@
 17.231,
 9.866
 ],
-"hash": "95920d384b821576f9cef60f4a710759"
+"hash": "3796692cb5f2381a854115ec81e68002"
 },
 "SM_City_Apts_10_2_S_1": {
 "tris": 5172,
@@ -3927,7 +3927,7 @@
 16.839,
 9.4
 ],
-"hash": "4ba121e6eb10e60b67f5e3c01033579d"
+"hash": "9165cea2c4b1bad81a1410d8953e0c86"
 },
 "SM_City_Apts_10_2_S_2": {
 "tris": 10736,
@@ -3958,7 +3958,7 @@
 16.138,
 8.397
 ],
-"hash": "be98c614ed30d2cc0520f3170baf6970"
+"hash": "9b91a49b4c490785111b84c0b3102463"
 },
 "SM_City_Apts_10_2_S_3": {
 "tris": 6672,
@@ -3987,7 +3987,7 @@
 16.252,
 8.41
 ],
-"hash": "32363123ba4349119e3f5419f5b41b2a"
+"hash": "6d5f8fb1a95145d4ee0dc9b4ff0f06aa"
 },
 "SM_City_Shops_10_2_N_0": {
 "tris": 7302,
@@ -4017,7 +4017,7 @@
 18.338,
 9.866
 ],
-"hash": "ad2e0dc5e42ad28e25735a56f0043b02"
+"hash": "5adbd68898d1f685bf0c76b4c9dbb2a3"
 },
 "SM_City_Shops_10_2_N_1": {
 "tris": 4814,
@@ -4157,7 +4157,7 @@
 18.182,
 9.866
 ],
-"hash": "a8fdee0b822e6b2ce2cac4b3dbee06c1"
+"hash": "30f34ebeb3c67a2eccf5d88b9dab3f5a"
 },
 "SM_City_Mass_42_42_6_White": {
 "tris": 36,
@@ -4331,7 +4331,7 @@
 82.8,
 189.05
 ],
-"hash": "d8a87f8b420176efe332337d7fdf43f9"
+"hash": "de6870416bef57a9c3973154390b3a25"
 },
 "SM_City_Office_2_3_0": {
 "tris": 7184,
@@ -4594,7 +4594,7 @@
 17.77,
 6.666
 ],
-"hash": "bc316e4caeb81b5827bfdaf2d634f44a"
+"hash": "91d426366386d0bf5a0109cc061fdef3"
 },
 "SM_City_Shops_6_3_S_2": {
 "tris": 6394,
@@ -4633,7 +4633,7 @@
 20.208,
 9.866
 ],
-"hash": "b44affeebbfe0eef4c7bce389bf14f4b"
+"hash": "53cc1662fd191376105ae03e118418b4"
 },
 "SM_City_Shops_6_3_S_3": {
 "tris": 7678,
@@ -4670,7 +4670,7 @@
 14.727,
 9.866
 ],
-"hash": "92c89b02e3a7d9160a9e16f89c6f5a42"
+"hash": "569ea8be762694b3e7dc593237447e9a"
 },
 "SM_City_Shops_6_3_S_4": {
 "tris": 3342,
@@ -4882,7 +4882,7 @@
 16.134,
 8.41
 ],
-"hash": "85dd7d905deadee5c250320ad9579967"
+"hash": "5b086acfd29f1145305a9937e2529525"
 },
 "SM_City_Shops_9_3_S_1": {
 "tris": 5442,
@@ -5079,7 +5079,7 @@
 18.609,
 6.666
 ],
-"hash": "09937d8d9fcf5ec82814a365c008ae74"
+"hash": "261d7dde38b740ea0aa7ad19913dc977"
 },
 "SM_City_Mass_42_42_9_Pink": {
 "tris": 36,
@@ -5152,7 +5152,7 @@
 43.009,
 101.85
 ],
-"hash": "229fe8f61085ebfa58e2321af2556427"
+"hash": "895fb75c37406c2dd468f46587d6745d"
 },
 "SM_City_Condo_1_4_0": {
 "tris": 8838,
@@ -5387,7 +5387,7 @@
 15.343,
 6.666
 ],
-"hash": "b596e2942ecb909fcead4eae0713d3be"
+"hash": "0a1eca1f73d615918cbf2d027243c8a2"
 },
 "SM_City_LR_4_4_2": {
 "tris": 9902,
@@ -5485,7 +5485,7 @@
 15.178,
 8.41
 ],
-"hash": "820e1a29ce667b893279a62101b0fe19"
+"hash": "599bd4b1e727154d599dcf7fc950cdb0"
 },
 "SM_City_LRb_4_4_2": {
 "tris": 5572,
@@ -5662,7 +5662,7 @@
 19.392,
 8.834
 ],
-"hash": "f11b8e7d6b09ce2edd8e1e9cb8cdb9c2"
+"hash": "4cbabd571928b5dc3961fe3f8cb796b0"
 },
 "SM_City_Apts_8_4_S_1": {
 "tris": 6116,
@@ -5719,7 +5719,7 @@
 19.52,
 8.834
 ],
-"hash": "7a03edfe8e8615e9bd3627ee41c243d6"
+"hash": "ba18046cd375e2bc23d61fc2c4e39b54"
 },
 "SM_City_Apts_8_4_S_3": {
 "tris": 7988,
@@ -5805,7 +5805,7 @@
 17.555,
 9.866
 ],
-"hash": "960f21267e96250a8db4dc6e24e45a2f"
+"hash": "f8d563bf5f78d5821f3f7697f3d3135a"
 },
 "SM_City_Apts_10_4_S_2": {
 "tris": 7264,
@@ -5891,7 +5891,7 @@
 19.713,
 9.866
 ],
-"hash": "182e5e275d70388bb9c8d2cb5e332dd6"
+"hash": "ea1fd7419c06447e83398e817f9ac031"
 },
 "SM_City_Mass_42_42_6_Cream": {
 "tris": 36,
@@ -9148,14 +9148,14 @@
 "SM_City_WaterFar": {
 "tris": 12,
 "slots": [
-"Water_Bay"
+"Water_Far"
 ],
 "size": [
 24000.0,
 24000.0,
 0.05
 ],
-"hash": "45d972104d16ffa9b947ac525c91a96e"
+"hash": "f6c1699d31c8a1d10e9250e59c11029d"
 },
 "SM_City_WaterTile": {
 "tris": 3200,

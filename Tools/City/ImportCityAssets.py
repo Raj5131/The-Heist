@@ -130,7 +130,15 @@ def new_material(name):
     path = "%s/%s" % (MAT_DST, name)
     if eal.does_asset_exist(path):
         eal.delete_asset(path)
-    return tools.create_asset(name, MAT_DST, unreal.Material, unreal.MaterialFactoryNew())
+    mat = tools.create_asset(name, MAT_DST, unreal.Material, unreal.MaterialFactoryNew())
+    # HLOD stand-ins draw buildings as instanced meshes: without this flag a packaged game would show
+    # the default material on every distant building.
+    for flag in ("used_with_instanced_static_meshes",):
+        try:
+            mat.set_editor_property(flag, True)
+        except Exception as e:  # noqa: BLE001
+            log("usage flag %s: %s" % (flag, e))
+    return mat
 
 
 NODE_INPUTS = {}
@@ -441,7 +449,39 @@ return saturate(edge * edge * 1.6 - (1.0 - n) * 0.6);
     return mat
 
 
-MASTERS = {"curtain": build_curtain(), "water": build_water(), "surface": build_surface(), "graphic": build_graphic(False), "masked": build_graphic(True), "glass": build_glass(), "emissive": build_emissive()}
+def build_water_far():
+    """The bay beyond the shore tiles (always loaded, horizon-wide): colour, fresnel and two panning ripple
+    maps only. No vertex waves and no distance-field foam: the plane fills much of the screen, so its
+    pixel cost must stay tiny, and nothing out there is close enough to show either."""
+    mat = new_material("M_HeistWaterFar")
+    S = unreal.MaterialSamplerType
+    ntex = tex_object(mat, "RippleTex", tex("T_Water_N"), -1200, 200, S.SAMPLERTYPE_NORMAL)
+    wp = mel.create_material_expression(mat, unreal.MaterialExpressionWorldPosition, -1200, 0)
+    tm = mel.create_material_expression(mat, unreal.MaterialExpressionTime, -1200, 100)
+    nrm = custom(mat, """
+float2 uva = WP.xy / 1800.0 + float2(Time * 0.008, Time * 0.005);
+float2 uvb = WP.xy / 4200.0 + float2(-Time * 0.004, Time * 0.006);
+float3 a = Texture2DSample(RippleTex, RippleTexSampler, uva).rgb * 2 - 1;
+float3 b = Texture2DSample(RippleTex, RippleTexSampler, uvb).rgb * 2 - 1;
+return normalize(float3((a.xy + b.xy) * 0.45, 1.0));
+""", unreal.CustomMaterialOutputType.CMOT_FLOAT3, ["RippleTex", "WP", "Time"], -700, 200, "Ripples")
+    for n, src in (("RippleTex", ntex), ("WP", wp), ("Time", tm)):
+        mel.connect_material_expressions(src, "", nrm, n)
+    fres = mel.create_material_expression(mat, unreal.MaterialExpressionFresnel, -700, -200)
+    col = mel.create_material_expression(mat, unreal.MaterialExpressionLinearInterpolate, -400, -300)
+    mel.connect_material_expressions(vector(mat, "DeepColor", (0.008, 0.035, 0.040, 1), -700, -400), "", col, "A")
+    mel.connect_material_expressions(vector(mat, "GrazeColor", (0.045, 0.115, 0.125, 1), -700, -320), "", col, "B")
+    mel.connect_material_expressions(fres, "", col, "Alpha")
+    mel.connect_material_property(col, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(scalar(mat, "Roughness", 0.06, -400, 0), "", unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.connect_material_property(scalar(mat, "Specular", 0.8, -400, 60), "", unreal.MaterialProperty.MP_SPECULAR)
+    mel.connect_material_property(nrm, "", unreal.MaterialProperty.MP_NORMAL)
+    mel.recompile_material(mat)
+    eal.save_loaded_asset(mat)
+    return mat
+
+
+MASTERS = {"curtain": build_curtain(), "water": build_water(), "waterfar": build_water_far(), "surface": build_surface(), "graphic": build_graphic(False), "masked": build_graphic(True), "glass": build_glass(), "emissive": build_emissive()}
 log("masters built")
 
 # ------------------------------------------------------------------ material instances
@@ -643,6 +683,7 @@ MI = {
     "Signal_Off": surf((0.02, 0.02, 0.02), "WallPaint", 1.0, (0.1, 0.2), 0.0, 0.0, 0.0),
     "Light_Crown": light_mat((0.75, 0.88, 1.0), 80.0),
     "Water_Bay": dict(kind="water"),
+    "Water_Far": dict(kind="waterfar"),
     "Plaque_Delphine": graphic("T_Plaque_Delphine", 0.0, 0.4),
     "Screen_CheeseHole": graphic("T_Screen_CheeseHole", 0.0, 0.85, masked=True),
     "Screen_BreezeBlock": graphic("T_Screen_BreezeBlock", 0.0, 0.9, masked=True),
