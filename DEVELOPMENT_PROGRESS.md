@@ -34,8 +34,8 @@ old backup, which would have lost newer progress).
 |---|---|---|
 | 10 Admin mode | `stage-10-admin-mode` | **Done** (see below) |
 | 11 Vehicle collection (~30, Blender) | `stage-11-vehicles` | **Done** (31 cars; see below) |
-| 12 Vehicle doors, theft, driving | `stage-12-driving` | Next |
-| 13 Traffic, traffic lights | `stage-13-traffic` | |
+| 12 Vehicle doors, theft, driving | `stage-12-driving` | **Done** (see below) |
+| 13 Traffic, traffic lights | `stage-13-traffic` | Next |
 | 14 City polish | `stage-14-city-polish` | |
 | 15 Interstate | `stage-15-interstate` | |
 | 16 Second island | `stage-16-island` | |
@@ -88,6 +88,37 @@ old backup, which would have lost newer progress).
 - Checked in game (`quickshots.sh vehicles`): all 31 spawned on Bayshore Drive, photographed four at a time,
   doors opened on a sedan, the scissor and dihedral supercars, a pickup, the roadster and a hypercar; 58 fps with
   all 31 in view.
+
+### Stage 12: doors, car theft, driving (2026-11-27)
+- **On foot** every car is usable through the existing interaction system (E, now also F): the prompt follows
+  the door nearest to you. Driver's door: *Open the door* (the driver shouts), then *Pull the driver out*, or
+  *Get in the <model>* when the seat is empty. Other doors: *Open the door* / *Close the door*. Nothing works on
+  a moving car. Eli turns and reaches for the handle (new reach clip) before the door swings.
+- **The driver** (a seated mannequin in the car's own colours, drawn only within 70 m) climbs out with the new
+  get-out clip along the car's own path (turn, left leg out, right leg, push up, stand), then runs away from Eli
+  along the car (`AHeistCivilian`: steers around walls, calms down after 9 s, removes itself when far and
+  unseen). No police or wanted level (as asked).
+- **Getting in / out**: Eli steps to the door, the get-in clip carries him into the seat, the door shuts and the
+  camera eases to the chase camera; seated he holds the driving pose (a reclined one in low cars). E or F gets
+  out below 12 km/h if the door has room: the door opens, the get-out clip, back on foot beside the car.
+- **Driving** (`AHeistVehicle::UpdateDriving`): raycast suspension on the car's simulated collision box (four
+  springs sized to the car's mass, damping, bump stops), tyres with slip-angle grip and a friction circle
+  (wheelspin, slides), power-limited drive on the right wheels (FWD/RWD/AWD per model), brakes, a handbrake that
+  unsticks the rear (Space), reverse to 25 km/h, speed-sensitive steering, drag that gives each car its real top
+  speed, a little downforce on supercars, self-righting after a roll. Wheels turn, steer and follow the
+  suspension; the steering wheel turns; brake lights glow. W/S/A/D, or the gamepad triggers and stick.
+- **Camera**: a chase camera sized to the car that swings back behind it when you leave the mouse alone.
+- **HUD**: the car's maker and model when you get in (bottom right), speed in km/h while driving, the driver's
+  lines as subtitles, new rows in the controls panel.
+- **Performance**: a car only ticks and simulates while driven or settling; once left alone and still it stops
+  simulating. Seated drivers hold one pose (no animation graph) and vanish beyond 70 m.
+- Also: mission/area triggers now fire while driving; saving at the wheel puts Eli on the pavement by the car
+  (cars themselves are not saved yet).
+- Checked in game (`quickshots.sh driving`): prompts in order (open, pull out, get in), the driver out and
+  running, seated with four wheels on the ground, 0-69 km/h in 5 s (Corvan Avera, 150 kW), a lane change, 55-0
+  km/h in 11.7 m (about 1 g), reverse at 18 km/h, out on foot with collision back, a Bugar Noctis 0-100 in
+  3.2 s and 154 km/h after 5 s; 60 fps.
+- Known: no engine or tyre sounds (the project has no audio pipeline yet); a car you leave is not saved.
 
 ## Overhaul status and handoff
 

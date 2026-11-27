@@ -26,6 +26,10 @@ public:
 	virtual void Tick(const FGeometry& AllottedGeometry, const double InCurrentTime, const float InDeltaTime) override;
 
 	void ShowToast(const FText& Title, const FText& Body);
+	/** Someone speaking out loud (subtitle at the bottom). */
+	void ShowSpeech(const FText& Speaker, const FText& Line);
+	/** The car you just got into, bottom right (maker small, model large), then it fades. */
+	void ShowVehicleName(const FText& Make, const FText& Model);
 	void ShowMissionPassed(const FHeistMissionDef& Mission);
 	void ShowChapterComplete(const FHeistChapterDef& Chapter);
 	float GetLoadingDisplayed() const;
@@ -42,6 +46,7 @@ private:
 	TSharedRef<SWidget> MakeMissionPassed();
 	TSharedRef<SWidget> MakeSubtitle();
 	TSharedRef<SWidget> MakeAdminBar();
+	TSharedRef<SWidget> MakeSpeedometer();
 
 	FText ObjectiveHeader() const;
 	FText ObjectiveTitle() const;
@@ -70,4 +75,7 @@ private:
 	FString LastArea;
 	float AreaShownTime = 100.f;
 	FString LastObjective;
+	FText VehicleMake;
+	FText VehicleModel;
+	float VehicleNameTime = 100.f;
 };

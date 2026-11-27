@@ -3,6 +3,7 @@
 #include "HeistInteractable.h"
 #include "HeistPlayerController.h"
 #include "HeistStorySubsystem.h"
+#include "HeistVehicles.h"
 #include "HeistStyle.h"
 #include "SHeistLoadingScreen.h"
 #include "SHeistMapView.h"
@@ -50,6 +51,9 @@ const TArray<TPair<FText, FText>>& SHeistHUD::ControlList()
 		{ LOCTEXT("KJump", "Space"), LOCTEXT("Jump", "Jump, vault a railing") },
 		{ LOCTEXT("KCrouch", "C"), LOCTEXT("Crouch", "Crouch / stand") },
 		{ LOCTEXT("KUse", "E"), LOCTEXT("Use", "Talk, open doors, use objects") },
+		{ LOCTEXT("KCar", "E / F"), LOCTEXT("Car", "Get in / out of a car") },
+		{ LOCTEXT("KDrive", "W S A D"), LOCTEXT("Drive", "Drive, brake, reverse, steer") },
+		{ LOCTEXT("KHand", "Space"), LOCTEXT("Handbrake", "Handbrake (driving)") },
 		{ LOCTEXT("KReply", "1 - 5"), LOCTEXT("Reply", "Pick a reply in conversations") },
 		{ LOCTEXT("KMap", "M"), LOCTEXT("Map", "Map") },
 		{ LOCTEXT("KJournal", "J"), LOCTEXT("Journal", "Journal") },
@@ -96,17 +100,37 @@ void SHeistHUD::Construct(const FArguments& InArgs)
 		]
 		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Center).Padding(40.f, 0.f)[MakeControlsPanel()]
 		// The area you just walked into, bottom right, then it fades (it comes back when you enter another).
-		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(40.f, 0.f, 40.f, 66.f)
+		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom)
+		.Padding(TAttribute<FMargin>::CreateLambda([this]() { return FMargin(40.f, 0.f, 40.f, Owner.IsValid() && Owner->GetDrivenVehicle() ? 112.f : 66.f); }))
 		[
 			SNew(STextBlock).Font(HeistStyle::Font("Bold", 20, 40)).ColorAndOpacity(HeistStyle::White).ShadowOffset(FVector2D(1.5f, 1.5f)).ShadowColorAndOpacity(TextShadow)
-			.Visibility_Lambda([this]() { return InGame() && AreaShownTime < 6.f ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+			.Visibility_Lambda([this]() { return InGame() && AreaShownTime < 6.f && VehicleNameTime > 4.5f ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
 			.ColorAndOpacity_Lambda([this]() { return FLinearColor(1.f, 1.f, 1.f, FMath::Clamp(AreaShownTime / 0.4f, 0.f, 1.f) * FMath::Clamp((6.f - AreaShownTime) / 0.8f, 0.f, 1.f)); })
 			.Text_Lambda([this]() { return FText::FromString(LastArea); })
 		]
+		// The car you just got into: maker small, model large.
+		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(40.f, 0.f, 40.f, 112.f)
+		[
+			SNew(SVerticalBox)
+			.Visibility_Lambda([this]() { return InGame() && VehicleNameTime < 4.5f ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right)
+			[
+				SNew(STextBlock).Font(HeistStyle::Font("Bold", 13, 160)).ColorAndOpacity_Lambda([this]() { return FLinearColor(HeistStyle::Turquoise.R, HeistStyle::Turquoise.G, HeistStyle::Turquoise.B, FMath::Clamp(VehicleNameTime / 0.3f, 0.f, 1.f) * FMath::Clamp((4.5f - VehicleNameTime) / 0.7f, 0.f, 1.f)); })
+				.ShadowOffset(FVector2D(1.f, 1.f)).ShadowColorAndOpacity(TextShadow)
+				.Text_Lambda([this]() { return FText::FromString(VehicleMake.ToString().ToUpper()); })
+			]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right)
+			[
+				SNew(STextBlock).Font(HeistStyle::Font("Black", 30, 10)).ShadowOffset(FVector2D(1.5f, 1.5f)).ShadowColorAndOpacity(TextShadow)
+				.ColorAndOpacity_Lambda([this]() { return FLinearColor(1.f, 1.f, 1.f, FMath::Clamp(VehicleNameTime / 0.3f, 0.f, 1.f) * FMath::Clamp((4.5f - VehicleNameTime) / 0.7f, 0.f, 1.f)); })
+				.Text_Lambda([this]() { return VehicleModel; })
+			]
+		]
+		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(40.f, 0.f, 40.f, 30.f)[MakeSpeedometer()]
 		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(40.f, 30.f)
 		[
 			SNew(SHorizontalBox)
-			.Visibility_Lambda([this]() { return InGame() && !Owner->GetSettings().bShowControls ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+			.Visibility_Lambda([this]() { return InGame() && !Owner->GetSettings().bShowControls && !Owner->GetDrivenVehicle() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[KeyChip(LOCTEXT("H", "H"))]
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(8.f, 0.f, 0.f, 0.f)
 			[
@@ -196,7 +220,7 @@ void SHeistHUD::Tick(const FGeometry& AllottedGeometry, const double InCurrentTi
 	const UHeistStorySubsystem* AreaStory = PC ? PC->GetStory() : nullptr;
 	const FString Area = AreaStory ? AreaStory->GetState().AreaName : FString();
 	if (Area != LastArea) { LastArea = Area; AreaShownTime = Area.IsEmpty() ? 100.f : 0.f; }
-	if (InGame()) { AreaShownTime += InDeltaTime; }
+	if (InGame()) { AreaShownTime += InDeltaTime; VehicleNameTime += InDeltaTime; }
 
 	// Rebuild the reply list when the choices change.
 	const int32 Count = PC ? PC->GetDialogueView().Choices.Num() : 0;
@@ -226,6 +250,39 @@ void SHeistHUD::ShowToast(const FText& Title, const FText& Body)
 {
 	if (Toasts.Num() == 0) { ToastTime = 0.f; }
 	Toasts.Add({ Title, Body });
+}
+
+void SHeistHUD::ShowSpeech(const FText& Speaker, const FText& Line)
+{
+	SubtitleText = FText::Format(LOCTEXT("Speech", "{0}: \"{1}\""), Speaker, Line);
+	SubtitleTime = 0.f;
+}
+
+void SHeistHUD::ShowVehicleName(const FText& Make, const FText& Model)
+{
+	VehicleMake = Make;
+	VehicleModel = Model;
+	VehicleNameTime = 0.f;
+}
+
+TSharedRef<SWidget> SHeistHUD::MakeSpeedometer()
+{
+	// Speed, bottom right while driving: big white digits, the unit in turquoise.
+	return SNew(SHorizontalBox)
+		.Visibility_Lambda([this]() { return InGame() && Owner->GetDrivenVehicle() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom)
+		[
+			SNew(STextBlock).Font(HeistStyle::Font("Black", 40, 0)).ColorAndOpacity(HeistStyle::White).ShadowOffset(FVector2D(1.5f, 1.5f)).ShadowColorAndOpacity(TextShadow)
+			.Text_Lambda([this]()
+			{
+				const AHeistVehicle* V = Owner.IsValid() ? Owner->GetDrivenVehicle() : nullptr;
+				return FText::AsNumber(V ? FMath::RoundToInt(V->GetSpeedKmh()) : 0);
+			})
+		]
+		+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Bottom).Padding(8.f, 0.f, 0.f, 9.f)
+		[
+			SNew(STextBlock).Text(LOCTEXT("Kmh", "KM/H")).Font(HeistStyle::Font("Bold", 12, 120)).ColorAndOpacity(HeistStyle::Turquoise).ShadowOffset(FVector2D(1.f, 1.f)).ShadowColorAndOpacity(TextShadow)
+		];
 }
 
 void SHeistHUD::ShowMissionPassed(const FHeistMissionDef& Mission)

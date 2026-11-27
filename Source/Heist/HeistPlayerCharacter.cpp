@@ -12,6 +12,8 @@
 #include "Animation/AnimSequence.h"
 #include "Engine/World.h"
 #include "HeistWater.h"
+#include "HeistVehicles.h"
+#include "HeistPlayerController.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -122,6 +124,12 @@ void AHeistPlayerCharacter::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	UCharacterMovementComponent* Move = GetCharacterMovement();
 	if (bAdminFlying) { UpdateAdminFlight(DeltaSeconds); return; }
+	if (VehicleMove != EVehicleMove::None) { UpdateVehicleMove(DeltaSeconds); return; }
+	if (ReachLockTime > 0.f)
+	{
+		ReachLockTime -= DeltaSeconds;
+		if (ReachLockTime <= 0.f && bMovementLocked) { SetMovementLocked(false); }
+	}
 	const float Target = bIsCrouched ? CrouchSpeed : (bWantsSprint ? SprintSpeed : JogSpeed);
 	// Ease between gaits instead of snapping the speed cap.
 	Move->MaxWalkSpeed = FMath::FInterpTo(Move->MaxWalkSpeed, Target, DeltaSeconds, 6.f);
@@ -144,6 +152,7 @@ void AHeistPlayerCharacter::Tick(float DeltaSeconds)
 bool AHeistPlayerCharacter::SetAdminFlying(bool bOn)
 {
 	if (bOn == bAdminFlying) { return true; }
+	if (IsInVehicle()) { return false; }
 	UCharacterMovementComponent* Move = GetCharacterMovement();
 	if (bOn)
 	{
@@ -250,6 +259,183 @@ FVector AHeistPlayerCharacter::GetAdminLandingPoint(bool* bOutFound) const
 	return bFound ? Land : AdminTakeOff;
 }
 
+// ------------------------------------------------------------------ vehicles
+
+void AHeistPlayerCharacter::PlaceMeshAt(const FTransform& MeshWorld)
+{
+	SetActorTransform(GetMesh()->GetRelativeTransform().Inverse() * MeshWorld, false, nullptr, ETeleportType::TeleportPhysics);
+}
+
+void AHeistPlayerCharacter::SetVehicleCollision(bool bInVehicle)
+{
+	// In or climbing into a car the capsule must not fight the car's own collision box, the body must
+	// not stop the car's camera arm, and Eli's own camera arm must not be pushed into the cabin.
+	GetCapsuleComponent()->SetCollisionEnabled(bInVehicle ? ECollisionEnabled::NoCollision : ECollisionEnabled::QueryAndPhysics);
+	GetMesh()->SetCollisionEnabled(bInVehicle ? ECollisionEnabled::NoCollision : ECollisionEnabled::QueryOnly);
+	CameraBoom->bDoCollisionTest = !bInVehicle;
+}
+
+void AHeistPlayerCharacter::PlayReach(const FVector& Target)
+{
+	if (IsInVehicle() || bAdminFlying) { return; }
+	FVector Dir = Target - GetActorLocation();
+	Dir.Z = 0.f;
+	if (!Dir.IsNearlyZero()) { SetActorRotation(Dir.Rotation()); }
+	if (bIsCrouched) { UnCrouch(); }
+	if (UAnimInstance* Anim = GetMesh()->GetAnimInstance())
+	{
+		if (UAnimSequence* Clip = HeistVehicles::Anim(TEXT("A_Heist_ReachDoor"))) { Anim->PlaySlotAnimationAsDynamicMontage(Clip, TEXT("DefaultSlot"), 0.12f, 0.2f, 1.f); }
+	}
+	BodyAnim = EBodyAnim::None;
+	// Stand still for the reach so the feet do not slide under the arm.
+	SetMovementLocked(true);
+	ReachLockTime = 0.55f;
+}
+
+void AHeistPlayerCharacter::BeginEnterVehicle(AHeistVehicle* V)
+{
+	if (!V || IsInVehicle() || bAdminFlying || bInWater) { return; }
+	if (bIsCrouched) { UnCrouch(); }
+	Vehicle = V;
+	VehicleMove = EVehicleMove::Approach;
+	VehicleMoveTime = 0.f;
+	ApproachFrom = GetActorTransform();
+	SetMovementLocked(true);
+	SetVehicleCollision(true);
+	V->SetDoorTarget(V->DriverDoor(), 1.f);
+	if (UAnimInstance* Anim = GetMesh()->GetAnimInstance())
+	{
+		if (UAnimSequence* Clip = HeistVehicles::Anim(TEXT("A_Heist_ReachDoor"))) { Anim->PlaySlotAnimationAsDynamicMontage(Clip, TEXT("DefaultSlot"), 0.12f, 0.15f, 1.f); }
+	}
+	BodyAnim = EBodyAnim::None;
+}
+
+bool AHeistPlayerCharacter::CanExitVehicle() const
+{
+	const AHeistVehicle* V = Vehicle.Get();
+	if (!V || VehicleMove != EVehicleMove::Seated) { return false; }
+	const FTransform Stand = V->GetDoorStandTransform();
+	const float HH = GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+	FCollisionQueryParams Q(TEXT("HeistExitRoom"), false, this);
+	Q.AddIgnoredActor(V);
+	return !GetWorld()->OverlapBlockingTestByChannel(Stand.GetLocation() + FVector(0.f, 0.f, HH + 6.f), FQuat::Identity, ECC_Pawn,
+		FCollisionShape::MakeCapsule(GetCapsuleComponent()->GetScaledCapsuleRadius() * 0.9f, HH - 4.f), Q);
+}
+
+bool AHeistPlayerCharacter::BeginExitVehicle()
+{
+	AHeistVehicle* V = Vehicle.Get();
+	if (!V || VehicleMove != EVehicleMove::Seated) { return false; }
+	VehicleMove = EVehicleMove::Exiting;
+	VehicleMoveTime = 0.f;
+	bExitClipStarted = false;
+	V->SetDoorTarget(V->DriverDoor(), 1.f);
+	return true;
+}
+
+void AHeistPlayerCharacter::UpdateVehicleMove(float Dt)
+{
+	AHeistVehicle* V = Vehicle.Get();
+	UAnimInstance* Anim = GetMesh()->GetAnimInstance();
+	if (!V)
+	{
+		// The car went away (streamed out): stand up where we are.
+		DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
+		VehicleMove = EVehicleMove::None;
+		SetVehicleCollision(false);
+		SetActorRotation(FRotator(0.f, GetActorRotation().Yaw, 0.f));
+		SetMovementLocked(false);
+		return;
+	}
+	VehicleMoveTime += Dt;
+	const float Approach = 0.45f;
+	switch (VehicleMove)
+	{
+	case EVehicleMove::Approach:
+	{
+		// Step to the door, turned to face the car's front (the get-in clip starts from there).
+		const float T = FMath::Clamp(VehicleMoveTime / Approach, 0.f, 1.f);
+		const float E = T * T * (3.f - 2.f * T);
+		const FTransform Start = V->GetExitPathMeshTransform(1.f);
+		const FTransform To = GetMesh()->GetRelativeTransform().Inverse() * Start;
+		const FVector L = FMath::Lerp(ApproachFrom.GetLocation(), To.GetLocation(), E);
+		const FQuat R = FQuat::Slerp(ApproachFrom.GetRotation(), To.GetRotation(), E);
+		SetActorLocationAndRotation(L, R, false, nullptr, ETeleportType::TeleportPhysics);
+		if (T >= 1.f && V->GetDoorOpen(V->DriverDoor()) > 0.6f)
+		{
+			VehicleMove = EVehicleMove::Entering;
+			VehicleMoveTime = 0.f;
+			AttachToComponent(V->Visual, FAttachmentTransformRules::KeepWorldTransform);
+			if (Anim)
+			{
+				if (UAnimSequence* Clip = HeistVehicles::Anim(TEXT("A_Heist_CarEnter")))
+				{
+					Anim->PlaySlotAnimationAsDynamicMontage(Clip, TEXT("DefaultSlot"), 0.15f, 0.0f, Clip->GetPlayLength() / HeistVehicles::ExitSeconds);
+				}
+			}
+		}
+		break;
+	}
+	case EVehicleMove::Entering:
+	{
+		const float T = VehicleMoveTime / HeistVehicles::ExitSeconds;
+		PlaceMeshAt(V->GetExitPathMeshTransform(1.f - FMath::Min(T, 1.f)));
+		if (T >= 1.f)
+		{
+			VehicleMove = EVehicleMove::Seated;
+			VehicleMoveTime = 0.f;
+			PlaceMeshAt(V->GetSeatedMeshTransform());
+			if (Anim)
+			{
+				const FHeistVehicleSpec* S = V->GetSpec();
+				if (UAnimSequence* Clip = HeistVehicles::Anim(S && S->IsLow() ? TEXT("A_Heist_SitLow") : TEXT("A_Heist_SitDrive")))
+				{
+					Anim->PlaySlotAnimationAsDynamicMontage(Clip, TEXT("DefaultSlot"), 0.2f, 0.2f, 1.f, 100000);
+				}
+			}
+			if (AHeistPlayerController* PC = Cast<AHeistPlayerController>(GetController())) { PC->FinishEnterVehicle(V); }
+		}
+		break;
+	}
+	case EVehicleMove::Seated:
+		break;     // carried by the car (attached)
+	case EVehicleMove::Exiting:
+	{
+		// Door first, then the get-out clip along the path, then back on foot beside the car.
+		const float DoorWait = 0.3f;
+		if (VehicleMoveTime < DoorWait) { break; }
+		const float T = (VehicleMoveTime - DoorWait) / HeistVehicles::ExitSeconds;
+		if (!bExitClipStarted && Anim)
+		{
+			bExitClipStarted = true;
+			if (UAnimSequence* Clip = HeistVehicles::Anim(TEXT("A_Heist_CarExit")))
+			{
+				Anim->PlaySlotAnimationAsDynamicMontage(Clip, TEXT("DefaultSlot"), 0.15f, 0.25f, Clip->GetPlayLength() / HeistVehicles::ExitSeconds);
+			}
+		}
+		if (T < 1.f)
+		{
+			PlaceMeshAt(V->GetExitPathMeshTransform(T));
+			break;
+		}
+		const FTransform Stand = V->GetDoorStandTransform();
+		DetachFromActor(FDetachmentTransformRules::KeepWorldTransform);
+		SetActorLocationAndRotation(Stand.GetLocation() + FVector(0.f, 0.f, GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 2.f), FRotator(0.f, Stand.Rotator().Yaw, 0.f),
+			false, nullptr, ETeleportType::TeleportPhysics);
+		SetVehicleCollision(false);
+		VehicleMove = EVehicleMove::None;
+		Vehicle = nullptr;
+		SetMovementLocked(false);
+		GetCharacterMovement()->SetMovementMode(MOVE_Falling);
+		V->SetDoorTarget(V->DriverDoor(), 0.f);
+		UE_LOG(LogTemp, Display, TEXT("Heist: out of the %s"), V->GetSpec() ? *V->GetSpec()->DisplayName() : TEXT("car"));
+		break;
+	}
+	default:
+		break;
+	}
+}
+
 void AHeistPlayerCharacter::OnStartCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust)
 {
 	Super::OnStartCrouch(HalfHeightAdjust, ScaledHalfHeightAdjust);
@@ -268,7 +454,7 @@ void AHeistPlayerCharacter::OnEndCrouch(float HalfHeightAdjust, float ScaledHalf
 
 void AHeistPlayerCharacter::Jump()
 {
-	if (bMovementLocked || bClimbing || bAdminFlying) { return; }
+	if (bMovementLocked || bClimbing || bAdminFlying || IsInVehicle()) { return; }
 	if (!bInWater && !GetCharacterMovement()->IsFalling() && TryStartVault()) { return; }
 	Super::Jump();
 }
@@ -510,7 +696,7 @@ void AHeistPlayerCharacter::ToggleCrouch()
 {
 	// UnCrouch only stands up when there is head room (the movement component checks the full
 	// capsule); otherwise Eli stays down and stands as soon as he is clear.
-	if (bAdminFlying) { return; }
+	if (bAdminFlying || IsInVehicle()) { return; }
 	if (bIsCrouched) { UnCrouch(); }
 	else if (!GetCharacterMovement()->IsFalling() && !bInWater) { Crouch(); }
 }

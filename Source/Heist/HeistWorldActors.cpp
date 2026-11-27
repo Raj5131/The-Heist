@@ -324,6 +324,7 @@ AHeistAreaVolume::AHeistAreaVolume()
 	Box->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
 	Box->SetCollisionResponseToAllChannels(ECR_Ignore);
 	Box->SetCollisionResponseToChannel(ECC_Pawn, ECR_Overlap);
+	Box->SetCollisionResponseToChannel(ECC_Vehicle, ECR_Overlap);      // driving in counts too
 	Box->SetGenerateOverlapEvents(true);
 	Box->SetCanEverAffectNavigation(false);
 	SetActorHiddenInGame(true);

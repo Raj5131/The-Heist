@@ -10,6 +10,7 @@
 #include "HeistPlayerCharacter.h"
 #include "HeistPlayerController.h"
 #include "HeistVehicles.h"
+#include "HeistCivilian.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "EngineUtils.h"
@@ -96,6 +97,155 @@ void AHeistWorldGameMode::AddExpansionShots(TSharedRef<HeistDevShots::FSequence>
 		.Do([PC]() { if (PC()) { PC()->SetAdminMode(false); } })
 		.Wait(1.0f)
 		.Do(Log(TEXT("final")));
+	}
+
+	if (Wants(TEXT("driving")))
+	{
+		// Steal a car from its driver, drive it (accelerate, steer, brake, reverse), get out; then a
+		// hypercar's 0-100 km/h. Everything is logged so the numbers can be checked, not just looked at.
+		TSharedRef<TWeakObjectPtr<AHeistVehicle>> Car = MakeShared<TWeakObjectPtr<AHeistVehicle>>();
+		TSharedRef<TArray<float>> Track = MakeShared<TArray<float>>();
+		const double LaneX = -564.0, LaneY = -60.0;
+		auto SpawnCar = [this, CityToWorld](FName Model, double X, double Y, bool bDriver) -> AHeistVehicle*
+		{
+			const FVector P = CityToWorld(X, Y, 0.0);
+			FHitResult Hit;
+			float Z = 0.f;
+			if (GetWorld()->LineTraceSingleByChannel(Hit, P + FVector(0, 0, 3000), P - FVector(0, 0, 3000), ECC_Visibility)) { Z = Hit.ImpactPoint.Z; }
+			const FTransform Xf(FRotator(0.f, -90.f, 0.f), FVector(P.X, P.Y, Z + 300.f));
+			AHeistVehicle* V = GetWorld()->SpawnActorDeferred<AHeistVehicle>(AHeistVehicle::StaticClass(), Xf, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+			if (!V) { return nullptr; }
+			V->ModelId = Model;
+			V->PaintIndex = 1;
+			V->FinishSpawning(Xf);
+			if (const FHeistVehicleSpec* S = V->GetSpec()) { V->SetActorLocation(FVector(P.X, P.Y, Z + S->Ride + 4.f + (S->Height - S->Ride - 4.f) * 0.5f)); }
+			if (bDriver) { V->SetNpcDriver(true, FLinearColor(0.35f, 0.12f, 0.05f)); }
+			return V;
+		};
+		auto StandBy = [PC, Char](AHeistVehicle* V)
+		{
+			AHeistPlayerCharacter* C = Char();
+			if (!V || !C) { return; }
+			const FTransform Stand = V->GetDoorStandTransform();
+			const FVector Back = Stand.GetRotation().GetForwardVector() * 60.f;      // a step further out from the door
+			const float Yaw = Stand.Rotator().Yaw + 180.f;                            // facing the car
+			C->TeleportTo(Stand.GetLocation() + Back + FVector(0, 0, 95.f), FRotator(0.f, Yaw, 0.f));
+			if (PC()) { PC()->SetControlRotation(FRotator(-12.f, Yaw - 35.f, 0.f)); }
+		};
+		auto Prompt = [PC]()
+		{
+			AHeistPlayerController* P = PC();
+			const IHeistInteractable* I = P ? P->GetFocusedInteractable() : nullptr;
+			return I ? I->GetInteractPrompt(P).ToString() : FString(TEXT("(none)"));
+		};
+		Seq->Do([Char, PC, CityToWorld, LaneX, LaneY]()
+		{
+			if (PC()) { PC()->SetAdminMode(true); }
+			if (AHeistPlayerCharacter* C = Char()) { C->TeleportTo(CityToWorld(LaneX + 10.0, LaneY, 20.0), FRotator::ZeroRotator); }
+		})
+		.Wait(0.5f).WaitUntil(Streamed, 30.f)
+		.Do([PC]() { if (PC()) { PC()->SetAdminMode(false); } })
+		.Wait(0.8f)
+		.Do([Car, SpawnCar, StandBy, LaneX, LaneY]() { *Car = SpawnCar(TEXT("CorvanAvera"), LaneX, LaneY, true); StandBy(Car->Get()); })
+		.Wait(0.5f).WaitUntil(Streamed, 60.f).Wait(0.8f)
+		.Do([Prompt]() { UE_LOG(LogTemp, Display, TEXT("HeistShots: drive prompt at the closed door: %s"), *Prompt()); })
+		.Shot(TEXT("HeistDrive_1_Approach"))
+		.Do([PC]() { if (PC()) { PC()->DevInteract(); } })
+		.Wait(1.0f)
+		.Do([Car, Prompt]() { UE_LOG(LogTemp, Display, TEXT("HeistShots: drive door open=%d prompt now: %s"), Car->IsValid() && Car->Get()->IsDoorOpen(Car->Get()->DriverDoor()), *Prompt()); })
+		.Shot(TEXT("HeistDrive_2_DoorOpen"))
+		.Do([PC]() { if (PC()) { PC()->DevInteract(); } })
+		.Wait(0.7f).Shot(TEXT("HeistDrive_3_DriverOut_a"))
+		.Wait(0.6f).Shot(TEXT("HeistDrive_3_DriverOut_b"))
+		.Wait(0.7f).Shot(TEXT("HeistDrive_3_DriverOut_c"))
+		.Wait(1.6f)
+		.Do([this, Car, Prompt]()
+		{
+			int32 Fleeing = 0;
+			for (TActorIterator<AHeistCivilian> It(GetWorld()); It; ++It) { Fleeing += It->IsFleeing() ? 1 : 0; }
+			UE_LOG(LogTemp, Display, TEXT("HeistShots: drive seat after pull-out=%d civilians fleeing=%d prompt now: %s"), Car->IsValid() ? (int32)Car->Get()->GetSeat() : -1, Fleeing, *Prompt());
+		})
+		.Shot(TEXT("HeistDrive_4_Fleeing"))
+		.Do([PC]() { if (PC()) { PC()->DevInteract(); } })
+		.Wait(0.5f).Shot(TEXT("HeistDrive_5_GetIn_a"))
+		.Wait(0.9f).Shot(TEXT("HeistDrive_5_GetIn_b"))
+		.WaitUntil([PC]() { return PC() && PC()->GetDrivenVehicle() != nullptr; }, 6.f)
+		.Wait(1.2f)
+		.Do([PC, Car]()
+		{
+			const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr;
+			UE_LOG(LogTemp, Display, TEXT("HeistShots: drive in the car=%d seat=%d wheels on ground=%d"), V != nullptr, Car->IsValid() ? (int32)Car->Get()->GetSeat() : -1, V ? V->DevWheelsOnGround() : -1);
+		})
+		.Shot(TEXT("HeistDrive_6_Seated"))
+		.Do([PC, Track, Car]() { if (PC()) { PC()->DevSetDriveInput(1.f, 0.f, false); } Track->Reset(); if (Car->IsValid()) { Track->Add(Car->Get()->GetActorLocation().Y); } });
+		for (int32 i = 1; i <= 5; ++i)
+		{
+			Seq->Wait(1.0f).Do([PC, i]() { if (const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr) { UE_LOG(LogTemp, Display, TEXT("HeistShots: drive t=%ds %.0f km/h wheels %d"), i, V->GetSpeedKmh(), V->DevWheelsOnGround()); } });
+		}
+		Seq->Shot(TEXT("HeistDrive_7_Speed"))
+		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(0.0f, -0.35f, false); } })
+		.Wait(0.6f)
+		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(0.0f, 0.35f, false); } })
+		.Wait(0.6f).Shot(TEXT("HeistDrive_8_Turn"))
+		.Do([PC, Track, Car]()
+		{
+			if (PC()) { PC()->DevSetDriveInput(-1.f, 0.f, false); }
+			const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr;
+			Track->Reset();
+			if (V) { Track->Add(V->GetSpeedKmh()); Track->Add(V->GetActorLocation().X); Track->Add(V->GetActorLocation().Y); }
+			UE_LOG(LogTemp, Display, TEXT("HeistShots: drive turning done, braking from %.0f km/h, yaw %.0f"), V ? V->GetSpeedKmh() : -1.f, V ? V->GetActorRotation().Yaw : 0.f);
+		})
+		.WaitUntil([PC]() { const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr; return V && V->GetSpeedKmh() < 1.f; }, 8.f)
+		.Do([PC, Track]()
+		{
+			const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr;
+			if (V && Track->Num() == 3)
+			{
+				const float D = FVector2D::Distance(FVector2D((*Track)[1], (*Track)[2]), FVector2D(V->GetActorLocation())) / 100.f;
+				UE_LOG(LogTemp, Display, TEXT("HeistShots: drive stopped from %.0f km/h in %.1f m"), (*Track)[0], D);
+			}
+		})
+		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(-1.f, 0.f, false); } })
+		.Wait(2.0f)
+		.Do([PC]() { if (const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr) { UE_LOG(LogTemp, Display, TEXT("HeistShots: drive reversing %.0f cm/s"), V->GetForwardSpeed()); } })
+		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(1.f, 0.f, false); } })
+		.WaitUntil([PC]() { const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr; return V && V->GetForwardSpeed() > -20.f; }, 4.f)
+		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(0.f, 0.f, true); } })
+		.WaitUntil([PC]() { const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr; return V && V->GetSpeedKmh() < 1.f; }, 6.f)
+		.Wait(0.5f)
+		.Do([PC]() { if (PC()) { PC()->DevClearDriveInput(); UE_LOG(LogTemp, Display, TEXT("HeistShots: drive exit started=%d"), PC()->ExitVehicle()); } })
+		.Wait(0.6f).Shot(TEXT("HeistDrive_9_Exit_a"))
+		.Wait(0.8f).Shot(TEXT("HeistDrive_9_Exit_b"))
+		.Wait(1.2f)
+		.Do([PC, Char]()
+		{
+			const AHeistPlayerCharacter* C = Char();
+			UE_LOG(LogTemp, Display, TEXT("HeistShots: drive on foot=%d walking=%d collision=%d"), C && !C->IsInVehicle() && PC() && PC()->GetPawn() == C,
+				C && C->GetCharacterMovement()->IsMovingOnGround(), C && C->GetActorEnableCollision());
+		})
+		.Shot(TEXT("HeistDrive_10_OnFoot"))
+		// A hypercar from a standstill: 0-100 km/h, then the top end over 8 seconds.
+		.Do([Car, SpawnCar, StandBy, LaneX]() { *Car = SpawnCar(TEXT("BugarNoctis"), LaneX, 140.0, false); StandBy(Car->Get()); })
+		.Wait(0.5f).WaitUntil(Streamed, 60.f).Wait(0.5f)
+		.Do([PC, Car]() { if (PC() && Car->IsValid()) { PC()->BeginEnterVehicle(Car->Get()); } })
+		.WaitUntil([PC]() { return PC() && PC()->GetDrivenVehicle() != nullptr; }, 8.f)
+		.Wait(1.0f)
+		.Do([PC, Track, this]() { if (PC()) { PC()->DevSetDriveInput(1.f, 0.f, false); } Track->Reset(); Track->Add(GetWorld()->GetTimeSeconds()); Track->Add(0.f); })
+		.Repeat(5.f, [PC, Track, this]()
+		{
+			const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr;
+			if (V && Track->Num() == 2 && (*Track)[1] == 0.f && V->GetSpeedKmh() >= 100.f)
+			{
+				(*Track)[1] = 1.f;
+				UE_LOG(LogTemp, Display, TEXT("HeistShots: drive hypercar 0-100 km/h in %.1f s"), GetWorld()->GetTimeSeconds() - (*Track)[0]);
+			}
+		})
+		.Do([PC]() { if (const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr) { UE_LOG(LogTemp, Display, TEXT("HeistShots: drive hypercar after 5 s: %.0f km/h"), V->GetSpeedKmh()); } })
+		.Shot(TEXT("HeistDrive_11_Hypercar"))
+		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(-1.f, 0.f, false); } })
+		.WaitUntil([PC]() { const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr; return V && V->GetSpeedKmh() < 1.f; }, 12.f)
+		.Do([PC]() { if (PC()) { PC()->DevClearDriveInput(); PC()->ExitVehicle(); } })
+		.Wait(2.5f);
 	}
 
 	if (Wants(TEXT("vehicles")))

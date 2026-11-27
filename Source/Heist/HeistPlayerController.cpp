@@ -15,6 +15,9 @@
 #include "HeistMaps.h"
 #include "HeistPlayerCharacter.h"
 #include "HeistWorldActors.h"
+#include "HeistVehicles.h"
+#include "GameFramework/SpringArmComponent.h"
+#include "Camera/PlayerCameraManager.h"
 #include "InputAction.h"
 #include "InputMappingContext.h"
 #include "InputModifiers.h"
@@ -186,6 +189,9 @@ void AHeistPlayerController::BuildInput()
 	Mapping->MapKey(MoveAction, EKeys::A).Modifiers.Add(Negate());
 	Mapping->MapKey(MoveAction, EKeys::D);
 	{ FEnhancedActionKeyMapping& L = Mapping->MapKey(MoveAction, EKeys::Gamepad_Left2D); L.Modifiers.Add(NewObject<UInputModifierDeadZone>(Mapping)); }
+	// Gamepad driving: right trigger accelerates, left trigger brakes / reverses (they do nothing on foot).
+	Mapping->MapKey(MoveAction, EKeys::Gamepad_RightTriggerAxis).Modifiers.Add(Swizzle());
+	{ FEnhancedActionKeyMapping& LT = Mapping->MapKey(MoveAction, EKeys::Gamepad_LeftTriggerAxis); LT.Modifiers.Add(Swizzle()); LT.Modifiers.Add(Negate()); }
 	Mapping->MapKey(LookAction, EKeys::Mouse2D);
 	{ FEnhancedActionKeyMapping& R = Mapping->MapKey(LookPadAction, EKeys::Gamepad_Right2D); R.Modifiers.Add(NewObject<UInputModifierDeadZone>(Mapping)); }
 	Mapping->MapKey(JumpAction, EKeys::SpaceBar);
@@ -195,6 +201,7 @@ void AHeistPlayerController::BuildInput()
 	Mapping->MapKey(CrouchAction, EKeys::C);
 	Mapping->MapKey(CrouchAction, EKeys::Gamepad_RightThumbstick);
 	Mapping->MapKey(InteractAction, EKeys::E);
+	Mapping->MapKey(InteractAction, EKeys::F);
 	Mapping->MapKey(InteractAction, EKeys::Gamepad_FaceButton_Left);
 	Mapping->MapKey(QuickSaveAction, EKeys::F5);
 	Mapping->MapKey(MapAction, EKeys::M);
@@ -245,6 +252,13 @@ void AHeistPlayerController::BuildInput()
 
 void AHeistPlayerController::OnMove(const FInputActionValue& Value)
 {
+	if (GetDrivenVehicle())
+	{
+		// Driving: W/S throttle and brake/reverse, A/D steering (applied once per frame in PlayerTick).
+		PendingDrive = Value.Get<FVector2D>();
+		return;
+	}
+	if (const AHeistPlayerCharacter* Busy = GetHeistCharacter(); Busy && Busy->IsInVehicle()) { return; }
 	AHeistPlayerCharacter* C = GetHeistCharacter();
 	if (!C || C->IsMovementLocked() || DialogueView.bActive) { return; }
 	const FVector2D Axis = Value.Get<FVector2D>();
@@ -264,6 +278,7 @@ void AHeistPlayerController::OnMove(const FInputActionValue& Value)
 void AHeistPlayerController::OnLook(const FInputActionValue& Value)
 {
 	if (DialogueView.bActive || !bWorldReady) { return; }
+	if (!Value.Get<FVector2D>().IsNearlyZero()) { LastLookTime = GetWorld()->GetTimeSeconds(); }
 	const FVector2D Axis = Value.Get<FVector2D>() * Settings.MouseSensitivity;
 	AddYawInput(Axis.X);
 	AddPitchInput(Settings.bInvertY ? Axis.Y : -Axis.Y);
@@ -274,6 +289,7 @@ void AHeistPlayerController::OnLookPad(const FInputActionValue& Value)
 	// A stick reports a position, not a distance: scale by time so turning speed does not
 	// depend on the frame rate (about 150 degrees per second at full tilt).
 	if (DialogueView.bActive || !bWorldReady) { return; }
+	if (!Value.Get<FVector2D>().IsNearlyZero()) { LastLookTime = GetWorld()->GetTimeSeconds(); }
 	const float Dt = GetWorld()->GetDeltaSeconds();
 	const FVector2D Axis = Value.Get<FVector2D>() * Settings.MouseSensitivity * 150.f * Dt / FMath::Max(InputYawScale_DEPRECATED, 0.01f);
 	AddYawInput(Axis.X);
@@ -284,12 +300,17 @@ void AHeistPlayerController::OnPossess(APawn* InPawn)
 {
 	Super::OnPossess(InPawn);
 	// Saved settings that live on the pawn (field of view) are applied as soon as there is one.
-	if (AHeistPlayerCharacter* C = Cast<AHeistPlayerCharacter>(InPawn)) { C->SetFieldOfView(FHeistSettings::Load().FieldOfView); }
+	if (AHeistPlayerCharacter* C = Cast<AHeistPlayerCharacter>(InPawn))
+	{
+		EliRef = C;
+		if (!C->IsInVehicle()) { C->SetFieldOfView(FHeistSettings::Load().FieldOfView); }
+	}
 }
 
 void AHeistPlayerController::OnJumpStarted()
 {
 	if (DialogueView.bActive) { OnInteract(); return; }
+	if (GetDrivenVehicle()) { bHandbrakeHeld = true; return; }
 	AHeistPlayerCharacter* C = GetHeistCharacter();
 	if (C && !C->IsMovementLocked() && !C->IsAdminFlying())
 	{
@@ -300,6 +321,7 @@ void AHeistPlayerController::OnJumpStarted()
 
 void AHeistPlayerController::OnJumpCompleted()
 {
+	bHandbrakeHeld = false;
 	if (AHeistPlayerCharacter* C = GetHeistCharacter()) { C->StopJumping(); }
 }
 
@@ -318,6 +340,7 @@ void AHeistPlayerController::OnInteract()
 		if (!bChoicesShowing) { ShowLine(); }
 		return;
 	}
+	if (GetDrivenVehicle()) { ExitVehicle(); return; }
 	IHeistInteractable* Target = GetFocusedInteractable();
 	if (Target && Target->CanInteract(this)) { Target->Interact(this); }
 }
@@ -337,7 +360,7 @@ void AHeistPlayerController::OnJournal()
 
 void AHeistPlayerController::OnAdminToggle()
 {
-	if (!bWorldReady || IsMenuOpen() || DialogueView.bActive) { return; }
+	if (!bWorldReady || IsMenuOpen() || DialogueView.bActive || GetDrivenVehicle()) { return; }
 	SetAdminMode(!IsAdminMode());
 }
 
@@ -369,6 +392,80 @@ bool AHeistPlayerController::SetAdminMode(bool bOn)
 	return bOn;
 }
 
+// ------------------------------------------------------------------ Vehicles
+
+AHeistVehicle* AHeistPlayerController::GetDrivenVehicle() const
+{
+	return Cast<AHeistVehicle>(GetPawn());
+}
+
+AHeistPlayerCharacter* AHeistPlayerController::GetEli() const
+{
+	if (AHeistPlayerCharacter* C = GetHeistCharacter()) { return C; }
+	return EliRef.Get();
+}
+
+void AHeistPlayerController::BeginEnterVehicle(AHeistVehicle* Vehicle)
+{
+	AHeistPlayerCharacter* C = GetHeistCharacter();
+	if (!C || !Vehicle || C->IsInVehicle() || C->IsAdminFlying()) { return; }
+	C->BeginEnterVehicle(Vehicle);
+	UE_LOG(LogTemp, Display, TEXT("Heist: getting into the %s"), Vehicle->GetSpec() ? *Vehicle->GetSpec()->DisplayName() : TEXT("car"));
+}
+
+void AHeistPlayerController::FinishEnterVehicle(AHeistVehicle* Vehicle)
+{
+	AHeistPlayerCharacter* C = GetHeistCharacter();
+	if (!C || !Vehicle) { return; }
+	EliRef = C;
+	Vehicle->OnPlayerSeated(C);
+	const FRotator View(-9.f, Vehicle->GetActorRotation().Yaw, 0.f);
+	Possess(Vehicle);
+	SetControlRotation(View);
+	// Ease from Eli's shoulder camera to the chase camera instead of cutting.
+	if (PlayerCameraManager)
+	{
+		PlayerCameraManager->SetViewTarget(C);
+		SetViewTargetWithBlend(Vehicle, 0.7f, VTBlend_EaseInOut, 2.f);
+	}
+	if (Hud.IsValid() && Vehicle->GetSpec()) { Hud->ShowVehicleName(FText::FromString(Vehicle->GetSpec()->Make), FText::FromString(Vehicle->GetSpec()->Model)); }
+	UE_LOG(LogTemp, Display, TEXT("Heist: driving the %s"), Vehicle->GetSpec() ? *Vehicle->GetSpec()->DisplayName() : TEXT("car"));
+}
+
+bool AHeistPlayerController::ExitVehicle()
+{
+	AHeistVehicle* V = GetDrivenVehicle();
+	AHeistPlayerCharacter* C = EliRef.Get();
+	if (!V || !C) { return false; }
+	if (V->GetSpeedKmh() > 12.f)
+	{
+		HandleToast(LOCTEXT("TooFast", "Slow down"), LOCTEXT("TooFastBody", "Stop the car to get out."));
+		return false;
+	}
+	if (!C->CanExitVehicle())
+	{
+		HandleToast(LOCTEXT("NoRoom", "No room"), LOCTEXT("NoRoomBody", "Something's blocking the door."));
+		return false;
+	}
+	const FRotator View = GetControlRotation();
+	V->OnPlayerLeft();
+	Possess(C);
+	SetControlRotation(View);
+	if (PlayerCameraManager)
+	{
+		PlayerCameraManager->SetViewTarget(V);
+		SetViewTargetWithBlend(C, 0.6f, VTBlend_EaseInOut, 2.f);
+	}
+	C->BeginExitVehicle();
+	C->SetFieldOfView(Settings.FieldOfView);
+	return true;
+}
+
+void AHeistPlayerController::ShowSpeech(const FText& Speaker, const FText& Line)
+{
+	if (Hud.IsValid()) { Hud->ShowSpeech(Speaker, Line); }
+}
+
 void AHeistPlayerController::OnChoice(int32 Index)
 {
 	if (DialogueView.bActive && bChoicesShowing) { PickDialogueChoice(Index); }
@@ -395,6 +492,24 @@ void AHeistPlayerController::PlayerTick(float DeltaTime)
 		if (!IsPaused()) { Story->AddPlayTime(DeltaTime); }
 	}
 	UpdateFocus();
+	if (AHeistVehicle* V = GetDrivenVehicle())
+	{
+		FVector2D In = PendingDrive;
+		bool bHand = bHandbrakeHeld;
+#if !UE_BUILD_SHIPPING
+		if (bDevDrive) { In = FVector2D(DevDrive.Y, DevDrive.X); bHand = DevDrive.Z > 0.5f; }
+#endif
+		V->SetDriveInput(IsPaused() ? 0.f : In.Y, IsPaused() ? 0.f : In.X, bHand);
+		// The camera settles back behind the car when the mouse is left alone.
+		if (GetWorld()->GetTimeSeconds() - LastLookTime > 1.4f && V->GetSpeedKmh() > 8.f)
+		{
+			FRotator CR = GetControlRotation();
+			const FRotator Want(-9.f, V->GetActorRotation().Yaw, 0.f);
+			CR = FMath::RInterpTo(CR, Want, DeltaTime, 2.2f);
+			SetControlRotation(CR);
+		}
+	}
+	PendingDrive = FVector2D::ZeroVector;
 	// Arriving at a waypoint clears it.
 	if (bHasWaypoint && GetPawn() && FVector2D::Distance(FVector2D(GetPawn()->GetActorLocation()), Waypoint) < 1500.f)
 	{
@@ -455,7 +570,8 @@ void AHeistPlayerController::UpdateFocus()
 	Focused = nullptr;
 	FocusedActor = nullptr;
 	const APawn* P = GetPawn();
-	if (!P || DialogueView.bActive || IsMenuOpen() || IsAdminMode()) { return; }
+	if (!P || DialogueView.bActive || IsMenuOpen() || IsAdminMode() || GetDrivenVehicle()) { return; }
+	if (const AHeistPlayerCharacter* Eli = Cast<AHeistPlayerCharacter>(P); Eli && Eli->IsInVehicle()) { return; }
 
 	FVector ViewLoc; FRotator ViewRot;
 	GetPlayerViewPoint(ViewLoc, ViewRot);
@@ -697,7 +813,9 @@ bool AHeistPlayerController::SaveGame()
 	{
 		// While flying in admin mode the save records where Eli would land, never a point in mid-air.
 		const AHeistPlayerCharacter* C = GetHeistCharacter();
-		const FVector Where = C && C->IsAdminFlying() ? C->GetAdminLandingPoint() : P->GetActorLocation();
+		FVector Where = C && C->IsAdminFlying() ? C->GetAdminLandingPoint() : P->GetActorLocation();
+		// At the wheel the save puts Eli back on the pavement beside the car (cars are not saved yet).
+		if (const AHeistVehicle* V = GetDrivenVehicle()) { Where = V->GetDoorStandTransform().GetLocation() + FVector(0.f, 0.f, 92.f); }
 		Story->CapturePlayerTransform(Where, FRotator(0.f, P->GetActorRotation().Yaw, 0.f), CurrentAreaName());
 	}
 	const bool bOk = Campaign->SaveActiveSlot();

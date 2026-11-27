@@ -7,6 +7,7 @@
 #include "HeistPlayerController.generated.h"
 
 class AHeistNPC;
+class AHeistVehicle;
 class AHeistPlayerCharacter;
 class IHeistInteractable;
 class SHeistHUD;
@@ -75,6 +76,23 @@ public:
 	// Settings
 	const FHeistSettings& GetSettings() const { return Settings; }
 	void ApplySettings(const FHeistSettings& NewSettings);
+
+	// Vehicles
+	void BeginEnterVehicle(AHeistVehicle* Vehicle);
+	/** Called by Eli once seated: control passes to the car. */
+	void FinishEnterVehicle(AHeistVehicle* Vehicle);
+	/** Gets out if the car is slow enough and there is room by the door. */
+	bool ExitVehicle();
+	AHeistVehicle* GetDrivenVehicle() const;
+	/** Eli, whether on foot or at the wheel (GetPawn() is the car while driving). */
+	AHeistPlayerCharacter* GetEli() const;
+	/** A line someone says out loud (subtitle at the bottom). */
+	void ShowSpeech(const FText& Speaker, const FText& Line);
+#if !UE_BUILD_SHIPPING
+	/** Dev check: hold these drive inputs (throttle -1..1, steer -1..1) as if the keys were held. */
+	void DevSetDriveInput(float InThrottle, float InSteer, bool bInHandbrake) { DevDrive = FVector(InThrottle, InSteer, bInHandbrake ? 1.f : 0.f); bDevDrive = true; }
+	void DevClearDriveInput() { bDevDrive = false; }
+#endif
 
 	// Admin mode (development only)
 	bool IsAdminMode() const;
@@ -173,4 +191,12 @@ private:
 	float ReadyTime = 0.f;
 	float SmoothedFps = 0.f;
 	float AreaRefreshTimer = 0.f;
+
+	// Driving input gathered this frame (applied after input processing), camera recentring.
+	FVector2D PendingDrive = FVector2D::ZeroVector;
+	bool bHandbrakeHeld = false;
+	float LastLookTime = -100.f;
+	TWeakObjectPtr<AHeistPlayerCharacter> EliRef;
+	FVector DevDrive = FVector::ZeroVector;
+	bool bDevDrive = false;
 };

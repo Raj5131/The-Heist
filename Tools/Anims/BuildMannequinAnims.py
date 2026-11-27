@@ -116,18 +116,21 @@ def seg_len(a, b):
 
 
 THIGH, SHIN = seg_len("thigh_l", "calf_l"), seg_len("calf_l", "foot_l")
+UPPER, LOWER = seg_len("upperarm_l", "lowerarm_l"), seg_len("lowerarm_l", "hand_l")
 
 
-def two_bone_knee(hip, target, pole):
-    """Knee position for a leg of THIGH/SHIN lengths reaching from hip toward target, bending toward pole."""
+def two_bone_knee(hip, target, pole, a_len=None, b_len=None):
+    """Middle joint for a two-bone chain (leg by default) reaching from root toward target, bending toward pole."""
+    A = THIGH if a_len is None else a_len
+    B = SHIN if b_len is None else b_len
     d_vec = sub(target, hip)
-    d = max(abs(THIGH - SHIN) + 0.5, min(length(d_vec), THIGH + SHIN - 0.5))
+    d = max(abs(A - B) + 0.5, min(length(d_vec), A + B - 0.5))
     u = norm(d_vec)
     v = sub(pole, mul(u, dot(pole, u)))
     v = norm(v)
-    cos_a = (THIGH * THIGH + d * d - SHIN * SHIN) / (2 * THIGH * d)
+    cos_a = (A * A + d * d - B * B) / (2 * A * d)
     sin_a = math.sqrt(max(0.0, 1 - cos_a * cos_a))
-    return add(hip, add(mul(u, THIGH * cos_a), mul(v, THIGH * sin_a)))
+    return add(hip, add(mul(u, A * cos_a), mul(v, A * sin_a)))
 
 
 # --------------------------------------------------------------------------- posing
@@ -165,6 +168,12 @@ def solve(pose):
             aim = ("calf_" + side, sub(knee, x))
         if n.startswith("calf_") and side and side in pose.get("leg", {}):
             aim = ("foot_" + side, sub(pose["leg"][side][0], x))
+        if n.startswith("upperarm_") and side and side in pose.get("arm", {}):
+            target, pole = pose["arm"][side]
+            elbow = two_bone_knee(x, target, pole, UPPER, LOWER)
+            aim = ("lowerarm_" + side, sub(elbow, x))
+        if n.startswith("lowerarm_") and side and side in pose.get("arm", {}):
+            aim = ("hand_" + side, sub(pose["arm"][side][0], x))
         if aim:
             child, want = aim
             if callable(want):
@@ -305,8 +314,125 @@ def swim_forward(t):
     return pose
 
 
+# --------------------------------------------------------------------------- cars
+# Seated: the hip point drops ~50 cm and moves back, the torso reclines, heels on the floor ahead,
+# hands at ten and two on the wheel. The low variant (sports cars) reclines more with straighter legs.
+SIT = dict(drive=dict(drop=-50.0, back=-6.0, recline=16.0, heel_fwd=58.0, heel_down=-28.0, hand_fwd=44.0, hand_up=30.0),
+           low=dict(drop=-56.0, back=-8.0, recline=28.0, heel_fwd=70.0, heel_down=-18.0, hand_fwd=46.0, hand_up=24.0))
+
+
+def sit_pose(kind, breath=0.0, body=(0.0, 0.0, 0.0), yaw=0.0, rise=0.0, hands=None, lean_fwd=0.0, feet=None):
+    """A seated pose in a body frame placed at `body` and turned by `yaw` (deg; on this skeleton a positive yaw turns to the right).
+    rise 0..1 blends the hip from seated toward standing; hands/feet override the targets (component space)."""
+    k = SIT[kind]
+    Y = qaxis(UP, math.radians(yaw))
+    pel_ref = REF_POS["pelvis"]
+    local_off = (0.0, k["back"] * (1 - rise), k["drop"] * (1 - rise) + breath)
+    pelvis_pos = add(body, qrot(Y, add(pel_ref, local_off)))
+    tilt = lean(-k["recline"] * (1 - rise) + lean_fwd)
+    pose = dict(pelvis_offset=sub(pelvis_pos, pel_ref), pelvis_rot=Y,
+                rot={"spine_01": tilt, "spine_03": lean(-2.0 * (1 - rise)), "neck_01": lean(6.0 * (1 - rise)), "head": lean(2.0)},
+                leg={}, aim={}, arm={})
+
+    def C(v):              # body frame -> component space
+        return add(body, qrot(Y, v))
+    for s_, sx in (("l", 1), ("r", -1)):
+        if feet and s_ in feet:
+            heel = feet[s_]
+        else:
+            heel = C((sx * 15.0, pel_ref[1] + k["back"] + k["heel_fwd"], pel_ref[2] + k["drop"] + k["heel_down"]))
+        pose["leg"][s_] = (heel, qrot(Y, norm((sx * 0.15, 0.6, 1.0))))
+        pose["aim"]["foot_" + s_] = ("ball_" + s_, qrot(Y, norm((sx * 0.05, 0.9, -0.25))))
+        if hands and s_ in hands:
+            target = hands[s_]
+        else:
+            target = C((sx * 19.0, pel_ref[1] + k["back"] + k["hand_fwd"], pel_ref[2] + k["drop"] + k["hand_up"]))
+        pose["arm"][s_] = (target, qrot(Y, norm((sx * 1.0, -0.3, -0.6))))
+        pose["aim"]["hand_" + s_] = hand_follow(s_)
+    return pose
+
+
+def sit_drive(t):
+    return sit_pose("drive", 0.5 * math.sin(2 * math.pi * t))
+
+
+def sit_low(t):
+    return sit_pose("low", 0.5 * math.sin(2 * math.pi * t))
+
+
+def smoothstep(a, b, t):
+    u = max(0.0, min(1.0, (t - a) / (b - a)))
+    return u * u * (3 - 2 * u)
+
+
+def lerpv(a, b, t):
+    return tuple(x + (y - x) * t for x, y in zip(a, b))
+
+
+def car_exit(t):
+    """Driver gets out through the door on their left: turn, left foot out, right foot out, push up, stand.
+    The clip moves the body ~45 cm toward the door; the game slides the rest and drops to the kerb."""
+    pel = REF_POS["pelvis"]
+    k = SIT["drive"]
+    turn = -82.0 * smoothstep(0.0, 0.45, t)        # negative: toward the driver's door on the left
+    rise = smoothstep(0.42, 0.95, t)
+    bx = 45.0 * smoothstep(0.25, 0.9, t)
+    body = (bx, 0.0, 0.0)
+    seat_heel_z = pel[2] + k["drop"] + k["heel_down"]
+    # feet: left goes out first (over the sill), then the right; both end under the standing hips
+    Yf = qaxis(UP, math.radians(-82.0))
+    stand_l = add((bx, 0.0, 0.0), qrot(Yf, (REF_POS["foot_l"][0], REF_POS["foot_l"][1], REF_POS["foot_l"][2])))
+    stand_r = add((bx, 0.0, 0.0), qrot(Yf, (REF_POS["foot_r"][0], REF_POS["foot_r"][1], REF_POS["foot_r"][2])))
+    seat_l = (15.0, pel[1] + k["back"] + k["heel_fwd"], seat_heel_z)
+    seat_r = (-15.0, pel[1] + k["back"] + k["heel_fwd"], seat_heel_z)
+    out_l = (62.0, pel[1] + 30.0, REF_POS["foot_l"][2])
+    ul = smoothstep(0.05, 0.4, t)
+    l_mid = lerpv(seat_l, out_l, ul)
+    l_mid = (l_mid[0], l_mid[1], l_mid[2] + 18.0 * math.sin(math.pi * ul))
+    foot_l = lerpv(l_mid, stand_l, smoothstep(0.55, 0.95, t))
+    ur = smoothstep(0.35, 0.7, t)
+    r_out = (48.0, pel[1] + 8.0, REF_POS["foot_r"][2])
+    r_mid = lerpv(seat_r, r_out, ur)
+    r_mid = (r_mid[0], r_mid[1], r_mid[2] + 24.0 * math.sin(math.pi * ur))
+    foot_r = lerpv(r_mid, stand_r, smoothstep(0.7, 1.0, t))
+    # hands: right hand leaves the wheel for the seat bolster, left grabs the door frame, both let go standing up
+    wheel_l = (19.0, pel[1] + k["back"] + k["hand_fwd"], pel[2] + k["drop"] + k["hand_up"])
+    wheel_r = (-19.0, pel[1] + k["back"] + k["hand_fwd"], pel[2] + k["drop"] + k["hand_up"])
+    frame = (58.0, pel[1] + 28.0, pel[2] + 25.0)
+    bolster = (12.0, pel[1] - 4.0, pel[2] + k["drop"] + 8.0)
+    hang_l = add(body, qrot(Yf, (24.0, pel[1] + 4.0, pel[2] - 10.0)))
+    hang_r = add(body, qrot(Yf, (-24.0, pel[1] + 4.0, pel[2] - 10.0)))
+    hl = lerpv(lerpv(wheel_l, frame, smoothstep(0.05, 0.3, t)), hang_l, smoothstep(0.75, 1.0, t))
+    hr = lerpv(lerpv(wheel_r, bolster, smoothstep(0.1, 0.4, t)), hang_r, smoothstep(0.7, 1.0, t))
+    lean_fwd = 22.0 * math.sin(math.pi * smoothstep(0.4, 1.0, t))
+    pose = sit_pose("drive", 0.0, body, turn, rise, hands=dict(l=hl, r=hr), lean_fwd=lean_fwd, feet=dict(l=foot_l, r=foot_r))
+    pose["rot"]["head"] = lean(2.0 - 10.0 * math.sin(math.pi * smoothstep(0.3, 0.8, t)))
+    return pose
+
+
+def car_enter(t):
+    return car_exit(1.0 - t)
+
+
+def reach_door(t):
+    """Standing: the left hand reaches for a door handle at hip height and pulls it open (0.6 s)."""
+    pel = REF_POS["pelvis"]
+    out = math.sin(math.pi * min(1.0, t / 0.55))
+    pull = smoothstep(0.35, 0.9, t)
+    target = (12.0 - 25.0 * pull, pel[1] + 42.0 * out + 10.0, pel[2] - 2.0)
+    pose = dict(rot={"spine_01": lean(6.0 * out), "spine_03": lean(4.0 * out)}, arm={}, aim={})
+    pose["arm"]["l"] = (target, norm((1.0, -0.3, -0.5)))
+    pose["aim"]["hand_l"] = hand_follow("l")
+    pose["arm"]["r"] = ((-24.0, pel[1] + 6.0, pel[2] - 12.0), norm((-1.0, -0.4, -0.3)))     # relaxed at the side
+    pose["aim"]["hand_r"] = hand_follow("r")
+    return pose
+
+
 CLIPS = [("A_Heist_CrouchIdle", crouch_idle, 60), ("A_Heist_CrouchWalk", crouch_walk, 36),
-         ("A_Heist_SwimTread", swim_tread, 60), ("A_Heist_SwimForward", swim_forward, 48)]
+         ("A_Heist_SwimTread", swim_tread, 60), ("A_Heist_SwimForward", swim_forward, 48),
+         ("A_Heist_SitDrive", sit_drive, 90), ("A_Heist_SitLow", sit_low, 90),
+         ("A_Heist_CarExit", car_exit, 48), ("A_Heist_CarEnter", car_enter, 48), ("A_Heist_ReachDoor", reach_door, 20)]
+ONE_SHOT = {"A_Heist_CarExit", "A_Heist_CarEnter", "A_Heist_ReachDoor"}
 
 
 # --------------------------------------------------------------------------- write the assets
@@ -341,7 +467,10 @@ for name, fn, frames in CLIPS:
     ctrl.set_frame_rate(unreal.FrameRate(FPS, 1), False)
     ctrl.set_number_of_frames(unreal.FrameNumber(frames), False)
     # Pose every frame; the last key repeats the first so the loop is seamless.
-    per_frame = [solve(fn((k % frames) / frames))[0] for k in range(frames + 1)]
+    if name in ONE_SHOT:   # one-shot clips run 0..1 inclusive
+        per_frame = [solve(fn(k / frames))[0] for k in range(frames + 1)]
+    else:
+        per_frame = [solve(fn((k % frames) / frames))[0] for k in range(frames + 1)]
     bones = sorted({b for f in per_frame for b in f}, key=NAMES.index)
     for b in bones:
         lp, lr = LOCAL[b]
@@ -363,4 +492,8 @@ for name, fn, frames in CLIPS:
     seq.set_editor_property("enable_root_motion", False)
     eal.save_loaded_asset(seq)
     log("%s: %d frames, %d bone tracks" % (name, frames, len(bones)))
+# Where the pelvis ends up when seated (component space): the game puts it on the seat's hip point.
+for kind in ("drive", "low"):
+    _o, _pp = solve(sit_pose(kind))
+    log("SIT %s pelvis %.1f %.1f %.1f" % (kind, _pp["pelvis"][0], _pp["pelvis"][1], _pp["pelvis"][2]))
 log("ANIMS_DONE")

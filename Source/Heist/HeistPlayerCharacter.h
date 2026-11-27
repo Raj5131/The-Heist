@@ -4,6 +4,7 @@
 #include "GameFramework/Character.h"
 #include "HeistPlayerCharacter.generated.h"
 
+class AHeistVehicle;
 class UAnimSequence;
 class UCameraComponent;
 class APhysicsVolume;
@@ -57,6 +58,18 @@ public:
 	static constexpr float AdminMaxSpeed = 30000.f;   // 300 m/s
 	static constexpr float AdminDefaultSpeed = 2500.f;
 
+	// Vehicles: reaching for a handle, getting in, sitting at the wheel, getting out.
+	/** Turns to a point and reaches for it (door handles); a short upper-body move. */
+	void PlayReach(const FVector& Target);
+	void BeginEnterVehicle(AHeistVehicle* Vehicle);
+	/** Starts getting out (the controller has already handed control back). False if there is no room. */
+	bool BeginExitVehicle();
+	bool CanExitVehicle() const;
+	bool IsInVehicle() const { return VehicleMove != EVehicleMove::None; }
+	bool IsInVehicleMove() const { return VehicleMove == EVehicleMove::Approach || VehicleMove == EVehicleMove::Entering || VehicleMove == EVehicleMove::Exiting; }
+	bool IsSeated() const { return VehicleMove == EVehicleMove::Seated; }
+	AHeistVehicle* GetVehicle() const { return Vehicle.Get(); }
+
 	UCameraComponent* GetCamera() const { return Camera; }
 	/** Dev check only: hold a movement direction (world space) as if the stick were held. */
 	void SetDevMoveInput(const FVector& Dir) { DevMoveInput = Dir; }
@@ -80,6 +93,16 @@ private:
 	enum class EBodyAnim : uint8 { None, CrouchIdle, CrouchWalk, SwimTread, SwimForward };
 	void PlayBodyAnim(EBodyAnim Anim);
 	void UpdateAdminFlight(float DeltaSeconds);
+	enum class EVehicleMove : uint8 { None, Approach, Entering, Seated, Exiting };
+	void UpdateVehicleMove(float DeltaSeconds);
+	void PlaceMeshAt(const FTransform& MeshWorld);
+	void SetVehicleCollision(bool bInVehicle);
+	EVehicleMove VehicleMove = EVehicleMove::None;
+	TWeakObjectPtr<AHeistVehicle> Vehicle;
+	float VehicleMoveTime = 0.f;
+	FTransform ApproachFrom;
+	float ReachLockTime = 0.f;
+	bool bExitClipStarted = false;
 	bool FindLandingSpot(FVector& OutLocation, bool& bOutWater) const;
 
 	bool bAdminFlying = false;
