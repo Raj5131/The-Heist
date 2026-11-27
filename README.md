@@ -64,6 +64,15 @@ the automated `-HeistShots` check, and restores your saves afterwards.
 
 `python3 Tools/City/MakeCityMap.py` redraws the planning map in `Docs/`; `python3 Tools/City/CityPlan.py` prints every block and what stands on it.
 
+## Vehicle pipeline
+
+`python3 Tools/Vehicles/MakeVehicleTextures.py` (badges, nameplates, plate, grilles, carbon), then
+`/Applications/Blender.app/Contents/MacOS/Blender -b --python Tools/Vehicles/BuildVehicles.py [-- --only Id,Id --preview]`
+(31 cars from `Tools/Vehicles/VehicleCatalog.py` -> `ArtSource/Vehicles/Meshes`, `VehicleLayout.json` and the
+generated `Source/Heist/HeistVehicleCatalog.inl`; previews in `Saved/VehiclePreviews`), then
+`UnrealEditor-Cmd ... -script="$PWD/Tools/Vehicles/ImportVehicles.py"` (same style as the city import; run after it).
+Quick in-game checks: `Tools/Test/quickshots.sh admin,vehicles` (no save slot is touched).
+
 ## Planning model (used by the crew missions and the heist)
 
 - Money: $6,000 to spend on recruits, scouting, investigations and some choices.

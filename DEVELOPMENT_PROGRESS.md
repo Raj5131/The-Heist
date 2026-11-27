@@ -24,7 +24,7 @@ the project was on "Stage 2"; it was past the whole 9-stage overhaul (merged int
 this brief continues the numbering as stages 10-19, one branch each, each cut from the previous one. `main`
 only with the owner's yes.
 
-Quick checks: `Saved/Agent/quickshots.sh admin[,section...]` starts straight in the city (no save slot, so
+Quick checks: `Tools/Test/quickshots.sh admin[,section...]` (also reachable as `Saved/Agent/quickshots.sh`) starts straight in the city (no save slot, so
 saves are untouched), runs only those sections of the automated check (`AddExpansionShots` in
 `Source/Heist/HeistExpansionShots.cpp`) and prints the results. The full `rebuild.sh` run includes them too.
 `rebuild.sh` now snapshots the owner's saves before the run and restores exactly those (it used to restore an
@@ -33,8 +33,8 @@ old backup, which would have lost newer progress).
 | Stage | Branch | Status |
 |---|---|---|
 | 10 Admin mode | `stage-10-admin-mode` | **Done** (see below) |
-| 11 Vehicle collection (~30, Blender) | `stage-11-vehicles` | Next |
-| 12 Vehicle doors, theft, driving | `stage-12-driving` | |
+| 11 Vehicle collection (~30, Blender) | `stage-11-vehicles` | **Done** (31 cars; see below) |
+| 12 Vehicle doors, theft, driving | `stage-12-driving` | Next |
 | 13 Traffic, traffic lights | `stage-13-traffic` | |
 | 14 City polish | `stage-14-city-polish` | |
 | 15 Interstate | `stage-15-interstate` | |
@@ -57,6 +57,37 @@ old backup, which would have lost newer progress).
 - Checked in game (`quickshots.sh admin`): take off inside the pawn shop through the roof, climb to 61 m,
   cruise at 95 m/s over downtown, land on Avenida Flores (walking, collision back, body visible), land over the
   bay (in water, swimming), 60 fps.
+
+### Stage 11: the vehicle collection (2026-11-27)
+- **31 original cars from 13 invented makers** (`Tools/Vehicles/VehicleCatalog.py`): Corvan, Marlowe, Halden,
+  Ridgeway (USA), Hoshiro (Japan), Altenberg, Kessner (Germany), Valerian, Ardent (UK), Sorrento (Italy), Bugar
+  (France), Vellmar (Sweden), Voltaire (EVs). Everyday sedans, a hatchback, crossovers, a full-size SUV and a
+  luxury SUV, two pickups, a boxy off-roader, three luxury/sport sedans, sports cars, a roadster, performance
+  and grand-touring coupes, three muscle cars, two EVs, four supercars (one with scissor doors, one with dihedral
+  doors) and four hypercars. Category inspiration only: no real names, logos or signature styling (a horseshoe
+  grille, C-shaped side line, frog-eye headlamps and Y-shaped lamps were deliberately designed out).
+- **Modelled in Blender by script** (`Tools/Vehicles/vehicle_kit.py`, `BuildVehicles.py`): each body is lofted
+  from its own side profile, plan, belt line, tumblehome, wheel arches with flared lips and an undercut fascia;
+  sculpted fenders rise above low hoods on the supercars. Glass, pillars, sills, cladding, roofs (paint, black,
+  carbon, glass) are assigned by position. Lights, grilles, intakes, vents, badges, nameplates and the licence
+  plate are projected onto the curved body (BVH ray casts). Doors are cut out of the shell with a 4 mm panel gap,
+  given thickness and inner door cards, a mirror and a handle, and pivot on their real hinge (conventional,
+  scissor, dihedral). Full cabins: seats in the model's trim colour, dash with a screen, console, rear bench,
+  headliner; a separate steering wheel. Wheels are lathed tyres with tread blocks on 16 rim styles, brake discs
+  and calipers. ~20-36k triangles per body, 4 LODs. `--preview` renders every car (Workbench) for review;
+  `contact_sheet.py` montages them.
+- **Branding** (`MakeVehicleTextures.py`): a chrome badge per maker, a chrome script/wordmark per model, the
+  Calusa County plate, grille patterns (honeycomb, mesh, bars, egg-crate, vanes), carbon weave.
+- **Unreal** (`Tools/Vehicles/ImportVehicles.py`, incremental): clear-coat car paint, two-sided tinted glass and
+  lit light lenses as new masters (the rest reuses the city masters); 95 material instances; 185 meshes.
+- **Game side** (`HeistVehicles.h/.cpp`): the specs are compiled in (`HeistVehicleCatalog.inl`, generated);
+  `AHeistVehicle` assembles a car from a model id: collision box, body, doors on hinges (eased swing, any
+  style), four wheels (mirrored on the right), steering wheel, one dynamic paint material per car (palette per
+  model) and brake lights that can light up. Meshes load once per model and are shared. No tick unless something
+  on the car moves.
+- Checked in game (`quickshots.sh vehicles`): all 31 spawned on Bayshore Drive, photographed four at a time,
+  doors opened on a sedan, the scissor and dihedral supercars, a pickup, the roadster and a hypercar; 58 fps with
+  all 31 in view.
 
 ## Overhaul status and handoff
 

@@ -1,0 +1,9055 @@
+{
+"meshes": {
+"SM_Veh_CorvanAvera_Body": {
+"tris": 22905,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_charcoal",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_DRL",
+"Car_Indicator",
+"CarGrille_Bars",
+"Badge_Corvan",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_CorvanAvera",
+"Plate_PortAlamar",
+"Car_Chrome",
+"Car_Caliper_Silver",
+"Car_Int_black",
+"Car_Screen",
+"Car_Seat_charcoal"
+],
+"size": [
+4.995,
+1.852,
+1.29
+],
+"hash": "bd44487d896700286f2a5ac5e5e8a0e4"
+},
+"SM_Veh_CorvanAvera_Wheel": {
+"tris": 1122,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Silver",
+"Car_Under",
+"Car_Chrome",
+"Badge_Corvan",
+"Car_Disc"
+],
+"size": [
+0.66,
+0.225,
+0.67
+],
+"hash": "7561f34fd22fa3d2e0f3efb0e4e14f44"
+},
+"SM_Veh_CorvanAvera_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Corvan"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "6bc9212a4fda2ea6a7001c2b807c3965"
+},
+"SM_Veh_CorvanAvera_Door_FL": {
+"tris": 1680,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_charcoal",
+"Car_Mirror",
+"Car_Chrome"
+],
+"size": [
+1.253,
+0.472,
+1.189
+],
+"hash": "cda197c13bb82138c466080d782af3d2"
+},
+"SM_Veh_CorvanAvera_Door_FR": {
+"tris": 1680,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_charcoal",
+"Car_Mirror",
+"Car_Chrome"
+],
+"size": [
+1.253,
+0.472,
+1.189
+],
+"hash": "6eb19e137d118f3780882fca45e3aa62"
+},
+"SM_Veh_CorvanAvera_Door_RL": {
+"tris": 912,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_charcoal",
+"Car_Chrome"
+],
+"size": [
+0.538,
+0.351,
+1.189
+],
+"hash": "dbb1ff3b950b01d3ccd4ac6d2c3f9609"
+},
+"SM_Veh_CorvanAvera_Door_RR": {
+"tris": 912,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_charcoal",
+"Car_Chrome"
+],
+"size": [
+0.538,
+0.351,
+1.189
+],
+"hash": "adc237a38ffe7e6b80b4da2ed44126d6"
+},
+"SM_Veh_CorvanDash_Body": {
+"tris": 21190,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_charcoal",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_DRL",
+"Car_Indicator",
+"CarGrille_Honey",
+"Badge_Corvan",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_CorvanDash",
+"Plate_PortAlamar",
+"Car_Chrome",
+"Car_Caliper_Silver",
+"Car_Int_black",
+"Car_Screen",
+"Car_Seat_charcoal"
+],
+"size": [
+4.391,
+1.8,
+1.32
+],
+"hash": "ee71e02670d4f012ddeed78737da0929"
+},
+"SM_Veh_CorvanDash_Wheel": {
+"tris": 1062,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Silver",
+"Car_Under",
+"Car_Chrome",
+"Badge_Corvan",
+"Car_Disc"
+],
+"size": [
+0.63,
+0.205,
+0.64
+],
+"hash": "fe1e0f4c466fbb192d76fb572b482936"
+},
+"SM_Veh_CorvanDash_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Corvan"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "6bc9212a4fda2ea6a7001c2b807c3965"
+},
+"SM_Veh_CorvanDash_Door_FL": {
+"tris": 1730,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_charcoal",
+"Car_Mirror"
+],
+"size": [
+1.383,
+0.459,
+1.219
+],
+"hash": "c907b584e388bc049c222b5fb528b34f"
+},
+"SM_Veh_CorvanDash_Door_FR": {
+"tris": 1730,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_charcoal",
+"Car_Mirror"
+],
+"size": [
+1.383,
+0.459,
+1.219
+],
+"hash": "3bec8582cc5dfd5af90d93b944776783"
+},
+"SM_Veh_CorvanDash_Door_RL": {
+"tris": 616,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_charcoal"
+],
+"size": [
+0.315,
+0.339,
+1.219
+],
+"hash": "31a8dd79e1821212330f3e8a260abfa9"
+},
+"SM_Veh_CorvanDash_Door_RR": {
+"tris": 616,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_charcoal"
+],
+"size": [
+0.315,
+0.339,
+1.219
+],
+"hash": "2eb8bd06b64ec613abcb755b1e53a11e"
+},
+"SM_Veh_CorvanTerra_Body": {
+"tris": 23634,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_charcoal",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_DRL",
+"Car_Indicator",
+"CarGrille_Honey",
+"Badge_Corvan",
+"Car_TailLight",
+"Car_BrakeLight",
+"Car_Reverse",
+"CarName_CorvanTerra",
+"Plate_PortAlamar",
+"Car_Chrome",
+"Car_Caliper_Silver",
+"Car_Int_black",
+"Car_Screen",
+"Car_Seat_charcoal"
+],
+"size": [
+4.735,
+1.86,
+1.52
+],
+"hash": "fe6e4aaf1e442d4bce4cced329f885c6"
+},
+"SM_Veh_CorvanTerra_Wheel": {
+"tris": 1122,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Silver",
+"Car_Under",
+"Car_Chrome",
+"Badge_Corvan",
+"Car_Disc"
+],
+"size": [
+0.709,
+0.225,
+0.72
+],
+"hash": "417c2441cbcfbfeaf9b1abd8d8a023da"
+},
+"SM_Veh_CorvanTerra_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Corvan"
+],
+"size": [
+0.059,
+0.412,
+0.412
+],
+"hash": "fa695df2861e62aec2fc2bb55872c00c"
+},
+"SM_Veh_CorvanTerra_Door_FL": {
+"tris": 1886,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_charcoal",
+"Car_Mirror"
+],
+"size": [
+1.661,
+0.455,
+1.379
+],
+"hash": "e9097c7bee7604c11cb2b280e640081f"
+},
+"SM_Veh_CorvanTerra_Door_FR": {
+"tris": 1886,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_charcoal",
+"Car_Mirror"
+],
+"size": [
+1.661,
+0.455,
+1.379
+],
+"hash": "3b6f1930a9f5a59e21fc7c00dcef89b1"
+},
+"SM_Veh_CorvanTerra_Door_RL": {
+"tris": 384,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_charcoal"
+],
+"size": [
+0.224,
+0.334,
+1.379
+],
+"hash": "d4585c0c43945943d91d54208920f805"
+},
+"SM_Veh_CorvanTerra_Door_RR": {
+"tris": 384,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_charcoal"
+],
+"size": [
+0.224,
+0.334,
+1.379
+],
+"hash": "28797e28896f2c53b84fc4209ce44a26"
+},
+"SM_Veh_MarlowePilgrim_Body": {
+"tris": 31732,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_tan",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_Chrome",
+"Car_Indicator",
+"CarGrille_Egg",
+"Badge_Marlowe",
+"Car_TailLight",
+"Car_Reverse",
+"Car_BrakeLight",
+"CarName_MarlowePilgrim",
+"Plate_PortAlamar",
+"Car_Caliper_Silver",
+"Car_Int_black",
+"Car_Screen",
+"Car_Seat_tan"
+],
+"size": [
+5.378,
+1.914,
+1.32
+],
+"hash": "50bcac72fd607a41e801c4efec4d5534"
+},
+"SM_Veh_MarlowePilgrim_Wheel": {
+"tris": 1314,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Steel",
+"Car_Under",
+"Car_Rim_Chrome",
+"Car_Chrome",
+"Badge_Marlowe",
+"Car_Disc"
+],
+"size": [
+0.68,
+0.235,
+0.69
+],
+"hash": "c3c4bf4c9f10548afd9f388715e32e85"
+},
+"SM_Veh_MarlowePilgrim_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Marlowe"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "b00fef2e81dd62a137fd2d2b0d526805"
+},
+"SM_Veh_MarlowePilgrim_Door_FL": {
+"tris": 1580,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_tan",
+"Car_Mirror",
+"Car_Chrome"
+],
+"size": [
+1.27,
+0.458,
+1.218
+],
+"hash": "ca9ddf51898a362c6ef12e6467276bd6"
+},
+"SM_Veh_MarlowePilgrim_Door_FR": {
+"tris": 1580,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_tan",
+"Car_Mirror",
+"Car_Chrome"
+],
+"size": [
+1.27,
+0.458,
+1.218
+],
+"hash": "0293b24be76f6608a4f11b93ce624981"
+},
+"SM_Veh_MarlowePilgrim_Door_RL": {
+"tris": 816,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_tan",
+"Car_Chrome"
+],
+"size": [
+0.533,
+0.337,
+1.218
+],
+"hash": "d043202781160f5ba591ea333747b368"
+},
+"SM_Veh_MarlowePilgrim_Door_RR": {
+"tris": 816,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_tan",
+"Car_Chrome"
+],
+"size": [
+0.533,
+0.337,
+1.218
+],
+"hash": "bf753bb650c12d94930a5637568207ee"
+},
+"SM_Veh_MarloweSovereign_Body": {
+"tris": 27332,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_tan",
+"Car_DRL",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_Indicator",
+"CarGrille_Egg",
+"Car_Chrome",
+"Badge_Marlowe",
+"Car_TailLight",
+"Car_Reverse",
+"Car_BrakeLight",
+"CarName_MarloweSovereign",
+"Plate_PortAlamar",
+"Car_Caliper_Silver",
+"Car_Int_black",
+"Car_Screen",
+"Car_Seat_tan"
+],
+"size": [
+5.519,
+2.09,
+1.739
+],
+"hash": "a350da3f2e409187d09bdcdcd289064e"
+},
+"SM_Veh_MarloweSovereign_Wheel": {
+"tris": 1182,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Chrome",
+"Car_Under",
+"Car_Chrome",
+"Badge_Marlowe",
+"Car_Disc"
+],
+"size": [
+0.788,
+0.275,
+0.8
+],
+"hash": "e0b3fec7b745cffabaea3bb140b4969d"
+},
+"SM_Veh_MarloweSovereign_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Marlowe"
+],
+"size": [
+0.059,
+0.412,
+0.412
+],
+"hash": "d2c13d6d63e4d69d38a130b7c7846829"
+},
+"SM_Veh_MarloweSovereign_Door_FL": {
+"tris": 2156,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_tan",
+"Car_Mirror",
+"Car_Chrome"
+],
+"size": [
+1.912,
+0.449,
+1.598
+],
+"hash": "16efee9a4270d7123ca3ad2f2f15e69d"
+},
+"SM_Veh_MarloweSovereign_Door_FR": {
+"tris": 2156,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_tan",
+"Car_Mirror",
+"Car_Chrome"
+],
+"size": [
+1.912,
+0.449,
+1.598
+],
+"hash": "4012a9cb07547ec543dcc0f3e39520b5"
+},
+"SM_Veh_MarloweSovereign_Door_RL": {
+"tris": 384,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_tan",
+"Car_Chrome"
+],
+"size": [
+0.223,
+0.328,
+1.598
+],
+"hash": "d54f997f64fa92401652c5bcdbf9ea4a"
+},
+"SM_Veh_MarloweSovereign_Door_RR": {
+"tris": 384,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_tan",
+"Car_Chrome"
+],
+"size": [
+0.223,
+0.328,
+1.598
+],
+"hash": "471bc61df53e82129a553a316433a227"
+},
+"SM_Veh_HoshiroKiri_Body": {
+"tris": 19703,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_charcoal",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_DRL",
+"Car_Indicator",
+"CarGrille_Honey",
+"Badge_Hoshiro",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_HoshiroKiri",
+"Plate_PortAlamar",
+"Car_Chrome",
+"Car_Caliper_Silver",
+"Car_Int_black",
+"Car_Screen",
+"Car_Seat_charcoal"
+],
+"size": [
+4.751,
+1.8,
+1.29
+],
+"hash": "d60ee964ecf82e6972f128edbc233be0"
+},
+"SM_Veh_HoshiroKiri_Wheel": {
+"tris": 1122,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Silver",
+"Car_Under",
+"Car_Chrome",
+"Badge_Hoshiro",
+"Car_Disc"
+],
+"size": [
+0.62,
+0.215,
+0.63
+],
+"hash": "c2493b2c5ae0e77154529f3455d5b976"
+},
+"SM_Veh_HoshiroKiri_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Hoshiro"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "00cbcc1274b783f1199271ee0fd8057c"
+},
+"SM_Veh_HoshiroKiri_Door_FL": {
+"tris": 1626,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_charcoal",
+"Car_Mirror"
+],
+"size": [
+1.229,
+0.477,
+1.189
+],
+"hash": "d433acff2542a77bce932d1c297434cb"
+},
+"SM_Veh_HoshiroKiri_Door_FR": {
+"tris": 1626,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_charcoal",
+"Car_Mirror"
+],
+"size": [
+1.229,
+0.477,
+1.189
+],
+"hash": "eec07441e5fb6ce5c891665eab6044c8"
+},
+"SM_Veh_HoshiroKiri_Door_RL": {
+"tris": 720,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_charcoal"
+],
+"size": [
+0.464,
+0.357,
+1.189
+],
+"hash": "b902ffaeb2819bcc73e8da7e7269715f"
+},
+"SM_Veh_HoshiroKiri_Door_RR": {
+"tris": 720,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_charcoal"
+],
+"size": [
+0.464,
+0.357,
+1.189
+],
+"hash": "96eb0ae67ddd8029827fd4deeada1e1d"
+},
+"SM_Veh_RidgewayR150_Body": {
+"tris": 30764,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_grey",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_DRL",
+"Car_Indicator",
+"CarGrille_Bars",
+"Car_Chrome",
+"Badge_Ridgeway",
+"Car_TailLight",
+"Car_BrakeLight",
+"Car_Reverse",
+"CarName_RidgewayR150",
+"Plate_PortAlamar",
+"Car_BedLiner",
+"Car_Caliper_Silver",
+"Car_Int_black",
+"Car_Screen",
+"Car_Seat_grey"
+],
+"size": [
+6.144,
+2.591,
+1.7
+],
+"hash": "943b46e1f6fe249cffe6b984065462a0"
+},
+"SM_Veh_RidgewayR150_Wheel": {
+"tris": 1094,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Silver",
+"Car_Under",
+"Car_Chrome",
+"Badge_Ridgeway",
+"Car_Disc"
+],
+"size": [
+0.798,
+0.265,
+0.81
+],
+"hash": "6a6b1d2b3adbf2c2b7f37891efb37b56"
+},
+"SM_Veh_RidgewayR150_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Ridgeway"
+],
+"size": [
+0.059,
+0.412,
+0.412
+],
+"hash": "989dfde112b65e1a3c1d341d7a9a38ab"
+},
+"SM_Veh_RidgewayR150_Door_FL": {
+"tris": 1386,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_grey",
+"Car_Mirror"
+],
+"size": [
+0.975,
+0.437,
+1.598
+],
+"hash": "40c8b1aa98d302e2a82b7cd47a8c3ac0"
+},
+"SM_Veh_RidgewayR150_Door_FR": {
+"tris": 1386,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_grey",
+"Car_Mirror"
+],
+"size": [
+0.975,
+0.437,
+1.598
+],
+"hash": "732998bf34213007fbd13d78b1271a9a"
+},
+"SM_Veh_RidgewayR150_Door_RL": {
+"tris": 1010,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_grey"
+],
+"size": [
+0.587,
+0.316,
+1.598
+],
+"hash": "ffed4039f179cfbe6ac6d5ba9c317423"
+},
+"SM_Veh_RidgewayR150_Door_RR": {
+"tris": 1010,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_grey"
+],
+"size": [
+0.587,
+0.316,
+1.598
+],
+"hash": "3b3031ee44875c113a3369f2a6bf2c45"
+},
+"SM_Veh_HoshiroTakumi_Body": {
+"tris": 33583,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_charcoal",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_DRL",
+"Car_Indicator",
+"CarGrille_Honey",
+"Badge_Hoshiro",
+"Car_TailLight",
+"Car_BrakeLight",
+"Car_Reverse",
+"CarName_HoshiroTakumi",
+"Plate_PortAlamar",
+"Car_Chrome",
+"Car_BedLiner",
+"Car_Caliper_Silver",
+"Car_Int_black",
+"Car_Screen",
+"Car_Seat_charcoal"
+],
+"size": [
+5.614,
+2.459,
+1.614
+],
+"hash": "57339b2a668055ac8be9f202f63763b8"
+},
+"SM_Veh_HoshiroTakumi_Wheel": {
+"tris": 1094,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Dark",
+"Car_Under",
+"Car_Chrome",
+"Badge_Hoshiro",
+"Car_Disc"
+],
+"size": [
+0.758,
+0.255,
+0.77
+],
+"hash": "642b66c890536657f89bda2c47ab980d"
+},
+"SM_Veh_HoshiroTakumi_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Hoshiro"
+],
+"size": [
+0.059,
+0.412,
+0.412
+],
+"hash": "f909708c34bfd87fd84e2d7c97722db4"
+},
+"SM_Veh_HoshiroTakumi_Door_FL": {
+"tris": 1352,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_charcoal",
+"Car_Mirror"
+],
+"size": [
+0.93,
+0.439,
+1.468
+],
+"hash": "0c60f5882592bc59b1075009a1b83b91"
+},
+"SM_Veh_HoshiroTakumi_Door_FR": {
+"tris": 1352,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_charcoal",
+"Car_Mirror"
+],
+"size": [
+0.93,
+0.439,
+1.468
+],
+"hash": "94f00a432b68f43db6461b0f1e4d021b"
+},
+"SM_Veh_HoshiroTakumi_Door_RL": {
+"tris": 1060,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_charcoal"
+],
+"size": [
+0.533,
+0.319,
+1.468
+],
+"hash": "cbf763c78d65d9beecbd8b6b010d3091"
+},
+"SM_Veh_HoshiroTakumi_Door_RR": {
+"tris": 1060,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_charcoal"
+],
+"size": [
+0.533,
+0.319,
+1.468
+],
+"hash": "d41def4814f0b314a9bb59cce42be13a"
+},
+"SM_Veh_RidgewayTrailmaster_Body": {
+"tris": 33562,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_black",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_Chrome",
+"Car_Indicator",
+"CarGrille_Bars",
+"Badge_Ridgeway",
+"Car_TailLight",
+"Car_Reverse",
+"Car_BrakeLight",
+"CarName_RidgewayTrailmaster",
+"Plate_PortAlamar",
+"Car_Tyre",
+"Car_Rim_Dark",
+"Car_Caliper_Silver",
+"Car_Screen",
+"Car_Seat_black"
+],
+"size": [
+5.014,
+2.013,
+1.724
+],
+"hash": "80f3c30fc81e2b439e2e79d4a174b97b"
+},
+"SM_Veh_RidgewayTrailmaster_Wheel": {
+"tris": 1438,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Dark",
+"Car_Under",
+"Car_Chrome",
+"Badge_Ridgeway",
+"Car_Disc"
+],
+"size": [
+0.828,
+0.285,
+0.84
+],
+"hash": "ee09ad34a5851b7ef433030ff223473b"
+},
+"SM_Veh_RidgewayTrailmaster_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Ridgeway"
+],
+"size": [
+0.059,
+0.412,
+0.412
+],
+"hash": "989dfde112b65e1a3c1d341d7a9a38ab"
+},
+"SM_Veh_RidgewayTrailmaster_Door_FL": {
+"tris": 1828,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+1.548,
+0.31,
+1.581
+],
+"hash": "864db369ed5863f41fa9d2e1a3d2bc03"
+},
+"SM_Veh_RidgewayTrailmaster_Door_FR": {
+"tris": 1828,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+1.548,
+0.31,
+1.581
+],
+"hash": "07e5511e135c0a31dc939688c6404dab"
+},
+"SM_Veh_RidgewayTrailmaster_Door_RL": {
+"tris": 522,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_black"
+],
+"size": [
+0.243,
+0.189,
+1.581
+],
+"hash": "3c364ccc1fdbf9cd74976e94b3cef1e2"
+},
+"SM_Veh_RidgewayTrailmaster_Door_RR": {
+"tris": 522,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_black"
+],
+"size": [
+0.243,
+0.189,
+1.581
+],
+"hash": "6d3e98a9c8c8be7331ffbdc4899ecb03"
+},
+"SM_Veh_AltenbergS9_Body": {
+"tris": 22820,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Chrome",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_cream",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_DRL",
+"Car_Indicator",
+"CarGrille_Bars",
+"Badge_Altenberg",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_AltenbergS9",
+"Plate_PortAlamar",
+"Car_Caliper_Silver",
+"Car_Int_black",
+"Car_Screen",
+"Car_Seat_cream"
+],
+"size": [
+5.369,
+1.964,
+1.36
+],
+"hash": "43fbcf13075f187ef8ff5202d735c13f"
+},
+"SM_Veh_AltenbergS9_Wheel": {
+"tris": 1182,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Chrome",
+"Car_Under",
+"Car_Chrome",
+"Badge_Altenberg",
+"Car_Disc"
+],
+"size": [
+0.699,
+0.255,
+0.71
+],
+"hash": "7cc98bb49fe2993ce953ba8825db563f"
+},
+"SM_Veh_AltenbergS9_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Altenberg"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "1d872697228f8257cab219b9fe55fb34"
+},
+"SM_Veh_AltenbergS9_Door_FL": {
+"tris": 1718,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Chrome",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_cream",
+"Car_Mirror"
+],
+"size": [
+1.381,
+0.471,
+1.258
+],
+"hash": "3b708d857944202f0c229872c05ae8e8"
+},
+"SM_Veh_AltenbergS9_Door_FR": {
+"tris": 1718,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Chrome",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_cream",
+"Car_Mirror"
+],
+"size": [
+1.381,
+0.471,
+1.258
+],
+"hash": "9e77bc4488a57b4acc31a893fce843ba"
+},
+"SM_Veh_AltenbergS9_Door_RL": {
+"tris": 860,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Chrome",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_cream"
+],
+"size": [
+0.632,
+0.351,
+1.258
+],
+"hash": "278c627f70e49590afda778e34b00bab"
+},
+"SM_Veh_AltenbergS9_Door_RR": {
+"tris": 860,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Chrome",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_cream"
+],
+"size": [
+0.632,
+0.351,
+1.258
+],
+"hash": "48d02209e492ccf92ad529ac0824a1a3"
+},
+"SM_Veh_ValerianRegent_Body": {
+"tris": 31512,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Chrome",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_tan",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_Indicator",
+"CarGrille_Vanes",
+"Badge_Valerian",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_ValerianRegent",
+"Plate_PortAlamar",
+"Car_Caliper_Silver",
+"Car_Int_black",
+"Car_Screen",
+"Car_Seat_tan"
+],
+"size": [
+5.489,
+1.992,
+1.38
+],
+"hash": "052ab6bff21499632db337071071d399"
+},
+"SM_Veh_ValerianRegent_Wheel": {
+"tris": 1146,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Silver",
+"Car_Under",
+"Car_Chrome",
+"Badge_Valerian",
+"Car_Disc"
+],
+"size": [
+0.709,
+0.265,
+0.72
+],
+"hash": "648538a803a20910c9908d0ab05bb216"
+},
+"SM_Veh_ValerianRegent_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Valerian"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "4840a17637c02cc3593da0be80f57ab8"
+},
+"SM_Veh_ValerianRegent_Door_FL": {
+"tris": 1720,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Chrome",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_tan",
+"Car_Mirror"
+],
+"size": [
+1.337,
+0.464,
+1.278
+],
+"hash": "2997b9b80086a84c5d3542c407a347fd"
+},
+"SM_Veh_ValerianRegent_Door_FR": {
+"tris": 1720,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Chrome",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_tan",
+"Car_Mirror"
+],
+"size": [
+1.337,
+0.464,
+1.278
+],
+"hash": "93686b3e12646bac0aeea59674345bcf"
+},
+"SM_Veh_ValerianRegent_Door_RL": {
+"tris": 798,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Chrome",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_tan"
+],
+"size": [
+0.57,
+0.343,
+1.278
+],
+"hash": "1e6d0537851f5757b6737f3139463d06"
+},
+"SM_Veh_ValerianRegent_Door_RR": {
+"tris": 798,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Chrome",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_tan"
+],
+"size": [
+0.57,
+0.343,
+1.278
+],
+"hash": "68c889cea4759d0a8c78c199c45fdf6f"
+},
+"SM_Veh_SorrentoLusso_Body": {
+"tris": 23750,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_red",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_DRL",
+"Car_Indicator",
+"CarGrille_Mesh",
+"Car_Chrome",
+"Badge_Sorrento",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_SorrentoLusso",
+"Plate_PortAlamar",
+"CarGrille_Honey",
+"Car_Caliper_Silver",
+"Car_Int_black",
+"Car_Screen",
+"Car_Seat_red"
+],
+"size": [
+5.154,
+1.955,
+1.32
+],
+"hash": "5d4fba6908c575d2b940bbfbc7adcb24"
+},
+"SM_Veh_SorrentoLusso_Wheel": {
+"tris": 1062,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Silver",
+"Car_Under",
+"Car_Chrome",
+"Badge_Sorrento",
+"Car_Disc"
+],
+"size": [
+0.689,
+0.255,
+0.7
+],
+"hash": "2081115e1f5b19e6d327cd52cd89885f"
+},
+"SM_Veh_SorrentoLusso_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Sorrento"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "d7b3bc3a15581ac6ed4fcafba908e978"
+},
+"SM_Veh_SorrentoLusso_Door_FL": {
+"tris": 1588,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_red",
+"Car_Mirror"
+],
+"size": [
+1.184,
+0.491,
+1.218
+],
+"hash": "2f0574b033d7edf416096cc84d1b1a0f"
+},
+"SM_Veh_SorrentoLusso_Door_FR": {
+"tris": 1588,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_red",
+"Car_Mirror"
+],
+"size": [
+1.184,
+0.491,
+1.218
+],
+"hash": "b1b59581726de7cf591b347e30b58fc5"
+},
+"SM_Veh_SorrentoLusso_Door_RL": {
+"tris": 912,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_red"
+],
+"size": [
+0.539,
+0.37,
+1.219
+],
+"hash": "223b86472ee23c2de7e56af1a75d5826"
+},
+"SM_Veh_SorrentoLusso_Door_RR": {
+"tris": 912,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_red"
+],
+"size": [
+0.539,
+0.37,
+1.219
+],
+"hash": "0a9fbc4e778d19544c9aaf409094a4a1"
+},
+"SM_Veh_AltenbergGX7_Body": {
+"tris": 24056,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Chrome",
+"Car_Trim",
+"Car_Int_cream",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_DRL",
+"Car_Indicator",
+"CarGrille_Bars",
+"Badge_Altenberg",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_AltenbergGX7",
+"Plate_PortAlamar",
+"Car_Caliper_Silver",
+"Car_Int_black",
+"Car_Screen",
+"Car_Seat_cream"
+],
+"size": [
+5.099,
+2.0,
+1.59
+],
+"hash": "1721dd9cae820d7fec173844d8bc4cb4"
+},
+"SM_Veh_AltenbergGX7_Wheel": {
+"tris": 1122,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Silver",
+"Car_Under",
+"Car_Chrome",
+"Badge_Altenberg",
+"Car_Disc"
+],
+"size": [
+0.758,
+0.275,
+0.77
+],
+"hash": "6606fb1879d5da241d25d271992e03ec"
+},
+"SM_Veh_AltenbergGX7_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Altenberg"
+],
+"size": [
+0.059,
+0.412,
+0.412
+],
+"hash": "7c8473b1ebb261babe73ee2eea4b0fad"
+},
+"SM_Veh_AltenbergGX7_Door_FL": {
+"tris": 2098,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Chrome",
+"Car_Trim",
+"Car_Int_cream",
+"Car_Mirror"
+],
+"size": [
+1.783,
+0.465,
+1.448
+],
+"hash": "f3f8e8acf72227ca7cfb47439ed0aac1"
+},
+"SM_Veh_AltenbergGX7_Door_FR": {
+"tris": 2098,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Chrome",
+"Car_Trim",
+"Car_Int_cream",
+"Car_Mirror"
+],
+"size": [
+1.783,
+0.465,
+1.448
+],
+"hash": "58f0a83ad083aebea6535c7b8b59d13c"
+},
+"SM_Veh_AltenbergGX7_Door_RL": {
+"tris": 430,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Chrome",
+"Car_Trim",
+"Car_Int_cream"
+],
+"size": [
+0.223,
+0.345,
+1.448
+],
+"hash": "0ee555ee32b0f28b9f38f2864f35302b"
+},
+"SM_Veh_AltenbergGX7_Door_RR": {
+"tris": 430,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Chrome",
+"Car_Trim",
+"Car_Int_cream"
+],
+"size": [
+0.223,
+0.345,
+1.448
+],
+"hash": "4839cf7a3034116ca161e359f3d17240"
+},
+"SM_Veh_KessnerSprint9_Body": {
+"tris": 19464,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_DRL",
+"Car_Indicator",
+"CarGrille_Honey",
+"Badge_Kessner",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_KessnerSprint9",
+"Plate_PortAlamar",
+"Car_Chrome",
+"Car_Caliper_Red",
+"Car_Screen",
+"Car_Seat_black"
+],
+"size": [
+4.619,
+1.9,
+1.18
+],
+"hash": "7345d755d119b9a03b16c10209c8145c"
+},
+"SM_Veh_KessnerSprint9_Wheel": {
+"tris": 1062,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Silver",
+"Car_Under",
+"Car_Chrome",
+"Badge_Kessner",
+"Car_Disc"
+],
+"size": [
+0.67,
+0.265,
+0.68
+],
+"hash": "8f3c99ce18269b1b8c9e09465e46bb1f"
+},
+"SM_Veh_KessnerSprint9_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Kessner"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "37faa168c6207cd54f730e146370bdc3"
+},
+"SM_Veh_KessnerSprint9_Door_FL": {
+"tris": 1580,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+1.08,
+0.539,
+1.08
+],
+"hash": "667b488c404d02bc3559c6f2b03932ee"
+},
+"SM_Veh_KessnerSprint9_Door_FR": {
+"tris": 1580,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+1.08,
+0.539,
+1.08
+],
+"hash": "99de0ab708085b43b875e6679961bbcb"
+},
+"SM_Veh_HoshiroRaiden_Body": {
+"tris": 21505,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_DRL",
+"Car_Indicator",
+"CarGrille_Honey",
+"Badge_Hoshiro",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_HoshiroRaiden",
+"Plate_PortAlamar",
+"Car_Chrome",
+"Car_Caliper_Red",
+"Car_Screen",
+"Car_Seat_black"
+],
+"size": [
+4.495,
+1.9,
+1.16
+],
+"hash": "ea12e4718c1dfe4ba2f86cbc4af88cd1"
+},
+"SM_Veh_HoshiroRaiden_Wheel": {
+"tris": 1094,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Dark",
+"Car_Under",
+"Car_Chrome",
+"Badge_Hoshiro",
+"Car_Disc"
+],
+"size": [
+0.66,
+0.255,
+0.67
+],
+"hash": "142a878e191e6437e3ee40812fa879d9"
+},
+"SM_Veh_HoshiroRaiden_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Hoshiro"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "00cbcc1274b783f1199271ee0fd8057c"
+},
+"SM_Veh_HoshiroRaiden_Door_FL": {
+"tris": 1620,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+1.075,
+0.519,
+1.059
+],
+"hash": "675ac9534602fd75778b3a190ed3c93c"
+},
+"SM_Veh_HoshiroRaiden_Door_FR": {
+"tris": 1620,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+1.075,
+0.519,
+1.059
+],
+"hash": "27b8eef9804c89fed8260985559cca3b"
+},
+"SM_Veh_ValerianSpyder_Body": {
+"tris": 30678,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Int_tan",
+"Car_Glass",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_Chrome",
+"Car_Indicator",
+"CarGrille_Mesh",
+"Badge_Valerian",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_ValerianSpyder",
+"Plate_PortAlamar",
+"Car_Caliper_Silver",
+"Car_Int_black",
+"Car_Screen",
+"Car_Seat_tan"
+],
+"size": [
+4.352,
+1.83,
+1.15
+],
+"hash": "c5363b7545ddacedba69728643a30723"
+},
+"SM_Veh_ValerianSpyder_Wheel": {
+"tris": 1434,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Chrome",
+"Car_Under",
+"Car_Chrome",
+"Badge_Valerian",
+"Car_Disc"
+],
+"size": [
+0.63,
+0.235,
+0.64
+],
+"hash": "5b01826d811ae69c8715542b888840cd"
+},
+"SM_Veh_ValerianSpyder_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Valerian"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "4840a17637c02cc3593da0be80f57ab8"
+},
+"SM_Veh_ValerianSpyder_Door_FL": {
+"tris": 1048,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Int_tan",
+"Car_Glass",
+"Car_Mirror",
+"Car_Trim"
+],
+"size": [
+1.095,
+0.269,
+0.781
+],
+"hash": "9e7501e6bcda3d80d3ec132bb80027d7"
+},
+"SM_Veh_ValerianSpyder_Door_FR": {
+"tris": 1048,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Int_tan",
+"Car_Glass",
+"Car_Mirror",
+"Car_Trim"
+],
+"size": [
+1.095,
+0.269,
+0.781
+],
+"hash": "3c69b1ed07e85b85b7a74f1b8a5ccece"
+},
+"SM_Veh_AltenbergC4_Body": {
+"tris": 22592,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Carbon",
+"Car_Int_black",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_DRL",
+"Car_Indicator",
+"CarGrille_Bars",
+"Car_Chrome",
+"Badge_Altenberg",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_AltenbergC4",
+"Plate_PortAlamar",
+"CarGrille_Honey",
+"Car_Caliper_Blue",
+"Car_Screen",
+"Car_Seat_black"
+],
+"size": [
+4.919,
+1.92,
+1.27
+],
+"hash": "ddfb79fb7163a2b9c9d0291017f9507c"
+},
+"SM_Veh_AltenbergC4_Wheel": {
+"tris": 1094,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Dark",
+"Car_Under",
+"Car_Chrome",
+"Badge_Altenberg",
+"Car_Disc"
+],
+"size": [
+0.68,
+0.275,
+0.69
+],
+"hash": "9a9151a3e698f8c07eea9fd03650f52e"
+},
+"SM_Veh_AltenbergC4_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Altenberg"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "1d872697228f8257cab219b9fe55fb34"
+},
+"SM_Veh_AltenbergC4_Door_FL": {
+"tris": 1828,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Carbon",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+1.419,
+0.505,
+1.169
+],
+"hash": "997155cb216d24f5c0fc8d7a412c3bc4"
+},
+"SM_Veh_AltenbergC4_Door_FR": {
+"tris": 1828,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Carbon",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+1.419,
+0.505,
+1.169
+],
+"hash": "ef36df6c58304c8871b922e7478bf896"
+},
+"SM_Veh_ValerianArdenne_Body": {
+"tris": 30840,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Chrome",
+"Car_Glass",
+"Car_Int_tan",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_Indicator",
+"CarGrille_Vanes",
+"Badge_Valerian",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_ValerianArdenne",
+"Plate_PortAlamar",
+"Car_Trim",
+"CarGrille_Honey",
+"Car_Caliper_Black",
+"Car_Int_black",
+"Car_Screen",
+"Car_Seat_tan"
+],
+"size": [
+4.939,
+2.0,
+1.2
+],
+"hash": "6055b68853619d4c04a9b9a8b758dca3"
+},
+"SM_Veh_ValerianArdenne_Wheel": {
+"tris": 1182,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Chrome",
+"Car_Under",
+"Car_Chrome",
+"Badge_Valerian",
+"Car_Disc"
+],
+"size": [
+0.689,
+0.265,
+0.7
+],
+"hash": "c2391494085ce78a65df6102aac5db03"
+},
+"SM_Veh_ValerianArdenne_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Valerian"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "4840a17637c02cc3593da0be80f57ab8"
+},
+"SM_Veh_ValerianArdenne_Door_FL": {
+"tris": 1646,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Chrome",
+"Car_Glass",
+"Car_Int_tan",
+"Car_Mirror",
+"Car_Trim"
+],
+"size": [
+1.149,
+0.53,
+1.099
+],
+"hash": "16fa464e61815151c2a3b70cffbf0649"
+},
+"SM_Veh_ValerianArdenne_Door_FR": {
+"tris": 1646,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Chrome",
+"Car_Glass",
+"Car_Int_tan",
+"Car_Mirror",
+"Car_Trim"
+],
+"size": [
+1.149,
+0.53,
+1.099
+],
+"hash": "36a007a973ebe6672514f079adbeb28b"
+},
+"SM_Veh_HaldenWarhawk_Body": {
+"tris": 30676,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_Chrome",
+"Car_Indicator",
+"CarGrille_Mesh",
+"Badge_Halden",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_HaldenWarhawk",
+"Plate_PortAlamar",
+"Car_Stripe",
+"Car_Carbon",
+"Car_Caliper_Red",
+"Car_Screen",
+"Car_Seat_black"
+],
+"size": [
+5.136,
+1.92,
+1.322
+],
+"hash": "3c0ddf8598b09b62384797c19afd587f"
+},
+"SM_Veh_HaldenWarhawk_Wheel": {
+"tris": 1062,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Silver",
+"Car_Under",
+"Car_Chrome",
+"Badge_Halden",
+"Car_Disc"
+],
+"size": [
+0.699,
+0.275,
+0.71
+],
+"hash": "901afd3cbd3b036299f6d3481203e12f"
+},
+"SM_Veh_HaldenWarhawk_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Halden"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "92f1057ddf86c7f78f60425eb3ecccd9"
+},
+"SM_Veh_HaldenWarhawk_Door_FL": {
+"tris": 1788,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+1.346,
+0.386,
+1.251
+],
+"hash": "cdd8a06d716955227f64ea92dd729108"
+},
+"SM_Veh_HaldenWarhawk_Door_FR": {
+"tris": 1788,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+1.346,
+0.386,
+1.251
+],
+"hash": "1473d24040da3274811f09b1f2ebac95"
+},
+"SM_Veh_HaldenCometSS_Body": {
+"tris": 36538,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_black",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_Chrome",
+"Car_Indicator",
+"CarGrille_Egg",
+"Badge_Halden",
+"Car_TailLight",
+"Car_Reverse",
+"Car_BrakeLight",
+"CarName_HaldenCometSS",
+"Plate_PortAlamar",
+"Car_Stripe",
+"Car_Caliper_Silver",
+"Car_Screen",
+"Car_Seat_black"
+],
+"size": [
+4.958,
+1.86,
+1.178
+],
+"hash": "aea8ebfbf841d635a72d01232719d649"
+},
+"SM_Veh_HaldenCometSS_Wheel": {
+"tris": 1570,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Steel",
+"Car_Under",
+"Car_Chrome",
+"Badge_Halden",
+"Car_Disc"
+],
+"size": [
+0.67,
+0.235,
+0.68
+],
+"hash": "7272381637456ae046576240abce2461"
+},
+"SM_Veh_HaldenCometSS_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Halden"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "92f1057ddf86c7f78f60425eb3ecccd9"
+},
+"SM_Veh_HaldenCometSS_Door_FL": {
+"tris": 1474,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+0.978,
+0.4,
+1.101
+],
+"hash": "fb7922e9916c44a334ed0f911658c252"
+},
+"SM_Veh_HaldenCometSS_Door_FR": {
+"tris": 1474,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+0.978,
+0.4,
+1.101
+],
+"hash": "da07f9a5b816cbafd5c35cafa8b90b66"
+},
+"SM_Veh_HaldenBandit_Body": {
+"tris": 21997,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_black",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_DRL",
+"Car_Indicator",
+"CarGrille_Honey",
+"Badge_Halden",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_HaldenBandit",
+"Plate_PortAlamar",
+"Car_Chrome",
+"Car_Carbon",
+"Car_Caliper_Silver",
+"Car_Screen",
+"Car_Seat_black"
+],
+"size": [
+4.888,
+1.9,
+1.23
+],
+"hash": "9a8413075d96f5914cb20898576d05d5"
+},
+"SM_Veh_HaldenBandit_Wheel": {
+"tris": 1122,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Silver",
+"Car_Under",
+"Car_Chrome",
+"Badge_Halden",
+"Car_Disc"
+],
+"size": [
+0.689,
+0.265,
+0.7
+],
+"hash": "62d1ef490e157ad287d001108c3bb9d2"
+},
+"SM_Veh_HaldenBandit_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Halden"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "92f1057ddf86c7f78f60425eb3ecccd9"
+},
+"SM_Veh_HaldenBandit_Door_FL": {
+"tris": 1478,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+1.055,
+0.505,
+1.129
+],
+"hash": "c7c7cb2190702a0fe004a1f517784141"
+},
+"SM_Veh_HaldenBandit_Door_FR": {
+"tris": 1478,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Glass",
+"Car_Trim",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+1.055,
+0.505,
+1.129
+],
+"hash": "cb03da0d7762b0d9e4217201273ed057"
+},
+"SM_Veh_VoltaireArc_Body": {
+"tris": 19164,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_white",
+"Car_DRL",
+"Car_LightHousing",
+"Car_HeadLamp",
+"CarGrille_Honey",
+"Badge_Voltaire",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_VoltaireArc",
+"Plate_PortAlamar",
+"Car_Caliper_Silver",
+"Car_Int_black",
+"Car_Screen",
+"Car_Seat_white",
+"Car_Chrome"
+],
+"size": [
+4.736,
+1.88,
+1.29
+],
+"hash": "00dd2b8d585a35600a6353df27b5c3ac"
+},
+"SM_Veh_VoltaireArc_Wheel": {
+"tris": 1186,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Silver",
+"Car_Under",
+"Car_Rim_Dark",
+"Car_Chrome",
+"Badge_Voltaire",
+"Car_Disc"
+],
+"size": [
+0.67,
+0.235,
+0.68
+],
+"hash": "2c110519fb3fe11c35155e1669b5cf1e"
+},
+"SM_Veh_VoltaireArc_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Voltaire"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "2343f64738b700e49d28a969c6ecb4f5"
+},
+"SM_Veh_VoltaireArc_Door_FL": {
+"tris": 1626,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_white",
+"Car_Mirror"
+],
+"size": [
+1.253,
+0.503,
+1.189
+],
+"hash": "efadea33fa866053ffd099ef8074347b"
+},
+"SM_Veh_VoltaireArc_Door_FR": {
+"tris": 1626,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_white",
+"Car_Mirror"
+],
+"size": [
+1.253,
+0.503,
+1.189
+],
+"hash": "35320d96874fcd20b8375d013b9248ab"
+},
+"SM_Veh_VoltaireArc_Door_RL": {
+"tris": 866,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_white"
+],
+"size": [
+0.501,
+0.375,
+1.187
+],
+"hash": "c63a93f252967155e5b49cd6d494e4f3"
+},
+"SM_Veh_VoltaireArc_Door_RR": {
+"tris": 866,
+"slots": [
+"Car_Under",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_white"
+],
+"size": [
+0.501,
+0.375,
+1.187
+],
+"hash": "334e77f5f7993ef94ad98a6a10fe055d"
+},
+"SM_Veh_VoltairePulse_Body": {
+"tris": 19150,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_white",
+"Car_DRL",
+"Car_LightHousing",
+"Car_HeadLamp",
+"CarGrille_Honey",
+"Badge_Voltaire",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_VoltairePulse",
+"Plate_PortAlamar",
+"Car_Caliper_Silver",
+"Car_Int_black",
+"Car_Screen",
+"Car_Seat_white",
+"Car_Chrome"
+],
+"size": [
+4.432,
+1.88,
+1.45
+],
+"hash": "98469dd0b7d98dcd5a5954e749419474"
+},
+"SM_Veh_VoltairePulse_Wheel": {
+"tris": 1186,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Silver",
+"Car_Under",
+"Car_Rim_Dark",
+"Car_Chrome",
+"Badge_Voltaire",
+"Car_Disc"
+],
+"size": [
+0.699,
+0.235,
+0.71
+],
+"hash": "09deae031d37ad80b7e8de0da659442e"
+},
+"SM_Veh_VoltairePulse_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Voltaire"
+],
+"size": [
+0.059,
+0.412,
+0.412
+],
+"hash": "fdba9b2f405ee86f9da3d922371c27f1"
+},
+"SM_Veh_VoltairePulse_Door_FL": {
+"tris": 1794,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_white",
+"Car_Mirror"
+],
+"size": [
+1.605,
+0.475,
+1.349
+],
+"hash": "6349e1c189e047e9914d045a8a49b031"
+},
+"SM_Veh_VoltairePulse_Door_FR": {
+"tris": 1794,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_white",
+"Car_Mirror"
+],
+"size": [
+1.605,
+0.475,
+1.349
+],
+"hash": "8e1bf0de662ce4e8c44e372c4617f24a"
+},
+"SM_Veh_VoltairePulse_Door_RL": {
+"tris": 614,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_white"
+],
+"size": [
+0.324,
+0.346,
+1.349
+],
+"hash": "4c0330bb0fb8873c03ff98b421cb7fbb"
+},
+"SM_Veh_VoltairePulse_Door_RR": {
+"tris": 614,
+"slots": [
+"Car_Under",
+"Car_Trim",
+"Car_Paint",
+"Car_Glass",
+"Car_Int_white"
+],
+"size": [
+0.324,
+0.346,
+1.349
+],
+"hash": "96d1934d46491250fcb4fdb8397e0703"
+},
+"SM_Veh_BugarVesper_Body": {
+"tris": 22490,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_LightHousing",
+"Car_DRL",
+"Car_HeadLamp",
+"CarGrille_Honey",
+"Badge_Bugar",
+"Car_Black",
+"Car_TailLight",
+"CarName_BugarVesper",
+"Plate_PortAlamar",
+"Car_Chrome",
+"Car_Caliper_Yellow",
+"Car_Screen",
+"Car_Seat_black"
+],
+"size": [
+4.941,
+2.168,
+1.209
+],
+"hash": "8f7ddca4dd48a6dcc263ea973a1652c4"
+},
+"SM_Veh_BugarVesper_Wheel": {
+"tris": 1122,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Silver",
+"Car_Under",
+"Car_Chrome",
+"Badge_Bugar",
+"Car_Disc"
+],
+"size": [
+0.68,
+0.305,
+0.69
+],
+"hash": "d07723e1c7099c60625321e0b01eef11"
+},
+"SM_Veh_BugarVesper_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Bugar"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "be3f539de9cf2dfcc86167b8861c4b4d"
+},
+"SM_Veh_BugarVesper_Door_FL": {
+"tris": 1360,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+0.967,
+0.599,
+0.929
+],
+"hash": "dfbabeb0316c2381cf883f673fb56865"
+},
+"SM_Veh_BugarVesper_Door_FR": {
+"tris": 1360,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+0.967,
+0.599,
+0.929
+],
+"hash": "0849e300443c2b69c2262b504b65a1e5"
+},
+"SM_Veh_SorrentoFiamma_Body": {
+"tris": 23594,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_red",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_DRL",
+"Car_Indicator",
+"CarGrille_Mesh",
+"Badge_Sorrento",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_SorrentoFiamma",
+"Plate_PortAlamar",
+"Car_Chrome",
+"CarGrille_Honey",
+"Car_Caliper_Yellow",
+"Car_Int_black",
+"Car_Screen",
+"Car_Seat_red"
+],
+"size": [
+4.761,
+2.45,
+1.248
+],
+"hash": "1c8c1440612200c35b763ac2acc285a2"
+},
+"SM_Veh_SorrentoFiamma_Wheel": {
+"tris": 1062,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Silver",
+"Car_Under",
+"Car_Chrome",
+"Badge_Sorrento",
+"Car_Disc"
+],
+"size": [
+0.67,
+0.295,
+0.68
+],
+"hash": "c098bea165ee1c296fccbc38cec0f69d"
+},
+"SM_Veh_SorrentoFiamma_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Sorrento"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "d7b3bc3a15581ac6ed4fcafba908e978"
+},
+"SM_Veh_SorrentoFiamma_Door_FL": {
+"tris": 1406,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_red",
+"Car_Mirror"
+],
+"size": [
+1.023,
+0.593,
+0.98
+],
+"hash": "29064d176a5a1e0cfcb34b7d3c539f10"
+},
+"SM_Veh_SorrentoFiamma_Door_FR": {
+"tris": 1406,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_red",
+"Car_Mirror"
+],
+"size": [
+1.023,
+0.593,
+0.98
+],
+"hash": "98cf9120e347c64387e8b8d568219696"
+},
+"SM_Veh_ArdentMirage_Body": {
+"tris": 21392,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_Black",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_DRL",
+"CarGrille_Honey",
+"Badge_Ardent",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_ArdentMirage",
+"Plate_PortAlamar",
+"Car_Chrome",
+"Car_Caliper_Yellow",
+"Car_Screen",
+"Car_Seat_black"
+],
+"size": [
+4.681,
+1.99,
+1.09
+],
+"hash": "91fc21de0787a69b70cbf8fb02efc07d"
+},
+"SM_Veh_ArdentMirage_Wheel": {
+"tris": 1122,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Silver",
+"Car_Under",
+"Car_Chrome",
+"Badge_Ardent",
+"Car_Disc"
+],
+"size": [
+0.67,
+0.295,
+0.68
+],
+"hash": "7dfbdf92b4119b35fa1c2799764f367c"
+},
+"SM_Veh_ArdentMirage_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Ardent"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "a449e29e877a3132e85340aab14972e3"
+},
+"SM_Veh_ArdentMirage_Door_FL": {
+"tris": 1452,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+1.075,
+0.608,
+0.99
+],
+"hash": "46d2aa49feae52d50c4fdbff03c5090e"
+},
+"SM_Veh_ArdentMirage_Door_FR": {
+"tris": 1452,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+1.075,
+0.608,
+0.99
+],
+"hash": "a496ee9d70d972ecabcada55353955ff"
+},
+"SM_Veh_KessnerApexRS_Body": {
+"tris": 21466,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_LightHousing",
+"Car_DRL",
+"Car_Indicator",
+"CarGrille_Honey",
+"Badge_Kessner",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_KessnerApexRS",
+"Plate_PortAlamar",
+"Car_Chrome",
+"Car_Caliper_Yellow",
+"Car_Screen",
+"Car_Seat_black"
+],
+"size": [
+4.711,
+1.96,
+1.301
+],
+"hash": "b11012adc3f99abfbee012340db7168b"
+},
+"SM_Veh_KessnerApexRS_Wheel": {
+"tris": 1042,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Gold",
+"Car_Under",
+"Car_Caliper_Red",
+"Badge_Kessner",
+"Car_Disc"
+],
+"size": [
+0.68,
+0.325,
+0.69
+],
+"hash": "e0d78c6175cd0aada6fba4ad3e6fb732"
+},
+"SM_Veh_KessnerApexRS_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Kessner"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "37faa168c6207cd54f730e146370bdc3"
+},
+"SM_Veh_KessnerApexRS_Door_FL": {
+"tris": 1580,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+1.023,
+0.554,
+1.07
+],
+"hash": "f5709bb350002a78e3ffec45a9ea7267"
+},
+"SM_Veh_KessnerApexRS_Door_FR": {
+"tris": 1580,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+1.023,
+0.554,
+1.07
+],
+"hash": "3f5af0b4be830f61609233e4833f8ede"
+},
+"SM_Veh_BugarNoctis_Body": {
+"tris": 22774,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Black",
+"Car_Glass",
+"Car_Int_tan",
+"Car_DRL",
+"Car_LightHousing",
+"Car_Indicator",
+"CarGrille_Mesh",
+"Car_Chrome",
+"Badge_Bugar",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_BugarNoctis",
+"Plate_PortAlamar",
+"Car_Caliper_Red",
+"Car_Int_black",
+"Car_Screen",
+"Car_Seat_tan"
+],
+"size": [
+4.691,
+2.12,
+1.131
+],
+"hash": "fa392b820face05cddb45cb732179bc3"
+},
+"SM_Veh_BugarNoctis_Wheel": {
+"tris": 1146,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Silver",
+"Car_Under",
+"Car_Chrome",
+"Badge_Bugar",
+"Car_Disc"
+],
+"size": [
+0.689,
+0.325,
+0.7
+],
+"hash": "175edc7a1bffc10e527047984b13bb91"
+},
+"SM_Veh_BugarNoctis_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Bugar"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "be3f539de9cf2dfcc86167b8861c4b4d"
+},
+"SM_Veh_BugarNoctis_Door_FL": {
+"tris": 1400,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Black",
+"Car_Glass",
+"Car_Int_tan",
+"Car_Mirror"
+],
+"size": [
+1.064,
+0.603,
+0.989
+],
+"hash": "cce298680011eeb61c25881ee9c6e3b9"
+},
+"SM_Veh_BugarNoctis_Door_FR": {
+"tris": 1400,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Black",
+"Car_Glass",
+"Car_Int_tan",
+"Car_Mirror"
+],
+"size": [
+1.064,
+0.603,
+0.989
+],
+"hash": "a8f058a7d257e18a88f88ce260d2c4ee"
+},
+"SM_Veh_VellmarAeon_Body": {
+"tris": 20541,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_DRL",
+"Car_LightHousing",
+"Car_HeadLamp",
+"CarGrille_Honey",
+"Badge_Vellmar",
+"Car_TailLight",
+"Car_Black",
+"CarName_VellmarAeon",
+"Plate_PortAlamar",
+"Car_Chrome",
+"Car_Caliper_Red",
+"Car_Screen",
+"Car_Seat_black"
+],
+"size": [
+4.751,
+2.13,
+1.329
+],
+"hash": "b8a1ed7784fc1291b6992a28b904a80f"
+},
+"SM_Veh_VellmarAeon_Wheel": {
+"tris": 1186,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Carbon",
+"Car_Under",
+"Car_Chrome",
+"Badge_Vellmar",
+"Car_Disc"
+],
+"size": [
+0.68,
+0.325,
+0.69
+],
+"hash": "e1e56440c5f7a70465a4027d1dcdc2b3"
+},
+"SM_Veh_VellmarAeon_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Vellmar"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "c59943188909a264170b3607329b607e"
+},
+"SM_Veh_VellmarAeon_Door_FL": {
+"tris": 1370,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+0.945,
+0.623,
+0.93
+],
+"hash": "6f767a3ed596a1e72595c2deeff51c49"
+},
+"SM_Veh_VellmarAeon_Door_FR": {
+"tris": 1370,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+0.945,
+0.623,
+0.93
+],
+"hash": "878f56a00b37d2c1318cad9a4a95e090"
+},
+"SM_Veh_ArdentZenith_Body": {
+"tris": 21939,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_Black",
+"Car_LightHousing",
+"Car_HeadLamp",
+"Car_DRL",
+"CarGrille_Honey",
+"Badge_Ardent",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_ArdentZenith",
+"Plate_PortAlamar",
+"Car_Chrome",
+"Car_Caliper_Red",
+"Car_Screen",
+"Car_Seat_black"
+],
+"size": [
+4.991,
+2.049,
+1.091
+],
+"hash": "af09bdea0ffecc59fa389613b8d55a19"
+},
+"SM_Veh_ArdentZenith_Wheel": {
+"tris": 1122,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Silver",
+"Car_Under",
+"Car_Chrome",
+"Badge_Ardent",
+"Car_Disc"
+],
+"size": [
+0.68,
+0.315,
+0.69
+],
+"hash": "35e1d4a17f899293f29ce1954cf11427"
+},
+"SM_Veh_ArdentZenith_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Ardent"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "a449e29e877a3132e85340aab14972e3"
+},
+"SM_Veh_ArdentZenith_Door_FL": {
+"tris": 1318,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+0.94,
+0.596,
+0.95
+],
+"hash": "3cd8a7d2eda579b05642505320918b4c"
+},
+"SM_Veh_ArdentZenith_Door_FR": {
+"tris": 1318,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_black",
+"Car_Mirror"
+],
+"size": [
+0.94,
+0.596,
+0.95
+],
+"hash": "b8bcfac9a202e8ae9fff77bd223bd618"
+},
+"SM_Veh_VoltaireHalo_Body": {
+"tris": 19421,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_white",
+"Car_DRL",
+"Car_LightHousing",
+"Car_HeadLamp",
+"CarGrille_Honey",
+"Badge_Voltaire",
+"Car_TailLight",
+"Car_BrakeLight",
+"CarName_VoltaireHalo",
+"Plate_PortAlamar",
+"Car_Caliper_Blue",
+"Car_Int_black",
+"Car_Screen",
+"Car_Seat_white",
+"Car_Chrome"
+],
+"size": [
+4.851,
+2.137,
+1.1
+],
+"hash": "93d5bfa9c8869edfff1d603a053e18b6"
+},
+"SM_Veh_VoltaireHalo_Wheel": {
+"tris": 1186,
+"slots": [
+"Car_Tyre",
+"Car_Rim_Carbon",
+"Car_Under",
+"Car_Chrome",
+"Badge_Voltaire",
+"Car_Disc"
+],
+"size": [
+0.689,
+0.315,
+0.7
+],
+"hash": "dd22ff9d3caf144b7b3770aba6af0cc4"
+},
+"SM_Veh_VoltaireHalo_Steer": {
+"tris": 546,
+"slots": [
+"Car_Int_black",
+"Badge_Voltaire"
+],
+"size": [
+0.059,
+0.392,
+0.392
+],
+"hash": "2343f64738b700e49d28a969c6ecb4f5"
+},
+"SM_Veh_VoltaireHalo_Door_FL": {
+"tris": 1440,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_white",
+"Car_Mirror"
+],
+"size": [
+1.04,
+0.611,
+1.0
+],
+"hash": "88b5581c1447cbb934808a6c8ece6ddc"
+},
+"SM_Veh_VoltaireHalo_Door_FR": {
+"tris": 1440,
+"slots": [
+"Car_Under",
+"Car_Carbon",
+"Car_Paint",
+"Car_Trim",
+"Car_Glass",
+"Car_Int_white",
+"Car_Mirror"
+],
+"size": [
+1.04,
+0.611,
+1.0
+],
+"hash": "31c6f160c025b26f14601a35c270ea7d"
+}
+},
+"vehicles": {
+"CorvanAvera": {
+"make": "Corvan",
+"model": "Avera",
+"cls": "Sedan",
+"L": 4.88,
+"W": 1.84,
+"H": 1.44,
+"wheelbase": 2.82,
+"r": 0.335,
+"tw": 0.225,
+"ride": 0.15,
+"mass": 1540,
+"kw": 150,
+"vmax": 210,
+"drive": "FWD",
+"paints": [
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.3,
+0.31,
+0.32
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.03,
+0.06,
+0.16
+],
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.06,
+0.2,
+0.55
+],
+[
+0.86,
+0.85,
+0.8
+],
+[
+0.16,
+0.17,
+0.18
+],
+[
+0.62,
+0.55,
+0.42
+]
+],
+"interior": "charcoal",
+"wheels": [
+[
+1.46,
+0.7975,
+0.335
+],
+[
+1.46,
+-0.7975,
+0.335
+],
+[
+-1.36,
+0.7975,
+0.335
+],
+[
+-1.36,
+-0.7975,
+0.335
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.905,
+0.885,
+0.8341
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.53,
+2.788
+],
+"handle": [
+-0.188,
+0.932,
+0.922
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.905,
+-0.885,
+0.8341
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.53,
+2.788
+],
+"handle": [
+-0.188,
+-0.932,
+0.922
+]
+},
+{
+"name": "RL",
+"hinge": [
+-0.4125,
+0.885,
+0.907
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": false,
+"side": 1,
+"span": [
+2.847,
+3.39
+],
+"handle": [
+-0.79,
+0.932,
+0.935
+]
+},
+{
+"name": "RR",
+"hinge": [
+-0.4125,
+-0.885,
+0.907
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": false,
+"side": -1,
+"span": [
+2.847,
+3.39
+],
+"handle": [
+-0.79,
+-0.932,
+0.935
+]
+}
+],
+"seat": [
+-0.23,
+0.36,
+0.55
+],
+"steer": [
+0.19,
+0.36,
+0.97
+],
+"ev": false,
+"open_top": false,
+"tris": 22905
+},
+"CorvanDash": {
+"make": "Corvan",
+"model": "Dash",
+"cls": "Hatchback",
+"L": 4.28,
+"W": 1.8,
+"H": 1.46,
+"wheelbase": 2.64,
+"r": 0.32,
+"tw": 0.205,
+"ride": 0.14,
+"mass": 1310,
+"kw": 110,
+"vmax": 200,
+"drive": "FWD",
+"paints": [
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.3,
+0.31,
+0.32
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.03,
+0.06,
+0.16
+],
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.06,
+0.2,
+0.55
+],
+[
+0.86,
+0.85,
+0.8
+],
+[
+0.16,
+0.17,
+0.18
+],
+[
+0.62,
+0.55,
+0.42
+],
+[
+0.3,
+0.52,
+0.75
+],
+[
+0.45,
+0.75,
+0.08
+]
+],
+"interior": "charcoal",
+"wheels": [
+[
+1.28,
+0.7875,
+0.32
+],
+[
+1.28,
+-0.7875,
+0.32
+],
+[
+-1.36,
+0.7875,
+0.32
+],
+[
+-1.36,
+-0.7875,
+0.32
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.805,
+0.865,
+0.8343
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.33,
+2.723
+],
+"handle": [
+-0.422,
+0.912,
+0.917
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.805,
+-0.865,
+0.8343
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.33,
+2.723
+],
+"handle": [
+-0.422,
+-0.912,
+0.917
+]
+},
+{
+"name": "RL",
+"hinge": [
+-0.6475,
+0.865,
+0.9002
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": false,
+"side": 1,
+"span": [
+2.782,
+3.105
+],
+"handle": [
+-0.805,
+0.912,
+0.923
+]
+},
+{
+"name": "RR",
+"hinge": [
+-0.6475,
+-0.865,
+0.9002
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": false,
+"side": -1,
+"span": [
+2.782,
+3.105
+],
+"handle": [
+-0.805,
+-0.912,
+0.923
+]
+}
+],
+"seat": [
+-0.33,
+0.36,
+0.54
+],
+"steer": [
+0.09,
+0.36,
+0.96
+],
+"ev": false,
+"open_top": false,
+"tris": 21190
+},
+"CorvanTerra": {
+"make": "Corvan",
+"model": "Terra",
+"cls": "Crossover",
+"L": 4.62,
+"W": 1.86,
+"H": 1.68,
+"wheelbase": 2.7,
+"r": 0.36,
+"tw": 0.225,
+"ride": 0.2,
+"mass": 1650,
+"kw": 150,
+"vmax": 195,
+"drive": "AWD",
+"paints": [
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.3,
+0.31,
+0.32
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.03,
+0.06,
+0.16
+],
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.06,
+0.2,
+0.55
+],
+[
+0.86,
+0.85,
+0.8
+],
+[
+0.16,
+0.17,
+0.18
+],
+[
+0.62,
+0.55,
+0.42
+],
+[
+0.03,
+0.42,
+0.4
+],
+[
+0.3,
+0.52,
+0.75
+]
+],
+"interior": "charcoal",
+"wheels": [
+[
+1.37,
+0.8075,
+0.36
+],
+[
+1.37,
+-0.8075,
+0.36
+],
+[
+-1.33,
+0.8075,
+0.36
+],
+[
+-1.33,
+-0.8075,
+0.36
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.93,
+0.895,
+1.0005
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.375,
+3.047
+],
+"handle": [
+-0.577,
+0.942,
+1.049
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.93,
+-0.895,
+1.0005
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.375,
+3.047
+],
+"handle": [
+-0.577,
+-0.942,
+1.049
+]
+},
+{
+"name": "RL",
+"hinge": [
+-0.8015,
+0.895,
+1.0335
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": false,
+"side": 1,
+"span": [
+3.107,
+3.205
+],
+"handle": [
+-0.735,
+0.942,
+1.052
+]
+},
+{
+"name": "RR",
+"hinge": [
+-0.8015,
+-0.895,
+1.0335
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": false,
+"side": -1,
+"span": [
+3.107,
+3.205
+],
+"handle": [
+-0.735,
+-0.942,
+1.052
+]
+}
+],
+"seat": [
+-0.16,
+0.36,
+0.6
+],
+"steer": [
+0.26,
+0.36,
+1.02
+],
+"ev": false,
+"open_top": false,
+"tris": 23634
+},
+"MarlowePilgrim": {
+"make": "Marlowe",
+"model": "Pilgrim",
+"cls": "Sedan",
+"L": 5.22,
+"W": 1.9,
+"H": 1.48,
+"wheelbase": 2.98,
+"r": 0.345,
+"tw": 0.235,
+"ride": 0.16,
+"mass": 1820,
+"kw": 190,
+"vmax": 200,
+"drive": "RWD",
+"paints": [
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.3,
+0.31,
+0.32
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.03,
+0.06,
+0.16
+],
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.06,
+0.2,
+0.55
+],
+[
+0.86,
+0.85,
+0.8
+],
+[
+0.16,
+0.17,
+0.18
+],
+[
+0.62,
+0.55,
+0.42
+],
+[
+0.25,
+0.02,
+0.04
+]
+],
+"interior": "tan",
+"wheels": [
+[
+1.56,
+0.8225,
+0.345
+],
+[
+1.56,
+-0.8225,
+0.345
+],
+[
+-1.42,
+0.8225,
+0.345
+],
+[
+-1.42,
+-0.8225,
+0.345
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.875,
+0.915,
+0.8556
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.73,
+3.01
+],
+"handle": [
+-0.24,
+0.962,
+0.923
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.875,
+-0.915,
+0.8556
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.73,
+3.01
+],
+"handle": [
+-0.24,
+-0.962,
+0.923
+]
+},
+{
+"name": "RL",
+"hinge": [
+-0.465,
+0.915,
+0.9075
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": false,
+"side": 1,
+"span": [
+3.07,
+3.61
+],
+"handle": [
+-0.84,
+0.962,
+0.935
+]
+},
+{
+"name": "RR",
+"hinge": [
+-0.465,
+-0.915,
+0.9075
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": false,
+"side": -1,
+"span": [
+3.07,
+3.61
+],
+"handle": [
+-0.84,
+-0.962,
+0.935
+]
+}
+],
+"seat": [
+-0.26,
+0.36,
+0.56
+],
+"steer": [
+0.16,
+0.36,
+0.98
+],
+"ev": false,
+"open_top": false,
+"tris": 31732
+},
+"MarloweSovereign": {
+"make": "Marlowe",
+"model": "Sovereign",
+"cls": "SUV",
+"L": 5.4,
+"W": 2.06,
+"H": 1.92,
+"wheelbase": 3.07,
+"r": 0.4,
+"tw": 0.275,
+"ride": 0.22,
+"mass": 2620,
+"kw": 313,
+"vmax": 180,
+"drive": "AWD",
+"paints": [
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.86,
+0.85,
+0.8
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.16,
+0.17,
+0.18
+],
+[
+0.03,
+0.06,
+0.16
+],
+[
+0.25,
+0.02,
+0.04
+],
+[
+0.9,
+0.9,
+0.88
+]
+],
+"interior": "tan",
+"wheels": [
+[
+1.68,
+0.8825,
+0.4
+],
+[
+1.68,
+-0.8825,
+0.4
+],
+[
+-1.39,
+0.8825,
+0.4
+],
+[
+-1.39,
+-0.8825,
+0.4
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+1.165,
+0.995,
+1.2173
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.53,
+3.453
+],
+"handle": [
+-0.593,
+1.042,
+1.269
+]
+},
+{
+"name": "FR",
+"hinge": [
+1.165,
+-0.995,
+1.2173
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.53,
+3.453
+],
+"handle": [
+-0.593,
+-1.042,
+1.269
+]
+},
+{
+"name": "RL",
+"hinge": [
+-0.8175,
+0.995,
+1.2505
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": false,
+"side": 1,
+"span": [
+3.513,
+3.615
+],
+"handle": [
+-0.755,
+1.042,
+1.27
+]
+},
+{
+"name": "RR",
+"hinge": [
+-0.8175,
+-0.995,
+1.2505
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": false,
+"side": -1,
+"span": [
+3.513,
+3.615
+],
+"handle": [
+-0.755,
+-1.042,
+1.27
+]
+}
+],
+"seat": [
+0.13,
+0.36,
+0.62
+],
+"steer": [
+0.55,
+0.36,
+1.04
+],
+"ev": false,
+"open_top": false,
+"tris": 27332
+},
+"HoshiroKiri": {
+"make": "Hoshiro",
+"model": "Kiri",
+"cls": "Compact",
+"L": 4.64,
+"W": 1.8,
+"H": 1.43,
+"wheelbase": 2.7,
+"r": 0.315,
+"tw": 0.215,
+"ride": 0.14,
+"mass": 1290,
+"kw": 118,
+"vmax": 200,
+"drive": "FWD",
+"paints": [
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.3,
+0.31,
+0.32
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.03,
+0.06,
+0.16
+],
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.06,
+0.2,
+0.55
+],
+[
+0.86,
+0.85,
+0.8
+],
+[
+0.16,
+0.17,
+0.18
+],
+[
+0.62,
+0.55,
+0.42
+],
+[
+0.3,
+0.52,
+0.75
+]
+],
+"interior": "charcoal",
+"wheels": [
+[
+1.4,
+0.7825,
+0.315
+],
+[
+1.4,
+-0.7825,
+0.315
+],
+[
+-1.3,
+0.7825,
+0.315
+],
+[
+-1.3,
+-0.7825,
+0.315
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.855,
+0.865,
+0.833
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.46,
+2.699
+],
+"handle": [
+-0.219,
+0.912,
+0.923
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.855,
+-0.865,
+0.833
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.46,
+2.699
+],
+"handle": [
+-0.219,
+-0.912,
+0.923
+]
+},
+{
+"name": "RL",
+"hinge": [
+-0.4435,
+0.865,
+0.9073
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": false,
+"side": 1,
+"span": [
+2.759,
+3.23
+],
+"handle": [
+-0.75,
+0.912,
+0.934
+]
+},
+{
+"name": "RR",
+"hinge": [
+-0.4435,
+-0.865,
+0.9073
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": false,
+"side": -1,
+"span": [
+2.759,
+3.23
+],
+"handle": [
+-0.75,
+-0.912,
+0.934
+]
+}
+],
+"seat": [
+-0.27,
+0.36,
+0.54
+],
+"steer": [
+0.15,
+0.36,
+0.96
+],
+"ev": false,
+"open_top": false,
+"tris": 19703
+},
+"RidgewayR150": {
+"make": "Ridgeway",
+"model": "R-150",
+"cls": "Pickup",
+"L": 5.9,
+"W": 2.03,
+"H": 1.94,
+"wheelbase": 3.68,
+"r": 0.405,
+"tw": 0.265,
+"ride": 0.24,
+"mass": 2150,
+"kw": 298,
+"vmax": 180,
+"drive": "AWD",
+"paints": [
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.03,
+0.06,
+0.16
+],
+[
+0.05,
+0.25,
+0.12
+],
+[
+0.62,
+0.55,
+0.42
+],
+[
+0.22,
+0.24,
+0.12
+],
+[
+0.3,
+0.31,
+0.32
+]
+],
+"interior": "grey",
+"wheels": [
+[
+1.95,
+0.8725,
+0.405
+],
+[
+1.95,
+-0.8725,
+0.405
+],
+[
+-1.73,
+0.8725,
+0.405
+],
+[
+-1.73,
+-0.8725,
+0.405
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+1.115,
+0.98,
+1.1962
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.83,
+2.815
+],
+"handle": [
+0.295,
+1.027,
+1.25
+]
+},
+{
+"name": "FR",
+"hinge": [
+1.115,
+-0.98,
+1.1962
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.83,
+2.815
+],
+"handle": [
+0.295,
+-1.027,
+1.25
+]
+},
+{
+"name": "RL",
+"hinge": [
+0.07,
+0.98,
+1.2325
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": false,
+"side": 1,
+"span": [
+2.875,
+3.47
+],
+"handle": [
+-0.36,
+1.027,
+1.258
+]
+},
+{
+"name": "RR",
+"hinge": [
+0.07,
+-0.98,
+1.2325
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": false,
+"side": -1,
+"span": [
+2.875,
+3.47
+],
+"handle": [
+-0.36,
+-1.027,
+1.258
+]
+}
+],
+"seat": [
+0.23,
+0.36,
+0.64
+],
+"steer": [
+0.65,
+0.36,
+1.06
+],
+"ev": false,
+"open_top": false,
+"tris": 30764
+},
+"HoshiroTakumi": {
+"make": "Hoshiro",
+"model": "Takumi",
+"cls": "Pickup",
+"L": 5.39,
+"W": 1.91,
+"H": 1.81,
+"wheelbase": 3.24,
+"r": 0.385,
+"tw": 0.255,
+"ride": 0.24,
+"mass": 1990,
+"kw": 207,
+"vmax": 175,
+"drive": "AWD",
+"paints": [
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.03,
+0.06,
+0.16
+],
+[
+0.05,
+0.25,
+0.12
+],
+[
+0.62,
+0.55,
+0.42
+],
+[
+0.22,
+0.24,
+0.12
+],
+[
+0.3,
+0.31,
+0.32
+],
+[
+0.95,
+0.32,
+0.03
+]
+],
+"interior": "charcoal",
+"wheels": [
+[
+1.745,
+0.8175,
+0.385
+],
+[
+1.745,
+-0.8175,
+0.385
+],
+[
+-1.495,
+0.8175,
+0.385
+],
+[
+-1.495,
+-0.8175,
+0.385
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+1.01,
+0.92,
+1.0958
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.68,
+2.62
+],
+"handle": [
+0.235,
+0.967,
+1.17
+]
+},
+{
+"name": "FR",
+"hinge": [
+1.01,
+-0.92,
+1.0958
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.68,
+2.62
+],
+"handle": [
+0.235,
+-0.967,
+1.17
+]
+},
+{
+"name": "RL",
+"hinge": [
+0.01,
+0.92,
+1.1527
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": false,
+"side": 1,
+"span": [
+2.68,
+3.22
+],
+"handle": [
+-0.365,
+0.967,
+1.178
+]
+},
+{
+"name": "RR",
+"hinge": [
+0.01,
+-0.92,
+1.1527
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": false,
+"side": -1,
+"span": [
+2.68,
+3.22
+],
+"handle": [
+-0.365,
+-0.967,
+1.178
+]
+}
+],
+"seat": [
+0.125,
+0.36,
+0.64
+],
+"steer": [
+0.545,
+0.36,
+1.06
+],
+"ev": false,
+"open_top": false,
+"tris": 33583
+},
+"RidgewayTrailmaster": {
+"make": "Ridgeway",
+"model": "Trailmaster",
+"cls": "Off-road",
+"L": 4.72,
+"W": 1.95,
+"H": 1.92,
+"wheelbase": 2.86,
+"r": 0.42,
+"tw": 0.285,
+"ride": 0.27,
+"mass": 2050,
+"kw": 212,
+"vmax": 170,
+"drive": "AWD",
+"paints": [
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.03,
+0.06,
+0.16
+],
+[
+0.05,
+0.25,
+0.12
+],
+[
+0.62,
+0.55,
+0.42
+],
+[
+0.22,
+0.24,
+0.12
+],
+[
+0.3,
+0.31,
+0.32
+],
+[
+0.95,
+0.32,
+0.03
+],
+[
+0.95,
+0.7,
+0.04
+]
+],
+"interior": "black",
+"wheels": [
+[
+1.56,
+0.8225,
+0.42
+],
+[
+1.56,
+-0.8225,
+0.42
+],
+[
+-1.3,
+0.8225,
+0.42
+],
+[
+-1.3,
+-0.8225,
+0.42
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+1.06,
+0.94,
+1.14
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.295,
+2.854
+],
+"handle": [
+-0.334,
+0.987,
+1.16
+]
+},
+{
+"name": "FR",
+"hinge": [
+1.06,
+-0.94,
+1.14
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.295,
+2.854
+],
+"handle": [
+-0.334,
+-0.987,
+1.16
+]
+},
+{
+"name": "RL",
+"hinge": [
+-0.559,
+0.94,
+1.14
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": false,
+"side": 1,
+"span": [
+2.914,
+3.165
+],
+"handle": [
+-0.645,
+0.987,
+1.16
+]
+},
+{
+"name": "RR",
+"hinge": [
+-0.559,
+-0.94,
+1.14
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": false,
+"side": -1,
+"span": [
+2.914,
+3.165
+],
+"handle": [
+-0.645,
+-0.987,
+1.16
+]
+}
+],
+"seat": [
+0.51,
+0.36,
+0.67
+],
+"steer": [
+0.93,
+0.36,
+1.09
+],
+"ev": false,
+"open_top": false,
+"tris": 33562
+},
+"AltenbergS9": {
+"make": "Altenberg",
+"model": "S9",
+"cls": "Luxury sedan",
+"L": 5.25,
+"W": 1.95,
+"H": 1.5,
+"wheelbase": 3.16,
+"r": 0.355,
+"tw": 0.255,
+"ride": 0.14,
+"mass": 2120,
+"kw": 370,
+"vmax": 250,
+"drive": "AWD",
+"paints": [
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.86,
+0.85,
+0.8
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.16,
+0.17,
+0.18
+],
+[
+0.03,
+0.06,
+0.16
+],
+[
+0.25,
+0.02,
+0.04
+],
+[
+0.9,
+0.9,
+0.88
+]
+],
+"interior": "cream",
+"wheels": [
+[
+1.665,
+0.8375,
+0.355
+],
+[
+1.665,
+-0.8375,
+0.355
+],
+[
+-1.495,
+0.8375,
+0.355
+],
+[
+-1.495,
+-0.8375,
+0.355
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+1.02,
+0.94,
+0.8545
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.6,
+2.991
+],
+"handle": [
+-0.206,
+0.987,
+0.938
+]
+},
+{
+"name": "FR",
+"hinge": [
+1.02,
+-0.94,
+0.8545
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.6,
+2.991
+],
+"handle": [
+-0.206,
+-0.987,
+0.938
+]
+},
+{
+"name": "RL",
+"hinge": [
+-0.431,
+0.94,
+0.9218
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": false,
+"side": 1,
+"span": [
+3.051,
+3.69
+],
+"handle": [
+-0.905,
+0.987,
+0.949
+]
+},
+{
+"name": "RR",
+"hinge": [
+-0.431,
+-0.94,
+0.9218
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": false,
+"side": -1,
+"span": [
+3.051,
+3.69
+],
+"handle": [
+-0.905,
+-0.987,
+0.949
+]
+}
+],
+"seat": [
+-0.145,
+0.36,
+0.54
+],
+"steer": [
+0.275,
+0.36,
+0.96
+],
+"ev": false,
+"open_top": false,
+"tris": 22820
+},
+"ValerianRegent": {
+"make": "Valerian",
+"model": "Regent",
+"cls": "Luxury sedan",
+"L": 5.37,
+"W": 1.98,
+"H": 1.53,
+"wheelbase": 3.2,
+"r": 0.36,
+"tw": 0.265,
+"ride": 0.15,
+"mass": 2440,
+"kw": 410,
+"vmax": 250,
+"drive": "AWD",
+"paints": [
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.86,
+0.85,
+0.8
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.16,
+0.17,
+0.18
+],
+[
+0.03,
+0.06,
+0.16
+],
+[
+0.25,
+0.02,
+0.04
+],
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.02,
+0.16,
+0.08
+]
+],
+"interior": "tan",
+"wheels": [
+[
+1.685,
+0.8475,
+0.36
+],
+[
+1.685,
+-0.8475,
+0.36
+],
+[
+-1.515,
+0.8475,
+0.36
+],
+[
+-1.515,
+-0.8475,
+0.36
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.9,
+0.955,
+0.8964
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.78,
+3.127
+],
+"handle": [
+-0.282,
+1.002,
+0.978
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.9,
+-0.955,
+0.8964
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.78,
+3.127
+],
+"handle": [
+-0.282,
+-1.002,
+0.978
+]
+},
+{
+"name": "RL",
+"hinge": [
+-0.5075,
+0.955,
+0.9618
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": false,
+"side": 1,
+"span": [
+3.187,
+3.765
+],
+"handle": [
+-0.92,
+1.002,
+0.988
+]
+},
+{
+"name": "RR",
+"hinge": [
+-0.5075,
+-0.955,
+0.9618
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": false,
+"side": -1,
+"span": [
+3.187,
+3.765
+],
+"handle": [
+-0.92,
+-1.002,
+0.988
+]
+}
+],
+"seat": [
+-0.235,
+0.36,
+0.55
+],
+"steer": [
+0.185,
+0.36,
+0.97
+],
+"ev": false,
+"open_top": false,
+"tris": 31512
+},
+"SorrentoLusso": {
+"make": "Sorrento",
+"model": "Lusso",
+"cls": "Sport sedan",
+"L": 5.04,
+"W": 1.95,
+"H": 1.45,
+"wheelbase": 3.0,
+"r": 0.35,
+"tw": 0.255,
+"ride": 0.13,
+"mass": 1890,
+"kw": 390,
+"vmax": 290,
+"drive": "RWD",
+"paints": [
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.95,
+0.7,
+0.04
+],
+[
+0.95,
+0.32,
+0.03
+],
+[
+0.06,
+0.2,
+0.55
+],
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.45,
+0.75,
+0.08
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.03,
+0.42,
+0.4
+],
+[
+0.25,
+0.02,
+0.04
+]
+],
+"interior": "red",
+"wheels": [
+[
+1.57,
+0.8375,
+0.35
+],
+[
+1.57,
+-0.8375,
+0.35
+],
+[
+-1.43,
+0.8375,
+0.35
+],
+[
+-1.43,
+-0.8375,
+0.35
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.855,
+0.94,
+0.8138
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.66,
+2.854
+],
+"handle": [
+-0.174,
+0.987,
+0.901
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.855,
+-0.94,
+0.8138
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.66,
+2.854
+],
+"handle": [
+-0.174,
+-0.987,
+0.901
+]
+},
+{
+"name": "RL",
+"hinge": [
+-0.399,
+0.94,
+0.8855
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": false,
+"side": 1,
+"span": [
+2.914,
+3.46
+],
+"handle": [
+-0.78,
+0.987,
+0.913
+]
+},
+{
+"name": "RR",
+"hinge": [
+-0.399,
+-0.94,
+0.8855
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": false,
+"side": -1,
+"span": [
+2.914,
+3.46
+],
+"handle": [
+-0.78,
+-0.987,
+0.913
+]
+}
+],
+"seat": [
+-0.23,
+0.36,
+0.53
+],
+"steer": [
+0.19,
+0.36,
+0.95
+],
+"ev": false,
+"open_top": false,
+"tris": 23750
+},
+"AltenbergGX7": {
+"make": "Altenberg",
+"model": "GX7",
+"cls": "Luxury SUV",
+"L": 4.98,
+"W": 2.0,
+"H": 1.76,
+"wheelbase": 2.98,
+"r": 0.385,
+"tw": 0.275,
+"ride": 0.21,
+"mass": 2260,
+"kw": 280,
+"vmax": 245,
+"drive": "AWD",
+"paints": [
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.86,
+0.85,
+0.8
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.16,
+0.17,
+0.18
+],
+[
+0.03,
+0.06,
+0.16
+],
+[
+0.25,
+0.02,
+0.04
+],
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.06,
+0.2,
+0.55
+]
+],
+"interior": "cream",
+"wheels": [
+[
+1.54,
+0.8525,
+0.385
+],
+[
+1.54,
+-0.8525,
+0.385
+],
+[
+-1.44,
+0.8525,
+0.385
+],
+[
+-1.44,
+-0.8525,
+0.385
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+1.025,
+0.965,
+1.0553
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.46,
+3.253
+],
+"handle": [
+-0.603,
+1.012,
+1.109
+]
+},
+{
+"name": "FR",
+"hinge": [
+1.025,
+-0.965,
+1.0553
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.46,
+3.253
+],
+"handle": [
+-0.603,
+-1.012,
+1.109
+]
+},
+{
+"name": "RL",
+"hinge": [
+-0.8275,
+0.965,
+1.0925
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": false,
+"side": 1,
+"span": [
+3.313,
+3.47
+],
+"handle": [
+-0.82,
+1.012,
+1.112
+]
+},
+{
+"name": "RR",
+"hinge": [
+-0.8275,
+-0.965,
+1.0925
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": false,
+"side": -1,
+"span": [
+3.313,
+3.47
+],
+"handle": [
+-0.82,
+-1.012,
+1.112
+]
+}
+],
+"seat": [
+-0.06,
+0.36,
+0.61
+],
+"steer": [
+0.36,
+0.36,
+1.03
+],
+"ev": false,
+"open_top": false,
+"tris": 24056
+},
+"KessnerSprint9": {
+"make": "Kessner",
+"model": "Sprint 9",
+"cls": "Sports car",
+"L": 4.52,
+"W": 1.85,
+"H": 1.3,
+"wheelbase": 2.45,
+"r": 0.34,
+"tw": 0.265,
+"ride": 0.11,
+"mass": 1480,
+"kw": 331,
+"vmax": 293,
+"drive": "RWD",
+"paints": [
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.95,
+0.7,
+0.04
+],
+[
+0.95,
+0.32,
+0.03
+],
+[
+0.06,
+0.2,
+0.55
+],
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.45,
+0.75,
+0.08
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.03,
+0.42,
+0.4
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.16,
+0.17,
+0.18
+]
+],
+"interior": "black",
+"wheels": [
+[
+1.24,
+0.7825,
+0.34
+],
+[
+1.24,
+-0.7825,
+0.34
+],
+[
+-1.21,
+0.7825,
+0.34
+],
+[
+-1.21,
+-0.7825,
+0.34
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.655,
+0.8688,
+0.7327
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.6,
+2.684
+],
+"handle": [
+-0.264,
+0.916,
+0.857
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.655,
+-0.8688,
+0.7327
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.6,
+2.684
+],
+"handle": [
+-0.264,
+-0.916,
+0.857
+]
+}
+],
+"seat": [
+-0.31,
+0.36,
+0.51
+],
+"steer": [
+0.11,
+0.36,
+0.93
+],
+"ev": false,
+"open_top": false,
+"tris": 19464
+},
+"HoshiroRaiden": {
+"make": "Hoshiro",
+"model": "Raiden",
+"cls": "Sports car",
+"L": 4.38,
+"W": 1.86,
+"H": 1.29,
+"wheelbase": 2.47,
+"r": 0.335,
+"tw": 0.255,
+"ride": 0.12,
+"mass": 1520,
+"kw": 285,
+"vmax": 250,
+"drive": "RWD",
+"paints": [
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.95,
+0.7,
+0.04
+],
+[
+0.95,
+0.32,
+0.03
+],
+[
+0.06,
+0.2,
+0.55
+],
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.45,
+0.75,
+0.08
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.03,
+0.42,
+0.4
+],
+[
+0.18,
+0.04,
+0.32
+]
+],
+"interior": "black",
+"wheels": [
+[
+1.27,
+0.7925,
+0.335
+],
+[
+1.27,
+-0.7925,
+0.335
+],
+[
+-1.2,
+0.7925,
+0.335
+],
+[
+-1.2,
+-0.7925,
+0.335
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.525,
+0.8761,
+0.7344
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.66,
+2.74
+],
+"handle": [
+-0.39,
+0.928,
+0.859
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.525,
+-0.8761,
+0.7344
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.66,
+2.74
+],
+"handle": [
+-0.39,
+-0.928,
+0.859
+]
+}
+],
+"seat": [
+-0.48,
+0.36,
+0.52
+],
+"steer": [
+-0.06,
+0.36,
+0.94
+],
+"ev": false,
+"open_top": false,
+"tris": 21505
+},
+"ValerianSpyder": {
+"make": "Valerian",
+"model": "Spyder",
+"cls": "Roadster",
+"L": 4.2,
+"W": 1.8,
+"H": 1.25,
+"wheelbase": 2.42,
+"r": 0.32,
+"tw": 0.235,
+"ride": 0.12,
+"mass": 1180,
+"kw": 190,
+"vmax": 235,
+"drive": "RWD",
+"paints": [
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.95,
+0.7,
+0.04
+],
+[
+0.95,
+0.32,
+0.03
+],
+[
+0.06,
+0.2,
+0.55
+],
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.45,
+0.75,
+0.08
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.03,
+0.42,
+0.4
+],
+[
+0.02,
+0.16,
+0.08
+],
+[
+0.3,
+0.52,
+0.75
+],
+[
+0.86,
+0.85,
+0.8
+]
+],
+"interior": "tan",
+"wheels": [
+[
+1.24,
+0.7725,
+0.32
+],
+[
+1.24,
+-0.7725,
+0.32
+],
+[
+-1.18,
+0.7725,
+0.32
+],
+[
+-1.18,
+-0.7725,
+0.32
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.525,
+0.851,
+0.7524
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.57,
+2.67
+],
+"handle": [
+-0.41,
+0.903,
+0.819
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.525,
+-0.851,
+0.7524
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.57,
+2.67
+],
+"handle": [
+-0.41,
+-0.903,
+0.819
+]
+}
+],
+"seat": [
+0.22,
+0.36,
+0.52
+],
+"steer": [
+0.64,
+0.36,
+0.94
+],
+"ev": false,
+"open_top": true,
+"tris": 30678
+},
+"AltenbergC4": {
+"make": "Altenberg",
+"model": "C4",
+"cls": "Performance coupe",
+"L": 4.8,
+"W": 1.89,
+"H": 1.39,
+"wheelbase": 2.86,
+"r": 0.345,
+"tw": 0.275,
+"ride": 0.12,
+"mass": 1720,
+"kw": 375,
+"vmax": 290,
+"drive": "RWD",
+"paints": [
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.95,
+0.7,
+0.04
+],
+[
+0.95,
+0.32,
+0.03
+],
+[
+0.06,
+0.2,
+0.55
+],
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.45,
+0.75,
+0.08
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.03,
+0.42,
+0.4
+],
+[
+0.16,
+0.17,
+0.18
+],
+[
+0.06,
+0.2,
+0.55
+]
+],
+"interior": "black",
+"wheels": [
+[
+1.48,
+0.7975,
+0.345
+],
+[
+1.48,
+-0.7975,
+0.345
+],
+[
+-1.38,
+0.7975,
+0.345
+],
+[
+-1.38,
+-0.7975,
+0.345
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.815,
+0.8964,
+0.8135
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.58,
+3.004
+],
+"handle": [
+-0.444,
+0.945,
+0.914
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.815,
+-0.8964,
+0.8135
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.58,
+3.004
+],
+"handle": [
+-0.444,
+-0.945,
+0.914
+]
+}
+],
+"seat": [
+-0.27,
+0.36,
+0.52
+],
+"steer": [
+0.15,
+0.36,
+0.94
+],
+"ev": false,
+"open_top": false,
+"tris": 22592
+},
+"ValerianArdenne": {
+"make": "Valerian",
+"model": "Ardenne",
+"cls": "Grand tourer",
+"L": 4.82,
+"W": 1.95,
+"H": 1.33,
+"wheelbase": 2.81,
+"r": 0.35,
+"tw": 0.265,
+"ride": 0.12,
+"mass": 1960,
+"kw": 460,
+"vmax": 318,
+"drive": "AWD",
+"paints": [
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.86,
+0.85,
+0.8
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.16,
+0.17,
+0.18
+],
+[
+0.03,
+0.06,
+0.16
+],
+[
+0.25,
+0.02,
+0.04
+],
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.02,
+0.16,
+0.08
+],
+[
+0.35,
+0.22,
+0.1
+]
+],
+"interior": "tan",
+"wheels": [
+[
+1.41,
+0.8325,
+0.35
+],
+[
+1.41,
+-0.8325,
+0.35
+],
+[
+-1.4,
+0.8325,
+0.35
+],
+[
+-1.4,
+-0.8325,
+0.35
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.575,
+0.9157,
+0.7757
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.83,
+2.984
+],
+"handle": [
+-0.414,
+0.965,
+0.858
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.575,
+-0.9157,
+0.7757
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.83,
+2.984
+],
+"handle": [
+-0.414,
+-0.965,
+0.858
+]
+}
+],
+"seat": [
+-0.46,
+0.36,
+0.52
+],
+"steer": [
+-0.04,
+0.36,
+0.94
+],
+"ev": false,
+"open_top": false,
+"tris": 30840
+},
+"HaldenWarhawk": {
+"make": "Halden",
+"model": "Warhawk",
+"cls": "Muscle car",
+"L": 5.02,
+"W": 1.92,
+"H": 1.45,
+"wheelbase": 2.95,
+"r": 0.355,
+"tw": 0.275,
+"ride": 0.13,
+"mass": 1950,
+"kw": 485,
+"vmax": 300,
+"drive": "RWD",
+"paints": [
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.95,
+0.7,
+0.04
+],
+[
+0.95,
+0.32,
+0.03
+],
+[
+0.06,
+0.2,
+0.55
+],
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.45,
+0.75,
+0.08
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.03,
+0.42,
+0.4
+],
+[
+0.18,
+0.04,
+0.32
+],
+[
+0.05,
+0.25,
+0.12
+],
+[
+0.02,
+0.02,
+0.022
+]
+],
+"interior": "black",
+"wheels": [
+[
+1.53,
+0.8125,
+0.355
+],
+[
+1.53,
+-0.8125,
+0.355
+],
+[
+-1.42,
+0.8125,
+0.355
+],
+[
+-1.42,
+-0.8125,
+0.355
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.605,
+0.925,
+0.8966
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.9,
+3.254
+],
+"handle": [
+-0.584,
+0.972,
+0.971
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.605,
+-0.925,
+0.8966
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.9,
+3.254
+],
+"handle": [
+-0.584,
+-0.972,
+0.971
+]
+}
+],
+"seat": [
+-0.41,
+0.36,
+0.53
+],
+"steer": [
+0.01,
+0.36,
+0.95
+],
+"ev": false,
+"open_top": false,
+"tris": 30676
+},
+"HaldenCometSS": {
+"make": "Halden",
+"model": "Comet SS",
+"cls": "Classic muscle",
+"L": 4.8,
+"W": 1.86,
+"H": 1.32,
+"wheelbase": 2.77,
+"r": 0.34,
+"tw": 0.235,
+"ride": 0.14,
+"mass": 1620,
+"kw": 280,
+"vmax": 210,
+"drive": "RWD",
+"paints": [
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.95,
+0.32,
+0.03
+],
+[
+0.95,
+0.7,
+0.04
+],
+[
+0.05,
+0.25,
+0.12
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.3,
+0.52,
+0.75
+],
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.25,
+0.02,
+0.04
+]
+],
+"interior": "black",
+"wheels": [
+[
+1.45,
+0.8025,
+0.34
+],
+[
+1.45,
+-0.8025,
+0.34
+],
+[
+-1.32,
+0.8025,
+0.34
+],
+[
+-1.32,
+-0.8025,
+0.34
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.465,
+0.895,
+0.8373
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.93,
+2.902
+],
+"handle": [
+-0.342,
+0.942,
+0.855
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.465,
+-0.895,
+0.8373
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.93,
+2.902
+],
+"handle": [
+-0.342,
+-0.942,
+0.855
+]
+}
+],
+"seat": [
+-0.52,
+0.36,
+0.54
+],
+"steer": [
+-0.1,
+0.36,
+0.96
+],
+"ev": false,
+"open_top": false,
+"tris": 36538
+},
+"HaldenBandit": {
+"make": "Halden",
+"model": "Bandit",
+"cls": "Muscle coupe",
+"L": 4.78,
+"W": 1.9,
+"H": 1.36,
+"wheelbase": 2.81,
+"r": 0.35,
+"tw": 0.265,
+"ride": 0.12,
+"mass": 1720,
+"kw": 338,
+"vmax": 265,
+"drive": "RWD",
+"paints": [
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.95,
+0.7,
+0.04
+],
+[
+0.95,
+0.32,
+0.03
+],
+[
+0.06,
+0.2,
+0.55
+],
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.45,
+0.75,
+0.08
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.03,
+0.42,
+0.4
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.16,
+0.17,
+0.18
+]
+],
+"interior": "black",
+"wheels": [
+[
+1.44,
+0.8075,
+0.35
+],
+[
+1.44,
+-0.8075,
+0.35
+],
+[
+-1.37,
+0.8075,
+0.35
+],
+[
+-1.37,
+-0.8075,
+0.35
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.605,
+0.915,
+0.8162
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.78,
+2.842
+],
+"handle": [
+-0.292,
+0.962,
+0.856
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.605,
+-0.915,
+0.8162
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.78,
+2.842
+],
+"handle": [
+-0.292,
+-0.962,
+0.856
+]
+}
+],
+"seat": [
+-0.4,
+0.36,
+0.52
+],
+"steer": [
+0.02,
+0.36,
+0.94
+],
+"ev": false,
+"open_top": false,
+"tris": 21997
+},
+"VoltaireArc": {
+"make": "Voltaire",
+"model": "Arc",
+"cls": "Electric sedan",
+"L": 4.72,
+"W": 1.88,
+"H": 1.44,
+"wheelbase": 2.88,
+"r": 0.34,
+"tw": 0.235,
+"ride": 0.14,
+"mass": 1840,
+"kw": 258,
+"vmax": 225,
+"drive": "AWD",
+"paints": [
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.3,
+0.31,
+0.32
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.03,
+0.06,
+0.16
+],
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.06,
+0.2,
+0.55
+],
+[
+0.86,
+0.85,
+0.8
+],
+[
+0.16,
+0.17,
+0.18
+],
+[
+0.62,
+0.55,
+0.42
+],
+[
+0.03,
+0.42,
+0.4
+],
+[
+0.9,
+0.9,
+0.88
+]
+],
+"interior": "white",
+"wheels": [
+[
+1.5,
+0.8125,
+0.34
+],
+[
+1.5,
+-0.8125,
+0.34
+],
+[
+-1.38,
+0.8125,
+0.34
+],
+[
+-1.38,
+-0.8125,
+0.34
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+1.075,
+0.905,
+0.7725
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.28,
+2.542
+],
+"handle": [
+-0.022,
+0.944,
+0.905
+]
+},
+{
+"name": "FR",
+"hinge": [
+1.075,
+-0.905,
+0.7725
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.28,
+2.542
+],
+"handle": [
+-0.022,
+-0.944,
+0.905
+]
+},
+{
+"name": "RL",
+"hinge": [
+-0.2475,
+0.905,
+0.8898
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": false,
+"side": 1,
+"span": [
+2.602,
+3.11
+],
+"handle": [
+-0.59,
+0.944,
+0.918
+]
+},
+{
+"name": "RR",
+"hinge": [
+-0.2475,
+-0.905,
+0.8898
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": false,
+"side": -1,
+"span": [
+2.602,
+3.11
+],
+"handle": [
+-0.59,
+-0.944,
+0.918
+]
+}
+],
+"seat": [
+-0.11,
+0.36,
+0.54
+],
+"steer": [
+0.31,
+0.36,
+0.96
+],
+"ev": true,
+"open_top": false,
+"tris": 19164
+},
+"VoltairePulse": {
+"make": "Voltaire",
+"model": "Pulse",
+"cls": "Electric crossover",
+"L": 4.42,
+"W": 1.88,
+"H": 1.62,
+"wheelbase": 2.86,
+"r": 0.355,
+"tw": 0.235,
+"ride": 0.17,
+"mass": 1950,
+"kw": 220,
+"vmax": 200,
+"drive": "AWD",
+"paints": [
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.3,
+0.31,
+0.32
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.03,
+0.06,
+0.16
+],
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.06,
+0.2,
+0.55
+],
+[
+0.86,
+0.85,
+0.8
+],
+[
+0.16,
+0.17,
+0.18
+],
+[
+0.62,
+0.55,
+0.42
+],
+[
+0.03,
+0.42,
+0.4
+],
+[
+0.3,
+0.52,
+0.75
+]
+],
+"interior": "white",
+"wheels": [
+[
+1.43,
+0.8125,
+0.355
+],
+[
+1.43,
+-0.8125,
+0.355
+],
+[
+-1.43,
+0.8125,
+0.355
+],
+[
+-1.43,
+-0.8125,
+0.355
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.995,
+0.905,
+0.9421
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.21,
+2.819
+],
+"handle": [
+-0.449,
+0.944,
+0.989
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.995,
+-0.905,
+0.9421
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.21,
+2.819
+],
+"handle": [
+-0.449,
+-0.944,
+0.989
+]
+},
+{
+"name": "RL",
+"hinge": [
+-0.674,
+0.905,
+0.9734
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": false,
+"side": 1,
+"span": [
+2.879,
+3.21
+],
+"handle": [
+-0.84,
+0.944,
+0.997
+]
+},
+{
+"name": "RR",
+"hinge": [
+-0.674,
+-0.905,
+0.9734
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": false,
+"side": -1,
+"span": [
+2.879,
+3.21
+],
+"handle": [
+-0.84,
+-0.944,
+0.997
+]
+}
+],
+"seat": [
+-0.01,
+0.36,
+0.57
+],
+"steer": [
+0.41,
+0.36,
+0.99
+],
+"ev": true,
+"open_top": false,
+"tris": 19150
+},
+"BugarVesper": {
+"make": "Bugar",
+"model": "Vesper",
+"cls": "Supercar",
+"L": 4.8,
+"W": 2.03,
+"H": 1.14,
+"wheelbase": 2.7,
+"r": 0.345,
+"tw": 0.305,
+"ride": 0.1,
+"mass": 1550,
+"kw": 574,
+"vmax": 350,
+"drive": "AWD",
+"paints": [
+[
+0.45,
+0.75,
+0.08
+],
+[
+0.95,
+0.32,
+0.03
+],
+[
+0.95,
+0.7,
+0.04
+],
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.18,
+0.04,
+0.32
+],
+[
+0.06,
+0.2,
+0.55
+]
+],
+"interior": "black",
+"wheels": [
+[
+1.35,
+0.8525,
+0.345
+],
+[
+1.35,
+-0.8525,
+0.345
+],
+[
+-1.35,
+0.8525,
+0.345
+],
+[
+-1.35,
+-0.8525,
+0.345
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.905,
+0.9567,
+0.7226
+],
+"axis": [
+0.0,
+1.0,
+0.0
+],
+"angle": 78.0,
+"type": "scissor",
+"front": true,
+"side": 1,
+"span": [
+1.47,
+2.434
+],
+"handle": [
+0.126,
+0.992,
+0.819
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.905,
+-0.9567,
+0.7226
+],
+"axis": [
+0.0,
+1.0,
+0.0
+],
+"angle": 78.0,
+"type": "scissor",
+"front": true,
+"side": -1,
+"span": [
+1.47,
+2.434
+],
+"handle": [
+0.126,
+-0.992,
+0.819
+]
+}
+],
+"seat": [
+0.15,
+0.36,
+0.38
+],
+"steer": [
+0.55,
+0.36,
+0.8
+],
+"ev": false,
+"open_top": false,
+"tris": 22490
+},
+"SorrentoFiamma": {
+"make": "Sorrento",
+"model": "Fiamma",
+"cls": "Supercar",
+"L": 4.62,
+"W": 1.98,
+"H": 1.19,
+"wheelbase": 2.65,
+"r": 0.34,
+"tw": 0.295,
+"ride": 0.1,
+"mass": 1480,
+"kw": 530,
+"vmax": 330,
+"drive": "RWD",
+"paints": [
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.95,
+0.7,
+0.04
+],
+[
+0.42,
+0.01,
+0.04
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.06,
+0.2,
+0.55
+],
+[
+0.62,
+0.63,
+0.64
+]
+],
+"interior": "red",
+"wheels": [
+[
+1.31,
+0.8325,
+0.34
+],
+[
+1.31,
+-0.8325,
+0.34
+],
+[
+-1.34,
+0.8325,
+0.34
+],
+[
+-1.34,
+-0.8325,
+0.34
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.89,
+0.9287,
+0.7703
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.415,
+2.438
+],
+"handle": [
+0.032,
+0.962,
+0.844
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.89,
+-0.9287,
+0.7703
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.415,
+2.438
+],
+"handle": [
+0.032,
+-0.962,
+0.844
+]
+}
+],
+"seat": [
+0.03,
+0.36,
+0.38
+],
+"steer": [
+0.43,
+0.36,
+0.8
+],
+"ev": false,
+"open_top": false,
+"tris": 23594
+},
+"ArdentMirage": {
+"make": "Ardent",
+"model": "Mirage",
+"cls": "Supercar",
+"L": 4.54,
+"W": 1.93,
+"H": 1.2,
+"wheelbase": 2.67,
+"r": 0.34,
+"tw": 0.295,
+"ride": 0.1,
+"mass": 1420,
+"kw": 530,
+"vmax": 330,
+"drive": "RWD",
+"paints": [
+[
+0.95,
+0.32,
+0.03
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.06,
+0.2,
+0.55
+],
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.45,
+0.75,
+0.08
+],
+[
+0.55,
+0.25,
+0.1
+]
+],
+"interior": "black",
+"wheels": [
+[
+1.28,
+0.8075,
+0.34
+],
+[
+1.28,
+-0.8075,
+0.34
+],
+[
+-1.39,
+0.8075,
+0.34
+],
+[
+-1.39,
+-0.8075,
+0.34
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.86,
+0.8374,
+1.0141
+],
+"axis": [
+-0.5486,
+-0.2494,
+0.798
+],
+"angle": -105.0,
+"type": "dihedral",
+"front": true,
+"side": 1,
+"span": [
+1.405,
+2.479
+],
+"handle": [
+-0.049,
+0.947,
+0.845
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.86,
+-0.8374,
+1.0141
+],
+"axis": [
+-0.5486,
+0.2494,
+0.798
+],
+"angle": 105.0,
+"type": "dihedral",
+"front": true,
+"side": -1,
+"span": [
+1.405,
+2.479
+],
+"handle": [
+-0.049,
+-0.947,
+0.845
+]
+}
+],
+"seat": [
+0.01,
+0.36,
+0.38
+],
+"steer": [
+0.41,
+0.36,
+0.8
+],
+"ev": false,
+"open_top": false,
+"tris": 21392
+},
+"KessnerApexRS": {
+"make": "Kessner",
+"model": "Apex RS",
+"cls": "Track supercar",
+"L": 4.57,
+"W": 1.9,
+"H": 1.27,
+"wheelbase": 2.46,
+"r": 0.345,
+"tw": 0.305,
+"ride": 0.09,
+"mass": 1450,
+"kw": 386,
+"vmax": 296,
+"drive": "RWD",
+"paints": [
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.95,
+0.7,
+0.04
+],
+[
+0.45,
+0.75,
+0.08
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.55,
+0.03,
+0.03
+],
+[
+0.02,
+0.16,
+0.08
+]
+],
+"interior": "black",
+"wheels": [
+[
+1.225,
+0.7875,
+0.345
+],
+[
+1.225,
+-0.7875,
+0.345
+],
+[
+-1.235,
+0.7875,
+0.345
+],
+[
+-1.235,
+-0.7875,
+0.345
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.62,
+0.8891,
+0.7128
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.66,
+2.686
+],
+"handle": [
+-0.241,
+0.936,
+0.856
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.62,
+-0.8891,
+0.7128
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.66,
+2.686
+],
+"handle": [
+-0.241,
+-0.936,
+0.856
+]
+}
+],
+"seat": [
+-0.235,
+0.36,
+0.37
+],
+"steer": [
+0.165,
+0.36,
+0.79
+],
+"ev": false,
+"open_top": false,
+"tris": 21466
+},
+"BugarNoctis": {
+"make": "Bugar",
+"model": "Noctis",
+"cls": "Hypercar",
+"L": 4.55,
+"W": 2.04,
+"H": 1.21,
+"wheelbase": 2.71,
+"r": 0.35,
+"tw": 0.325,
+"ride": 0.11,
+"mass": 1995,
+"kw": 1103,
+"vmax": 420,
+"drive": "AWD",
+"paints": [
+[
+0.03,
+0.06,
+0.16
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.06,
+0.2,
+0.55
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.42,
+0.01,
+0.04
+],
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.35,
+0.22,
+0.1
+]
+],
+"interior": "tan",
+"wheels": [
+[
+1.275,
+0.8475,
+0.35
+],
+[
+1.275,
+-0.8475,
+0.35
+],
+[
+-1.435,
+0.8475,
+0.35
+],
+[
+-1.435,
+-0.8475,
+0.35
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.845,
+0.9581,
+0.8078
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": -68.0,
+"type": "conv",
+"front": true,
+"side": 1,
+"span": [
+1.425,
+2.486
+],
+"handle": [
+-0.051,
+0.992,
+0.884
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.845,
+-0.9581,
+0.8078
+],
+"axis": [
+0.0,
+0.0,
+1.0
+],
+"angle": 68.0,
+"type": "conv",
+"front": true,
+"side": -1,
+"span": [
+1.425,
+2.486
+],
+"handle": [
+-0.051,
+-0.992,
+0.884
+]
+}
+],
+"seat": [
+-0.045,
+0.36,
+0.39
+],
+"steer": [
+0.355,
+0.36,
+0.81
+],
+"ev": false,
+"open_top": false,
+"tris": 22774
+},
+"VellmarAeon": {
+"make": "Vellmar",
+"model": "Aeon",
+"cls": "Hypercar",
+"L": 4.61,
+"W": 2.05,
+"H": 1.14,
+"wheelbase": 2.7,
+"r": 0.345,
+"tw": 0.325,
+"ride": 0.1,
+"mass": 1385,
+"kw": 1100,
+"vmax": 410,
+"drive": "RWD",
+"paints": [
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.95,
+0.32,
+0.03
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.06,
+0.2,
+0.55
+],
+[
+0.02,
+0.16,
+0.08
+],
+[
+0.16,
+0.17,
+0.18
+]
+],
+"interior": "black",
+"wheels": [
+[
+1.285,
+0.8525,
+0.345
+],
+[
+1.285,
+-0.8525,
+0.345
+],
+[
+-1.415,
+0.8525,
+0.345
+],
+[
+-1.415,
+-0.8525,
+0.345
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.86,
+0.8863,
+1.0177
+],
+"axis": [
+-0.5486,
+-0.2494,
+0.798
+],
+"angle": -105.0,
+"type": "dihedral",
+"front": true,
+"side": 1,
+"span": [
+1.44,
+2.382
+],
+"handle": [
+0.083,
+0.997,
+0.819
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.86,
+-0.8863,
+1.0177
+],
+"axis": [
+-0.5486,
+0.2494,
+0.798
+],
+"angle": 105.0,
+"type": "dihedral",
+"front": true,
+"side": -1,
+"span": [
+1.44,
+2.382
+],
+"handle": [
+0.083,
+-0.997,
+0.819
+]
+}
+],
+"seat": [
+0.125,
+0.36,
+0.38
+],
+"steer": [
+0.525,
+0.36,
+0.8
+],
+"ev": false,
+"open_top": false,
+"tris": 20541
+},
+"ArdentZenith": {
+"make": "Ardent",
+"model": "Zenith",
+"cls": "Hypercar",
+"L": 4.85,
+"W": 1.95,
+"H": 1.15,
+"wheelbase": 2.67,
+"r": 0.345,
+"tw": 0.315,
+"ride": 0.09,
+"mass": 1350,
+"kw": 760,
+"vmax": 403,
+"drive": "RWD",
+"paints": [
+[
+0.95,
+0.32,
+0.03
+],
+[
+0.55,
+0.25,
+0.1
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.18,
+0.04,
+0.32
+],
+[
+0.45,
+0.75,
+0.08
+],
+[
+0.62,
+0.63,
+0.64
+]
+],
+"interior": "black",
+"wheels": [
+[
+1.395,
+0.8075,
+0.345
+],
+[
+1.395,
+-0.8075,
+0.345
+],
+[
+-1.275,
+0.8075,
+0.345
+],
+[
+-1.275,
+-0.8075,
+0.345
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.97,
+0.8434,
+1.0147
+],
+"axis": [
+-0.5486,
+-0.2494,
+0.798
+],
+"angle": -105.0,
+"type": "dihedral",
+"front": true,
+"side": 1,
+"span": [
+1.45,
+2.386
+],
+"handle": [
+0.199,
+0.952,
+0.838
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.97,
+-0.8434,
+1.0147
+],
+"axis": [
+-0.5486,
+0.2494,
+0.798
+],
+"angle": 105.0,
+"type": "dihedral",
+"front": true,
+"side": -1,
+"span": [
+1.45,
+2.386
+],
+"handle": [
+0.199,
+-0.952,
+0.838
+]
+}
+],
+"seat": [
+0.205,
+0.36,
+0.37
+],
+"steer": [
+0.605,
+0.36,
+0.79
+],
+"ev": false,
+"open_top": false,
+"tris": 21939
+},
+"VoltaireHalo": {
+"make": "Voltaire",
+"model": "Halo",
+"cls": "Electric hypercar",
+"L": 4.75,
+"W": 1.99,
+"H": 1.21,
+"wheelbase": 2.75,
+"r": 0.35,
+"tw": 0.315,
+"ride": 0.1,
+"mass": 2150,
+"kw": 1408,
+"vmax": 412,
+"drive": "AWD",
+"paints": [
+[
+0.03,
+0.42,
+0.4
+],
+[
+0.9,
+0.9,
+0.88
+],
+[
+0.02,
+0.02,
+0.022
+],
+[
+0.62,
+0.63,
+0.64
+],
+[
+0.06,
+0.2,
+0.55
+],
+[
+0.18,
+0.04,
+0.32
+]
+],
+"interior": "white",
+"wheels": [
+[
+1.355,
+0.8275,
+0.35
+],
+[
+1.355,
+-0.8275,
+0.35
+],
+[
+-1.395,
+0.8275,
+0.35
+],
+[
+-1.395,
+-0.8275,
+0.35
+]
+],
+"doors": [
+{
+"name": "FL",
+"hinge": [
+0.925,
+0.8646,
+1.032
+],
+"axis": [
+-0.5486,
+-0.2494,
+0.798
+],
+"angle": -105.0,
+"type": "dihedral",
+"front": true,
+"side": 1,
+"span": [
+1.445,
+2.484
+],
+"handle": [
+0.051,
+0.977,
+0.865
+]
+},
+{
+"name": "FR",
+"hinge": [
+0.925,
+-0.8646,
+1.032
+],
+"axis": [
+-0.5486,
+0.2494,
+0.798
+],
+"angle": 105.0,
+"type": "dihedral",
+"front": true,
+"side": -1,
+"span": [
+1.445,
+2.484
+],
+"handle": [
+0.051,
+-0.977,
+0.865
+]
+}
+],
+"seat": [
+0.075,
+0.36,
+0.38
+],
+"steer": [
+0.475,
+0.36,
+0.8
+],
+"ev": true,
+"open_top": false,
+"tris": 19421
+}
+}
+}

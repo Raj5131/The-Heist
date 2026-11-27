@@ -21,6 +21,9 @@ GRAPHIC_SLOTS = {
     "BusStopSign", "ExitSign", "CorkBoard", "PalmFrond", "Sign_Meridian",
 }
 
+# Slot-name prefixes that also keep their own UVs (extended by other kits, e.g. the vehicle badges).
+GRAPHIC_PREFIXES = ["Sign_", "Mural", "Graffiti", "ChainLink"]
+
 # Viewport colours so the .blend reads well when opened by hand.
 VIEW_COLORS = {
     "Stucco": (0.85, 0.80, 0.68), "Paint": (0.75, 0.74, 0.70), "Vinyl": (0.55, 0.53, 0.5), "Concrete": (0.6, 0.6, 0.58),
@@ -244,7 +247,7 @@ class Asset:
     def finish(self, collection):
         bmesh.ops.remove_doubles(self.bm, verts=self.bm.verts, dist=0.0001)
         uvl = self.uv
-        graphic = {i for i, s in enumerate(self.slots) if s in GRAPHIC_SLOTS or s.startswith(("Sign_", "Mural", "Graffiti", "ChainLink")) or s == "StopSign"}
+        graphic = {i for i, s in enumerate(self.slots) if s in GRAPHIC_SLOTS or s.startswith(tuple(GRAPHIC_PREFIXES)) or s == "StopSign"}
         for f in self.bm.faces:
             if f.material_index in graphic:
                 continue
