@@ -215,6 +215,11 @@ CITY_SIGNS = {
 CORNER_SIGNS = ["Sign_Laundry", "Sign_Cuban", "Sign_Liquor", "Sign_Dental", "Sign_Tienda", "Sign_Seguros",
                 "Sign_Ferreteria", "Sign_Pollo", "Sign_Lotto"]
 
+# I-9 signs (Stage 15): overhead exit guide signs, the interstate shield, the closed ends.
+CITY_SIGNS["Sign_I9Exit1"] = (["EXIT 1", "Calusa Blvd", "Downtown  Bayfront"], (20, 90, 60), (250, 250, 250), "highway")
+CITY_SIGNS["Sign_I9Exit2"] = (["EXIT 2", "11th St", "Las Palmas"], (20, 90, 60), (250, 250, 250), "highway")
+CITY_SIGNS["Sign_I9Shield"] = (["INTERSTATE", "9"], (20, 90, 60), (250, 250, 250), "shield")
+CITY_SIGNS["Sign_I9Closed"] = (["ROAD CLOSED", "I-9 damaged by Delphine", "Use Exit 1 or Exit 2"], (240, 120, 20), (16, 16, 16), "closed")
 # Every other street gets its own green name blade too (Stage 14 corner signs).
 for _s in EW + NS:
     _k = "Sign_Street" + "".join(c for c in _s.name.title() if c.isalnum())

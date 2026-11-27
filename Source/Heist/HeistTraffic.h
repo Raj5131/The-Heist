@@ -26,7 +26,9 @@ struct FHeistTrafficLane
 	bool bConnector = false;
 	int32 Turn = 0;               // connectors: -1 left, 0 straight, 1 right
 	bool bAlongX = true;          // travel axis (signal group)
-	FVector2D Dir = FVector2D(1, 0);
+	FVector2D Dir = FVector2D(1, 0);          // travel direction at the end
+	FVector2D StartDir = FVector2D(1, 0);     // travel direction at the start
+	bool bYield = false;          // merges: give way to the lane it joins
 	int32 LaneIndex = 0;          // 0 = innermost (left) lane
 	int32 NumLanes = 1;
 	float SpeedLimit = 1100.f;    // cm/s

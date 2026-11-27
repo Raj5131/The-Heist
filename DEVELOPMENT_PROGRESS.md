@@ -36,7 +36,7 @@ old backup, which would have lost newer progress).
 | 11 Vehicle collection (~30, Blender) | `stage-11-vehicles` | **Done** (31 cars; see below) |
 | 12 Vehicle doors, theft, driving | `stage-12-driving` | **Done** (see below) |
 | 13 Traffic, traffic lights | `stage-13-traffic` | **Done** (see below) |
-| 14 City polish | `stage-14-city-polish` | Generator changes written (yards, streetscape, pavers, house variant, asphalt, fog); not yet built |
+| 14 City polish | `stage-14-city-polish` | **Done** (see below) |
 | 15 Interstate | `stage-15-interstate` | |
 | 16 Second island | `stage-16-island` | |
 | 17 Streaming and performance | `stage-17-performance` | |
@@ -88,6 +88,22 @@ old backup, which would have lost newer progress).
 - Checked in game (`quickshots.sh vehicles`): all 31 spawned on Bayshore Drive, photographed four at a time,
   doors opened on a sedan, the scissor and dihedral supercars, a pickup, the roadster and a hypercar; 58 fps with
   all 31 in view.
+
+### Stage 14: city polish (2026-11-27)
+- **Las Palmas lots feel lived in**: every house gets a mailbox at the curb; many get flowering bougainvillea,
+  an AC condenser by the wall, and behind the house a fenced back yard (new wood privacy fences on the back and
+  side lines) with a shade tree (two broadleaf trees and a sea grape), a pool with a paver deck (35% of the
+  deep lots) or a shed. A new house type: Mediterranean revival (arched loggia, low barrel-tile roof, chimney).
+- **Streets**: worn asphalt with a network of sealed cracks and square repair patches, manholes in the lanes,
+  storm drains at the curbs, green street-name blades on every corner (a sign texture per street), parking
+  meters on the downtown streets with parking.
+- **District identity**: Bayfront sidewalks are now brick pavers with planters and bike racks at mid-block
+  (Las Palmas keeps concrete walks, lawns and chain-link); see also the house variety above.
+- **Atmosphere**: the haze glows warm toward the sun (directional inscattering) and a thin second fog layer
+  hugs the water.
+- 6,880 placements now (was 3,916). Checked: all 38 review views of the regression tour still hold 60 fps
+  (with traffic and 821 parked cars), Chapter 1, saves, side job, doors and swimming unchanged. A street-level
+  view down a downtown street is GPU-bound at 18-23 ms (30 fps with vsync) - left for Stage 17.
 
 ### Stage 13: traffic, traffic lights, the new cars everywhere (2026-11-27)
 - **Road network** (`UHeistTrafficSubsystem`, built at start from `HeistTrafficNet.inl`, which

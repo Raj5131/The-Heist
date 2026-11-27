@@ -120,7 +120,7 @@ def asphalt():
     oil = norm01(fbm(150, 4)) ** 6
     # Cracks: thin lines where a low-frequency field crosses its middle value (ridged noise).
     field = norm01(fbm(90, 4))
-    cracks = np.clip(1.0 - np.abs(field - 0.5) * 70.0, 0.0, 1.0) * (norm01(fbm(200, 3)) > 0.45)
+    cracks = np.clip(1.0 - np.abs(field - 0.5) * 110.0, 0.0, 1.0) * (norm01(fbm(200, 3)) > 0.58) * 0.8
     # Repairs: square patches of newer, darker, smoother asphalt with a sealed edge.
     rep = np.zeros((S, S))
     edge = np.zeros((S, S))
@@ -670,6 +670,41 @@ def city_signs():
     from CityPlan import CITY_SIGNS
     for i, (name, (lines, bg, fg, style)) in enumerate(CITY_SIGNS.items()):
         w, h = 1024, 256
+        if style == "highway":
+            # Overhead guide sign: EXIT tab, destination in two lines, an up-right arrow.
+            w, h = 1024, 384
+            img = canvas(w, h, bg + (255,))
+            d = ImageDraw.Draw(img)
+            d.rounded_rectangle((8, 8, w - 9, h - 9), 22, outline=fg + (255,), width=8)
+            d.rectangle((w - 300, 8, w - 9, 92), fill=fg + (255,))
+            text_center(d, (w - 300, 8, w - 9, 92), lines[0], font("Arial Bold.ttf", 58), bg + (255,))
+            text_center(d, (40, 100, w - 120, 230), lines[1], font("Arial Bold.ttf", 92), fg + (255,))
+            text_center(d, (40, 230, w - 120, 350), lines[2], font("Arial Bold.ttf", 76), fg + (255,))
+            d.polygon([(w - 95, 160), (w - 40, 110), (w - 40, 200)], fill=fg + (255,))
+            d.line([(w - 60, 300), (w - 60, 150)], fill=fg + (255,), width=18)
+            img.convert("RGB").save(os.path.join(OUT, "T_%s.png" % name))
+            continue
+        if style == "shield":
+            w, h = 512, 512
+            img = canvas(w, h, (20, 90, 60, 255))
+            d = ImageDraw.Draw(img)
+            shape = [(56, 70), (256, 40), (456, 70), (440, 300), (256, 480), (72, 300)]
+            d.polygon(shape, fill=(250, 250, 250, 255))
+            d.polygon([(76, 86), (256, 58), (436, 86), (432, 150), (80, 150)], fill=(170, 24, 36, 255))
+            d.polygon([(80, 160), (432, 160), (420, 296), (256, 456), (92, 296)], fill=(22, 52, 140, 255))
+            text_center(d, (80, 60, 432, 150), lines[0], font("Arial Bold.ttf", 54), (250, 250, 250, 255))
+            text_center(d, (90, 170, 420, 420), lines[1], font("Arial Bold.ttf", 210), (250, 250, 250, 255))
+            img.convert("RGB").save(os.path.join(OUT, "T_%s.png" % name))
+            continue
+        if style == "closed":
+            w, h = 1024, 512
+            img = canvas(w, h, bg + (255,))
+            d = ImageDraw.Draw(img)
+            d.rectangle((10, 10, w - 11, h - 11), outline=fg + (255,), width=10)
+            for k, line in enumerate(lines):
+                text_center(d, (30, 40 + k * 150, w - 30, 180 + k * 150), line, font("Arial Bold.ttf", 120 if k == 0 else 64), fg + (255,))
+            img.convert("RGB").save(os.path.join(OUT, "T_%s.png" % name))
+            continue
         if style in ("crown", "deco", "script"):
             img = canvas(w, h, bg + (255,))
             d = ImageDraw.Draw(img)

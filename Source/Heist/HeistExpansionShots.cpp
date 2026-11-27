@@ -18,6 +18,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "WorldPartition/WorldPartitionSubsystem.h"
 #include "ShaderCompiler.h"
+#include "RenderCore.h"
+#include "RHI.h"
 
 void AHeistWorldGameMode::AddExpansionShots(TSharedRef<HeistDevShots::FSequence> Seq, const TArray<FString>& Only)
 {
@@ -344,6 +346,51 @@ void AHeistWorldGameMode::AddExpansionShots(TSharedRef<HeistDevShots::FSequence>
 		.Do([PC]() { if (PC()) { PC()->DevClearDriveInput(); PC()->ExitVehicle(); } })
 		.Wait(2.5f)
 		.Do([Cam]() { if (Cam->IsValid()) { Cam->Get()->Destroy(); } });
+	}
+
+	if (Wants(TEXT("city")))
+	{
+		// City polish review: yards in Las Palmas, a street corner, downtown pavers, from above and at eye level.
+		struct FView { const TCHAR* Name; double X, Y, Z, TX, TY, TZ; };
+		static const FView Views[] = {
+			{ TEXT("HeistCity_LasPalmasAir"), 230.0, 120.0, 55.0, 250.0, 170.0, 0.0 },
+			{ TEXT("HeistCity_Yards"), 300.0, 150.0, 14.0, 320.0, 178.0, 0.0 },
+			{ TEXT("HeistCity_HouseStreet"), 268.0, 222.0, 1.7, 230.0, 222.0, 1.5 },
+			{ TEXT("HeistCity_Corner"), -66.0 + 10.0, -116.0 + 4.0, 1.8, -66.0 - 30.0, -116.0, 1.5 },
+			{ TEXT("HeistCity_Downtown"), -300.0, 6.0, 2.0, -250.0, 0.0, 2.0 },
+			{ TEXT("HeistCity_BayfrontAir"), -380.0, -60.0, 70.0, -330.0, 20.0, 0.0 },
+		};
+		TSharedRef<TWeakObjectPtr<ACameraActor>> Cam = MakeShared<TWeakObjectPtr<ACameraActor>>();
+		Seq->Do([this, Cam, PC]()
+		{
+			if (PC()) { PC()->SetAdminMode(true); }
+			ACameraActor* C = GetWorld()->SpawnActor<ACameraActor>(FVector::ZeroVector, FRotator::ZeroRotator);
+			if (C) { C->GetCameraComponent()->SetFieldOfView(75.f); C->GetCameraComponent()->bConstrainAspectRatio = false; }
+			*Cam = C;
+			if (APlayerController* P = UGameplayStatics::GetPlayerController(this, 0)) { P->SetViewTargetWithBlend(C, 0.f); }
+		});
+		for (const FView& V : Views)
+		{
+			const FString Name = V.Name;
+			const FVector From = CityToWorld(V.X, V.Y, V.Z), To = CityToWorld(V.TX, V.TY, V.TZ);
+			Seq->Do([Cam, Char, From, To]()
+			{
+				if (AHeistPlayerCharacter* C = Char()) { C->TeleportTo(From + FVector(0, 0, 200.f), FRotator::ZeroRotator); }
+				if (ACameraActor* C = Cam->Get()) { C->SetActorLocationAndRotation(From, (To - From).Rotation()); }
+			})
+			.Wait(0.5f).WaitUntil(Streamed, 40.f).Wait(2.5f)
+			.Do([PC, Name]()
+			{
+				UE_LOG(LogTemp, Display, TEXT("HeistShots: city view %s fps %.1f (game %.1f ms, render %.1f ms, gpu %.1f ms)"), *Name, PC() ? PC()->GetFps() : 0.f,
+					FPlatformTime::ToMilliseconds(GGameThreadTime), FPlatformTime::ToMilliseconds(GRenderThreadTime), FPlatformTime::ToMilliseconds(RHIGetGPUFrameCycles()));
+			})
+			.Shot(*Name);
+		}
+		Seq->Do([this, Cam, PC]()
+		{
+			if (APlayerController* P = UGameplayStatics::GetPlayerController(this, 0)) { P->SetViewTargetWithBlend(P->GetPawn(), 0.f); }
+			if (Cam->IsValid()) { Cam->Get()->Destroy(); }
+		});
 	}
 
 	if (Wants(TEXT("vehicles")))

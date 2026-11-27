@@ -115,6 +115,18 @@ void UHeistTrafficSubsystem::BuildNetwork()
 		Road.Lanes = FMath::Max(1, NLanes); Road.bParking = bParking; Road.bSignal = bSignal; Road.SpeedLimit = SpeedKmh / 0.036f; Road.Z = DeckZ; Road.Name = Name;
 		Roads.Add(Road);
 	};
+	// The interstate (and later the island): explicit nodes, lanes and joins.
+	struct FExNode { int32 Id; FVector P; bool bSignal; };
+	struct FExLane { int32 Id, From, To; float Speed; bool bYield, bSpawn; TArray<FVector> Points; };
+	TArray<FExNode> ExNodes;
+	TArray<FExLane> ExLanes;
+	TArray<TPair<int32, int32>> ExJoins;
+	auto N = [&ExNodes](int32 Id, float X, float Y, float Z, bool bSignal) { ExNodes.Add({ Id, FVector(X, Y, Z), bSignal }); };
+	auto L = [&ExLanes](int32 Id, int32 From, int32 To, float SpeedKmh, bool bYield, bool bSpawn, TArray<FVector> Points)
+	{
+		ExLanes.Add({ Id, From, To, SpeedKmh / 0.036f, bYield, bSpawn, MoveTemp(Points) });
+	};
+	auto J = [&ExJoins](int32 A, int32 B) { ExJoins.Add({ A, B }); };
 #include "HeistTrafficNet.inl"
 
 	// Intersections: every crossing of a road along X with a road along Y.
@@ -130,16 +142,39 @@ void UHeistTrafficSubsystem::BuildNetwork()
 			const FHeistTrafficRoad& Y = Roads[b];
 			if (FMath::Abs(X.Z - Y.Z) > 100.f) { continue; }        // a bridge over a street is not a junction
 			if (Y.C < X.Lo - 100.f || Y.C > X.Hi + 100.f || X.C < Y.Lo - 100.f || X.C > Y.Hi + 100.f) { continue; }
-			FHeistTrafficNode N;
-			N.Center = FVector(Y.C, X.C, X.Z);
-			N.Half = FVector2D(Y.Width * 0.5f, X.Width * 0.5f);
-			N.bSignal = X.bSignal || Y.bSignal;
-			N.Offset = FMath::Fmod(FMath::Abs(N.Center.X + N.Center.Y) / 1600.f, CycleLength());
-			N.RoadX = a;
-			N.RoadY = b;
-			const int32 Id = Nodes.Add(N);
+			FHeistTrafficNode Nn;
+			Nn.Center = FVector(Y.C, X.C, X.Z);
+			Nn.Half = FVector2D(Y.Width * 0.5f, X.Width * 0.5f);
+			Nn.bSignal = X.bSignal || Y.bSignal;
+			Nn.Offset = FMath::Fmod(FMath::Abs(Nn.Center.X + Nn.Center.Y) / 1600.f, CycleLength());
+			Nn.RoadX = a;
+			Nn.RoadY = b;
+			const int32 Id = Nodes.Add(Nn);
 			RoadNodes[a].Add(Id);
 			RoadNodes[b].Add(Id);
+		}
+	}
+	// Explicit nodes (ramp terminals) join every road whose centre line runs through them.
+	TMap<int32, int32> ExNodeIndex;
+	for (const FExNode& E : ExNodes)
+	{
+		FHeistTrafficNode Nd;
+		Nd.Center = E.P;
+		Nd.bSignal = E.bSignal;
+		Nd.Half = FVector2D(700.f, 400.f);
+		Nd.Offset = FMath::Fmod(FMath::Abs(E.P.X + E.P.Y) / 1600.f, CycleLength());
+		const int32 Id = Nodes.Add(Nd);
+		ExNodeIndex.Add(E.Id, Id);
+		for (int32 r = 0; r < Roads.Num(); ++r)
+		{
+			const FHeistTrafficRoad& Rd = Roads[r];
+			const float Along = Rd.bAlongX ? E.P.X : E.P.Y;
+			const float Across = Rd.bAlongX ? E.P.Y : E.P.X;
+			if (FMath::Abs(Across - Rd.C) < 100.f && Along >= Rd.Lo - 100.f && Along <= Rd.Hi + 100.f)
+			{
+				RoadNodes[r].Add(Id);
+				if (Rd.bAlongX) { Nodes[Id].Half.Y = Rd.Width * 0.5f; } else { Nodes[Id].Half.X = Rd.Width * 0.5f; }
+			}
 		}
 	}
 	// Street lanes between consecutive intersections, both directions, right-hand traffic.
@@ -177,35 +212,63 @@ void UHeistTrafficSubsystem::BuildNetwork()
 						const FVector2D Q = Base + Rt * Off;
 						return FVector(Q.X, Q.Y, Road.Z + 2.f);
 					};
-					FHeistTrafficLane L;
-					L.Points = Sign > 0 ? TArray<FVector>{ P(TA), P(TB) } : TArray<FVector>{ P(TB), P(TA) };
-					L.Road = r;
-					L.FromNode = Sign > 0 ? RN[i] : RN[i + 1];
-					L.ToNode = Sign > 0 ? RN[i + 1] : RN[i];
-					L.bAlongX = Road.bAlongX;
-					L.Dir = D;
-					L.LaneIndex = k;
-					L.NumLanes = Road.Lanes;
-					L.SpeedLimit = Road.SpeedLimit;
-					StreetLanes.Add(AddLane(MoveTemp(L)));
+					FHeistTrafficLane Ln;
+					FHeistTrafficLane& SL = Ln;
+					SL.Points = Sign > 0 ? TArray<FVector>{ P(TA), P(TB) } : TArray<FVector>{ P(TB), P(TA) };
+					SL.Road = r;
+					SL.FromNode = Sign > 0 ? RN[i] : RN[i + 1];
+					SL.ToNode = Sign > 0 ? RN[i + 1] : RN[i];
+					SL.bAlongX = Road.bAlongX;
+					SL.Dir = D;
+					SL.StartDir = D;
+					SL.LaneIndex = k;
+					SL.NumLanes = Road.Lanes;
+					SL.SpeedLimit = Road.SpeedLimit;
+					StreetLanes.Add(AddLane(MoveTemp(Ln)));
 				}
 			}
 		}
+	}
+	// Explicit lanes (interstate main line, ramps, lane drops) and how they join.
+	TMap<int32, int32> ExLaneIndex;
+	for (FExLane& E : ExLanes)
+	{
+		if (E.Points.Num() < 2) { continue; }
+		FHeistTrafficLane Ln;
+		Ln.Points = MoveTemp(E.Points);
+		Ln.Road = -10 - E.Id;
+		Ln.FromNode = ExNodeIndex.Contains(E.From) ? ExNodeIndex[E.From] : INDEX_NONE;
+		Ln.ToNode = ExNodeIndex.Contains(E.To) ? ExNodeIndex[E.To] : INDEX_NONE;
+		const FVector D0 = (Ln.Points[1] - Ln.Points[0]).GetSafeNormal2D();
+		const FVector D1 = (Ln.Points.Last() - Ln.Points[Ln.Points.Num() - 2]).GetSafeNormal2D();
+		Ln.StartDir = FVector2D(D0.X, D0.Y);
+		Ln.Dir = FVector2D(D1.X, D1.Y);
+		Ln.bAlongX = FMath::Abs(D1.X) > FMath::Abs(D1.Y);
+		Ln.SpeedLimit = E.Speed;
+		Ln.bYield = E.bYield;
+		const int32 Id = AddLane(MoveTemp(Ln));
+		ExLaneIndex.Add(E.Id, Id);
+		if (E.bSpawn) { StreetLanes.Add(Id); }
+	}
+	for (const TPair<int32, int32>& Jn : ExJoins)
+	{
+		if (ExLaneIndex.Contains(Jn.Key) && ExLaneIndex.Contains(Jn.Value)) { Lanes[ExLaneIndex[Jn.Key]].Next.Add(ExLaneIndex[Jn.Value]); }
 	}
 	// Paths through each intersection: straight on, right from the outer lane, left from the inner lane.
 	const int32 NumStreet = Lanes.Num();
 	for (int32 l = 0; l < NumStreet; ++l)
 	{
 		const int32 Node = Lanes[l].ToNode;
+		if (!Nodes.IsValidIndex(Node)) { continue; }
 		TArray<int32> Straight, Right, Left;
 		for (int32 o = 0; o < NumStreet; ++o)
 		{
 			if (Lanes[o].FromNode != Node) { continue; }
 			const FHeistTrafficLane& In = Lanes[l];
 			const FHeistTrafficLane& Out = Lanes[o];
-			if (Out.Road == In.Road && Same(Out.Dir, In.Dir)) { Straight.Add(o); }
-			else if (Same(Out.Dir, RightOf(In.Dir))) { Right.Add(o); }
-			else if (Same(Out.Dir, LeftOf(In.Dir))) { Left.Add(o); }
+			if (Out.Road == In.Road && Same(Out.StartDir, In.Dir)) { Straight.Add(o); }
+			else if (Same(Out.StartDir, RightOf(In.Dir))) { Right.Add(o); }
+			else if (Same(Out.StartDir, LeftOf(In.Dir))) { Left.Add(o); }
 		}
 		const FHeistTrafficLane& In = Lanes[l];
 		const bool bOuter = In.LaneIndex == In.NumLanes - 1;
@@ -238,6 +301,7 @@ void UHeistTrafficSubsystem::BuildNetwork()
 			C.Road = Lanes[l].Road;
 			C.bAlongX = Lanes[l].bAlongX;
 			C.Dir = Lanes[l].Dir;
+			C.StartDir = Lanes[l].Dir;
 			C.LaneIndex = Lanes[l].LaneIndex;
 			C.NumLanes = Lanes[l].NumLanes;
 			C.SpeedLimit = M.Value == 0 ? Lanes[l].SpeedLimit : (M.Value > 0 ? 450.f : 600.f);
@@ -436,6 +500,15 @@ bool UHeistTrafficSubsystem::OncomingTraffic(const FHeistTrafficLane& Approach) 
 bool UHeistTrafficSubsystem::MustStopAtEnd(FHeistTrafficCar& C, float Dt)
 {
 	const FHeistTrafficLane& L = Lanes[C.Lane];
+	if (L.bYield && L.Next.Num() && L.Length - (C.S + C.HalfLength) < 2500.f)
+	{
+		// Merging: wait at the end of the ramp while the lane it joins has a car close to the join.
+		if (const TArray<int32>* On = CarsOnLane.Find(L.Next[0]))
+		{
+			for (int32 j : *On) { if (Cars[j].S - Cars[j].HalfLength < 3000.f) { return true; } }
+		}
+		return false;
+	}
 	if (L.bConnector || !Nodes.IsValidIndex(L.ToNode)) { return false; }
 	const FHeistTrafficNode& N = Nodes[L.ToNode];
 	const float Remaining = L.Length - (C.S + C.HalfLength);
@@ -520,6 +593,7 @@ float UHeistTrafficSubsystem::LeaderGap(const FHeistTrafficCar& C, float& OutLea
 	{
 		if (!A) { return; }
 		const FVector Rel = A->GetActorLocation() - FrontPos;
+		if (FMath::Abs(Rel.Z) > 400.f) { return; }      // under or over the viaduct
 		const float Along = FVector::DotProduct(Rel, Fwd);
 		if (Along < -Radius || Along > 3500.f) { return; }
 		const float Lateral = FMath::Abs(FVector::DotProduct(Rel, FVector(-Fwd.Y, Fwd.X, 0.f)));
@@ -864,6 +938,9 @@ void AHeistParkedCar::BeginPlay()
 {
 	Super::BeginPlay();
 	ApplySpec();
+#if !UE_BUILD_SHIPPING
+	if (FParse::Param(FCommandLine::Get(), TEXT("HeistNoParked"))) { SetActorHiddenInGame(true); SetActorEnableCollision(false); return; }
+#endif
 	if (const FHeistVehicleSpec* S = HeistVehicles::Find(ModelId))
 	{
 		const int32 Slot = Mesh->GetMaterialIndex(TEXT("Car_Paint"));

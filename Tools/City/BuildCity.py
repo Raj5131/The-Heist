@@ -24,6 +24,8 @@ from blender_kit import Asset  # noqa: E402
 import CityPlan as CP  # noqa: E402
 import city_kit as CK  # noqa: E402
 import lowrise_kit as LK  # noqa: E402
+import Interstate as I9  # noqa: E402
+import interstate_kit as I9K  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(ROOT, "ArtSource", "City")
@@ -798,6 +800,10 @@ def streetscape():
 def backdrop_block(b):
     """Beyond the playable edge: simple masses so streets never end in a void."""
     ix0, ix1, iy0, iy1 = b.inner
+    if b.centre[1] < CP.PLAY[2]:
+        iy1 = min(iy1, I9.SOUTH_EDGE - 4.0)      # the strip under I-9 is part of the city now
+        if iy1 - iy0 < 12:
+            return
     key = "%d_%d" % (b.i, b.j)
     r = CP.rng_for("bd", key)
     north_dt = b.district == "Bayfront" and b.j >= 5
@@ -950,6 +956,8 @@ def furniture():
 
 furniture()
 streetscape()
+# I-9, the Port Alamar Spur (Stage 15): deck, ramps, terminals, the strip below it.
+I9K.build(place, finish, Asset, parking_lot, blockers, lambda: instances[-1].__setitem__("signal", True))
 
 # ===================================================================== playable edge
 P0, P1, Q0, Q1 = CP.PLAY
@@ -957,7 +965,7 @@ H = 14
 blockers += [
     dict(min=[P1, Q0 - 1, -2], max=[P1 + 1, Q1 + 1, H]),
     dict(min=[CP.SHORE_X + 0.5, Q1, -2], max=[P1 + 1, Q1 + 1, H]),
-    dict(min=[CP.SHORE_X + 0.5, Q0 - 1, -2], max=[P1 + 1, Q0, H]),
+    # (the south wall moved to the far side of I-9: interstate_kit.build)
 ]
 # The seawall is open: the bay is swimmable (Stage 3). The swim limit offshore is below.
 # Streets that leave the playable area are closed for flood repair at the edge, and the far
@@ -965,6 +973,8 @@ blockers += [
 for s in CP.STREETS:
     if s.axis == "y":
         for yb, yaw in ((Q1 - 1.0, 90), (Q0 + 1.0, 90)):
+            if yb < 0 and any(ic["street"] == s.name for ic in I9.INTERCHANGES):
+                continue      # open to the I-9 ramps (closed further south, past the terminals)
             if s.lo < yb < s.hi and CP.PLAY[0] < s.c < CP.PLAY[1]:
                 for k in range(max(1, int(s.width / 12.0 + 0.5))):
                     place("SM_RoadBarrier", s.a0 + (k + 0.5) * s.width / max(1, int(s.width / 12.0 + 0.5)), yb, 0.0, yaw)
@@ -976,7 +986,7 @@ for s in CP.STREETS:
 fence_r = CP.rng_for("fence")
 x = CP.SHORE_X + 32.0
 while x < P1 - 10:
-    for y, yaw in ((Q1 + 0.3, 180), (Q0 - 0.3, 0)):
+    for y, yaw in ((Q1 + 0.3, 180),):
         if not any(s.a0 - 4 < x < s.a1 + 4 for s in CP.NS):
             place("SM_ChainLink_10m", x, y, 0.0, yaw, shadow=False, cull=200)
             if fence_r.random() < 0.12:

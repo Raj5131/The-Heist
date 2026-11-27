@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
 import CityPlan as CP  # noqa: E402
+import Interstate as I9  # noqa: E402
 
 OUT = os.path.join(ROOT, "Source", "Heist", "HeistTrafficNet.inl")
 
@@ -29,6 +30,7 @@ def lanes_per_dir(s):
 
 
 def main():
+    with_i9 = "--no-i9" not in sys.argv
     play = CP.PLAY
     ew = [s for s in CP.EW if play[2] - 1 <= s.c <= play[3] + 1]
     ns = [s for s in CP.NS if play[0] - 1 <= s.c <= play[1] + 1]
@@ -43,12 +45,78 @@ def main():
             -s.c * 100, x_lo * 100, x_hi * 100, s.width * 100, s.median * 100, lanes_per_dir(s),
             "true" if s.parking else "false", "true" if s.signal else "false", SPEED.get(s.kind, 40.0), s.name))
         n += 1
+    exits = {ic["street"]: ic for ic in I9.INTERCHANGES}
     for s in ns:
-        # Along city y == world -Y; centre line world X = city x; extent in world Y.
+        # Along city y == world -Y; centre line world X = city x; extent in world Y. The two interchange
+        # streets continue south under the interstate to the ramp terminals.
+        lo_y = I9.TERM_S if (with_i9 and s.name in exits) else y_lo
         lines.append('R(false, %.1ff, %.1ff, %.1ff, %.1ff, %.1ff, %d, %s, %s, %.1ff, 0.f, TEXT("%s"));' % (
-            s.c * 100, -y_hi * 100, -y_lo * 100, s.width * 100, s.median * 100, lanes_per_dir(s),
+            s.c * 100, -y_hi * 100, -lo_y * 100, s.width * 100, s.median * 100, lanes_per_dir(s),
             "true" if s.parking else "false", "true" if s.signal else "false", SPEED.get(s.kind, 40.0), s.name))
         n += 1
+    if not with_i9:
+        with open(OUT, "w") as f:
+            f.write("\n".join(lines) + "\n")
+        print("traffic roads:", n, "(no interstate) ->", OUT)
+        return
+    # ---- I-9: terminal intersections (N), explicit lanes (L) and joins (J).
+    def P(pts):
+        return "{ %s }" % ", ".join("FVector(%.1ff, %.1ff, %.1ff)" % (x * 100, -y * 100, z * 100 + 2) for x, y, z in pts)
+    lines.append("")
+    lines.append("// I-9 Port Alamar Spur (Tools/City/Interstate.py)")
+    lines.append("// N(Id, X, Y, Z, bSignal)  L(Id, FromNode, ToNode, SpeedKmh, bYield, bSpawn, Points)  J(FromLane, ToLane)")
+    node_id = {}
+    for ic in I9.INTERCHANGES:
+        for tag, ty in (("N", I9.TERM_N), ("S", I9.TERM_S)):
+            nid = len(node_id)
+            node_id[(ic["street"], tag)] = nid
+            lines.append("N(%d, %.1ff, %.1ff, 0.f, true);" % (nid, ic["x"] * 100, -ty * 100))
+    lane_id = {}
+
+    def L(key, pts, from_node=-1, to_node=-1, speed=I9.SPEED, yld=False, spawn=False):
+        lid = len(lane_id)
+        lane_id[key] = lid
+        lines.append("L(%d, %d, %d, %.1ff, %s, %s, %s);" % (lid, from_node, to_node, speed, "true" if yld else "false", "true" if spawn else "false", P(pts)))
+        return lid
+    main = {}
+    for d, k, pts in I9.main_line_lanes():
+        # Inner lanes stop ~80 m before the last exit and fan across into it (the spur ends there).
+        if k < I9.LANES - 1:
+            pts = pts[:-2]
+        main[(d, k)] = pts
+        L(("main", d, k), pts, spawn=True)
+    widths = {s.name: s.width for s in CP.NS}
+    for ic in I9.INTERCHANGES:
+        for kind in ic["ramps"]:
+            pts = I9.ramp(kind, ic["x"], widths[ic["street"]])
+            term = node_id[(ic["street"], "N" if kind.startswith("wb") else "S")]
+            if kind.endswith("_off"):
+                L((ic["street"], kind), pts, to_node=term, speed=I9.RAMP_SPEED)
+            else:
+                L((ic["street"], kind), pts, from_node=term, speed=I9.RAMP_SPEED, yld=True)
+    joins = []
+    # Eastbound: the on-ramp (Exit 1) feeds the outer lane; at Exit 2 every lane leaves by the off-ramp.
+    e1, e2 = I9.INTERCHANGES
+    joins.append(((e1["street"], "eb_on"), ("main", 1, I9.LANES - 1)))
+    joins.append(((e2["street"], "wb_on"), ("main", -1, I9.LANES - 1)))
+    for k in range(I9.LANES):
+        for d, ic, kind in ((1, e2, "eb_off"), (-1, e1, "wb_off")):
+            if k == I9.LANES - 1:
+                joins.append((("main", d, k), (ic["street"], kind)))
+            else:
+                # Inner lanes fan across to the exit (the spur ends at the last interchange).
+                exit_start = I9.ramp(kind, ic["x"], widths[ic["street"]])[0]
+                L(("fan", d, k), I9.fan(main[(d, k)][-1], exit_start))
+                joins.append((("main", d, k), ("fan", d, k)))
+                joins.append((("fan", d, k), None))
+    # Each fan ends exactly where the exit ramp starts.
+    for a, b in joins:
+        if b is None:
+            continue
+        lines.append("J(%d, %d);" % (lane_id[a], lane_id[b]))
+    for d, ic, kind in ((1, e2, "eb_off"), (-1, e1, "wb_off")):
+        for k in range(I9.LANES - 1):
+            lines.append("J(%d, %d);" % (lane_id[("fan", d, k)], lane_id[(ic["street"], kind)]))
     with open(OUT, "w") as f:
         f.write("\n".join(lines) + "\n")
     print("traffic roads:", n, "->", OUT)
