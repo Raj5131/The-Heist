@@ -1,6 +1,10 @@
 #include "HeistWorldGameMode.h"
 
 #include "EngineUtils.h"
+#include "Engine/StaticMesh.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "Engine/StaticMeshActor.h"
+#include "Components/CapsuleComponent.h"
 #include "GameFramework/PlayerStart.h"
 #include "HeistDevShots.h"
 #include "HeistPlayerCharacter.h"
@@ -11,6 +15,7 @@
 #include "HeistCampaignSubsystem.h"
 #include "Kismet/GameplayStatics.h"
 #include "WorldPartition/WorldPartitionSubsystem.h"
+#include "Engine/OverlapResult.h"
 
 AHeistWorldGameMode::AHeistWorldGameMode()
 {
@@ -220,6 +225,190 @@ void AHeistWorldGameMode::RunWorldShots()
 		if (P && P->GetPawn()) { P->SetViewTargetWithBlend(P->GetPawn(), 0.f); }
 	})
 	.Wait(0.5f);
+
+	// Movement: crouch (idle, walk, no standing up under a low ceiling), pushing props (light ones
+	// must not fly), swimming (enter, crawl, tread, climb back out onto the promenade).
+	{
+		auto Char = [this]() { APlayerController* P = UGameplayStatics::GetPlayerController(this, 0); return P ? Cast<AHeistPlayerCharacter>(P->GetPawn()) : nullptr; };
+		auto CityToWorld = [](double X, double Y, double Z) { return FVector(X * 100.0, -Y * 100.0, Z * 100.0); };
+		TSharedRef<TWeakObjectPtr<AActor>> Ceiling = MakeShared<TWeakObjectPtr<AActor>>();
+		TSharedRef<TArray<TWeakObjectPtr<AActor>>> Boxes = MakeShared<TArray<TWeakObjectPtr<AActor>>>();
+		TSharedRef<TArray<float>> MaxSpeed = MakeShared<TArray<float>>();
+		auto SpawnCube = [this](const FVector& Where, const FVector& Scale, float Mass, bool bPhysics) -> AActor*
+		{
+			UStaticMesh* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+			AStaticMeshActor* A = GetWorld()->SpawnActor<AStaticMeshActor>(Where, FRotator::ZeroRotator);
+			if (!A || !Cube) { return A; }
+			UStaticMeshComponent* C = A->GetStaticMeshComponent();
+			C->SetMobility(EComponentMobility::Movable);
+			C->SetStaticMesh(Cube);
+			A->SetActorScale3D(Scale);
+			if (bPhysics)
+			{
+				C->SetCollisionProfileName(TEXT("PhysicsActor"));
+				C->SetMassOverrideInKg(NAME_None, Mass, true);
+				C->SetSimulatePhysics(true);
+			}
+			return A;
+		};
+		// Teleport, hold still until the cells there have streamed in and there is a floor, release.
+		auto Settle = [this, Seq, Char, Teleport](const FVector& Loc, float Yaw, float Pitch)
+		{
+			Seq->Do([Char, Teleport, Loc, Yaw, Pitch]() { if (AHeistPlayerCharacter* C = Char()) { C->SetMovementLocked(true); } Teleport(Loc, Yaw, Pitch); })
+			.Wait(0.3f)
+			.WaitUntil([this, Loc]()
+			{
+				UWorldPartitionSubsystem* WP = GetWorld()->GetSubsystem<UWorldPartitionSubsystem>();
+				FHitResult Hit;
+				const bool bFloor = GetWorld()->LineTraceSingleByChannel(Hit, Loc, Loc - FVector(0, 0, 400.f), ECC_Visibility);
+				return (!WP || WP->IsAllStreamingCompleted()) && !IsAsyncLoading() && bFloor;
+			}, 25.f)
+			.Do([Char]() { if (AHeistPlayerCharacter* C = Char()) { C->SetMovementLocked(false); } })
+			.Wait(0.8f);
+		};
+		Settle(CityToWorld(190.0, 102.3, 0.97), 0.f, -12.f);
+		Seq->Do([this, Char]()
+		{
+			if (AHeistPlayerCharacter* C = Char())
+			{
+				FHitResult Hit;
+				const FVector L = C->GetActorLocation();
+				const bool bHit = GetWorld()->LineTraceSingleByChannel(Hit, L, L - FVector(0, 0, 400.f), ECC_Pawn, FCollisionQueryParams(TEXT("HeistDbg"), false, C));
+				UE_LOG(LogTemp, Display, TEXT("HeistShots: crouch spot %s mode=%d floor=%d %s z=%.0f"), *L.ToString(), (int32)C->GetCharacterMovement()->MovementMode.GetValue(),
+					bHit, bHit ? *GetNameSafe(Hit.GetActor()) : TEXT("-"), bHit ? Hit.ImpactPoint.Z : 0.f);
+			}
+		})
+		.Wait(0.2f)
+		.Do([Char]() { if (AHeistPlayerCharacter* C = Char()) { C->ToggleCrouch(); } })
+		.Wait(1.0f)
+		.Do([Char]() { if (AHeistPlayerCharacter* C = Char()) { UE_LOG(LogTemp, Display, TEXT("HeistShots: crouch crouched=%d halfheight=%.0f"), C->bIsCrouched, C->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()); } })
+		.Shot(TEXT("HeistCrouchIdle"))
+		.Do([Char]() { if (AHeistPlayerCharacter* C = Char()) { C->SetDevMoveInput(FVector(1, 0, 0)); } })
+		.Wait(1.3f)
+		.Do([Char]() { if (AHeistPlayerCharacter* C = Char()) { UE_LOG(LogTemp, Display, TEXT("HeistShots: crouch walk speed %.0f"), C->GetVelocity().Size2D()); } })
+		.Shot(TEXT("HeistCrouchWalk"))
+		.Do([Char, Ceiling, SpawnCube]()
+		{
+			AHeistPlayerCharacter* C = Char();
+			if (!C) { return; }
+			C->SetDevMoveInput(FVector::ZeroVector);
+			// A 1.45 m ceiling right above him: standing (1.8 m) must be refused.
+			const FVector Feet = C->GetActorLocation() - FVector(0, 0, C->GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
+			*Ceiling = SpawnCube(Feet + FVector(0, 0, 145.f + 50.f), FVector(3.f, 3.f, 1.f), 0.f, false);
+			C->ToggleCrouch();
+		})
+		.Wait(0.6f)
+		.Do([Char]() { if (AHeistPlayerCharacter* C = Char()) { UE_LOG(LogTemp, Display, TEXT("HeistShots: under low ceiling, still crouched=%d"), C->bIsCrouched); } })
+		.Shot(TEXT("HeistCrouchUnderCeiling"))
+		.Do([Ceiling]() { if (Ceiling->IsValid()) { (*Ceiling)->Destroy(); } })
+		.Wait(0.8f)
+		.Wait(1.0f)
+		.Do([Char, Ceiling]()
+		{
+			if (AHeistPlayerCharacter* C = Char())
+			{
+				UE_LOG(LogTemp, Display, TEXT("HeistShots: ceiling removed (gone=%d), stood up=%d wants=%d mode=%d"), !Ceiling->IsValid(), !C->bIsCrouched,
+					C->GetCharacterMovement()->bWantsToCrouch, (int32)C->GetCharacterMovement()->MovementMode.GetValue());
+				// What would a standing capsule touch here?
+				TArray<FOverlapResult> Hits;
+				FCollisionQueryParams Q(TEXT("HeistStandCheck"), false, C);
+				const float R = C->GetCapsuleComponent()->GetScaledCapsuleRadius();
+				const FVector At = C->GetActorLocation() + FVector(0, 0, 90.f - C->GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
+				C->GetWorld()->OverlapMultiByChannel(Hits, At, FQuat::Identity, C->GetCapsuleComponent()->GetCollisionObjectType(), FCollisionShape::MakeCapsule(R, 90.f), Q);
+				for (const FOverlapResult& O : Hits)
+				{
+					UE_LOG(LogTemp, Display, TEXT("HeistShots:   standing capsule touches %s (%s) blocking=%d"), *GetNameSafe(O.GetActor()), *GetNameSafe(O.GetComponent()), O.bBlockingHit);
+				}
+			}
+		})
+		.Shot(TEXT("HeistStoodUp"))
+		// Props: a 2 kg box and a 60 kg crate in his path.
+		;
+		Settle(CityToWorld(224.0, 102.3, 0.97), 0.f, -15.f);
+		Seq->Do([CityToWorld, Boxes, SpawnCube, MaxSpeed]()
+		{
+			const FVector Start = CityToWorld(224.0, 102.3, 0.97);
+			Boxes->Reset();
+			MaxSpeed->Init(0.f, 2);
+			Boxes->Add(SpawnCube(Start + FVector(160.f, -12.f, -45.f), FVector(0.5f), 3.f, true));   // a 50 cm cardboard box (taller than a step)
+			Boxes->Add(SpawnCube(Start + FVector(420.f, 10.f, -40.f), FVector(0.7f), 60.f, true));
+			for (const TWeakObjectPtr<AActor>& B : *Boxes) { UE_LOG(LogTemp, Display, TEXT("HeistShots: push box spawned=%d at %s"), B.IsValid(), B.IsValid() ? *B->GetActorLocation().ToString() : TEXT("-")); }
+		})
+		.Wait(1.0f)
+		.Do([Char]() { if (AHeistPlayerCharacter* C = Char()) { C->SetDevMoveInput(FVector(1, 0, 0)); } })
+		.WaitUntil([Boxes, MaxSpeed, Start = FPlatformTime::Seconds()]() mutable
+		{
+			for (int32 i = 0; i < Boxes->Num(); ++i)
+			{
+				if (const AActor* B = (*Boxes)[i].Get()) { (*MaxSpeed)[i] = FMath::Max((*MaxSpeed)[i], (float)B->GetVelocity().Size()); }
+			}
+			return false;
+		}, 2.5f)
+		.Do([Char, Boxes, MaxSpeed]()
+		{
+			if (AHeistPlayerCharacter* C = Char()) { C->SetDevMoveInput(FVector::ZeroVector); }
+			UE_LOG(LogTemp, Display, TEXT("HeistShots: push max speed light box %.0f cm/s, heavy crate %.0f cm/s (jog %.0f)"), (*MaxSpeed)[0], (*MaxSpeed)[1], AHeistPlayerCharacter::JogSpeed);
+			for (const TWeakObjectPtr<AActor>& B : *Boxes) { UE_LOG(LogTemp, Display, TEXT("HeistShots: push box now at %s"), B.IsValid() ? *B->GetActorLocation().ToString() : TEXT("-")); }
+		})
+		.Shot(TEXT("HeistPushProps"))
+		.Do([Boxes]() { for (const TWeakObjectPtr<AActor>& B : *Boxes) { if (B.IsValid()) { B->Destroy(); } } })
+		// Swimming: off the promenade into the bay, crawl, tread water, climb back out.
+		;
+		Settle(CityToWorld(-603.0, 62.0, 0.97), 180.f, -10.f);
+		Seq->Wait(0.2f)
+		.Do([Char]() { if (AHeistPlayerCharacter* C = Char()) { C->SetDevMoveInput(FVector(-1, 0, 0)); } })
+		.Wait(2.2f)
+		.Do([Char]() { if (AHeistPlayerCharacter* C = Char()) { C->Jump(); UE_LOG(LogTemp, Display, TEXT("HeistShots: vault over the railing started=%d at x %.1f m"), C->IsClimbingOut(), C->GetActorLocation().X / 100.f); } })
+		.Wait(3.5f)
+		.Do([Char]() { if (AHeistPlayerCharacter* C = Char()) { UE_LOG(LogTemp, Display, TEXT("HeistShots: swim in water=%d swimming=%d speed %.0f z %.0f"), C->IsInWaterNow(), C->GetCharacterMovement()->IsSwimming(), C->GetVelocity().Size2D(), C->GetActorLocation().Z); } })
+		.Shot(TEXT("HeistSwimForward"))
+		.Do([Char]() { if (AHeistPlayerCharacter* C = Char()) { C->SetDevMoveInput(FVector::ZeroVector); } })
+		.Wait(2.0f)
+		.Shot(TEXT("HeistSwimTread"))
+		.Do([Char]() { if (AHeistPlayerCharacter* C = Char()) { C->SetDevMoveInput(FVector(1, 0, 0)); } })
+		.WaitUntil([Char]() { const AHeistPlayerCharacter* C = Char(); return C && !C->IsInWaterNow() && !C->IsClimbingOut(); }, 12.f)
+		.Wait(0.6f)
+		.Do([Char]()
+		{
+			if (AHeistPlayerCharacter* C = Char())
+			{
+				C->SetDevMoveInput(FVector::ZeroVector);
+				UE_LOG(LogTemp, Display, TEXT("HeistShots: climbed out=%d at x %.1f m (seawall at -610)"), !C->IsInWaterNow(), C->GetActorLocation().X / 100.f);
+			}
+		})
+		.Shot(TEXT("HeistClimbOut"));
+	}
+
+	// Doors: each must swing to the side its data says (rooms inward, entrances outward).
+	Seq->Do([this, Teleport]() { Teleport(FVector(18800.f, -1600.f, 97.f), 90.f, -10.f); })   // inside the pawn shop
+	.Wait(0.5f)
+	.WaitUntil([this]()
+	{
+		UWorldPartitionSubsystem* WP = GetWorld()->GetSubsystem<UWorldPartitionSubsystem>();
+		return (!WP || WP->IsAllStreamingCompleted()) && !IsAsyncLoading() && TActorIterator<AHeistDoor>(GetWorld());
+	}, 25.f)
+	.Do([this]()
+	{
+		for (TActorIterator<AHeistDoor> It(GetWorld()); It; ++It) { if (!It->bLocked) { It->Interact(nullptr); } }
+	})
+	.Wait(1.5f)
+	.Do([this]()
+	{
+		int32 Good = 0, Total = 0;
+		for (TActorIterator<AHeistDoor> It(GetWorld()); It; ++It)
+		{
+			if (It->bLocked || It->OpenTowardX == 0.f) { continue; }
+			++Total;
+			const float TipX = It->GetLeafTipLocalX();
+			const bool bOk = FMath::Sign(TipX) == FMath::Sign(It->OpenTowardX) && FMath::Abs(TipX) > 30.f;
+			Good += bOk ? 1 : 0;
+			UE_LOG(LogTemp, Display, TEXT("HeistShots: door %s opens toward %+.0f, leaf tip local x %.0f -> %s"), *It->DoorName.ToString(), It->OpenTowardX, TipX, bOk ? TEXT("ok") : TEXT("WRONG"));
+		}
+		UE_LOG(LogTemp, Display, TEXT("HeistShots: doors swinging the right way %d/%d"), Good, Total);
+	})
+	.Shot(TEXT("HeistDoorsOpen"))
+	.Do([this]() { for (TActorIterator<AHeistDoor> It(GetWorld()); It; ++It) { if (!It->bLocked) { It->Interact(nullptr); } } })
+	.Wait(1.5f);
 
 	// Play Mission 1 to the end from whatever step the slot is on, checking each step.
 	auto TalkThrough = [PC]()

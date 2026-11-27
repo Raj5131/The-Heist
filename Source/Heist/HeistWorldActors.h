@@ -73,8 +73,14 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Heist") float OpenAngle = 100.f;
 	UPROPERTY(EditAnywhere, Category = "Heist") bool bLocked = false;
 	UPROPERTY(EditAnywhere, Category = "Heist") FText DoorName;
+	/** Which side the door swings into: +1 the local +X side, -1 the -X side (set by the map build
+	 *  from the room or street it opens into). 0 = swing away from whoever opens it. */
+	UPROPERTY(EditAnywhere, Category = "Heist") float OpenTowardX = 0.f;
 	/** Opening speed in degrees per second at full swing. */
 	UPROPERTY(EditAnywhere, Category = "Heist") float SwingSpeed = 170.f;
+
+	/** Dev check: which side of the door plane the leaf's free edge is on now (local X, cm). */
+	float GetLeafTipLocalX() const;
 
 	UPROPERTY(VisibleAnywhere) USceneComponent* Hinge;
 	UPROPERTY(VisibleAnywhere) UStaticMeshComponent* Leaf;

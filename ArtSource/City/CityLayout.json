@@ -23,7 +23,7 @@
 2.12,
 1.49
 ],
-"hash": "030cf8c9db0eeec2fbfc7c012370e477"
+"hash": "b1a19aa2e8e66c9aa101961a11c5b5f1"
 },
 "SM_Car_SUV": {
 "tris": 1220,
@@ -42,7 +42,7 @@
 2.23,
 1.82
 ],
-"hash": "1403ee0f76a14ab08f21b987867709ac"
+"hash": "af948e3fb77c86b524a8224b1f2b013e"
 },
 "SM_Car_Compact": {
 "tris": 1220,
@@ -61,7 +61,7 @@
 2.04,
 1.49
 ],
-"hash": "da4a6fb077ab379ec1119e1584dd69b0"
+"hash": "2fa92620e82b6193b32a76356169395b"
 },
 "SM_Car_Pickup": {
 "tris": 1268,
@@ -80,7 +80,7 @@
 2.28,
 1.86
 ],
-"hash": "354b2f96301e17cd03ccb7ea2d25ae86"
+"hash": "a3060436c0638ef107a0649e10c9b21a"
 },
 "SM_Car_Taxi": {
 "tris": 1328,
@@ -99,7 +99,7 @@
 2.12,
 1.65
 ],
-"hash": "1b60a0d92a3fa95ee415958f73aeaf4f"
+"hash": "47a332f966a0d921f22dda26ba3820eb"
 },
 "SM_HouseTile": {
 "tris": 1010,
@@ -272,7 +272,7 @@
 6.467,
 9.509
 ],
-"hash": "1dbda795a7b086aa822aca2c807fb099"
+"hash": "822e364566dbd01aa5d761f19c744725"
 },
 "SM_Bench": {
 "tris": 972,
@@ -326,7 +326,7 @@
 0.48,
 4.44
 ],
-"hash": "1ed63fed98a93fbb26e3dcd593dd1a29"
+"hash": "c07c90e16d294309fd72d7209e30bce3"
 },
 "SM_Boat": {
 "tris": 348,
@@ -404,7 +404,7 @@
 0.24,
 0.96
 ],
-"hash": "628912795808b185ce44dca4db2926d2"
+"hash": "216e8dc914a811ba67820b960a8d515a"
 },
 "SM_Seawall_40m": {
 "tris": 652,
@@ -1727,7 +1727,7 @@
 18.469,
 9.866
 ],
-"hash": "c5456662b7ee95b4c638fc09019b4400"
+"hash": "d770d03289cb3701c56fe8a9966c80d2"
 },
 "SM_City_LRb_5_0_1": {
 "tris": 3096,
@@ -1786,7 +1786,7 @@
 18.191,
 8.397
 ],
-"hash": "7189af9d6c36ebde1d17695e2254b99f"
+"hash": "b0681b74b0527086b254d9c4dd8d441c"
 },
 "SM_City_Apts_8_0_S_0": {
 "tris": 8004,
@@ -1814,7 +1814,7 @@
 17.905,
 8.834
 ],
-"hash": "7f11acc87728462728be951752ce446a"
+"hash": "dc4133bbdaf8da1077854984bbc87a4c"
 },
 "SM_City_Apts_8_0_S_1": {
 "tris": 11720,
@@ -1842,7 +1842,7 @@
 14.546,
 8.834
 ],
-"hash": "bfcd1d9db62620b00383e15ca71c0670"
+"hash": "19d0ba11aad0adc4d22ef6a655fe9156"
 },
 "SM_City_Apts_8_0_S_2": {
 "tris": 9264,
@@ -1898,7 +1898,7 @@
 15.05,
 9.4
 ],
-"hash": "23f540971e294df8fa80262ac31cbb57"
+"hash": "51e85f859b1c958a469ed4cf5d7eb099"
 },
 "SM_City_Apts_9_0_S_1": {
 "tris": 5984,
@@ -1927,7 +1927,7 @@
 17.326,
 8.834
 ],
-"hash": "ebeca560491a65cca2d2b4c3c3fd1b91"
+"hash": "38403ba56f1073356e08107bd0c32319"
 },
 "SM_City_Apts_9_0_S_2": {
 "tris": 7460,
@@ -1955,7 +1955,7 @@
 16.776,
 9.866
 ],
-"hash": "1a58f2cdba16667c2b7ba36d75c5868d"
+"hash": "4985558ef5936180a3e46b2ae04c42c7"
 },
 "SM_City_Apts_9_0_S_3": {
 "tris": 9804,
@@ -1986,7 +1986,7 @@
 15.754,
 8.834
 ],
-"hash": "a68cb64e4b29c17a51b0208739507590"
+"hash": "cfcb7f5c4129632d23352e1b70b45ec6"
 },
 "SM_City_Mass_42_48_6_Pink": {
 "tris": 36,
@@ -2160,7 +2160,7 @@
 54.3,
 124.45
 ],
-"hash": "4844b8bef0f1c80d727f6d83feefdb87"
+"hash": "9a2870da5e4ef440ae47efeeaaebec4e"
 },
 "SM_City_Garage_1_1": {
 "tris": 1082,
@@ -2524,7 +2524,7 @@
 19.243,
 8.834
 ],
-"hash": "7750aa0881ab35eb545d08df248606a0"
+"hash": "53fb9ddd11a1445d7e907380b2b47a27"
 },
 "SM_City_Apts_7_1_S_2": {
 "tris": 6884,
@@ -2696,7 +2696,7 @@
 54.8,
 54.05
 ],
-"hash": "ab3dc16cb463d9c5f7cff2bc13ac5a77"
+"hash": "8ee28a2f4403b77064f9d7002b8d84a8"
 },
 "SM_City_Sandpiper": {
 "tris": 9964,
@@ -2725,7 +2725,7 @@
 49.8,
 47.35
 ],
-"hash": "be2d97e06ee93e93c86294be6d75eb44"
+"hash": "395bf8e9d722ccd966af7f85f741c1af"
 },
 "SM_City_Garage_2_2": {
 "tris": 914,
@@ -3115,7 +3115,7 @@
 17.833,
 8.834
 ],
-"hash": "6c7eecb1b90eb07c9f535f5e2a92d337"
+"hash": "0c78066365ca8a220dbdd712af9c8ec2"
 },
 "SM_City_Apts_6_2_S_4": {
 "tris": 5636,
@@ -3171,7 +3171,7 @@
 19.645,
 9.4
 ],
-"hash": "dd705306bd2904f1152e2087ddfa2a84"
+"hash": "3f5d7d33052bd80c72669784cfd4e92d"
 },
 "SM_City_Apts_6_2_S_6": {
 "tris": 6396,
@@ -3200,7 +3200,7 @@
 16.427,
 9.866
 ],
-"hash": "b9e69a740c81d5cfc598982bebe1b056"
+"hash": "3bd819c8db1afdfd2cbb6bf190009b51"
 },
 "SM_City_Apts_6_2_S_7": {
 "tris": 8988,
@@ -3289,7 +3289,7 @@
 18.293,
 6.666
 ],
-"hash": "c86e7e789e2303129f007e11e6d95766"
+"hash": "d54deb23d14d52528a391d9b040fb55b"
 },
 "SM_City_Shops_6_2_N_2": {
 "tris": 8026,
@@ -3362,7 +3362,7 @@
 16.146,
 8.41
 ],
-"hash": "df28ba985c1ce600b86d821adafc6236"
+"hash": "88cb3fc6f217ed8fd97fbeb3fe17bf24"
 },
 "SM_City_Shops_6_2_N_4": {
 "tris": 4446,
@@ -3557,7 +3557,7 @@
 19.591,
 8.41
 ],
-"hash": "dbb6230e2703c55853303e011ba8dca9"
+"hash": "ced8c350b5e9ab2fea5b4cabf266fc79"
 },
 "SM_City_Shops_8_2_N_0": {
 "tris": 3894,
@@ -3699,7 +3699,7 @@
 14.783,
 9.4
 ],
-"hash": "4facdb03e215b8718a7ba1cc150de44e"
+"hash": "2eb0d82bf96a8aa79c65dc70a8ee0852"
 },
 "SM_City_GasStation": {
 "tris": 4004,
@@ -3830,7 +3830,7 @@
 17.087,
 6.666
 ],
-"hash": "f763589bbbbaebc5f522c09273b30cf2"
+"hash": "e7ecfede63146497cd7d8dec39fdd279"
 },
 "SM_City_Shops_9_2_N_2": {
 "tris": 9642,
@@ -3869,7 +3869,7 @@
 19.551,
 8.41
 ],
-"hash": "f684c45fefb6675a10a6f8e6059c0528"
+"hash": "132ab23f66bdec8c1eb973058c12cc8e"
 },
 "SM_City_Apts_10_2_S_0": {
 "tris": 9372,
@@ -3899,7 +3899,7 @@
 17.231,
 9.866
 ],
-"hash": "34111d49ec20654d35572127cbf2d95e"
+"hash": "dc136e9fbd3714b985f878a22f2a356c"
 },
 "SM_City_Apts_10_2_S_1": {
 "tris": 5172,
@@ -3987,7 +3987,7 @@
 16.252,
 8.41
 ],
-"hash": "6d5f8fb1a95145d4ee0dc9b4ff0f06aa"
+"hash": "32363123ba4349119e3f5419f5b41b2a"
 },
 "SM_City_Shops_10_2_N_0": {
 "tris": 7302,
@@ -4017,7 +4017,7 @@
 18.338,
 9.866
 ],
-"hash": "192c64cc62b156a2d0db7d2d9c82616e"
+"hash": "f0f2028d54e8bc967bfa6406f957e910"
 },
 "SM_City_Shops_10_2_N_1": {
 "tris": 4814,
@@ -4157,7 +4157,7 @@
 18.182,
 9.866
 ],
-"hash": "64d69619e2dcf5ab81604bbc6d2472e9"
+"hash": "d4f7df02e701b76be853eb64aa562683"
 },
 "SM_City_Mass_42_42_6_White": {
 "tris": 36,
@@ -4331,7 +4331,7 @@
 82.8,
 189.05
 ],
-"hash": "704ee22346e62c82b893ca560968fb18"
+"hash": "895ee5110ecccee66b241d4efb7c936f"
 },
 "SM_City_Office_2_3_0": {
 "tris": 7184,
@@ -4594,7 +4594,7 @@
 17.77,
 6.666
 ],
-"hash": "554882ef63a7ca832988c764cd04a687"
+"hash": "5d11c6c4120932c3322156d3c3bbdf2e"
 },
 "SM_City_Shops_6_3_S_2": {
 "tris": 6394,
@@ -4633,7 +4633,7 @@
 20.208,
 9.866
 ],
-"hash": "fe627de98f8824b2d6a2de0dd259083f"
+"hash": "bc26fbc3f2dc6921bf4e47b47a4c1178"
 },
 "SM_City_Shops_6_3_S_3": {
 "tris": 7678,
@@ -4670,7 +4670,7 @@
 14.727,
 9.866
 ],
-"hash": "270c4211c0aa223bbe578f3b8548014f"
+"hash": "087e09854caf1a8d93d86f6f821a2629"
 },
 "SM_City_Shops_6_3_S_4": {
 "tris": 3342,
@@ -4792,7 +4792,7 @@
 17.622,
 9.4
 ],
-"hash": "c6a23f212d740f864e3e4b897daa3bfd"
+"hash": "6ab791e0c1781b6872f6e539b654d7bb"
 },
 "SM_City_Shops_7_3_S_2": {
 "tris": 6610,
@@ -5079,7 +5079,7 @@
 18.609,
 6.666
 ],
-"hash": "2f8036f8718ffaea5d32fdbb20bfea7d"
+"hash": "180f4b236d01ec27b9db31f49ba1ad6e"
 },
 "SM_City_Mass_42_42_9_Pink": {
 "tris": 36,
@@ -5152,7 +5152,7 @@
 43.009,
 101.85
 ],
-"hash": "d0fbbc564d0626b1506d86978618cd80"
+"hash": "c8ed41a7d133b56d246efb75b542e5fb"
 },
 "SM_City_Condo_1_4_0": {
 "tris": 8838,
@@ -5387,7 +5387,7 @@
 15.343,
 6.666
 ],
-"hash": "9f1f09689f59441b688ffa2249a9d42e"
+"hash": "fe4d65a1eb0d98f8a85267b26baf6303"
 },
 "SM_City_LR_4_4_2": {
 "tris": 9902,
@@ -5485,7 +5485,7 @@
 15.178,
 8.41
 ],
-"hash": "47344fa1cf108dbd734940de1fddc7e3"
+"hash": "599bd4b1e727154d599dcf7fc950cdb0"
 },
 "SM_City_LRb_4_4_2": {
 "tris": 5572,
@@ -5662,7 +5662,7 @@
 19.392,
 8.834
 ],
-"hash": "4cbabd571928b5dc3961fe3f8cb796b0"
+"hash": "f11b8e7d6b09ce2edd8e1e9cb8cdb9c2"
 },
 "SM_City_Apts_8_4_S_1": {
 "tris": 6116,
@@ -5690,7 +5690,7 @@
 19.213,
 9.4
 ],
-"hash": "3717e43f25550e35bfb8c1ccd4350768"
+"hash": "56eda3952fb78563d12ddab32667fd97"
 },
 "SM_City_Apts_8_4_S_2": {
 "tris": 8764,
@@ -5747,7 +5747,7 @@
 14.591,
 8.834
 ],
-"hash": "d655462de0be268b913d7dda5cddae73"
+"hash": "0d590d06a04fadabe209baeffeb2cd4e"
 },
 "SM_City_Apts_10_4_S_0": {
 "tris": 8820,
@@ -5805,7 +5805,7 @@
 17.555,
 9.866
 ],
-"hash": "d3363fe6835c18f9c14c31c764ab9672"
+"hash": "cc6c9cb436a88d5fe5c08ec5d4491b6a"
 },
 "SM_City_Apts_10_4_S_2": {
 "tris": 7264,
@@ -5833,7 +5833,7 @@
 18.639,
 9.4
 ],
-"hash": "1be4c08ac2cd411e7c90853e00e1a4ff"
+"hash": "46aa6223f5853e4178285f0234fc8e5b"
 },
 "SM_City_Apts_10_4_S_3": {
 "tris": 5652,
@@ -5891,7 +5891,7 @@
 19.713,
 9.866
 ],
-"hash": "182e5e275d70388bb9c8d2cb5e332dd6"
+"hash": "08a9b512d1b2b8c9df378a227b682b87"
 },
 "SM_City_Mass_42_42_6_Cream": {
 "tris": 36,
@@ -9145,29 +9145,307 @@
 ],
 "hash": "4891312d65bc82ebda7da52bac8c04e4"
 },
-"SM_City_Water": {
+"SM_City_WaterFar": {
 "tris": 12,
 "slots": [
 "Water_Bay"
 ],
 "size": [
-3590.2,
-6000.0,
+24000.0,
+24000.0,
 0.05
 ],
-"hash": "4ca0870389bbad71f1a6ccc8a541c5bc"
+"hash": "45d972104d16ffa9b947ac525c91a96e"
 },
-"SM_City_FarLand": {
+"SM_City_WaterTile": {
+"tris": 3200,
+"slots": [
+"Water_Bay"
+],
+"size": [
+200.0,
+200.0,
+0.0
+],
+"hash": "07bd55851b9142442bec00f02a242fe7"
+},
+"SM_City_ShoreLand": {
 "tris": 36,
 "slots": [
 "Grass"
 ],
 "size": [
-4610.0,
-6000.0,
+1530.0,
+1260.0,
 0.3
 ],
-"hash": "ccdd4c2f8469bc7ea80cc9fba09be0ca"
+"hash": "49b6e548cbd7a86d76aa05952f8f521f"
+},
+"SM_City_Riprap_40m": {
+"tris": 2916,
+"slots": [
+"Concrete_Curb",
+"Concrete_Raw"
+],
+"size": [
+41.225,
+3.441,
+2.15
+],
+"hash": "6059d2215b7cc7ef61e0b6facb63dfb2"
+},
+"SM_City_Mass_18_12_4_Cream": {
+"tris": 36,
+"slots": [
+"Punched_Cream",
+"Concrete_White",
+"Roof_Membrane"
+],
+"size": [
+18.3,
+12.3,
+4.9
+],
+"hash": "f53bdb5619ab2a05c3fe157d5bdc14a6"
+},
+"SM_City_Mass_24_18_5_White": {
+"tris": 36,
+"slots": [
+"Punched_White",
+"Concrete_White",
+"Roof_Membrane"
+],
+"size": [
+24.3,
+18.3,
+5.9
+],
+"hash": "587c6fe7ec79998a979c7b435e6bcef8"
+},
+"SM_City_Mass_18_12_4_Pink": {
+"tris": 36,
+"slots": [
+"Punched_Pink",
+"Concrete_White",
+"Roof_Membrane"
+],
+"size": [
+18.3,
+12.3,
+4.9
+],
+"hash": "4c5d324aa39d5c6fee4416fecdbc0522"
+},
+"SM_City_Mass_12_12_4_Cream": {
+"tris": 36,
+"slots": [
+"Punched_Cream",
+"Concrete_White",
+"Roof_Membrane"
+],
+"size": [
+12.3,
+12.3,
+4.9
+],
+"hash": "ab4c925dbf3f456b45aaf9c26fd51a40"
+},
+"SM_City_Mass_12_12_4_Sand": {
+"tris": 36,
+"slots": [
+"Punched_Sand",
+"Concrete_White",
+"Roof_Membrane"
+],
+"size": [
+12.3,
+12.3,
+4.9
+],
+"hash": "f32c8a8e82b37131dd7918614328275e"
+},
+"SM_City_Mass_18_12_4_White": {
+"tris": 36,
+"slots": [
+"Punched_White",
+"Concrete_White",
+"Roof_Membrane"
+],
+"size": [
+18.3,
+12.3,
+4.9
+],
+"hash": "005d46f2db32bac1b8bba891c4d8daab"
+},
+"SM_City_Mass_18_18_8_Cream": {
+"tris": 36,
+"slots": [
+"Punched_Cream",
+"Concrete_White",
+"Roof_Membrane"
+],
+"size": [
+18.3,
+18.3,
+8.9
+],
+"hash": "3c75fc01780b69977f7c387a1e371649"
+},
+"SM_City_Mass_12_12_4_White": {
+"tris": 36,
+"slots": [
+"Punched_White",
+"Concrete_White",
+"Roof_Membrane"
+],
+"size": [
+12.3,
+12.3,
+4.9
+],
+"hash": "aba3e154b9810f66e8d4c8ada028921c"
+},
+"SM_City_Mass_18_18_8_Sand": {
+"tris": 36,
+"slots": [
+"Punched_Sand",
+"Concrete_White",
+"Roof_Membrane"
+],
+"size": [
+18.3,
+18.3,
+8.9
+],
+"hash": "24b170caf2e7b8b2d573a901fe778bbd"
+},
+"SM_City_Mass_24_18_5_Cream": {
+"tris": 36,
+"slots": [
+"Punched_Cream",
+"Concrete_White",
+"Roof_Membrane"
+],
+"size": [
+24.3,
+18.3,
+5.9
+],
+"hash": "0a27f33319841361535863566668f7ae"
+},
+"SM_City_Mass_12_12_4_Pink": {
+"tris": 36,
+"slots": [
+"Punched_Pink",
+"Concrete_White",
+"Roof_Membrane"
+],
+"size": [
+12.3,
+12.3,
+4.9
+],
+"hash": "b1be5e92f02dd8f3cbb27541d0f0e531"
+},
+"SM_City_Mass_18_18_8_Pink": {
+"tris": 36,
+"slots": [
+"Punched_Pink",
+"Concrete_White",
+"Roof_Membrane"
+],
+"size": [
+18.3,
+18.3,
+8.9
+],
+"hash": "2ca01e0143915de4e77733772fdb200e"
+},
+"SM_City_Mass_18_18_8_White": {
+"tris": 36,
+"slots": [
+"Punched_White",
+"Concrete_White",
+"Roof_Membrane"
+],
+"size": [
+18.3,
+18.3,
+8.9
+],
+"hash": "e523aa4693ed3f2edc1bd9eca9fcab6d"
+},
+"SM_City_Mass_24_18_5_Sand": {
+"tris": 36,
+"slots": [
+"Punched_Sand",
+"Concrete_White",
+"Roof_Membrane"
+],
+"size": [
+24.3,
+18.3,
+5.9
+],
+"hash": "e920089edbef4a2745cded69157ed5ec"
+},
+"SM_City_Mass_18_12_4_Sand": {
+"tris": 36,
+"slots": [
+"Punched_Sand",
+"Concrete_White",
+"Roof_Membrane"
+],
+"size": [
+18.3,
+12.3,
+4.9
+],
+"hash": "f887251e8f3407fdcf72ac7415e37a40"
+},
+"SM_City_Mass_24_18_5_Pink": {
+"tris": 36,
+"slots": [
+"Punched_Pink",
+"Concrete_White",
+"Roof_Membrane"
+],
+"size": [
+24.3,
+18.3,
+5.9
+],
+"hash": "bdad1cab5f7ef3d2cd42bb9fea478133"
+},
+"SM_City_Island": {
+"tris": 600,
+"slots": [
+"Grass",
+"Mulch",
+"Punched_Cream",
+"Punched_White",
+"Punched_Pink"
+],
+"size": [
+240.0,
+3300.0,
+62.0
+],
+"hash": "4468142cb27c21c6b6614dc9040c2efc"
+},
+"SM_City_Causeway": {
+"tris": 264,
+"slots": [
+"Concrete_White",
+"Concrete_Raw"
+],
+"size": [
+570.0,
+16.0,
+7.0
+],
+"hash": "ead104730f09171a318ce0649b4772e5"
 },
 "SM_PalmTree_Short": {
 "tris": 2264,
@@ -99165,7 +99443,7 @@
 "always_loaded": false
 },
 {
-"mesh": "SM_City_Water",
+"mesh": "SM_City_WaterFar",
 "loc": [
 0,
 0,
@@ -99186,7 +99464,6181 @@
 "always_loaded": true
 },
 {
-"mesh": "SM_City_FarLand",
+"mesh": "SM_City_WaterTile",
+"loc": [
+-1130.0,
+-880.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-930.0,
+-880.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-730.0,
+-880.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-530.0,
+-880.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-330.0,
+-880.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-130.0,
+-880.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+70.0,
+-880.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+270.0,
+-880.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+470.0,
+-880.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+670.0,
+-880.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+870.0,
+-880.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+1070.0,
+-880.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-1130.0,
+-680.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-930.0,
+-680.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-730.0,
+-680.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-530.0,
+-680.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-330.0,
+-680.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-130.0,
+-680.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+70.0,
+-680.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+270.0,
+-680.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+470.0,
+-680.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+670.0,
+-680.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+870.0,
+-680.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+1070.0,
+-680.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-1130.0,
+-480.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-930.0,
+-480.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-730.0,
+-480.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+870.0,
+-480.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+1070.0,
+-480.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-1130.0,
+-280.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-930.0,
+-280.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-730.0,
+-280.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+870.0,
+-280.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+1070.0,
+-280.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-1130.0,
+-80.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-930.0,
+-80.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-730.0,
+-80.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+870.0,
+-80.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+1070.0,
+-80.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-1130.0,
+120.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-930.0,
+120.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-730.0,
+120.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+870.0,
+120.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+1070.0,
+120.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-1130.0,
+320.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-930.0,
+320.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-730.0,
+320.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+870.0,
+320.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+1070.0,
+320.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-1130.0,
+520.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-930.0,
+520.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-730.0,
+520.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-530.0,
+520.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-330.0,
+520.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-130.0,
+520.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+70.0,
+520.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+270.0,
+520.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+470.0,
+520.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+670.0,
+520.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+870.0,
+520.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+1070.0,
+520.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-1130.0,
+720.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-930.0,
+720.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-730.0,
+720.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-530.0,
+720.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-330.0,
+720.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-130.0,
+720.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+70.0,
+720.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+270.0,
+720.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+470.0,
+720.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+670.0,
+720.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+870.0,
+720.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+1070.0,
+720.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-1130.0,
+920.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-930.0,
+920.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-730.0,
+920.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-530.0,
+920.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-330.0,
+920.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+-130.0,
+920.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+70.0,
+920.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+270.0,
+920.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+470.0,
+920.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+670.0,
+920.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+870.0,
+920.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_WaterTile",
+"loc": [
+1070.0,
+920.0,
+-1.2
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_ShoreLand",
+"loc": [
+0,
+0,
+0
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-610.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-570.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-570.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-530.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-530.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-490.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-490.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-450.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-450.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-410.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-410.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-370.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-370.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-330.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-330.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-290.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-290.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-250.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-250.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-210.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-210.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-170.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-170.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-130.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-130.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-90.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-90.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-50.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-50.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-10.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+-10.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+30.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+30.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+70.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+70.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+110.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+110.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+150.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+150.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+190.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+190.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+230.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+230.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+270.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+270.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+310.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+310.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+350.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+350.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+390.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+390.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+430.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+430.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+470.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+470.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+510.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+510.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+550.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+550.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+590.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+590.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+630.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+630.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+670.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+670.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+710.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+710.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+750.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+750.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+790.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+790.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+830.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+830.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+870.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+870.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+910.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+910.0,
+700.0,
+0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+950.0,
+-560.0,
+0
+],
+"yaw": 180.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+-520.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_Seawall_40m",
+"loc": [
+-609.6,
+-560.0,
+0.0
+],
+"yaw": 90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+-480.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_Seawall_40m",
+"loc": [
+-609.6,
+-520.0,
+0.0
+],
+"yaw": 90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+-440.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_Seawall_40m",
+"loc": [
+-609.6,
+-480.0,
+0.0
+],
+"yaw": 90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+-400.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_Seawall_40m",
+"loc": [
+-609.6,
+-440.0,
+0.0
+],
+"yaw": 90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+-360.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+-320.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+-280.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+-240.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+-200.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+-160.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+-120.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+-80.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+-40.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+0.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+40.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+80.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+120.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+160.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+200.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+240.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+280.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+320.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+360.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+400.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+440.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+480.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+520.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+560.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+600.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+640.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_Seawall_40m",
+"loc": [
+-609.6,
+600.0,
+0.0
+],
+"yaw": 90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+680.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_Seawall_40m",
+"loc": [
+-609.6,
+640.0,
+0.0
+],
+"yaw": 90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Riprap_40m",
+"loc": [
+920.0,
+720.0,
+0
+],
+"yaw": -90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_Seawall_40m",
+"loc": [
+-609.6,
+680.0,
+0.0
+],
+"yaw": 90.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_12_4_Cream",
+"loc": [
+652.571,
+638.567,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_24_18_5_White",
+"loc": [
+-49.161,
+-521.718,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_12_4_Pink",
+"loc": [
+809.621,
+-358.315,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_Cream",
+"loc": [
+657.083,
+632.11,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_Sand",
+"loc": [
+529.875,
+-528.143,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_CoconutPalm",
+"loc": [
+870.399,
+-286.907,
+-0.3
+],
+"yaw": 298.03,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_Cream",
+"loc": [
+866.37,
+648.85,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_12_4_Pink",
+"loc": [
+385.673,
+-507.631,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_RoyalPalm",
+"loc": [
+837.912,
+194.433,
+-0.3
+],
+"yaw": 256.43,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_12_4_White",
+"loc": [
+-352.595,
+613.592,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_CoconutPalm",
+"loc": [
+-89.33,
+-451.331,
+-0.3
+],
+"yaw": 318.95,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_18_8_Cream",
+"loc": [
+792.755,
+-43.027,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_White",
+"loc": [
+429.885,
+622.862,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_18_8_Sand",
+"loc": [
+81.075,
+-465.017,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_24_18_5_Cream",
+"loc": [
+784.942,
+-180.364,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_Pink",
+"loc": [
+-551.243,
+653.397,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_18_8_Pink",
+"loc": [
+770.12,
+-515.587,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_RoyalPalm",
+"loc": [
+861.127,
+382.028,
+-0.3
+],
+"yaw": 114.2,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_18_8_White",
+"loc": [
+236.478,
+597.255,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_18_8_Cream",
+"loc": [
+879.575,
+-474.465,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_18_8_White",
+"loc": [
+838.563,
+411.394,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_RoyalPalm",
+"loc": [
+381.526,
+588.335,
+-0.3
+],
+"yaw": 140.18,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_18_8_Pink",
+"loc": [
+-117.703,
+-479.281,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_Cream",
+"loc": [
+865.241,
+275.084,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_12_4_White",
+"loc": [
+-344.184,
+575.472,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_24_18_5_Sand",
+"loc": [
+-209.322,
+-536.481,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_RoyalPalm",
+"loc": [
+783.844,
+400.504,
+-0.3
+],
+"yaw": 122.55,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_CoconutPalm",
+"loc": [
+824.681,
+592.004,
+-0.3
+],
+"yaw": 180.46,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_18_8_Sand",
+"loc": [
+-214.21,
+-515.167,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_Pink",
+"loc": [
+808.563,
+-230.576,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_PalmTree",
+"loc": [
+793.16,
+663.697,
+-0.3
+],
+"yaw": 151.42,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_White",
+"loc": [
+141.103,
+-535.384,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_24_18_5_White",
+"loc": [
+793.975,
+-329.062,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_Sand",
+"loc": [
+-323.923,
+625.167,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_24_18_5_White",
+"loc": [
+-50.261,
+-498.242,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_RoyalPalm",
+"loc": [
+857.179,
+-243.142,
+-0.3
+],
+"yaw": 145.97,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_24_18_5_Sand",
+"loc": [
+128.465,
+576.082,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_PalmTree",
+"loc": [
+-339.142,
+-450.808,
+-0.3
+],
+"yaw": 305.96,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_CoconutPalm",
+"loc": [
+811.644,
+178.516,
+-0.3
+],
+"yaw": 298.61,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_Sand",
+"loc": [
+203.903,
+663.985,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_PalmTree",
+"loc": [
+-169.505,
+-508.869,
+-0.3
+],
+"yaw": 11.04,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_12_4_Sand",
+"loc": [
+776.249,
+227.484,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_12_4_Sand",
+"loc": [
+522.118,
+599.048,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_18_8_Pink",
+"loc": [
+351.036,
+-487.219,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_PalmTree",
+"loc": [
+860.839,
+-135.526,
+-0.3
+],
+"yaw": 314.3,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_CoconutPalm",
+"loc": [
+550.428,
+595.133,
+-0.3
+],
+"yaw": 208.99,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_CoconutPalm",
+"loc": [
+-224.402,
+-475.921,
+-0.3
+],
+"yaw": 0.1,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_Sand",
+"loc": [
+851.372,
+420.545,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_PalmTree",
+"loc": [
+759.259,
+600.603,
+-0.3
+],
+"yaw": 167.51,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_PalmTree",
+"loc": [
+835.099,
+-494.603,
+-0.3
+],
+"yaw": 112.59,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_12_4_Pink",
+"loc": [
+822.287,
+-234.103,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_Cream",
+"loc": [
+-416.259,
+646.696,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_Cream",
+"loc": [
+-113.005,
+-472.316,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_18_8_Sand",
+"loc": [
+831.168,
+282.298,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_18_8_Sand",
+"loc": [
+253.013,
+668.934,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_18_8_Cream",
+"loc": [
+675.936,
+-459.94,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_PalmTree",
+"loc": [
+806.624,
+423.263,
+-0.3
+],
+"yaw": 13.01,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_12_4_Cream",
+"loc": [
+656.182,
+655.27,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_White",
+"loc": [
+313.035,
+-479.96,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_18_8_Cream",
+"loc": [
+825.572,
+64.062,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_PalmTree",
+"loc": [
+-195.426,
+657.587,
+-0.3
+],
+"yaw": 25.67,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_24_18_5_Cream",
+"loc": [
+297.932,
+-466.182,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_12_4_Cream",
+"loc": [
+840.937,
+500.135,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_12_4_Pink",
+"loc": [
+-298.413,
+654.211,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_RoyalPalm",
+"loc": [
+-420.267,
+-510.316,
+-0.3
+],
+"yaw": 22.87,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_12_4_Pink",
+"loc": [
+845.173,
+-174.078,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_Pink",
+"loc": [
+504.66,
+642.241,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_Pink",
+"loc": [
+527.272,
+-504.237,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_24_18_5_Pink",
+"loc": [
+780.479,
+352.505,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_CoconutPalm",
+"loc": [
+663.654,
+609.204,
+-0.3
+],
+"yaw": 83.53,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_PalmTree",
+"loc": [
+-139.724,
+-513.023,
+-0.3
+],
+"yaw": 167.62,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_CoconutPalm",
+"loc": [
+841.086,
+-200.063,
+-0.3
+],
+"yaw": 43.77,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_PalmTree",
+"loc": [
+-240.193,
+602.21,
+-0.3
+],
+"yaw": 172.46,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_Sand",
+"loc": [
+-277.197,
+-465.522,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_12_4_Cream",
+"loc": [
+870.521,
+-156.769,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_18_8_Sand",
+"loc": [
+662.145,
+585.217,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_Cream",
+"loc": [
+356.19,
+-500.465,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_24_18_5_Sand",
+"loc": [
+831.784,
+413.999,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_18_8_Cream",
+"loc": [
+535.828,
+640.308,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_24_18_5_White",
+"loc": [
+428.162,
+-478.312,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_24_18_5_Sand",
+"loc": [
+847.066,
+-177.312,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_24_18_5_Sand",
+"loc": [
+763.881,
+636.262,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_Pink",
+"loc": [
+-229.726,
+-524.467,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_Sand",
+"loc": [
+863.522,
+132.017,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_18_12_4_White",
+"loc": [
+22.394,
+584.552,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_CoconutPalm",
+"loc": [
+289.774,
+-456.938,
+-0.3
+],
+"yaw": 318.19,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_CoconutPalm",
+"loc": [
+834.881,
+166.973,
+-0.3
+],
+"yaw": 336.34,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_24_18_5_Pink",
+"loc": [
+137.481,
+586.53,
+-0.3
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Mass_12_12_4_Sand",
+"loc": [
+636.295,
+-465.028,
+-0.3
+],
+"yaw": 90,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_RoyalPalm",
+"loc": [
+818.019,
+-110.48,
+-0.3
+],
+"yaw": 68.42,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": true,
+"collision": "complex",
+"hlod": true,
+"always_loaded": false
+},
+{
+"mesh": "SM_City_Island",
+"loc": [
+0,
+0,
+0
+],
+"yaw": 0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": null,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": true
+},
+{
+"mesh": "SM_City_Causeway",
 "loc": [
 0,
 0,
@@ -99368,7 +105820,7 @@
 },
 {
 "min": [
--611.0,
+-609.5,
 339.4,
 -2
 ],
@@ -99380,7 +105832,7 @@
 },
 {
 "min": [
--611.0,
+-609.5,
 -242.4,
 -2
 ],
@@ -99392,26 +105844,50 @@
 },
 {
 "min": [
--611.0,
--241.4,
--2
+-871.0,
+-820.0,
+-12
 ],
 "max": [
--609.8,
-114.0,
-14
+-870.0,
+960.0,
+12
 ]
 },
 {
 "min": [
--611.0,
-220.0,
--2
+1180.0,
+-820.0,
+-12
 ],
 "max": [
--609.8,
-339.4,
-14
+1181.0,
+960.0,
+12
+]
+},
+{
+"min": [
+-870.0,
+-821.0,
+-12
+],
+"max": [
+1180.0,
+-820.0,
+12
+]
+},
+{
+"min": [
+-870.0,
+960.0,
+-12
+],
+"max": [
+1180.0,
+961.0,
+12
 ]
 }
 ],
@@ -99631,7 +106107,7 @@
 "name": "HeistShot_35_GasStation",
 "loc": [
 380.0,
--4.0,
+-0.5,
 1.7
 ],
 "target": [
@@ -99642,10 +106118,52 @@
 "fov": 78
 },
 {
+"name": "HeistShot_37_BayFromPavilion",
+"loc": [
+-676.0,
+160.0,
+2.2
+],
+"target": [
+-1400.0,
+120.0,
+4.0
+],
+"fov": 75
+},
+{
+"name": "HeistShot_38_SeawallWaves",
+"loc": [
+-606.0,
+40.0,
+1.8
+],
+"target": [
+-640.0,
+20.0,
+-1.0
+],
+"fov": 70
+},
+{
+"name": "HeistShot_39_SouthCoast",
+"loc": [
+-200.0,
+-575.0,
+6.0
+],
+"target": [
+150.0,
+-560.0,
+0.0
+],
+"fov": 70
+},
+{
 "name": "HeistShot_36_CalusaTrustBase",
 "loc": [
--470.0,
--60.0,
+-466.0,
+-44.0,
 1.7
 ],
 "target": [
@@ -99654,6 +106172,56 @@
 40.0
 ],
 "fov": 75
+}
+],
+"water": [
+{
+"min": [
+-875.0,
+-825.0,
+-13.2
+],
+"max": [
+-610.0,
+965.0,
+-1.2
+]
+},
+{
+"min": [
+-610.0,
+700.0,
+-13.2
+],
+"max": [
+1185.0,
+965.0,
+-1.2
+]
+},
+{
+"min": [
+-610.0,
+-825.0,
+-13.2
+],
+"max": [
+1185.0,
+-560.0,
+-1.2
+]
+},
+{
+"min": [
+920.0,
+-560.0,
+-13.2
+],
+"max": [
+1185.0,
+700.0,
+-1.2
+]
 }
 ]
 }

@@ -21,6 +21,13 @@ PLAY = (-610.0, 569.5, -241.4, 339.4)
 BACKDROP = (-610.0, 760.0, -420.0, 560.0)      # massing beyond the edge, so streets never end in a void
 CURB = 0.16
 
+# Coast (Stage 3): the land is a peninsula; Calusa Bay wraps it on every side. LAND is the
+# coastline (x0, x1, y0, y1); between BACKDROP and LAND is a low strip of shore land.
+LAND = (SHORE_X, 920.0, -560.0, 700.0)
+WATER_Z = -1.2                                 # bay surface (m)
+SWIM_LIMIT = 260.0                             # how far from the coast a swimmer may go (m)
+ISLAND = (-1560.0, -1360.0, -1600.0, 1700.0)   # Gulf Strand barrier island on the horizon
+
 
 class Street:
     """A straight street. axis 'x' runs east-west at y = c; axis 'y' runs north-south at x = c."""

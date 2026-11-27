@@ -839,14 +839,10 @@ P0, P1, Q0, Q1 = CP.PLAY
 H = 14
 blockers += [
     dict(min=[P1, Q0 - 1, -2], max=[P1 + 1, Q1 + 1, H]),
-    dict(min=[CP.SHORE_X - 1, Q1, -2], max=[P1 + 1, Q1 + 1, H]),
-    dict(min=[CP.SHORE_X - 1, Q0 - 1, -2], max=[P1 + 1, Q0, H]),
+    dict(min=[CP.SHORE_X + 0.5, Q1, -2], max=[P1 + 1, Q1 + 1, H]),
+    dict(min=[CP.SHORE_X + 0.5, Q0 - 1, -2], max=[P1 + 1, Q0, H]),
 ]
-# Seawall: the bay is not swimmable yet (Stage 3), so the railing is also an invisible wall,
-# open where the Meridian Pavilion's deck runs out over the water.
-pav = next(b for b in BLOCKS if CP.recipe(b) == "meridian_pavilion")
-blockers.append(dict(min=[CP.SHORE_X - 1.0, Q0, -2], max=[CP.SHORE_X + 0.2, pav.y0 + 2.0, H]))
-blockers.append(dict(min=[CP.SHORE_X - 1.0, pav.y1 - 2.0, -2], max=[CP.SHORE_X + 0.2, Q1, H]))
+# The seawall is open: the bay is swimmable (Stage 3). The swim limit offshore is below.
 # Streets that leave the playable area are closed for flood repair at the edge, and the far
 # side of each edge street is fenced off.
 for s in CP.STREETS:
@@ -907,14 +903,123 @@ def build_tiles(rects, prefix, collision, shadow):
 n_ground = build_tiles(GROUND, "City_Ground", "complex", False)
 n_marks = build_tiles(MARKS, "City_Marks", "none", False)
 
-water = Asset("City_Water")
-water.span(-4200.0, CP.SHORE_X + 0.2, -3000.0, 3000.0, -1.25, -1.2, "Water_Bay")
+# ---- Calusa Bay: one flat plane under everything (always loaded, to the horizon), wave tiles along
+# every shore (spatially loaded; they carry the moving waves and the foam line), the shore land strip,
+# seawalls on the new coasts, the barrier island and the causeway on the horizon.
+LX0, LX1, LY0, LY1 = CP.LAND
+WZ = CP.WATER_Z
+water = Asset("City_WaterFar")
+water.span(-12000.0, 12000.0, -12000.0, 12000.0, WZ - 0.45, WZ - 0.4, "Water_Bay")
 place(finish(water), 0, 0, 0, 0, shadow=False, collision="none", always=True)
-land = Asset("City_FarLand")
+
+
+def water_tile(size=200.0, n=40):
+    a = Asset("City_WaterTile")
+    verts, faces = [], []
+    for j in range(n + 1):
+        for i in range(n + 1):
+            verts.append((size * i / n, size * j / n, 0.0))
+    for j in range(n):
+        for i in range(n):
+            k = j * (n + 1) + i
+            faces.append((k, k + 1, k + n + 2, k + n + 1))
+    a.mesh(verts, faces, "Water_Bay")
+    return a
+
+
+WT = finish(water_tile())
+band = 320.0
+tiles = 0
+y = LY0 - band
+while y < LY1 + band:
+    x = LX0 - band - 200.0
+    while x < LX1 + band:
+        cx, cy = x + 100.0, y + 100.0
+        inside_land = (LX0 + 20 < x and x + 200 < LX1 and LY0 < y and y + 200 < LY1)
+        if not inside_land:
+            place(WT, x, y, WZ, 0.0, shadow=False, collision="none")
+            tiles += 1
+        x += 200.0
+    y += 200.0
+land = Asset("City_ShoreLand")
 bx0, bx1, by0, by1 = CP.BACKDROP
-for (x0, x1, y0, y1) in ((CP.SHORE_X, 4000.0, -3000.0, by0), (CP.SHORE_X, 4000.0, by1, 3000.0), (bx1, 4000.0, by0, by1)):
+for (x0, x1, y0, y1) in ((LX0, LX1, LY0, by0), (LX0, LX1, by1, LY1), (bx1, LX1, by0, by1)):
     land.span(x0, x1, y0, y1, -0.6, -0.3, "Grass")
-place(finish(land), 0, 0, 0, 0, shadow=False, collision="none", always=True)
+place(finish(land), 0, 0, 0, 0, shadow=False, collision="complex", hlod=True)
+# Seawall and riprap along the north, east and south coasts, and the west coast beyond the strip.
+riprap = Asset("City_Riprap_40m")
+riprap.span(0, 40.0, -0.2, 0.6, -2.4, -0.25, "Concrete_Curb", bevel=0.03)
+r_ = CP.rng_for("riprap")
+for k in range(26):
+    riprap.box((r_.uniform(0.8, 1.6), r_.uniform(0.8, 1.4), r_.uniform(0.5, 0.9)), (r_.uniform(0, 40), r_.uniform(0.9, 2.6), -1.3 + r_.uniform(-0.2, 0.3)),
+               "Concrete_Raw", bevel=0.12, rot=(r_.uniform(-20, 20), r_.uniform(-20, 20), r_.uniform(0, 90)))
+RR = finish(riprap)
+x = LX0
+while x < LX1:
+    place(RR, x, LY1, 0, 0.0, hlod=True)                 # north coast, water at +y
+    place(RR, x + 40.0, LY0, 0, 180.0, hlod=True)        # south coast, water at -y
+    x += 40.0
+y = LY0
+while y < LY1:
+    place(RR, LX1, y + 40.0, 0, -90.0, hlod=True)        # east coast, water at +x
+    if not (by0 - 1 < y < by1 + 1):
+        place("SM_Seawall_40m", CP.SHORE_X + 0.4, y, 0.0, 90.0, hlod=True)   # west coast beyond the strip
+    y += 40.0
+# Shore strip: low houses and palms so the coast reads as town, not a flat edge.
+for k in range(90):
+    side = k % 3
+    if side == 0:
+        px, py = r_.uniform(LX0 + 40, LX1 - 40), r_.uniform(by1 + 12, LY1 - 30)
+    elif side == 1:
+        px, py = r_.uniform(LX0 + 40, LX1 - 40), r_.uniform(LY0 + 20, by0 - 18)
+    else:
+        px, py = r_.uniform(bx1 + 15, LX1 - 30), r_.uniform(by0, by1)
+    if r_.random() < 0.6:
+        w, d, h = r_.choice([(12, 12, 4), (18, 12, 4), (24, 18, 5), (18, 18, 8)])
+        mat = r_.choice(["Punched_Pink", "Punched_Cream", "Punched_White", "Punched_Sand"])
+        name = "City_Mass_%d_%d_%d_%s" % (w, d, h, mat.split("_")[1])
+        if "SM_" + name not in objects:
+            a_, _ = CK.backdrop_mass(name, w, d, h, mat)
+            finish(a_)
+        place("SM_" + name, px, py, -0.3, r_.choice([0, 90]), hlod=True)
+    else:
+        place(r_.choice(["SM_PalmTree", "SM_CoconutPalm", "SM_RoyalPalm"]), px, py, -0.3, r_.uniform(0, 360), hlod=True)
+# Gulf Strand on the horizon: a low island of beach hotels, and the causeway out to it.
+IX0, IX1, IY0, IY1 = CP.ISLAND
+island = Asset("City_Island")
+island.span(IX0, IX1, IY0, IY1, -2.0, 0.4, "Grass")
+island.span(IX1, IX1 + 40.0, IY0, IY1, -1.6, -0.6, "Mulch")          # the beach facing the city
+k = 0
+yy = IY0 + 60.0
+while yy < IY1 - 60.0:
+    h = r_.choice([12, 18, 24, 30, 42, 60])
+    w = r_.choice([20, 28, 36])
+    island.span(IX0 + 60, IX0 + 60 + w, yy, yy + r_.choice([16, 24, 30]), 0.4, h, r_.choice(["Punched_White", "Punched_Cream", "Punched_Pink"]))
+    yy += r_.uniform(45, 90)
+    k += 1
+place(finish(island), 0, 0, 0, 0, shadow=False, collision="none", always=True)
+causeway = Asset("City_Causeway")
+cy0, cy1 = 196.0, 212.0
+causeway.span(IX1 + 30.0, CP.SHORE_X - 150.0, cy0, cy1, 3.0, 4.0, "Concrete_White")
+causeway.span(IX1 + 30.0, CP.SHORE_X - 150.0, cy0, cy0 + 0.4, 4.0, 5.0, "Concrete_White")
+causeway.span(IX1 + 30.0, CP.SHORE_X - 150.0, cy1 - 0.4, cy1, 4.0, 5.0, "Concrete_White")
+x = IX1 + 40.0
+while x < CP.SHORE_X - 150.0:
+    causeway.span(x, x + 1.6, cy0 + 3.0, cy1 - 3.0, -2.0, 3.0, "Concrete_Raw")
+    x += 30.0
+place(finish(causeway), 0, 0, 0, 0, shadow=False, collision="none", always=True)
+# Swimmable water (AHeistWaterBody boxes, city frame, z from the bay floor to the surface) and the
+# swim limit: invisible walls SWIM_LIMIT metres off the coast.
+SL = CP.SWIM_LIMIT
+water_bodies = [
+    dict(min=[LX0 - SL - 5, LY0 - SL - 5, WZ - 12], max=[LX0, LY1 + SL + 5, WZ]),               # west (the bay)
+    dict(min=[LX0, LY1, WZ - 12], max=[LX1 + SL + 5, LY1 + SL + 5, WZ]),                          # north
+    dict(min=[LX0, LY0 - SL - 5, WZ - 12], max=[LX1 + SL + 5, LY0, WZ]),                          # south
+    dict(min=[LX1, LY0, WZ - 12], max=[LX1 + SL + 5, LY1, WZ]),                                   # east
+]
+for (mn, mx) in (([LX0 - SL - 1, LY0 - SL, -12], [LX0 - SL, LY1 + SL, 12]), ([LX1 + SL, LY0 - SL, -12], [LX1 + SL + 1, LY1 + SL, 12]),
+                 ([LX0 - SL, LY0 - SL - 1, -12], [LX1 + SL, LY0 - SL, 12]), ([LX0 - SL, LY1 + SL, -12], [LX1 + SL, LY1 + SL + 1, 12])):
+    blockers.append(dict(min=mn, max=mx))
 
 # ===================================================================== areas and review cameras
 areas += [
@@ -940,6 +1045,9 @@ cameras += [
     dict(name="HeistShot_33_VargaCalusa", loc=[-380.0, 225.0, 1.7], target=[-410.0, 160.0, 110.0], fov=75),
     dict(name="HeistShot_34_Marina", loc=[-600.0, -100.0, 2.5], target=[-650.0, -60.0, 0.0], fov=75),
     dict(name="HeistShot_35_GasStation", loc=[380.0, -0.5, 1.7], target=[385.0, 25.0, 3.0], fov=78),
+    dict(name="HeistShot_37_BayFromPavilion", loc=[-676.0, 160.0, 2.2], target=[-1400.0, 120.0, 4.0], fov=75),
+    dict(name="HeistShot_38_SeawallWaves", loc=[-606.0, 40.0, 1.8], target=[-640.0, 20.0, -1.0], fov=70),
+    dict(name="HeistShot_39_SouthCoast", loc=[-200.0, -575.0, 6.0], target=[150.0, -560.0, 0.0], fov=70),
     dict(name="HeistShot_36_CalusaTrustBase", loc=[-466.0, -44.0, 1.7], target=[-520.0, -55.0, 40.0], fov=75),
 ]
 
@@ -971,7 +1079,8 @@ for inst in instances:
             missing.add(inst["mesh"])
 coll.hide_viewport = True
 layout = dict(units="metres; city frame x east, y north, z up; yaw degrees counter-clockwise from +x", origin=[0.0, 0.0, 0.0],
-              meshes=mesh_info, instances=instances, doors=[], usables=[], npcs=[], areas=areas, blockers=blockers, lights=[], cameras=cameras)
+              meshes=mesh_info, instances=instances, doors=[], usables=[], npcs=[], areas=areas, blockers=blockers, lights=[], cameras=cameras,
+              water=water_bodies)
 with open(os.path.join(OUT, "CityLayout.json"), "w") as f:
     json.dump(layout, f, indent=0)
 plan = dict(frame="city metres, x east, y north", shore_x=CP.SHORE_X, play=CP.PLAY, lp_extent=CP.LP_EXTENT,
@@ -982,6 +1091,7 @@ with open(os.path.join(OUT, "CityPlan.json"), "w") as f:
     json.dump(plan, f, indent=0)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(OUT, "City.blend"))
 tris = sum(mesh_info[n]["tris"] for n in objects)
+print("HEIST_CITY water_tiles=%d" % tiles)
 print("HEIST_CITY meshes=%d instances=%d ground_tiles=%d mark_tiles=%d tris_unique=%d missing=%s" % (len(objects), len(instances), n_ground, n_marks, tris, sorted(missing)))
 for n in sorted(objects, key=lambda n: -mesh_info[n]["tris"])[:12]:
     print("HEIST_CITY_MESH %-34s tris=%7d size=%s" % (n, mesh_info[n]["tris"], mesh_info[n]["size"]))

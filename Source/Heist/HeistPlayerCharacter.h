@@ -4,7 +4,9 @@
 #include "GameFramework/Character.h"
 #include "HeistPlayerCharacter.generated.h"
 
+class UAnimSequence;
 class UCameraComponent;
+class APhysicsVolume;
 class USpringArmComponent;
 
 /**
@@ -22,8 +24,17 @@ public:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 
+	virtual void MoveBlockedBy(const FHitResult& Impact) override;
+	/** Jump vaults over a waist-high railing, fence or low wall in front when there is one. */
+	virtual void Jump() override;
+	virtual void OnStartCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust) override;
+	virtual void OnEndCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust) override;
+
 	void SetSprinting(bool bSprint) { bWantsSprint = bSprint; }
 	void ToggleCrouch();
+	/** In the water (swimming or climbing out). */
+	bool IsInWaterNow() const { return bInWater; }
+	bool IsClimbingOut() const { return bClimbing; }
 	void SetFieldOfView(float Fov);
 	/** Freezes movement while the world streams in or a menu/conversation is open. */
 	void SetMovementLocked(bool bLocked);
@@ -32,15 +43,54 @@ public:
 	void FaceTowards(const FVector& Point);
 
 	UCameraComponent* GetCamera() const { return Camera; }
+	/** Dev check only: hold a movement direction (world space) as if the stick were held. */
+	void SetDevMoveInput(const FVector& Dir) { DevMoveInput = Dir; }
 
 	static constexpr float JogSpeed = 380.f;
 	static constexpr float SprintSpeed = 620.f;
 	static constexpr float CrouchSpeed = 150.f;
+	static constexpr float SwimSpeed = 260.f;
+	static constexpr float SwimSprintSpeed = 380.f;
+	/** Largest push a person can give a prop, in newtons (applied as an impulse per frame). */
+	static constexpr float PushForceNewtons = 350.f;
 
 private:
+	void PushProp(const FHitResult& Impact);
+	void UpdateWater(float DeltaSeconds);
+	bool TryStartClimbOut();
+	bool TryStartVault();
+	void UpdateClimbOut(float DeltaSeconds);
+	void UpdateBodyAnimation();
+
+	enum class EBodyAnim : uint8 { None, CrouchIdle, CrouchWalk, SwimTread, SwimForward };
+	void PlayBodyAnim(EBodyAnim Anim);
+
 	UPROPERTY(VisibleAnywhere) USpringArmComponent* CameraBoom;
 	UPROPERTY(VisibleAnywhere) UCameraComponent* Camera;
 	bool bWantsSprint = false;
+	FVector DevMoveInput = FVector::ZeroVector;
 	bool bMovementLocked = false;
 	float DefaultArmLength = 300.f;
+
+	/** Camera offset that hides the capsule snap when crouching, eased back to zero. */
+	float CameraCrouchOffset = 0.f;
+	/** Push budget: one person's shove per frame, however many hits the move produced. */
+	uint64 PushFrame = 0;
+	float PushImpulseUsed = 0.f;
+
+	// Water
+	UPROPERTY(Transient) APhysicsVolume* WaterVolume = nullptr;
+	bool bInWater = false;
+	float WaterSurfaceZ = 0.f;
+	bool bClimbing = false;
+	float ClimbTime = 0.f;
+	FVector ClimbStart = FVector::ZeroVector;
+	FVector ClimbLedge = FVector::ZeroVector;
+	FVector ClimbEnd = FVector::ZeroVector;
+	/** A vault ends in a fall (onto ground or into the water); a climb-out ends standing. */
+	bool bVaulting = false;
+
+	// Crouch and swim animations (DefaultSlot montages over the locomotion graph).
+	UPROPERTY(Transient) TArray<UAnimSequence*> BodyAnims;
+	EBodyAnim BodyAnim = EBodyAnim::None;
 };

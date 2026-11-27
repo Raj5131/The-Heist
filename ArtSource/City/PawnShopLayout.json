@@ -8,6 +8,7 @@
  "meshes": {
   "SM_Amp": {
    "tris": 648,
+   "hash": "1eeb108cce4b0c2a72c5167abe553723",
    "slots": [
     "Plastic_Black",
     "Fabric_Grille",
@@ -22,6 +23,7 @@
   },
   "SM_Awning": {
    "tris": 792,
+   "hash": "c3150ccc20a07f3ccf5040af9a7b5128",
    "slots": [
     "Fabric_Awning",
     "Metal_PaintedBlack"
@@ -34,6 +36,7 @@
   },
   "SM_Box_Large": {
    "tris": 132,
+   "hash": "34d2a662204846deb8001e29be4421c1",
    "slots": [
     "Cardboard",
     "Tape",
@@ -47,6 +50,7 @@
   },
   "SM_Box_Medium": {
    "tris": 132,
+   "hash": "432c47b8d2a6eaddba5d2e2c6355b9b1",
    "slots": [
     "Cardboard",
     "Tape",
@@ -60,6 +64,7 @@
   },
   "SM_Box_Small": {
    "tris": 132,
+   "hash": "8ee8b54b6e07986fb25cd6e4c19b50ad",
    "slots": [
     "Cardboard",
     "Tape",
@@ -73,6 +78,7 @@
   },
   "SM_BusStop": {
    "tris": 804,
+   "hash": "01ee4b64e5a8103467ac658f2f162743",
    "slots": [
     "Wood_Board",
     "Metal_PaintedBlack",
@@ -87,6 +93,7 @@
   },
   "SM_CCTVMonitor": {
    "tris": 326,
+   "hash": "76763059cb6f23e7b21dee2a98989fac",
    "slots": [
     "Plastic_Black",
     "Screen_CCTV"
@@ -99,6 +106,7 @@
   },
   "SM_CeilingTroffer": {
    "tris": 120,
+   "hash": "564b11f006a992c5052d0da4ef2917bc",
    "slots": [
     "Metal_TBar",
     "Light_Troffer"
@@ -111,6 +119,7 @@
   },
   "SM_CorkBoard": {
    "tris": 110,
+   "hash": "d1ec24ba2dc3dec22235c82f030719a3",
    "slots": [
     "Wood_Counter",
     "CorkBoard"
@@ -123,6 +132,7 @@
   },
   "SM_Desk": {
    "tris": 1368,
+   "hash": "7636af1ba45ea0e92bbcf539573a0cb6",
    "slots": [
     "Wood_Counter",
     "Metal_PaintedGrey",
@@ -140,6 +150,7 @@
   },
   "SM_DeskLamp": {
    "tris": 488,
+   "hash": "1b5983302b6c3cd06e7048cd5c7e3ff4",
    "slots": [
     "Metal_PaintedBlack",
     "Light_Warm"
@@ -152,6 +163,7 @@
   },
   "SM_DevBillboard": {
    "tris": 326,
+   "hash": "359468897bdf36db041cc6730522b133",
    "slots": [
     "Wood_Board",
     "Sign_Meridian"
@@ -164,6 +176,7 @@
   },
   "SM_DisplayCase": {
    "tris": 9856,
+   "hash": "e0d9f780ff1edf86a2b4b379d75e7e5b",
    "slots": [
     "Rubber_Black",
     "Laminate_Black",
@@ -184,6 +197,7 @@
   },
   "SM_DiveHelmet": {
    "tris": 2700,
+   "hash": "166c2cb4a8d6945bad1145e4cefd3265",
    "slots": [
     "Wood_Door",
     "Metal_Chrome",
@@ -198,6 +212,7 @@
   },
   "SM_DiveTank": {
    "tris": 1372,
+   "hash": "410d02e2a8faf96fce40995cbd49ae0c",
    "slots": [
     "Metal_Safe",
     "Metal_Chrome",
@@ -211,6 +226,7 @@
   },
   "SM_DoorFrame_Interior": {
    "tris": 292,
+   "hash": "c251976557d7ef657759cb241b4e165c",
    "slots": [
     "Paint_Trim"
    ],
@@ -222,6 +238,7 @@
   },
   "SM_DoorFrame_Narrow": {
    "tris": 292,
+   "hash": "eceb157364789e268192bcd0a003aaa0",
    "slots": [
     "Paint_Trim"
    ],
@@ -233,6 +250,7 @@
   },
   "SM_Door_GlassLeaf": {
    "tris": 1364,
+   "hash": "fc42c5fa166aaf2f423e578f2b7f9aaf",
    "slots": [
     "Metal_Aluminum",
     "Glass_Clear",
@@ -246,6 +264,7 @@
   },
   "SM_Door_InteriorLeaf": {
    "tris": 1216,
+   "hash": "372bc435693988a6d10314ac4069ab3f",
    "slots": [
     "Paint_Door",
     "Metal_Brushed"
@@ -258,6 +277,7 @@
   },
   "SM_Door_MetalLeaf": {
    "tris": 336,
+   "hash": "80443d9fcf1b20ff6489551641f3f778",
    "slots": [
     "Metal_PaintedGrey",
     "Metal_Brushed"
@@ -270,6 +290,7 @@
   },
   "SM_Downspout": {
    "tris": 324,
+   "hash": "f45286a2e86f3f2039267693c7d836df",
    "slots": [
     "Metal_PaintedGrey"
    ],
@@ -281,6 +302,7 @@
   },
   "SM_Dumpster": {
    "tris": 500,
+   "hash": "69a23159f014dfafc8b2eb4a7bd8761a",
    "slots": [
     "Paint_Dumpster",
     "Plastic_Black",
@@ -294,6 +316,7 @@
   },
   "SM_ElectricMeter": {
    "tris": 416,
+   "hash": "a6f0fe7ace1a6504b7be33f441a9edf6",
    "slots": [
     "Metal_PaintedGrey",
     "Glass_Clear"
@@ -306,6 +329,7 @@
   },
   "SM_ExitSign": {
    "tris": 112,
+   "hash": "ac52ae8c315976991be1f5295d0fcf21",
    "slots": [
     "Plastic_White",
     "ExitSign"
@@ -318,6 +342,7 @@
   },
   "SM_FilingCabinet": {
    "tris": 1020,
+   "hash": "482613749fb2af05ab03034ed189eb52",
    "slots": [
     "Metal_PaintedGrey",
     "Metal_Brushed",
@@ -331,6 +356,7 @@
   },
   "SM_FireHydrant": {
    "tris": 492,
+   "hash": "2d989341249074ead65b782a6384ccab",
    "slots": [
     "Paint_Red"
    ],
@@ -342,6 +368,7 @@
   },
   "SM_FloorMat": {
    "tris": 108,
+   "hash": "673d6c94e13541d9e90df9e017dd36c0",
    "slots": [
     "Rubber_Mat"
    ],
@@ -353,6 +380,7 @@
   },
   "SM_GameConsole": {
    "tris": 324,
+   "hash": "6bdec37b443742a5dba644805658e5d8",
    "slots": [
     "Plastic_White",
     "Plastic_Black"
@@ -365,6 +393,7 @@
   },
   "SM_Gondola": {
    "tris": 768,
+   "hash": "548a6ae9c315d64f204091f5610b53ab",
    "slots": [
     "Metal_PaintedGrey",
     "Pegboard"
@@ -377,6 +406,7 @@
   },
   "SM_GooseneckLamp": {
    "tris": 1364,
+   "hash": "011f6175932f9f18acf9dabe30e4ce13",
    "slots": [
     "Metal_PaintedBlack",
     "Light_Warm"
@@ -389,6 +419,7 @@
   },
   "SM_Guitar_Acoustic": {
    "tris": 2320,
+   "hash": "6958d93b4dcf6ebd45d801a6f6b89845",
    "slots": [
     "Guitar_Sunburst",
     "Plastic_Black",
@@ -406,6 +437,7 @@
   },
   "SM_Guitar_Electric": {
    "tris": 2076,
+   "hash": "bd52c64b1ad0ac984aa30940e9615baa",
    "slots": [
     "Guitar_Body",
     "Wood_Neck",
@@ -422,6 +454,7 @@
   },
   "SM_Jukebox": {
    "tris": 1312,
+   "hash": "e7eb4650cba42664cc7845330f9b1027",
    "slots": [
     "Wood_Door",
     "Glass_Clear",
@@ -437,6 +470,7 @@
   },
   "SM_Kitchenette": {
    "tris": 1168,
+   "hash": "979deeb3bdff6e5a843d6c3eca3f59b9",
    "slots": [
     "Wood_Door",
     "Laminate_Grey",
@@ -454,6 +488,7 @@
   },
   "SM_Laptop": {
    "tris": 108,
+   "hash": "2decbfb30fc7d7213c3b6e547e343553",
    "slots": [
     "Metal_Brushed"
    ],
@@ -465,6 +500,7 @@
   },
   "SM_Lockbox_Body": {
    "tris": 580,
+   "hash": "6acd29190d46d57388a0694eaaf5187d",
    "slots": [
     "Metal_PaintedBlack",
     "Fabric_Velvet",
@@ -482,6 +518,7 @@
   },
   "SM_Lockbox_Lid": {
    "tris": 216,
+   "hash": "3fe0b586b6c1490f8060886fa52d10e3",
    "slots": [
     "Metal_PaintedBlack",
     "Metal_Chrome"
@@ -494,6 +531,7 @@
   },
   "SM_Lot_Ground": {
    "tris": 180,
+   "hash": "a8faec2b666869c3e7c1a26a8ec50585",
    "slots": [
     "Asphalt_Lot",
     "Grass",
@@ -508,6 +546,7 @@
   },
   "SM_MiniFridge": {
    "tris": 324,
+   "hash": "f0a3968e6dd3b03e4dca385c4ccb2b07",
    "slots": [
     "Plastic_White",
     "Metal_Chrome"
@@ -520,6 +559,7 @@
   },
   "SM_NeonOpen": {
    "tris": 150,
+   "hash": "706f5c65364fe35933dd027238947825",
    "slots": [
     "Plastic_Black",
     "Neon_Open",
@@ -533,6 +573,7 @@
   },
   "SM_OfficeChair": {
    "tris": 1732,
+   "hash": "2c9dfa3a962ba2d366825fd6472dd531",
    "slots": [
     "Fabric_Seat",
     "Metal_Chrome",
@@ -546,6 +587,7 @@
   },
   "SM_OutboardMotor": {
    "tris": 1728,
+   "hash": "3b2b8705ef8145bedaac195aa221145d",
    "slots": [
     "Wood_Door",
     "Metal_PaintedBlack",
@@ -561,6 +603,7 @@
   },
   "SM_PalmTree": {
    "tris": 2264,
+   "hash": "455a71451f240802953dd95f3c1184c7",
    "slots": [
     "PalmTrunk",
     "PalmFrond"
@@ -573,6 +616,7 @@
   },
   "SM_PalmTree_Short": {
    "tris": 2264,
+   "hash": "2058a5555fd2802a474c424729a5760d",
    "slots": [
     "PalmTrunk",
     "PalmFrond"
@@ -585,6 +629,7 @@
   },
   "SM_PawnShop_Ceiling": {
    "tris": 516,
+   "hash": "59ca25fa01d2e0f275df40ec15a3f321",
    "slots": [
     "Ceiling_Tile",
     "Metal_TBar"
@@ -597,6 +642,7 @@
   },
   "SM_PawnShop_Shell": {
    "tris": 2958,
+   "hash": "c205716d571cf9c5e5d39835d95c7564",
    "slots": [
     "Stucco_Cream",
     "Stucco_Teal",
@@ -618,6 +664,7 @@
   },
   "SM_PlasticBin": {
    "tris": 216,
+   "hash": "64ef8d25f123e50479587db120e330c0",
    "slots": [
     "Plastic_Grey",
     "Plastic_Case"
@@ -630,6 +677,7 @@
   },
   "SM_Poster_Fight": {
    "tris": 14,
+   "hash": "e20563f833fd4fc2bda902c8c9a3204d",
    "slots": [
     "Paper",
     "Poster_Fight"
@@ -642,6 +690,7 @@
   },
   "SM_Poster_Layaway": {
    "tris": 14,
+   "hash": "0d120cbc6804d282429193a693c0c673",
    "slots": [
     "Paper",
     "Poster_Layaway"
@@ -654,6 +703,7 @@
   },
   "SM_Poster_NoRefunds": {
    "tris": 14,
+   "hash": "d650b29a6c6c8ee9c33d10bff53e77fd",
    "slots": [
     "Paper",
     "Poster_NoRefunds"
@@ -666,6 +716,7 @@
   },
   "SM_Poster_WeBuy": {
    "tris": 14,
+   "hash": "1c2c9efabd1367c4a74ea278a6f46dc0",
    "slots": [
     "Paper",
     "Poster_WeBuy"
@@ -678,6 +729,7 @@
   },
   "SM_PottedPalm": {
    "tris": 552,
+   "hash": "bcdeea66b2b4c5c594df15f4797fe7e0",
    "slots": [
     "Plastic_Grey",
     "Mulch",
@@ -692,6 +744,7 @@
   },
   "SM_PowerDrill": {
    "tris": 368,
+   "hash": "792d9225e7d54cad1af457c176b7eb42",
    "slots": [
     "Plastic_Case",
     "Plastic_Black",
@@ -705,6 +758,7 @@
   },
   "SM_Register": {
    "tris": 552,
+   "hash": "480f5f44ba28c073029afd45616cf305",
    "slots": [
     "Plastic_Black",
     "Glass_Dark",
@@ -718,6 +772,7 @@
   },
   "SM_RoadMarkings": {
    "tris": 72,
+   "hash": "e7edc90c0883008bc894f95be0406cda",
    "slots": [
     "Paint_White"
    ],
@@ -729,6 +784,7 @@
   },
   "SM_RoofAC": {
    "tris": 572,
+   "hash": "1a105e039e05ee7bed8d7551fc482791",
    "slots": [
     "Metal_PaintedGrey",
     "Metal_PaintedBlack",
@@ -742,6 +798,7 @@
   },
   "SM_Safe": {
    "tris": 1012,
+   "hash": "10659864bb9c46a11d84011bb31a4566",
    "slots": [
     "Metal_Safe",
     "Metal_Chrome",
@@ -756,6 +813,7 @@
   },
   "SM_SecurityDome": {
    "tris": 620,
+   "hash": "f848d5a2bb6c0df30fd937342bae6d26",
    "slots": [
     "Plastic_White",
     "Glass_Dark"
@@ -768,6 +826,7 @@
   },
   "SM_SlatwallPanel": {
    "tris": 12,
+   "hash": "17157d6f9e946e7689b10f55f811be9b",
    "slots": [
     "Slatwall_White"
    ],
@@ -779,6 +838,7 @@
   },
   "SM_SpeakerTower": {
    "tris": 892,
+   "hash": "9f3e2bdc70bac21c0f9c63aa051f620d",
    "slots": [
     "Wood_Door",
     "Plastic_Black",
@@ -792,6 +852,7 @@
   },
   "SM_StorageShelf": {
    "tris": 1344,
+   "hash": "5d49a6c94a6dd4783c21ae924f6c26f2",
    "slots": [
     "Metal_Rack",
     "Wood_Board"
@@ -804,6 +865,7 @@
   },
   "SM_Storefront": {
    "tris": 1670,
+   "hash": "c82adf5bf2c1f75657df1cca578e9a5e",
    "slots": [
     "Metal_Aluminum",
     "Glass_Clear",
@@ -818,6 +880,7 @@
   },
   "SM_StreetLight": {
    "tris": 448,
+   "hash": "b2e243051512fe6354a4bd51e7305b6f",
    "slots": [
     "Concrete_Curb",
     "Concrete_Pole",
@@ -832,6 +895,7 @@
   },
   "SM_StreetSignPole": {
    "tris": 268,
+   "hash": "eee7edca5d9521d9a79a0f443e23427b",
    "slots": [
     "Metal_Brushed",
     "StreetSign_Flores",
@@ -845,6 +909,7 @@
   },
   "SM_TV_CRT": {
    "tris": 324,
+   "hash": "281110547bf297c6f3b67b86e8e8c32e",
    "slots": [
     "Plastic_Grey",
     "Glass_Dark",
@@ -858,6 +923,7 @@
   },
   "SM_TV_Flat": {
    "tris": 336,
+   "hash": "87bcabb282051bc0aca739bb129ccc2a",
    "slots": [
     "Plastic_Black",
     "Screen_Off"
@@ -870,6 +936,7 @@
   },
   "SM_TV_Wall": {
    "tris": 122,
+   "hash": "e3b134b6ded49b911f337b3f4a9b0167",
    "slots": [
     "Plastic_Black",
     "Screen_Weather",
@@ -883,6 +950,7 @@
   },
   "SM_Toilet": {
    "tris": 740,
+   "hash": "4063424e775fba9b54d12c1fd3417a73",
    "slots": [
     "Porcelain_White",
     "Metal_Chrome"
@@ -895,6 +963,7 @@
   },
   "SM_ToolCase": {
    "tris": 444,
+   "hash": "209b26a29523df25a9a9240638f3f860",
    "slots": [
     "Plastic_Case",
     "Plastic_Black",
@@ -908,6 +977,7 @@
   },
   "SM_TrashBin": {
    "tris": 232,
+   "hash": "bb5984b170bac54b10d773861eac4357",
    "slots": [
     "Metal_PaintedBlack",
     "Plastic_Black"
@@ -920,6 +990,7 @@
   },
   "SM_TreeGrate": {
    "tris": 60,
+   "hash": "5798672d7cbf1774d7673d1a5afc0964",
    "slots": [
     "Mulch",
     "Metal_PaintedBlack"
@@ -932,6 +1003,7 @@
   },
   "SM_WallCase": {
    "tris": 1994,
+   "hash": "f9f89e28d9bdd16f881cd589a978192e",
    "slots": [
     "Laminate_Black",
     "Wood_Counter",
@@ -951,6 +1023,7 @@
   },
   "SM_WallPack": {
    "tris": 120,
+   "hash": "f3cf3bda7d250686cf78ac10c2d3da25",
    "slots": [
     "Metal_PaintedGrey",
     "Light_Street"
@@ -963,6 +1036,7 @@
   },
   "SM_WallShelf": {
    "tris": 1524,
+   "hash": "8a7d330587210c0454edbba88fdf2aaf",
    "slots": [
     "Metal_PaintedGrey"
    ],
@@ -974,6 +1048,7 @@
   },
   "SM_WallSink": {
    "tris": 696,
+   "hash": "9ab6d3f2e164a0033bb50d080b700843",
    "slots": [
     "Porcelain_White",
     "Metal_Chrome",
@@ -988,6 +1063,7 @@
   },
   "SM_WaterCooler": {
    "tris": 308,
+   "hash": "116ff75d84d045dd5fdccf5a3e2ac64b",
    "slots": [
     "Plastic_White",
     "Glass_Water",
@@ -1001,6 +1077,7 @@
   },
   "SM_WaterHeater": {
    "tris": 288,
+   "hash": "e00dcbc293aff48adf91c4ac0388f8e4",
    "slots": [
     "Plastic_White",
     "Metal_Brushed",
@@ -1014,6 +1091,7 @@
   },
   "SM_WheelStop": {
    "tris": 108,
+   "hash": "2d1979e0eebd422cd0628b5e9f327f88",
    "slots": [
     "Concrete_Curb"
    ],
@@ -1025,6 +1103,7 @@
   },
   "SM_WorkCounter": {
    "tris": 648,
+   "hash": "b04bd451eb6e3929109080cd6a2d016a",
    "slots": [
     "Laminate_Black",
     "Wood_Counter",
@@ -5501,7 +5580,11 @@
    "yaw": 90.0,
    "width": 0.9,
    "name": "front door",
-   "locked": false
+   "locked": false,
+   "opens_into": [
+    8.0,
+    -2.5
+   ]
   },
   {
    "leaf": "SM_Door_GlassLeaf",
@@ -5514,7 +5597,11 @@
    "yaw": 270.0,
    "width": 0.9,
    "name": "front door",
-   "locked": false
+   "locked": false,
+   "opens_into": [
+    8.0,
+    -2.5
+   ]
   },
   {
    "leaf": "SM_Door_InteriorLeaf",
@@ -5527,7 +5614,11 @@
    "yaw": 90.0,
    "width": 0.9,
    "name": "back room door",
-   "locked": false
+   "locked": false,
+   "opens_into": [
+    12.7,
+    15.5
+   ]
   },
   {
    "leaf": "SM_Door_InteriorLeaf",
@@ -5540,7 +5631,11 @@
    "yaw": 180.0,
    "width": 0.9,
    "name": "office door",
-   "locked": false
+   "locked": false,
+   "opens_into": [
+    9.5,
+    15.5
+   ]
   },
   {
    "leaf": "SM_Door_InteriorLeaf",
@@ -5553,7 +5648,11 @@
    "yaw": 0.0,
    "width": 0.9,
    "name": "storage room door",
-   "locked": false
+   "locked": false,
+   "opens_into": [
+    9.0,
+    21.0
+   ]
   },
   {
    "leaf": "SM_Door_InteriorLeaf",
@@ -5566,7 +5665,11 @@
    "yaw": 180.0,
    "width": 0.8,
    "name": "restroom door",
-   "locked": false
+   "locked": false,
+   "opens_into": [
+    15.0,
+    15.2
+   ]
   },
   {
    "leaf": "SM_Door_MetalLeaf",
@@ -5579,7 +5682,11 @@
    "yaw": 90.0,
    "width": 1.0,
    "name": "back door",
-   "locked": false
+   "locked": false,
+   "opens_into": [
+    12.7,
+    24.0
+   ]
   }
  ],
  "usables": [

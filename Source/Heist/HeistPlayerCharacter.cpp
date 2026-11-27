@@ -6,7 +6,12 @@
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/SkeletalMesh.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/PhysicsVolume.h"
 #include "GameFramework/SpringArmComponent.h"
+#include "Animation/AnimMontage.h"
+#include "Animation/AnimSequence.h"
+#include "Engine/World.h"
+#include "HeistWater.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -26,6 +31,11 @@ AHeistPlayerCharacter::AHeistPlayerCharacter(const FObjectInitializer& ObjectIni
 	Move->RotationRate = FRotator(0.f, 540.f, 0.f);
 	Move->MaxWalkSpeed = JogSpeed;
 	Move->MaxWalkSpeedCrouched = CrouchSpeed;
+	Move->SetCrouchedHalfHeight(60.f);           // 1.2 m crouched capsule (standing 1.8 m)
+	Move->MaxSwimSpeed = SwimSpeed;
+	Move->BrakingDecelerationSwimming = 250.f;
+	Move->Buoyancy = 1.0f;
+	Move->GetNavAgentPropertiesRef().bCanSwim = true;
 	Move->MinAnalogWalkSpeed = 20.f;
 	// Real-world-ish numbers: ~80 kg, 1 g, a 0.45 m standing jump.
 	Move->Mass = 80.f;
@@ -40,14 +50,10 @@ AHeistPlayerCharacter::AHeistPlayerCharacter(const FObjectInitializer& ObjectIni
 	Move->SetWalkableFloorAngle(46.f);
 	Move->GetNavAgentPropertiesRef().bCanCrouch = true;
 	Move->bCanWalkOffLedgesWhenCrouching = false;
-	// Push simulated props by mass, not with a fixed shove.
-	Move->bEnablePhysicsInteraction = true;
-	Move->bPushForceUsingZOffset = false;
-	Move->bPushForceScaledToMass = true;
-	Move->PushForceFactor = 60000.f;
-	Move->InitialPushForceFactor = 200.f;
-	Move->StandingDownwardForceScale = 1.f;
-	Move->bTouchForceScaledToMass = true;
+	// Props are pushed by PushProp() (a human-strength shove that never moves them faster than Eli
+	// walks). The engine's own push was what launched light props: with "scaled to mass" its force
+	// factor is an acceleration, and 60000 cm/s^2 is about 60 g.
+	Move->bEnablePhysicsInteraction = false;
 
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
 	CameraBoom->SetupAttachment(RootComponent);
@@ -81,6 +87,25 @@ AHeistPlayerCharacter::AHeistPlayerCharacter(const FObjectInitializer& ObjectIni
 void AHeistPlayerCharacter::BeginPlay()
 {
 	Super::BeginPlay();
+	// Water is found by AHeistWaterBody boxes, not brush volumes: this character sets its own
+	// physics volume (a water volume while swimming, the world's default otherwise).
+	GetCapsuleComponent()->SetShouldUpdatePhysicsVolume(false);
+	FActorSpawnParameters P;
+	P.ObjectFlags |= RF_Transient;
+	WaterVolume = GetWorld()->SpawnActor<APhysicsVolume>(APhysicsVolume::StaticClass(), FTransform::Identity, P);
+	if (WaterVolume)
+	{
+		WaterVolume->bWaterVolume = true;
+		WaterVolume->FluidFriction = 0.5f;
+		WaterVolume->TerminalVelocity = 400.f;
+		WaterVolume->Priority = 10;
+	}
+	static const TCHAR* AnimPaths[] = {
+		TEXT("/Game/Characters/Mannequins/Anims/Heist/A_Heist_CrouchIdle.A_Heist_CrouchIdle"),
+		TEXT("/Game/Characters/Mannequins/Anims/Heist/A_Heist_CrouchWalk.A_Heist_CrouchWalk"),
+		TEXT("/Game/Characters/Mannequins/Anims/Heist/A_Heist_SwimTread.A_Heist_SwimTread"),
+		TEXT("/Game/Characters/Mannequins/Anims/Heist/A_Heist_SwimForward.A_Heist_SwimForward") };
+	for (const TCHAR* Path : AnimPaths) { BodyAnims.Add(LoadObject<UAnimSequence>(nullptr, Path)); }
 	// Stand-in mannequin: dark charcoal so Eli never reads the same as Rosa.
 	for (int32 i = 0; i < GetMesh()->GetNumMaterials(); ++i)
 	{
@@ -99,14 +124,282 @@ void AHeistPlayerCharacter::Tick(float DeltaSeconds)
 	const float Target = bIsCrouched ? CrouchSpeed : (bWantsSprint ? SprintSpeed : JogSpeed);
 	// Ease between gaits instead of snapping the speed cap.
 	Move->MaxWalkSpeed = FMath::FInterpTo(Move->MaxWalkSpeed, Target, DeltaSeconds, 6.f);
-	// Pull the camera in a little indoors when crouched.
+	Move->MaxSwimSpeed = FMath::FInterpTo(Move->MaxSwimSpeed, bWantsSprint ? SwimSprintSpeed : SwimSpeed, DeltaSeconds, 3.f);
+
+	if (!DevMoveInput.IsNearlyZero()) { AddMovementInput(DevMoveInput); }
+	UpdateWater(DeltaSeconds);
+
+	// Camera: a little closer when crouched; above the surface when swimming; the crouch snap of
+	// the capsule is hidden by an offset that eases back to zero.
+	CameraCrouchOffset = FMath::FInterpTo(CameraCrouchOffset, 0.f, DeltaSeconds, 9.f);
+	const float SwimLift = bInWater ? 35.f : 0.f;
+	CameraBoom->TargetOffset.Z = FMath::FInterpTo(CameraBoom->TargetOffset.Z - CameraCrouchOffset, SwimLift, DeltaSeconds, 4.f) + CameraCrouchOffset;
 	CameraBoom->TargetArmLength = FMath::FInterpTo(CameraBoom->TargetArmLength, bIsCrouched ? DefaultArmLength * 0.8f : DefaultArmLength, DeltaSeconds, 5.f);
+	UpdateBodyAnimation();
+}
+
+void AHeistPlayerCharacter::OnStartCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust)
+{
+	Super::OnStartCrouch(HalfHeightAdjust, ScaledHalfHeightAdjust);
+	CameraCrouchOffset += ScaledHalfHeightAdjust;   // the capsule just dropped; keep the camera where it was
+	CameraBoom->TargetOffset.Z += ScaledHalfHeightAdjust;
+}
+
+void AHeistPlayerCharacter::OnEndCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust)
+{
+	Super::OnEndCrouch(HalfHeightAdjust, ScaledHalfHeightAdjust);
+	CameraCrouchOffset -= ScaledHalfHeightAdjust;
+	CameraBoom->TargetOffset.Z -= ScaledHalfHeightAdjust;
+}
+
+// ------------------------------------------------------------------ props
+
+void AHeistPlayerCharacter::Jump()
+{
+	if (bMovementLocked || bClimbing) { return; }
+	if (!bInWater && !GetCharacterMovement()->IsFalling() && TryStartVault()) { return; }
+	Super::Jump();
+}
+
+bool AHeistPlayerCharacter::TryStartVault()
+{
+	// A railing, fence or low wall right in front (top between knee and chest height), thin enough
+	// to clear, with room to stand on the far side or a drop to fall into.
+	FVector Fwd = GetCharacterMovement()->GetCurrentAcceleration().GetSafeNormal2D();
+	if (Fwd.IsNearlyZero()) { Fwd = GetActorForwardVector().GetSafeNormal2D(); }
+	const UCapsuleComponent* Cap = GetCapsuleComponent();
+	const float R = Cap->GetScaledCapsuleRadius();
+	const float HH = Cap->GetScaledCapsuleHalfHeight();
+	const FVector Center = GetActorLocation();
+	const float FeetZ = Center.Z - HH;
+	FCollisionQueryParams Q(TEXT("HeistVault"), true, this);
+	FHitResult Front;
+	// A tall thin capsule from shin to chest height, so rails above or below the knee are found.
+	const FVector Mid(Center.X, Center.Y, FeetZ + 75.f);
+	if (!GetWorld()->SweepSingleByChannel(Front, Mid, Mid + Fwd * (R + 60.f), FQuat::Identity, ECC_Visibility, FCollisionShape::MakeCapsule(6.f, 50.f), Q)) { return false; }
+	// Find the top of the obstacle just behind its face (several probes: railings are thin).
+	float TopZ = -BIG_NUMBER;
+	for (const float In : { 1.5f, 4.f, 8.f, 14.f })
+	{
+		FHitResult Top;
+		const FVector Over = Front.ImpactPoint + Fwd * In;
+		if (GetWorld()->LineTraceSingleByChannel(Top, FVector(Over.X, Over.Y, FeetZ + 160.f), FVector(Over.X, Over.Y, FeetZ + 20.f), ECC_Visibility, Q))
+		{
+			TopZ = FMath::Max(TopZ, Top.ImpactPoint.Z);
+		}
+	}
+	if (TopZ < FeetZ) { return false; }
+	if (TopZ - FeetZ < 45.f || TopZ - FeetZ > 140.f) { return false; }
+	// Thickness: the far side must drop away within 70 cm.
+	FVector Beyond = FVector::ZeroVector;
+	bool bFound = false;
+	for (float D = 25.f; D <= 75.f; D += 10.f)
+	{
+		const FVector P = Front.ImpactPoint + Fwd * D;
+		FHitResult Down;
+		if (!GetWorld()->LineTraceSingleByChannel(Down, FVector(P.X, P.Y, TopZ + 5.f), FVector(P.X, P.Y, TopZ - 40.f), ECC_Visibility, Q))
+		{
+			Beyond = P + Fwd * (R + 8.f);
+			bFound = true;
+			break;
+		}
+	}
+	if (!bFound) { return false; }
+	const FVector OverTop(Front.ImpactPoint.X - Fwd.X * (R * 0.2f), Front.ImpactPoint.Y - Fwd.Y * (R * 0.2f), TopZ + HH + 12.f);
+	const FVector Landing(Beyond.X, Beyond.Y, TopZ + HH + 4.f);
+	FHitResult Blocked;
+	if (GetWorld()->SweepSingleByChannel(Blocked, OverTop, Landing, FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(R, HH), Q)) { return false; }
+
+	bClimbing = true;
+	bVaulting = true;
+	ClimbTime = 0.f;
+	ClimbStart = Center;
+	ClimbLedge = OverTop;
+	ClimbEnd = Landing;
+	UCharacterMovementComponent* Move = GetCharacterMovement();
+	Move->StopMovementImmediately();
+	Move->SetMovementMode(MOVE_Flying);
+	SetActorRotation(Fwd.Rotation());
+	return true;
+}
+
+void AHeistPlayerCharacter::MoveBlockedBy(const FHitResult& Impact)
+{
+	Super::MoveBlockedBy(Impact);
+	PushProp(Impact);
+}
+
+void AHeistPlayerCharacter::PushProp(const FHitResult& Impact)
+{
+	UPrimitiveComponent* Prop = Impact.GetComponent();
+	if (!Prop || !Prop->IsSimulatingPhysics(Impact.BoneName)) { return; }
+	const UCharacterMovementComponent* Move = GetCharacterMovement();
+	FVector Dir = -Impact.ImpactNormal;
+	Dir.Z = 0.f;
+	if (!Dir.Normalize()) { return; }
+
+	// How fast Eli is trying to go into the prop (his input, not his blocked velocity).
+	const FVector Wish = Move->GetCurrentAcceleration().GetSafeNormal2D() * Move->GetMaxSpeed();
+	const float WishSpeed = FMath::Min(FVector::DotProduct(Wish, Dir), JogSpeed) * 0.85f;
+	const float PropSpeed = FVector::DotProduct(Prop->GetPhysicsLinearVelocity(Impact.BoneName), Dir);
+	const float Needed = WishSpeed - PropSpeed;
+	if (Needed <= 1.f) { return; }
+
+	const uint64 Frame = GFrameCounter;
+	if (Frame != PushFrame) { PushFrame = Frame; PushImpulseUsed = 0.f; }
+	// A person's shove: PushForceNewtons over this frame (kg*cm/s), shared by every hit this frame.
+	const float Budget = PushForceNewtons * 100.f * FMath::Max(GetWorld()->GetDeltaSeconds(), 1.f / 120.f) - PushImpulseUsed;
+	const float Mass = FMath::Max(Prop->GetMass(), 1.f);
+	const float Impulse = FMath::Min(Needed * Mass, Budget);
+	if (Impulse <= 0.f) { return; }
+	PushImpulseUsed += Impulse;
+	// Push through the prop's centre of mass height so it slides instead of flipping.
+	FVector At = Impact.ImpactPoint;
+	At.Z = Prop->GetCenterOfMass(Impact.BoneName).Z;
+	Prop->AddImpulseAtLocation(Dir * Impulse, At, Impact.BoneName);
+}
+
+// ------------------------------------------------------------------ water
+
+void AHeistPlayerCharacter::UpdateWater(float DeltaSeconds)
+{
+	UCharacterMovementComponent* Move = GetCharacterMovement();
+	if (bClimbing) { UpdateClimbOut(DeltaSeconds); return; }
+
+	float Surface = 0.f;
+	const FVector Center = GetActorLocation();
+	const bool bWater = !bMovementLocked && AHeistWaterBody::FindWaterAt(GetWorld(), Center, Surface);
+	if (bWater != bInWater)
+	{
+		bInWater = bWater;
+		WaterSurfaceZ = Surface;
+		if (bInWater && bIsCrouched) { UnCrouch(); }
+		GetCapsuleComponent()->SetPhysicsVolume(bInWater && WaterVolume ? WaterVolume : GetWorld()->GetDefaultPhysicsVolume(), true);
+		if (bInWater && !Move->IsSwimming()) { Move->SetMovementMode(MOVE_Swimming); }
+	}
+	if (!bInWater) { return; }
+	WaterSurfaceZ = Surface;
+
+	// Float with the head and shoulders out: hold the capsule centre just under the surface, so the
+	// swimmer never sinks to the bottom or bobs out of the water.
+	const float TargetZ = WaterSurfaceZ - 48.f;
+	FVector V = Move->Velocity;
+	V.Z = FMath::Clamp((TargetZ - Center.Z) * 3.f, -250.f, 120.f);
+	Move->Velocity = V;
+
+	if (Move->GetCurrentAcceleration().SizeSquared2D() > 1.f) { TryStartClimbOut(); }
+}
+
+bool AHeistPlayerCharacter::TryStartClimbOut()
+{
+	// Climb out onto a seawall, dock or deck in front when its top is within reach above the water.
+	const FVector Fwd = GetCharacterMovement()->GetCurrentAcceleration().GetSafeNormal2D();
+	if (Fwd.IsNearlyZero()) { return false; }
+	const UCapsuleComponent* Cap = GetCapsuleComponent();
+	const float R = Cap->GetScaledCapsuleRadius();
+	const float HH = Cap->GetScaledCapsuleHalfHeight();
+	FCollisionQueryParams Q(TEXT("HeistClimbOut"), false, this);
+	const FVector Start = GetActorLocation();
+	FHitResult Wall;
+	if (!GetWorld()->LineTraceSingleByChannel(Wall, Start, Start + Fwd * (R + 45.f), ECC_Visibility, Q)) { return false; }
+	// Look for a floor to stand on just past the wall (a railing may stand on its edge): the
+	// first walkable spot within reach above the water where the capsule fits.
+	float HighestTop = WaterSurfaceZ;
+	FVector Land = FVector::ZeroVector;
+	bool bFound = false;
+	for (const float D : { 30.f, 55.f, 80.f, 110.f, 140.f })
+	{
+		const FVector Probe = Wall.ImpactPoint + Fwd * D;
+		FHitResult Top;
+		if (!GetWorld()->LineTraceSingleByChannel(Top, FVector(Probe.X, Probe.Y, WaterSurfaceZ + 260.f), FVector(Probe.X, Probe.Y, WaterSurfaceZ - 10.f), ECC_Visibility, Q)) { continue; }
+		HighestTop = FMath::Max(HighestTop, Top.ImpactPoint.Z);
+		if (Top.ImpactNormal.Z < 0.75f || Top.ImpactPoint.Z > WaterSurfaceZ + 190.f || Top.ImpactPoint.Z < WaterSurfaceZ + 5.f) { continue; }
+		const FVector Candidate = Top.ImpactPoint + FVector(0.f, 0.f, HH + 2.f);
+		FHitResult Blocked;
+		if (GetWorld()->SweepSingleByChannel(Blocked, Candidate, Candidate + FVector(0, 0, 1.f), FQuat::Identity, ECC_Pawn, FCollisionShape::MakeCapsule(R, HH), Q)) { continue; }
+		Land = Candidate;
+		bFound = true;
+		break;
+	}
+	if (!bFound) { return false; }
+
+	bClimbing = true;
+	ClimbTime = 0.f;
+	ClimbStart = Start;
+	// Lift straight up until the feet clear the highest thing on the way (a railing), then over.
+	ClimbLedge = FVector(Start.X, Start.Y, FMath::Max(Land.Z + 10.f, HighestTop + HH + 12.f));
+	ClimbEnd = Land;
+	UCharacterMovementComponent* Move = GetCharacterMovement();
+	Move->StopMovementImmediately();
+	Move->SetMovementMode(MOVE_Flying);
+	SetActorRotation(Fwd.Rotation());
+	return true;
+}
+
+void AHeistPlayerCharacter::UpdateClimbOut(float DeltaSeconds)
+{
+	// Two moves: hands on the ledge and lift, then over onto it (a vault is quicker than a climb-out).
+	ClimbTime += DeltaSeconds;
+	const float Lift = bVaulting ? 0.22f : 0.45f;
+	const float Step = bVaulting ? 0.22f : 0.3f;
+	const float LiftT = FMath::Clamp(ClimbTime / Lift, 0.f, 1.f);
+	const float StepT = FMath::Clamp((ClimbTime - Lift) / Step, 0.f, 1.f);
+	const FVector P = StepT <= 0.f ? FMath::Lerp(ClimbStart, ClimbLedge, FMath::InterpEaseInOut(0.f, 1.f, LiftT, 2.f))
+		: FMath::Lerp(ClimbLedge, ClimbEnd, FMath::InterpEaseInOut(0.f, 1.f, StepT, 2.f));
+	SetActorLocation(P, false, nullptr, ETeleportType::TeleportPhysics);
+	if (StepT >= 1.f)
+	{
+		bClimbing = false;
+		bInWater = false;
+		GetCapsuleComponent()->SetPhysicsVolume(GetWorld()->GetDefaultPhysicsVolume(), true);
+		// After a vault gravity takes over: he lands on the ground or drops into the water.
+		GetCharacterMovement()->SetMovementMode(bVaulting ? MOVE_Falling : MOVE_Walking);
+		if (bVaulting) { GetCharacterMovement()->Velocity = GetActorForwardVector() * 150.f; }
+		bVaulting = false;
+	}
+}
+
+// ------------------------------------------------------------------ crouch and swim animation
+
+void AHeistPlayerCharacter::UpdateBodyAnimation()
+{
+	const float Speed = GetVelocity().Size2D();
+	EBodyAnim Want = EBodyAnim::None;
+	if (bInWater && !bClimbing) { Want = Speed > 60.f ? EBodyAnim::SwimForward : EBodyAnim::SwimTread; }
+	else if (bIsCrouched) { Want = Speed > 25.f ? EBodyAnim::CrouchWalk : EBodyAnim::CrouchIdle; }
+	if (Want != BodyAnim) { PlayBodyAnim(Want); }
+	// Match the crouch-walk and stroke rate to the actual speed.
+	if (UAnimInstance* Anim = GetMesh()->GetAnimInstance())
+	{
+		if (UAnimMontage* M = Anim->GetCurrentActiveMontage())
+		{
+			const float Rate = BodyAnim == EBodyAnim::CrouchWalk ? FMath::Clamp(Speed / CrouchSpeed, 0.5f, 1.4f)
+				: (BodyAnim == EBodyAnim::SwimForward ? FMath::Clamp(Speed / SwimSpeed, 0.6f, 1.5f) : 1.f);
+			Anim->Montage_SetPlayRate(M, Rate);
+		}
+	}
+}
+
+void AHeistPlayerCharacter::PlayBodyAnim(EBodyAnim Anim)
+{
+	UAnimInstance* Inst = GetMesh()->GetAnimInstance();
+	BodyAnim = Anim;
+	if (!Inst) { return; }
+	const int32 Index = static_cast<int32>(Anim) - 1;
+	if (Index < 0 || !BodyAnims.IsValidIndex(Index) || !BodyAnims[Index])
+	{
+		Inst->StopSlotAnimation(0.25f, TEXT("DefaultSlot"));
+		return;
+	}
+	Inst->PlaySlotAnimationAsDynamicMontage(BodyAnims[Index], TEXT("DefaultSlot"), 0.25f, 0.25f, 1.f, 100000);
 }
 
 void AHeistPlayerCharacter::ToggleCrouch()
 {
+	// UnCrouch only stands up when there is head room (the movement component checks the full
+	// capsule); otherwise Eli stays down and stands as soon as he is clear.
 	if (bIsCrouched) { UnCrouch(); }
-	else if (!GetCharacterMovement()->IsFalling()) { Crouch(); }
+	else if (!GetCharacterMovement()->IsFalling() && !bInWater) { Crouch(); }
 }
 
 void AHeistPlayerCharacter::SetFieldOfView(float Fov)

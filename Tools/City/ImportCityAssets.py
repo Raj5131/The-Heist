@@ -350,37 +350,79 @@ return normalize(float3(t, 1.0));
 
 
 def build_water():
-    """The bay (first pass; Stage 3 adds waves and the shoreline): opaque, glossy, two panning
-    ripple normals in world space, darker and greener looking down, sky-blue at grazing angles."""
+    """Calusa Bay. Opaque and glossy (cheap), with:
+      * three travelling waves moving the vertices of the shore tiles (World Position Offset),
+      * normals from the same waves plus two panning ripple maps,
+      * a foam line where the water meets seawalls, pilings and hulls (global distance field),
+      * darker green-teal looking down, lighter and bluer at grazing angles."""
     mat = new_material("M_HeistWater")
     S = unreal.MaterialSamplerType
-    ntex = tex_object(mat, "RippleTex", tex("T_Water_N"), -1500, 200, S.SAMPLERTYPE_NORMAL)
-    wp = mel.create_material_expression(mat, unreal.MaterialExpressionWorldPosition, -1500, 0)
-    tm = mel.create_material_expression(mat, unreal.MaterialExpressionTime, -1500, 100)
-    p = {n: scalar(mat, n, v, -1300, -400 + i * 60) for i, (n, v) in enumerate(
-        [("ScaleA", 900.0), ("ScaleB", 2300.0), ("SpeedA", 0.012), ("SpeedB", 0.007), ("NormalStrength", 0.6), ("Roughness", 0.05)])}
-    deep = vector(mat, "DeepColor", (0.010, 0.040, 0.045, 1), -1300, -600)
-    shallow = vector(mat, "GrazeColor", (0.040, 0.110, 0.120, 1), -1300, -500)
-    nrm = custom(mat, """
+    ntex = tex_object(mat, "RippleTex", tex("T_Water_N"), -1600, 300, S.SAMPLERTYPE_NORMAL)
+    noise = tex_object(mat, "FoamTex", tex("T_Concrete_M"), -1600, 400, S.SAMPLERTYPE_MASKS)
+    wp = mel.create_material_expression(mat, unreal.MaterialExpressionWorldPosition, -1600, 0)
+    tm = mel.create_material_expression(mat, unreal.MaterialExpressionTime, -1600, 100)
+    dist = mel.create_material_expression(mat, unreal.MaterialExpressionDistanceToNearestSurface, -1600, 200)
+    names = [("ScaleA", 900.0), ("ScaleB", 2300.0), ("SpeedA", 0.012), ("SpeedB", 0.007), ("NormalStrength", 0.55), ("Roughness", 0.05),
+             ("WaveHeight", 1.0), ("FoamWidth", 90.0)]
+    p = {n: scalar(mat, n, v, -1300, -500 + i * 60) for i, (n, v) in enumerate(names)}
+    deep = vector(mat, "DeepColor", (0.008, 0.035, 0.040, 1), -1300, -700)
+    graze = vector(mat, "GrazeColor", (0.045, 0.115, 0.125, 1), -1300, -620)
+    waves = """
+// Three travelling sine waves (direction xy, wavelength cm, amplitude cm, speed cm/s); returns
+// height and slope at a world position, shared by the vertex offset and the normal.
+float2 D[3] = { normalize(float2(0.8, 0.6)), normalize(float2(-0.3, 1.0)), normalize(float2(1.0, -0.45)) };
+float L[3] = { 1400.0, 730.0, 370.0 };
+float A[3] = { 11.0, 6.0, 3.0 };
+float h = 0; float2 g = 0;
+for (int i = 0; i < 3; i++) {
+    float k = 6.2831853 / L[i];
+    float c = sqrt(980.0 / k);
+    float ph = k * (dot(D[i], WP.xy) - c * Time * 0.35);
+    h += A[i] * Height * sin(ph);
+    g += A[i] * Height * k * cos(ph) * D[i];
+}
+"""
+    wpo = custom(mat, waves + "return float3(0, 0, h);", unreal.CustomMaterialOutputType.CMOT_FLOAT3, ["WP", "Time", "Height"], -700, 500, "Waves")
+    nrm = custom(mat, waves + """
 float2 uva = WP.xy / ScaleA + float2(Time * SpeedA, Time * SpeedA * 0.6);
 float2 uvb = WP.xy / ScaleB + float2(-Time * SpeedB * 0.7, Time * SpeedB);
 float3 a = Texture2DSample(RippleTex, RippleTexSampler, uva).rgb * 2 - 1;
 float3 b = Texture2DSample(RippleTex, RippleTexSampler, uvb).rgb * 2 - 1;
-float2 xy = (a.xy + b.xy) * Strength;
+float2 xy = (a.xy + b.xy) * Strength - g;
 return normalize(float3(xy, 1.0));
-""", unreal.CustomMaterialOutputType.CMOT_FLOAT3, ["RippleTex", "WP", "Time", "ScaleA", "ScaleB", "SpeedA", "SpeedB", "Strength"], -700, 200, "Ripples")
-    for n, src in (("RippleTex", ntex), ("WP", wp), ("Time", tm), ("ScaleA", p["ScaleA"]), ("ScaleB", p["ScaleB"]), ("SpeedA", p["SpeedA"]),
-                   ("SpeedB", p["SpeedB"]), ("Strength", p["NormalStrength"])):
-        mel.connect_material_expressions(src, "", nrm, n)
-    fres = mel.create_material_expression(mat, unreal.MaterialExpressionFresnel, -700, -200)
-    col = mel.create_material_expression(mat, unreal.MaterialExpressionLinearInterpolate, -400, -400)
+""", unreal.CustomMaterialOutputType.CMOT_FLOAT3, ["RippleTex", "WP", "Time", "Height", "ScaleA", "ScaleB", "SpeedA", "SpeedB", "Strength"], -700, 200, "Wave normal")
+    foam = custom(mat, """
+float n = Texture2DSample(FoamTex, FoamTexSampler, WP.xy / 300.0 + float2(Time * 0.01, 0)).r;
+float edge = saturate(1.0 - Dist / max(Width, 1.0));
+return saturate(edge * edge * 1.6 - (1.0 - n) * 0.6);
+""", unreal.CustomMaterialOutputType.CMOT_FLOAT1, ["FoamTex", "WP", "Time", "Dist", "Width"], -700, -100, "Shore foam")
+    for node, conns in ((wpo, (("WP", wp), ("Time", tm), ("Height", p["WaveHeight"]))),
+                        (nrm, (("RippleTex", ntex), ("WP", wp), ("Time", tm), ("Height", p["WaveHeight"]), ("ScaleA", p["ScaleA"]), ("ScaleB", p["ScaleB"]),
+                               ("SpeedA", p["SpeedA"]), ("SpeedB", p["SpeedB"]), ("Strength", p["NormalStrength"]))),
+                        (foam, (("FoamTex", noise), ("WP", wp), ("Time", tm), ("Dist", dist), ("Width", p["FoamWidth"])))):
+        for n, src in conns:
+            mel.connect_material_expressions(src, "", node, n)
+    fres = mel.create_material_expression(mat, unreal.MaterialExpressionFresnel, -700, -300)
+    col = mel.create_material_expression(mat, unreal.MaterialExpressionLinearInterpolate, -450, -450)
     mel.connect_material_expressions(deep, "", col, "A")
-    mel.connect_material_expressions(shallow, "", col, "B")
+    mel.connect_material_expressions(graze, "", col, "B")
     mel.connect_material_expressions(fres, "", col, "Alpha")
-    mel.connect_material_property(col, "", unreal.MaterialProperty.MP_BASE_COLOR)
-    mel.connect_material_property(p["Roughness"], "", unreal.MaterialProperty.MP_ROUGHNESS)
-    mel.connect_material_property(scalar(mat, "Specular", 0.8, -400, 0), "", unreal.MaterialProperty.MP_SPECULAR)
+    white = vector(mat, "FoamColor", (0.75, 0.78, 0.78, 1), -700, -500)
+    col2 = mel.create_material_expression(mat, unreal.MaterialExpressionLinearInterpolate, -250, -400)
+    mel.connect_material_expressions(col, "", col2, "A")
+    mel.connect_material_expressions(white, "", col2, "B")
+    mel.connect_material_expressions(foam, "", col2, "Alpha")
+    rough = mel.create_material_expression(mat, unreal.MaterialExpressionLinearInterpolate, -250, -200)
+    mel.connect_material_expressions(p["Roughness"], "", rough, "A")
+    one = mel.create_material_expression(mat, unreal.MaterialExpressionConstant, -450, -150)
+    one.set_editor_property("r", 0.7)
+    mel.connect_material_expressions(one, "", rough, "B")
+    mel.connect_material_expressions(foam, "", rough, "Alpha")
+    mel.connect_material_property(col2, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.connect_material_property(scalar(mat, "Specular", 0.8, -250, 0), "", unreal.MaterialProperty.MP_SPECULAR)
     mel.connect_material_property(nrm, "", unreal.MaterialProperty.MP_NORMAL)
+    mel.connect_material_property(wpo, "", unreal.MaterialProperty.MP_WORLD_POSITION_OFFSET)
     mel.recompile_material(mat)
     eal.save_loaded_asset(mat)
     return mat
@@ -704,7 +746,7 @@ for n in names:
     # Distance fields: sharper for the big architectural pieces (sky occlusion indoors).
     try:
         bs = sm_sub.get_lod_build_settings(mesh, 0)
-        flat = n.startswith(("SM_City_Marks", "SM_City_Water", "SM_City_FarLand", "SM_Car_"))
+        flat = n.startswith(("SM_City_Marks", "SM_City_Water", "SM_City_FarLand", "SM_Car_", "SM_City_Island", "SM_City_Causeway"))
         bs.set_editor_property("distance_field_resolution_scale", 3.0 if n in ("SM_PawnShop_Shell", "SM_Lot_Ground", "SM_PawnShop_Ceiling") else (0.0 if flat else 1.0))
         sm_sub.set_lod_build_settings(mesh, 0, bs)
     except Exception as e:  # noqa: BLE001

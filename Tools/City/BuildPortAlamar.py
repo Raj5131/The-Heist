@@ -22,7 +22,7 @@ _FILES = ("PawnShopLayout.json", "LasPalmasLayout.json", "CityLayout.json")
 _LAYOUTS = [(f, json.load(open(os.path.join(_SRC, f)))) for f in _FILES if os.path.exists(os.path.join(_SRC, f))]
 LAYOUT = dict(_LAYOUTS[0][1])
 LAYOUT["meshes"] = {}
-_KEYS = ("instances", "doors", "usables", "npcs", "areas", "blockers", "lights", "cameras")
+_KEYS = ("instances", "doors", "usables", "npcs", "areas", "blockers", "lights", "cameras", "water")
 for _key in _KEYS:
     LAYOUT[_key] = []
 
@@ -246,7 +246,8 @@ CITY_FOLDERS = {"SM_City_Ground": "City/Ground", "SM_City_Marks": "City/Ground",
                 "SM_City_Mass": "City/Backdrop", "SM_City_Construction": "City/Backdrop", "SM_City_": "City/Buildings", "SM_House": "City/Houses",
                 "SM_Car_": "City/Cars", "SM_StreetLight": "City/Street", "SM_TrafficSignal": "City/Street", "SM_StopSign": "City/Street",
                 "SM_Palm": "City/Trees", "SM_RoyalPalm": "City/Trees", "SM_CoconutPalm": "City/Trees", "SM_TreeGrate": "City/Trees",
-                "SM_ChainLink": "City/Edge", "SM_RoadBarrier": "City/Edge", "SM_FenceSign": "City/Edge"}
+                "SM_ChainLink": "City/Edge", "SM_City_Riprap": "City/Coast", "SM_City_Island": "City/Coast", "SM_City_Causeway": "City/Coast",
+                "SM_City_ShoreLand": "City/Coast", "SM_RoadBarrier": "City/Edge", "SM_FenceSign": "City/Edge"}
 
 count = 0
 for inst in LAYOUT["instances"]:
@@ -275,7 +276,9 @@ for inst in LAYOUT["instances"]:
     if not inst["shadow"] or biggest < 0.12:
         c.set_editor_property("cast_shadow", False)
     if inst["collision"] == "none":
-        c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+        # A named profile: plain set_collision_enabled is overwritten by the default BlockAll
+        # profile when the level loads (water and markings were walkable because of that).
+        c.set_collision_profile_name("NoCollision")
     if inst.get("always_loaded"):
         a.set_editor_property("is_spatially_loaded", False)
     if inst.get("hlod") and hlod_layer:
@@ -304,6 +307,11 @@ for i, d in enumerate(LAYOUT["doors"]):
     a.set_editor_property("leaf_width", d["width"] * 100.0)
     a.set_editor_property("door_name", d["name"])
     a.set_editor_property("locked", d["locked"])
+    if "opens_into" in d:
+        # Which side of the door plane the leaf swings into (+1 = the actor's local +X side).
+        ang = math.radians(d["yaw"])
+        side = (d["opens_into"][0] - d["loc"][0]) * math.cos(ang) + (d["opens_into"][1] - d["loc"][1]) * math.sin(ang)
+        a.set_editor_property("open_toward_x", 1.0 if side > 0 else -1.0)
 
 for u in LAYOUT["usables"]:
     a = spawn(unreal.HeistUsableActor, P(u["loc"]), yaw(u["yaw"]), "Usable_" + u["id"], "QuinteroPawn/Gameplay")
@@ -356,6 +364,16 @@ for i, b in enumerate(LAYOUT["blockers"]):
     a.set_actor_hidden_in_game(True)
     a.static_mesh_component.set_editor_property("cast_shadow", False)
     a.static_mesh_component.set_collision_profile_name("BlockAll")
+
+# Swimmable water: AHeistWaterBody boxes (the top is the surface), always loaded.
+for i, w in enumerate(LAYOUT["water"]):
+    lo, hi = P(w["min"]), P(w["max"])
+    mn = unreal.Vector(min(lo.x, hi.x), min(lo.y, hi.y), min(lo.z, hi.z))
+    mx = unreal.Vector(max(lo.x, hi.x), max(lo.y, hi.y), max(lo.z, hi.z))
+    a = spawn(unreal.HeistWaterBody, unreal.Vector((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, (mn.z + mx.z) / 2), label="Water_%d" % i, folder="City/Environment")
+    a.get_editor_property("bounds").set_box_extent(unreal.Vector((mx.x - mn.x) / 2, (mx.y - mn.y) / 2, (mx.z - mn.z) / 2))
+    a.set_editor_property("is_spatially_loaded", False)
+log("water bodies: %d" % len(LAYOUT["water"]))
 
 # ------------------------------------------------------------------ lights
 for i, l in enumerate(LAYOUT["lights"]):

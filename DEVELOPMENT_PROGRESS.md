@@ -28,8 +28,10 @@ import, map build, HLOD build and the `-HeistShots` check in one go.
 |---|---|
 | 1 World expansion | **Done (first pass)**: downtown Bayfront + Las Palmas back streets, streaming, HLOD, lighting. See below. |
 | 2 Graphics settings | **Done**: LOW / HIGH presets with a HIGH warning, applied and saved. See below. |
-| 3 Water, boundaries, physics, crouch | Next |
-| 4-9 | Not started |
+| 3 Water, boundaries, physics, crouch | **Done**: bay all around, waves and foam, swimming, vaulting, climb-out, push fix, real crouch. See below. |
+| 4 Doors | **Done**: room doors swing into their rooms, entrances swing outward (data-driven). See below. |
+| 5 UI redesign | Next |
+| 6-9 | Not started |
 
 Owner's saves: backed up to `Saved/SaveGames/Backup_2026-11-27_before_stage1_test/` before the automated
 checks (which play Mission 1 in Slot A). Restore them from there if needed.
@@ -70,9 +72,53 @@ checks (which play Mission 1 in Slot A). Restore them from there if needed.
 - Known: Lumen runs without mesh cards (`r.MeshCardRepresentation=0` keeps LOW lean), so its far-field bounce
   is approximate; turning cards on is an option if HIGH should look richer at a memory cost.
 
-**Next (Stage 3)**: replace the bay plane with real water (waves, shoreline, reflections) around all edges, a
-world boundary, swimming, the prop-launch physics bug, and real crouching. Inspect `HeistPlayerCharacter`,
-`HeistPlayerController` (pushing props), the mannequin anim BP, and whether the engine Water plugin is usable.
+### Stage 3: water, boundary, swimming, physics, crouch (2026-11-27)
+- **Water all around**: Port Alamar is now a peninsula in Calusa Bay (`CityPlan.LAND`). A 24 km bay plane runs
+  to the horizon (no visible edge; the haze blends it into the sky), 85 wave tiles (200 m, 3,200 triangles)
+  cover every shore. `M_HeistWater`: three travelling waves move the tile vertices, matching normals plus two
+  panning ripple maps, a foam line wherever water meets a seawall, piling or hull (global distance field),
+  deeper green-teal looking down and sky-blue at grazing angles. New coasts get seawalls and riprap, a shore
+  strip of low houses and palms; Gulf Strand (a barrier island of beach hotels) and the causeway sit on the
+  western horizon.
+- **Boundary**: the seawall is open (you can vault the railing and swim); invisible walls 260 m offshore are the
+  swim limit. On land the edge from Stage 1 stays (closed streets, fences).
+- **Swimming** (`AHeistPlayerCharacter`, `AHeistWaterBody`): water is found from four always-loaded water boxes
+  (no brush volumes); in deep water the character switches to swimming and is held with head and shoulders out
+  (no sinking, no walking on the bottom), 2.6 m/s (3.8 sprinting), tread-water and front-crawl animations,
+  the camera rises above the surface. Swimming into a seawall, dock or deck whose top is within 1.9 m of the
+  water climbs out (lifting over a railing if there is one).
+- **Vaulting**: Jump in front of a waist-high railing, fence or low wall hops over it (also how you get from
+  the promenade into the bay).
+- **Physics fix**: the engine push (force factor 60,000 "scaled to mass" = ~60 g on any prop) is off. Props are
+  now pushed by a person's strength (350 N, never faster than Eli walks), at the prop's centre of mass so it
+  slides rather than flips; project-wide `MaxDepenetrationVelocity=150` stops overlap pops. Measured: a 3 kg
+  box tops out at 3.3 m/s, a 60 kg crate at 0.5 m/s.
+- **Crouching**: the capsule really shrinks (1.8 m -> 1.2 m), crouch idle and crouch walk animations play
+  (150 cm/s), the camera eases down instead of snapping, he cannot stand under a low ceiling and stands up on
+  his own once clear (C again while blocked does nothing harmful).
+- **Animations**: the free mannequin pack has no crouch or swim clips, so `Tools/Anims/BuildMannequinAnims.py`
+  authors them on the real skeleton (two-bone IK legs, aimed spine/arms/feet, 30 fps) into
+  `/Game/Characters/Mannequins/Anims/Heist/`. They play through the existing animation blueprint's DefaultSlot
+  (no Blueprint changes). They read as stylised mocap stand-ins; replace with Mixamo/MetaHuman clips later.
+- **Fixed on the way**: props and planes marked "no collision" in the layouts kept the BlockAll profile when the
+  map loaded (you could walk on the water and on road markings); the map build now uses the NoCollision profile.
+- Automated check: crouch idle/walk, the low-ceiling test, pushing a light and a heavy box (max speeds logged),
+  vault -> swim -> tread -> climb out, all passing. 74 screenshots.
+
+### Stage 4: doors (2026-11-27)
+- Every door in the layouts names a point it opens into (`opens_into`): room doors their room, entrances and the
+  back exit the street/alley. The map build turns that into `AHeistDoor::OpenTowardX`; the door swings only
+  that way, whoever opens it, and still stops against a player standing in its path. Doors without data keep
+  the old away-from-you swing.
+- Pawn shop: front double doors and the back door swing outward; the back-room, office, storage and restroom
+  doors swing into their rooms. Automated check opens every door and verifies the side: 7/7.
+
+**Next (Stage 5)**: UI redesign (black / white / turquoise / deep red, GTA-level polish, selected item grows with a
+small pop, concise human text, no storyline text above mission boxes). Files: `HeistStyle.h`, `SHeistStartScreen`,
+`SHeistLoadingScreen`, `SHeistHUD`, `SHeistPauseMenu`, `SHeistJournal`.
+
+Performance note: a late run measured the pawn shop interior at 37-49 fps on LOW (56 earlier in the night) while
+the city views held ~60; worth re-measuring on a cool machine before optimising.
 
 ## Completed
 
