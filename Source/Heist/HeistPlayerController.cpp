@@ -67,6 +67,11 @@ void AHeistPlayerController::BeginPlay()
 	if (UHeistStorySubsystem* Story = GetStory())
 	{
 		Story->OnMissionCompleted.AddUObject(this, &AHeistPlayerController::HandleMissionCompleted);
+		Story->OnChapterCompleted.AddLambda([this](const FHeistChapterDef& Chapter)
+		{
+			if (Hud.IsValid()) { Hud->ShowChapterComplete(Chapter); }
+			SaveGame();
+		});
 		Story->OnToast.AddUObject(this, &AHeistPlayerController::HandleToast);
 	}
 
@@ -117,6 +122,11 @@ void AHeistPlayerController::SetupInputComponent()
 	Input->BindAction(CrouchAction, ETriggerEvent::Started, this, &AHeistPlayerController::OnCrouch);
 	Input->BindAction(InteractAction, ETriggerEvent::Started, this, &AHeistPlayerController::OnInteract);
 	Input->BindAction(PauseAction, ETriggerEvent::Started, this, &AHeistPlayerController::OnPause);
+	// F5: save to your slot any time you're free to move (not mid-conversation, not in a menu).
+	Input->BindActionValueLambda(QuickSaveAction, ETriggerEvent::Started, [this](const FInputActionValue&)
+	{
+		if (bWorldReady && !IsMenuOpen() && !DialogueView.bActive) { SaveGame(); }
+	});
 	Input->BindAction(JournalAction, ETriggerEvent::Started, this, &AHeistPlayerController::OnJournal);
 	Input->BindAction(ControlsAction, ETriggerEvent::Started, this, &AHeistPlayerController::ToggleControlsPanel);
 	for (int32 i = 0; i < ChoiceActions.Num(); ++i)
@@ -144,6 +154,7 @@ void AHeistPlayerController::BuildInput()
 	CrouchAction = MakeAction(TEXT("IA_Crouch"), EInputActionValueType::Boolean);
 	InteractAction = MakeAction(TEXT("IA_Interact"), EInputActionValueType::Boolean);
 	PauseAction = MakeAction(TEXT("IA_Pause"), EInputActionValueType::Boolean, true);
+	QuickSaveAction = MakeAction(TEXT("IA_QuickSave"), EInputActionValueType::Boolean);
 	JournalAction = MakeAction(TEXT("IA_Journal"), EInputActionValueType::Boolean, true);
 	ControlsAction = MakeAction(TEXT("IA_Controls"), EInputActionValueType::Boolean, true);
 
@@ -165,6 +176,7 @@ void AHeistPlayerController::BuildInput()
 	Mapping->MapKey(CrouchAction, EKeys::Gamepad_RightThumbstick);
 	Mapping->MapKey(InteractAction, EKeys::E);
 	Mapping->MapKey(InteractAction, EKeys::Gamepad_FaceButton_Left);
+	Mapping->MapKey(QuickSaveAction, EKeys::F5);
 	Mapping->MapKey(PauseAction, EKeys::Escape);
 	Mapping->MapKey(PauseAction, EKeys::P);
 	Mapping->MapKey(PauseAction, EKeys::Gamepad_Special_Right);
@@ -447,6 +459,7 @@ void AHeistPlayerController::ShowLine()
 	{
 		const FHeistDialogueChoice& Choice = Conversation.Choices[i];
 		if (!Choice.bEndsConversation && !Choice.Flag.IsNone() && Story && Story->HasFlag(Choice.Flag)) { continue; }
+		if (Choice.CostsCash > 0 && GetCash() < Choice.CostsCash) { continue; }   // can't offer money you don't have
 		DialogueView.Choices.Add(Choice.Label);
 		VisibleChoices.Add(i);
 	}
@@ -458,7 +471,7 @@ void AHeistPlayerController::PickDialogueChoice(int32 Index)
 {
 	if (!bChoicesShowing || !VisibleChoices.IsValidIndex(Index)) { return; }
 	const FHeistDialogueChoice& Choice = Conversation.Choices[VisibleChoices[Index]];
-	if (UHeistStorySubsystem* Story = GetStory()) { Story->SetFlag(Choice.Flag); }
+	if (UHeistStorySubsystem* Story = GetStory()) { Story->ApplyChoice(Choice); }
 	Queue = Choice.Response;
 	Queue.Insert(FHeistDialogueLine{ LOCTEXT("Eli", "Eli"), Choice.Label }, 0);
 	bEndAfterQueue = Choice.bEndsConversation;

@@ -1021,6 +1021,17 @@ for (mn, mx) in (([LX0 - SL - 1, LY0 - SL, -12], [LX0 - SL, LY1 + SL, 12]), ([LX
                  ([LX0 - SL, LY0 - SL - 1, -12], [LX1 + SL, LY0 - SL, 12]), ([LX0 - SL, LY1 + SL, -12], [LX1 + SL, LY1 + SL + 1, 12])):
     blockers.append(dict(min=mn, max=mx))
 
+# ===================================================================== story cast (Chapter 1)
+# Mission givers and people met along the way (AHeistNPC). yaw: facing direction (deg, CCW from +x).
+npcs = [
+    dict(id="June", name="June Lindquist", loc=[128.2, -7.9, 0.0], yaw=90.0, tint=[0.55, 0.50, 0.42]),       # Café Marisol ventanita
+    dict(id="SalesRep", name="Brent", loc=[-447.5, 171.0, 0.0], yaw=180.0, tint=[0.08, 0.10, 0.16]),         # Meridian Tower entrance
+    dict(id="Kenji", name="Kenji Mori", loc=[270.8, 11.2, 0.0], yaw=-90.0, tint=[0.05, 0.30, 0.30]),          # Fix-It Cell arcade
+    dict(id="Dominic", name="Dominic Reyes", loc=[57.0, -8.4, 0.0], yaw=90.0, tint=[0.30, 0.22, 0.12]),       # Taller Ruiz
+    dict(id="Benny", name="Benny Salas", loc=[288.6, 8.4, 0.0], yaw=-90.0, tint=[0.35, 0.03, 0.04]),          # Bodega La Esquina
+]
+areas.append(dict(id="VargaPlaza", name="Meridian Tower, Calusa Boulevard", min=[-462.0, 140.0, -0.5], max=[-436.0, 200.0, 6.0], discoverable=True))
+
 # ===================================================================== areas and review cameras
 areas += [
     dict(id="Bayfront", name="Downtown Bayfront", min=[CP.SHORE_X, Q0, -0.5], max=[-20.0, Q1, 40.0], discoverable=True),
@@ -1079,7 +1090,7 @@ for inst in instances:
             missing.add(inst["mesh"])
 coll.hide_viewport = True
 layout = dict(units="metres; city frame x east, y north, z up; yaw degrees counter-clockwise from +x", origin=[0.0, 0.0, 0.0],
-              meshes=mesh_info, instances=instances, doors=[], usables=[], npcs=[], areas=areas, blockers=blockers, lights=[], cameras=cameras,
+              meshes=mesh_info, instances=instances, doors=[], usables=[], npcs=npcs, areas=areas, blockers=blockers, lights=[], cameras=cameras,
               water=water_bodies)
 with open(os.path.join(OUT, "CityLayout.json"), "w") as f:
     json.dump(layout, f, indent=0)

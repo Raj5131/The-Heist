@@ -40,13 +40,59 @@ struct FHeistMissionDef
 
 	UPROPERTY(BlueprintReadOnly) FName Id;
 	UPROPERTY(BlueprintReadOnly) FText Title;
-	/** "Act I: Landfall" */
+	/** Chapter number (1-based) this mission belongs to. */
+	UPROPERTY(BlueprintReadOnly) int32 Chapter = 1;
+	/** "Act I: Landfall" (kept for older saves and the story bible; not shown in the UI). */
 	UPROPERTY(BlueprintReadOnly) FText Act;
+	/** The NPC who hands out this mission. Talking to them when the mission is next starts it
+	 *  (its first step is a TalkTo with the giver). Only one giver is available at a time. */
+	UPROPERTY(BlueprintReadOnly) FName GiverId;
+	/** Where to find the giver, e.g. "Café Marisol, Las Palmas". */
+	UPROPERTY(BlueprintReadOnly) FText GiverPlace;
 	UPROPERTY(BlueprintReadOnly) FText Synopsis;
 	UPROPERTY(BlueprintReadOnly) TArray<FHeistObjectiveStep> Steps;
 	UPROPERTY(BlueprintReadOnly) int32 CashReward = 0;
 	/** False while the mission's content (area, characters) is not built yet. */
 	UPROPERTY(BlueprintReadOnly) bool bPlayable = false;
+};
+
+/** A chapter of the campaign: a stretch of story made of several missions. */
+USTRUCT(BlueprintType)
+struct FHeistChapterDef
+{
+	GENERATED_BODY()
+
+	UPROPERTY(BlueprintReadOnly) int32 Number = 1;
+	UPROPERTY(BlueprintReadOnly) FText Title;
+	/** One line shown on the chapter card. */
+	UPROPERTY(BlueprintReadOnly) FText Tagline;
+	/** False until the chapter's missions are built (its card then says so). */
+	UPROPERTY(BlueprintReadOnly) bool bPlayable = false;
+};
+
+/** Someone who could join the crew. Whether they do is decided by what the player chooses. */
+USTRUCT(BlueprintType)
+struct FHeistCrewDef
+{
+	GENERATED_BODY()
+
+	UPROPERTY(BlueprintReadOnly) FName Id;
+	UPROPERTY(BlueprintReadOnly) FText Name;
+	UPROPERTY(BlueprintReadOnly) FText Role;
+	/** What they want, in one line, as Eli would put it once he knows them. */
+	UPROPERTY(BlueprintReadOnly) FText Want;
+	/** Chapter in which you can first meet them. */
+	UPROPERTY(BlueprintReadOnly) int32 Chapter = 1;
+};
+
+/** Where a crew candidate stands. */
+UENUM(BlueprintType)
+enum class EHeistCrewStatus : uint8
+{
+	Unmet,
+	Met,        // met, not committed either way
+	Recruited,
+	Lost        // a choice closed this door
 };
 
 /**
@@ -75,4 +121,13 @@ struct FHeistWorldState
 	UPROPERTY() float PlayTimeSeconds = 0.f;
 	/** Friendly name of the area the player was last in, for the save slot card. */
 	UPROPERTY() FString AreaName;
+
+	// Chapters, decisions and the crew (save version 3).
+	/** The chapter being played (1-based). */
+	UPROPERTY() int32 Chapter = 1;
+	UPROPERTY() TArray<int32> CompletedChapters;
+	/** Important choices: decision id -> the option taken (e.g. "June_Offer" -> "Help"). */
+	UPROPERTY() TMap<FName, FName> Decisions;
+	/** Crew candidates by id -> status. */
+	UPROPERTY() TMap<FName, EHeistCrewStatus> Crew;
 };

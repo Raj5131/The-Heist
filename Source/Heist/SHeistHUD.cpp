@@ -52,6 +52,7 @@ const TArray<TPair<FText, FText>>& SHeistHUD::ControlList()
 		{ LOCTEXT("KReply", "1 - 5"), LOCTEXT("Reply", "Pick a reply in conversations") },
 		{ LOCTEXT("KJournal", "J"), LOCTEXT("Journal", "Journal") },
 		{ LOCTEXT("KHelp", "H"), LOCTEXT("Help", "Hide these controls") },
+		{ LOCTEXT("KSave", "F5"), LOCTEXT("QuickSave", "Quick save") },
 		{ LOCTEXT("KPause", "Esc"), LOCTEXT("Pause", "Pause") },
 	};
 	return List;
@@ -150,7 +151,17 @@ void SHeistHUD::Tick(const FGeometry& AllottedGeometry, const double InCurrentTi
 	if (PassedTime >= 0.f)
 	{
 		PassedTime += InDeltaTime;
-		if (PassedTime > 7.f) { PassedTime = -1.f; }
+		if (PassedTime > 6.f)
+		{
+			PassedTime = -1.f;
+			if (!PendingChapterTitle.IsEmpty())
+			{
+				PassedHeading = PendingChapterHeading;
+				PassedTitle = PendingChapterTitle;
+				PendingChapterTitle = FText::GetEmpty();
+				PassedTime = 0.f;
+			}
+		}
 	}
 	// Flash the objective box and show the line that goes with it as a subtitle when it changes.
 	const FString Current = ObjectiveLine().ToString();
@@ -201,8 +212,17 @@ void SHeistHUD::ShowToast(const FText& Title, const FText& Body)
 
 void SHeistHUD::ShowMissionPassed(const FHeistMissionDef& Mission)
 {
+	PassedHeading = LOCTEXT("Passed", "MISSION PASSED");
 	PassedTitle = Mission.Title;
 	PassedTime = 0.f;
+}
+
+void SHeistHUD::ShowChapterComplete(const FHeistChapterDef& Chapter)
+{
+	// After the mission banner, if one is showing.
+	PendingChapterHeading = FText::Format(LOCTEXT("ChapterDone", "CHAPTER {0} COMPLETE"), FText::AsNumber(Chapter.Number));
+	PendingChapterTitle = Chapter.Title;
+	if (PassedTime < 0.f) { PassedHeading = PendingChapterHeading; PassedTitle = PendingChapterTitle; PendingChapterTitle = FText::GetEmpty(); PassedTime = 0.f; }
 }
 
 // ---------------------------------------------------------------- objective box
@@ -227,7 +247,8 @@ FText SHeistHUD::ObjectiveTitle() const
 	if (const FHeistMissionDef* M = Story->GetActiveMission()) { return M->Title; }
 	if (const FHeistMissionDef* Next = Story->GetNextMission())
 	{
-		return FText::Format(LOCTEXT("NextTitle", "Up next: {0}"), Next->Title);
+		if (Next->bPlayable) { return FText::Format(LOCTEXT("NextTitle", "Up next: {0}"), Next->Title); }
+		if (const FHeistChapterDef* C = Story->GetChapter(Next->Chapter)) { return FText::Format(LOCTEXT("ChapterTitle", "Chapter {0}: {1}"), FText::AsNumber(C->Number), C->Title); }
 	}
 	return LOCTEXT("StoryDone", "That's the story, for now");
 }
@@ -242,8 +263,8 @@ FText SHeistHUD::ObjectiveLine() const
 	}
 	if (const FHeistObjectiveStep* S = Story->GetActiveStep()) { return S->Objective; }
 	FText Why;
-	if (Story->CanStartNextMission(&Why)) { return LOCTEXT("ReadyLine", "Start the next job from your Journal."); }
-	return LOCTEXT("FreeTime", "Get to know the neighborhood again.");
+	if (Story->CanStartNextMission(&Why)) { return Story->GetNextStepText(); }
+	return Why;
 }
 
 FText SHeistHUD::ObjectiveHelp() const
@@ -255,12 +276,7 @@ FText SHeistHUD::ObjectiveHelp() const
 		return FText::GetEmpty();
 	}
 	if (const FHeistObjectiveStep* S = Story->GetActiveStep()) { return S->Help; }
-	FText Why;
-	if (!Story->CanStartNextMission(&Why))
-	{
-		return LOCTEXT("NotReadyHelp", "Rosa: \"That truck's been sitting four years. It can sit a little longer.\"");
-	}
-	return LOCTEXT("ReadyHelp", "Rosa: \"Nobody's on a clock here, mijo.\"");
+	return FText::GetEmpty();
 }
 
 TSharedRef<SWidget> SHeistHUD::MakeObjectiveBox()
@@ -288,7 +304,8 @@ TSharedRef<SWidget> SHeistHUD::MakeObjectiveBox()
 					]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f, 0.f, 0.f)
 					[
-						SNew(STextBlock).Font(HeistStyle::Font("Bold", 16)).ColorAndOpacity(HeistStyle::White).AutoWrapText(true).WrapTextAt(380.f).Text_Lambda([this]() { return ObjectiveLine(); })
+						// Fixed wrap width (auto-wrap inside an auto-sized box collapses to a narrow column).
+						SNew(STextBlock).Font(HeistStyle::Font("Bold", 16)).ColorAndOpacity(HeistStyle::White).WrapTextAt(360.f).Text_Lambda([this]() { return ObjectiveLine(); })
 					]
 				]
 			]
@@ -480,7 +497,7 @@ TSharedRef<SWidget> SHeistHUD::MakeMissionPassed()
 				.RenderTransformPivot(FVector2D(0.5f, 0.5f))
 				.RenderTransform_Lambda([this]() { return FSlateRenderTransform(FScale2D(FMath::Lerp(1.15f, 1.f, HeistStyle::EaseOutCubic(PassedTime / 0.45f)))); })
 				[
-					SNew(STextBlock).Text(LOCTEXT("Passed", "MISSION PASSED")).Font(HeistStyle::Font("BlackItalic", 50, 60)).ColorAndOpacity(HeistStyle::Turquoise)
+					SNew(STextBlock).Text_Lambda([this]() { return PassedHeading; }).Font(HeistStyle::Font("BlackItalic", 50, 60)).ColorAndOpacity(HeistStyle::Turquoise)
 					.ShadowOffset(FVector2D(2.f, 2.f)).ShadowColorAndOpacity(FLinearColor(0.f, 0.f, 0.f, 0.6f))
 				]
 			]

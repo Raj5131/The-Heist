@@ -335,7 +335,8 @@ for n in LAYOUT["npcs"]:
     a = spawn(unreal.HeistNPC, loc, yaw(n["yaw"]), "NPC_" + n["id"], "QuinteroPawn/Gameplay")
     a.set_editor_property("npc_id", n["id"])
     a.set_editor_property("display_name", n["name"])
-    a.set_editor_property("body_tint", unreal.LinearColor(0.36, 0.12, 0.10, 1.0))
+    t = n.get("tint", [0.36, 0.12, 0.10])
+    a.set_editor_property("body_tint", unreal.LinearColor(t[0], t[1], t[2], 1.0))
 
 ps = LAYOUT["player_start"]
 loc = P(ps["loc"])

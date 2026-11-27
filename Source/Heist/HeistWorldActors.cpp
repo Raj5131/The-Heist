@@ -325,6 +325,9 @@ AHeistAreaVolume::AHeistAreaVolume()
 	Box->SetGenerateOverlapEvents(true);
 	Box->SetCanEverAffectNavigation(false);
 	SetActorHiddenInGame(true);
+	// When the cell streams in around a player who is already inside (a teleport, loading a save
+	// made here), still count it as entering.
+	bGenerateOverlapEventsDuringLevelStreaming = true;
 }
 
 void AHeistAreaVolume::NotifyActorBeginOverlap(AActor* OtherActor)

@@ -7,6 +7,7 @@
 #include "Components/CapsuleComponent.h"
 #include "GameFramework/PlayerStart.h"
 #include "HeistDevShots.h"
+#include "HeistMaps.h"
 #include "HeistPlayerCharacter.h"
 #include "HeistPlayerController.h"
 #include "HeistSettings.h"
@@ -55,6 +56,16 @@ APawn* AHeistWorldGameMode::SpawnDefaultPawnAtTransform_Implementation(AControll
 void AHeistWorldGameMode::BeginPlay()
 {
 	Super::BeginPlay();
+	// The city is only entered through the title screen, with a save slot chosen. Pressing Play in
+	// the editor on this map (or opening it any other way) goes to the start screen first.
+	// -HeistSkipFront starts here directly (new game in no slot; saving is disabled) for quick tests.
+	const UHeistCampaignSubsystem* Campaign = GetGameInstance() ? GetGameInstance()->GetSubsystem<UHeistCampaignSubsystem>() : nullptr;
+	if (Campaign && Campaign->GetActiveSlot() == INDEX_NONE && !FParse::Param(FCommandLine::Get(), TEXT("HeistSkipFront")))
+	{
+		UE_LOG(LogTemp, Display, TEXT("Heist: no save slot chosen; going to the start screen"));
+		UGameplayStatics::OpenLevel(this, FName(HeistMaps::MainMenu), true, HeistMaps::MenuGameOption);
+		return;
+	}
 #if !UE_BUILD_SHIPPING
 	if (HeistDevShots::IsEnabled()) { RunWorldShots(); }
 #endif
@@ -478,7 +489,141 @@ void AHeistWorldGameMode::RunWorldShots()
 		UE_LOG(LogTemp, Display, TEXT("HeistShots: M1 complete=%d, mission index %d, next startable=%d (%s)"),
 			W.CompletedMissions.Contains(TEXT("M01_FreshAir")), W.MissionIndex, bCan, *Why.ToString());
 	})
-	.Shot(TEXT("HeistMissionPassed"))
+	.Shot(TEXT("HeistMissionPassed"));
+
+	// Chapter 1 end to end: givers in order (talking to a later one first must not start anything),
+	// decisions that recruit and lose crew, chapter completion.
+	{
+		auto Ch1Char = [this]() { APlayerController* P = UGameplayStatics::GetPlayerController(this, 0); return P ? Cast<AHeistPlayerCharacter>(P->GetPawn()) : nullptr; };
+		auto Ch1World = [](double X, double Y, double Z) { return FVector(X * 100.0, -Y * 100.0, Z * 100.0); };
+		auto Streamed = [this]()
+		{
+			UWorldPartitionSubsystem* WP = GetWorld()->GetSubsystem<UWorldPartitionSubsystem>();
+			return (!WP || WP->IsAllStreamingCompleted()) && !IsAsyncLoading();
+		};
+		// Go to a spot, wait for it to stream, and (for an NPC) stand in front of them facing them.
+		auto GoTo = [Seq, Teleport, Ch1Char, Streamed, FindActor](const FVector& Near, FName Npc)
+		{
+			Seq->Do([Ch1Char, Teleport, Near]() { if (AHeistPlayerCharacter* C = Ch1Char()) { C->SetMovementLocked(true); } Teleport(Near, 0.f, -8.f); })
+			.Wait(0.3f).WaitUntil(Streamed, 25.f)
+			.Do([Ch1Char, Teleport, FindActor, Npc]()
+			{
+				if (!Npc.IsNone())
+				{
+					if (AActor* A = FindActor(Npc))
+					{
+						const FVector Front = A->GetActorLocation() + A->GetActorForwardVector() * 150.f;
+						Teleport(FVector(Front.X, Front.Y, A->GetActorLocation().Z + 5.f), (A->GetActorLocation() - Front).Rotation().Yaw);
+					}
+					else { UE_LOG(LogTemp, Warning, TEXT("HeistShots: NPC %s not found"), *Npc.ToString()); }
+				}
+				if (AHeistPlayerCharacter* C = Ch1Char()) { C->SetMovementLocked(false); }
+			})
+			.Wait(0.8f);
+		};
+		// Talk through a conversation; at a choice pick the one containing PickText (or the last one).
+		auto Talk = [Seq, PC](const FString& PickText)
+		{
+			Seq->Do([PC, PickText]()
+			{
+				if (!PC()) { return; }
+				const IHeistInteractable* F = PC()->GetFocusedInteractable();
+				UE_LOG(LogTemp, Display, TEXT("HeistShots:   talking to %s"), F ? *F->GetInteractId().ToString() : TEXT("(nothing in focus)"));
+				PC()->DevInteract();
+				for (int32 i = 0; i < 16 && PC()->DevIsDialogueActive(); ++i)
+				{
+					const TArray<FText>& Choices = PC()->GetDialogueView().Choices;
+					if (Choices.Num() > 0)
+					{
+						int32 Pick = Choices.Num() - 1;
+						for (int32 k = 0; k < Choices.Num(); ++k) { if (!PickText.IsEmpty() && Choices[k].ToString().Contains(PickText)) { Pick = k; } }
+						PC()->PickDialogueChoice(Pick);
+					}
+					else { PC()->DevInteract(); }
+				}
+			}).Wait(0.6f);
+		};
+		auto Log = [Seq, Story, this](const TCHAR* What)
+		{
+			const FString Label(What);
+			Seq->Do([Story, this, Label]()
+			{
+				const FHeistWorldState& W = Story()->GetState();
+				const UHeistCampaignSubsystem* C = GetGameInstance()->GetSubsystem<UHeistCampaignSubsystem>();
+				UE_LOG(LogTemp, Display, TEXT("HeistShots: ch1 %s -> chapter %d mission %d (%s) active=%d step %d giver=%s cash=%d"), *Label, W.Chapter, W.MissionIndex,
+					Story()->GetMissions().IsValidIndex(W.MissionIndex) ? *Story()->GetMissions()[W.MissionIndex].Id.ToString() : TEXT("-"),
+					W.bMissionActive, W.MissionStep, *Story()->GetAvailableGiver().ToString(), C ? C->Money : -1);
+			});
+		};
+		Seq->Do([Story]() { Story()->SetPlayMode(EHeistPlayMode::Storyline); });
+		Log(TEXT("start"));
+		GoTo(Ch1World(271.0, 7.0, 0.97), TEXT("Kenji"));       // out of order: Kenji is not the giver yet
+		Talk(TEXT(""));
+		Log(TEXT("after talking to Kenji first (must not start)"));
+		GoTo(Ch1World(126.0, -5.0, 0.97), TEXT("June"));
+		Talk(TEXT("I'll go"));
+		Log(TEXT("June met"));
+		GoTo(Ch1World(-452.0, 170.0, 0.97), NAME_None);           // walk into the Meridian Tower plaza
+		Log(TEXT("at the tower"));
+		GoTo(Ch1World(-452.0, 170.0, 0.97), TEXT("SalesRep"));
+		Talk(TEXT(""));
+		Seq->Shot(TEXT("HeistCh1SalesRep"));
+		Log(TEXT("sales rep"));
+		GoTo(Ch1World(126.0, -5.0, 0.97), TEXT("June"));
+		Talk(TEXT("I'm in"));
+		Log(TEXT("June's offer"));
+		GoTo(Ch1World(271.0, 7.0, 0.97), TEXT("Kenji"));
+		Talk(TEXT(""));
+		Log(TEXT("Kenji started"));
+		GoTo(Ch1World(281.0, 7.5, 0.97), NAME_None);              // Bodega La Esquina
+		Log(TEXT("coffee"));
+		GoTo(Ch1World(271.0, 7.0, 0.97), TEXT("Kenji"));
+		Talk(TEXT("$150"));
+		Log(TEXT("Kenji's deal"));
+		GoTo(Ch1World(57.0, -6.5, 0.97), TEXT("Dominic"));
+		Talk(TEXT(""));
+		Seq->Shot(TEXT("HeistCh1Dominic"));
+		Log(TEXT("Dominic started"));
+		GoTo(Ch1World(289.0, 6.0, 0.97), TEXT("Benny"));
+		Talk(TEXT("Taller Ruiz"));
+		Log(TEXT("Benny"));
+		GoTo(Ch1World(57.0, -6.5, 0.97), TEXT("Dominic"));
+		Talk(TEXT(""));
+		Seq->Wait(0.4f).Shot(TEXT("HeistCh1MissionPassed"))
+		.Wait(6.5f).Shot(TEXT("HeistCh1ChapterComplete"));
+		Log(TEXT("chapter done"));
+		Seq->Do([Story]()
+		{
+			const FHeistWorldState& W = Story()->GetState();
+			FString Crew, Dec;
+			for (const TPair<FName, EHeistCrewStatus>& P : W.Crew) { Crew += FString::Printf(TEXT("%s=%d "), *P.Key.ToString(), (int32)P.Value); }
+			for (const TPair<FName, FName>& P : W.Decisions) { Dec += FString::Printf(TEXT("%s=%s "), *P.Key.ToString(), *P.Value.ToString()); }
+			UE_LOG(LogTemp, Display, TEXT("HeistShots: ch1 completed chapters=%d crew: %s decisions: %s"), W.CompletedChapters.Num(), *Crew, *Dec);
+		});
+		// Save and load: the slot must bring back exactly this story, and the other slot must not change.
+		Seq->Do([this, PC, Story]()
+		{
+			UHeistCampaignSubsystem* C = GetGameInstance()->GetSubsystem<UHeistCampaignSubsystem>();
+			if (!C || !PC()) { return; }
+			const int32 Slot = C->GetActiveSlot();
+			const int32 Other = 1 - Slot;
+			const FHeistSlotInfo OtherBefore = C->GetSlotInfo(Other);
+			const FHeistWorldState Before = Story()->GetState();
+			const int32 CashBefore = C->Money;
+			const bool bSaved = PC()->SaveGame();
+			Story()->ResetForNewGame();                       // wipe, then load it back
+			const bool bLoaded = C->LoadCampaignFromSlot(Slot);
+			const FHeistWorldState& After = Story()->GetState();
+			const bool bSame = After.Chapter == Before.Chapter && After.MissionIndex == Before.MissionIndex && After.bMissionActive == Before.bMissionActive
+				&& After.MissionStep == Before.MissionStep && After.CompletedMissions == Before.CompletedMissions && After.CompletedChapters == Before.CompletedChapters
+				&& After.Decisions.OrderIndependentCompareEqual(Before.Decisions) && After.Crew.OrderIndependentCompareEqual(Before.Crew) && C->Money == CashBefore;
+			const FHeistSlotInfo OtherAfter = C->GetSlotInfo(Other);
+			UE_LOG(LogTemp, Display, TEXT("HeistShots: save round trip saved=%d loaded=%d identical=%d (chapter %d, %d missions done, %d decisions, %d crew, $%d); other slot untouched=%d"),
+				bSaved, bLoaded, bSame, After.Chapter, After.CompletedMissions.Num(), After.Decisions.Num(), After.Crew.Num(), C->Money,
+				OtherBefore.SavedAt == OtherAfter.SavedAt && OtherBefore.MissionTitle == OtherAfter.MissionTitle);
+		});
+	}
+	Seq->Wait(0.2f)
 	.Do([Story]() { Story()->SetPlayMode(EHeistPlayMode::FreeRoam); UE_LOG(LogTemp, Display, TEXT("HeistShots: free roam=%d"), Story()->GetPlayMode() == EHeistPlayMode::FreeRoam); })
 	.Wait(1.0f).Shot(TEXT("HeistFreeRoam"))
 	.Do([Story]() { Story()->SetPlayMode(EHeistPlayMode::Storyline); })

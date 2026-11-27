@@ -31,8 +31,10 @@ import, map build, HLOD build and the `-HeistShots` check in one go.
 | 3 Water, boundaries, physics, crouch | **Done**: bay all around, waves and foam, swimming, vaulting, climb-out, push fix, real crouch. See below. |
 | 4 Doors | **Done**: room doors swing into their rooms, entrances swing outward (data-driven). See below. |
 | 5 UI redesign | **Done (first pass)**: new palette and components on every screen. See below. |
-| 6 Chapter campaign | Next |
-| 7-9 | Not started |
+| 6 Chapter campaign | **Done (system + Chapter 1)**: chapters, givers, decisions, crew. See below. |
+| 7 Save slots and start | **Done**: start screen on Play, slot-bound saves with chapter state, F5. See below. |
+| 8 Map and navigation | Next |
+| 9 Integration and QA | Not started |
 
 Owner's saves: backed up to `Saved/SaveGames/Backup_2026-11-27_before_stage1_test/` before the automated
 checks (which play Mission 1 in Slot A). Restore them from there if needed.
@@ -131,7 +133,40 @@ checks (which play Mission 1 in Slot A). Restore them from there if needed.
 - Still to do with Stage 6: the slot-card blurb and the Journal's mission panel change with the chapter system;
   the "opens in a future build" line goes away when chapters exist.
 
-**Next (Stage 6)**: chapter-based campaign replacing the J-key NEXT MISSION flow (see the brief).
+### Stage 6: chapter campaign (2026-11-27)
+- **Story** (`Docs/STORY.md`, revised): Eli lost $38,000, his savings and his father's insurance, on a Meridian
+  Shores condo deposit; the sales company folded after Delphine and the money went into Varga's foundation.
+  He's broke, behind on rent and wants to leave the country for good. Once a year, on gala night, the
+  foundation's money sits in one vault under the Pavilion. Revealed through mail, dialogue and choices.
+- **Chapters**: 1 Underwater (playable), 2 Phase Two, 3 Storm Season, 4 The Meridian Job, 5 Open Water
+  (outlined; their missions exist as unbuilt entries and the game says honestly that the chapter isn't out).
+- **Mission givers**: every mission has a giver NPC; talking to the giver of the next mission starts it. Only
+  that one giver offers a mission; talking to a later giver first just gets a line ("Shop's busy"). J no
+  longer starts missions; the Journal says who to find and where.
+- **Chapter 1**: Overdue (Rosa, the shop: the mail, the letter), Ventanita (June at Café Marisol; the sales
+  rep at Varga's Meridian Tower; June's offer), Unlocked (Kenji at the Fix-It Cell; a coffee run to the
+  bodega; Kenji's price), Old Debts (Dominic at Taller Ruiz; Benny Salas outside the bodega; back to Dominic).
+  Five new NPCs placed in the city with their own colours.
+- **Decisions and crew**: choices are recorded (`Decisions`), and change who joins: June (in / contact),
+  Kenji (pay $150 / promise / refuse), Dominic and Benny (pay $300 toward Dominic's debt / give Dominic up to
+  Benny for $200 / lie). Money choices only appear when you can afford them. Recruits also join the existing
+  heist-planning model. The Journal lists the crew as IN / MAYBE / OUT with what each one wants.
+- **Chapter completion**: a CHAPTER COMPLETE band after the last mission, an autosave, the next chapter opens.
+- Automated check: plays Chapter 1 end to end, including trying a later giver first (nothing starts).
+
+### Stage 7: start flow and save slots (2026-11-27)
+- **Play goes through the start screen**: the editor opens on MainMenu, and the city map sends you to the start
+  screen if no save slot has been chosen (press Play on PortAlamar and you still get title -> slot -> loading).
+  `-HeistSkipFront` bypasses it for quick tests (saving is off then).
+- **Slots**: the existing two-slot screen and loading flow are reused. Each slot now also stores the chapter,
+  completed chapters, decisions and crew (save version 3; older saves load and get the chapter from the mission
+  they reached). Slot cards show the chapter and mission ("Chapter 1 · Ventanita") and the crew size.
+- **Saving**: pause menu Save Game, F5 quick save anywhere you're free to move, autosave at every mission and
+  chapter end; always to the slot chosen at the start.
+- Automated check: saves, wipes, reloads and compares chapter, missions, step, decisions, crew and cash
+  (identical), and checks the other slot's file did not change.
+
+**Next (Stage 8)**: minimap and full map with markers, waypoints and side quests (see the brief).
 
 Performance note: a late run measured the pawn shop interior at 37-49 fps on LOW (56 earlier in the night) while
 the city views held ~60; worth re-measuring on a cool machine before optimising.

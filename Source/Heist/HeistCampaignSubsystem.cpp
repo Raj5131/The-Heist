@@ -253,6 +253,17 @@ bool UHeistCampaignSubsystem::RecruitMember(FName MemberId)
 	return true;
 }
 
+void UHeistCampaignSubsystem::RecruitFromStory(FName MemberId)
+{
+	const FHeistMemberState* S = Members.Find(MemberId);
+	const FHeistMemberRow* Row = RosterData.Find(MemberId);
+	if (!S || !Row || S->bRecruited) { return; }
+	MarkRecruited(MemberId);
+	AddLog(FString::Printf(TEXT("%s joins the crew."), *Row->DisplayName.ToString()));
+	OnMemberRecruited.Broadcast(MemberId);
+	OnStatsChanged.Broadcast();
+}
+
 bool UHeistCampaignSubsystem::InvestigateMember(FName MemberId)
 {
 	FHeistMemberState* S = Members.Find(MemberId);
@@ -662,6 +673,9 @@ FHeistSlotInfo UHeistCampaignSubsystem::GetSlotInfo(int32 SlotIndex) const
 	}
 	Info.MissionTitle = Save->MissionTitle;
 	Info.ModeName = Save->World.PlayMode == EHeistPlayMode::FreeRoam ? TEXT("Free Roam") : TEXT("Storyline");
+	int32 CrewIn = 0;
+	for (const TPair<FName, EHeistCrewStatus>& P : Save->World.Crew) { CrewIn += P.Value == EHeistCrewStatus::Recruited ? 1 : 0; }
+	if (CrewIn > 0) { Info.ModeName += FString::Printf(TEXT("  ·  crew of %d"), CrewIn); }
 	Info.AreaName = Save->World.AreaName;
 	Info.PlayTimeSeconds = Save->World.PlayTimeSeconds;
 	Info.StoryProgress = Save->StoryProgress;

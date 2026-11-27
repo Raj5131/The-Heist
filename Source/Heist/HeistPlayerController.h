@@ -117,6 +117,7 @@ private:
 	UPROPERTY() UInputAction* CrouchAction;
 	UPROPERTY() UInputAction* InteractAction;
 	UPROPERTY() UInputAction* PauseAction;
+	UPROPERTY() UInputAction* QuickSaveAction;
 	UPROPERTY() UInputAction* JournalAction;
 	UPROPERTY() UInputAction* ControlsAction;
 	UPROPERTY() TArray<UInputAction*> ChoiceActions;
