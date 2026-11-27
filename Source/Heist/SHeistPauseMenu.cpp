@@ -1,0 +1,323 @@
+#include "SHeistPauseMenu.h"
+
+#include "Framework/Application/SlateApplication.h"
+#include "HeistCampaignSubsystem.h"
+#include "HeistPlayerController.h"
+#include "HeistStorySubsystem.h"
+#include "HeistStyle.h"
+#include "SHeistHUD.h"
+#include "Widgets/Input/SButton.h"
+#include "Widgets/Layout/SBorder.h"
+#include "Widgets/Layout/SBox.h"
+#include "Widgets/Layout/SSpacer.h"
+#include "Widgets/SBoxPanel.h"
+#include "Widgets/SOverlay.h"
+#include "Widgets/Text/STextBlock.h"
+
+#define LOCTEXT_NAMESPACE "HeistPause"
+
+namespace HeistMenu
+{
+	const FButtonStyle& InvisibleButton()
+	{
+		static FButtonStyle Style = []()
+		{
+			FButtonStyle S = FCoreStyle::Get().GetWidgetStyle<FButtonStyle>("Button");
+			S.SetNormal(*HeistStyle::None()); S.SetHovered(*HeistStyle::None()); S.SetPressed(*HeistStyle::None()); S.SetDisabled(*HeistStyle::None());
+			S.SetNormalPadding(FMargin(0.f)); S.SetPressedPadding(FMargin(0.f));
+			return S;
+		}();
+		return Style;
+	}
+
+	const FButtonStyle& OutlineButton()
+	{
+		static FButtonStyle Style = []()
+		{
+			FButtonStyle S = FCoreStyle::Get().GetWidgetStyle<FButtonStyle>("Button");
+			S.SetNormal(FSlateRoundedBoxBrush(FLinearColor(0.01f, 0.012f, 0.016f, 0.8f), 4.f, HeistStyle::Bone.CopyWithNewOpacity(0.55f), 1.f));
+			S.SetHovered(FSlateRoundedBoxBrush(FLinearColor(0.02f, 0.024f, 0.03f, 0.9f), 4.f, HeistStyle::Bone, 1.f));
+			S.SetPressed(FSlateRoundedBoxBrush(FLinearColor(0.f, 0.f, 0.f, 0.9f), 4.f, HeistStyle::Bone, 1.f));
+			S.SetDisabled(FSlateRoundedBoxBrush(FLinearColor(0.01f, 0.012f, 0.016f, 0.5f), 4.f, HeistStyle::Bone.CopyWithNewOpacity(0.15f), 1.f));
+			S.SetNormalPadding(FMargin(16.f, 8.f)); S.SetPressedPadding(FMargin(16.f, 8.f));
+			return S;
+		}();
+		return Style;
+	}
+
+	TSharedRef<SWidget> MakeEntry(const FText& Label, TFunction<void()> OnClick, TAttribute<bool> Enabled, int32 FontSize)
+	{
+		TSharedPtr<SButton> Button;
+		SAssignNew(Button, SButton).ButtonStyle(&InvisibleButton()).IsEnabled(Enabled)
+			.OnClicked_Lambda([OnClick]() { OnClick(); return FReply::Handled(); });
+		TWeakPtr<SButton> Weak = Button;
+		TSharedRef<float> Hover = MakeShared<float>(0.f);
+		Button->SetContent(
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			[
+				SNew(SBox).WidthOverride_Lambda([Hover]() { return FOptionalSize(4.f + 22.f * *Hover); }).HeightOverride(3.f)
+				[
+					SNew(SBorder).BorderImage(HeistStyle::White()).BorderBackgroundColor_Lambda([Hover]() { return HeistStyle::Bone.CopyWithNewOpacity(0.25f + 0.75f * *Hover); })
+				]
+			]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(14.f, 6.f, 0.f, 6.f)
+			[
+				SNew(STextBlock).Text(Label).Font(HeistStyle::Font("BlackItalic", FontSize, 140))
+				.ColorAndOpacity_Lambda([Weak, Hover]()
+				{
+					const TSharedPtr<SButton> B = Weak.Pin();
+					if (B && !B->IsEnabled()) { return FSlateColor(HeistStyle::Bone.CopyWithNewOpacity(0.25f)); }
+					return FSlateColor(FLinearColor::LerpUsingHSV(HeistStyle::Mist, HeistStyle::Bone, *Hover));
+				})
+			]);
+		return SNew(SBox)
+			.RenderTransformPivot(FVector2D(0.f, 0.5f))
+			.RenderTransform_Lambda([Weak, Hover]()
+			{
+				const TSharedPtr<SButton> B = Weak.Pin();
+				const float Target = B && B->IsEnabled() && (B->IsHovered() || B->HasKeyboardFocus()) ? 1.f : 0.f;
+				*Hover = FMath::FInterpTo(*Hover, Target, FMath::Min(FSlateApplication::Get().GetDeltaTime(), 0.05f), 14.f);
+				return FSlateRenderTransform(FScale2D(1.f + 0.05f * *Hover));
+			})
+			[Button.ToSharedRef()];
+	}
+
+	TSharedRef<SWidget> MakeSmallButton(const FText& Label, TFunction<void()> OnClick, TAttribute<bool> Enabled, float Width)
+	{
+		TSharedPtr<SButton> Button;
+		SAssignNew(Button, SButton).ButtonStyle(&OutlineButton()).IsEnabled(Enabled).HAlign(HAlign_Center).VAlign(VAlign_Center)
+			.OnClicked_Lambda([OnClick]() { OnClick(); return FReply::Handled(); });
+		TWeakPtr<SButton> Weak = Button;
+		Button->SetContent(SNew(STextBlock).Text(Label).Font(HeistStyle::Font("Bold", 13, 160))
+			.ColorAndOpacity_Lambda([Weak]() { const TSharedPtr<SButton> B = Weak.Pin(); return FSlateColor(B && !B->IsEnabled() ? HeistStyle::Dim : HeistStyle::Bone); }));
+		if (Width <= 0.f) { return Button.ToSharedRef(); }
+		return SNew(SBox).WidthOverride(Width)[Button.ToSharedRef()];
+	}
+}
+
+void SHeistPauseMenu::Construct(const FArguments& InArgs)
+{
+	Owner = InArgs._Owner;
+	ChildSlot
+	[
+		SNew(SOverlay)
+		+ SOverlay::Slot()
+		[
+			SNew(SBorder).BorderImage(HeistStyle::White())
+			.BorderBackgroundColor_Lambda([this]() { return FLinearColor(0.f, 0.005f, 0.01f, 0.72f * FMath::Clamp(Time / 0.2f, 0.f, 1.f)); })
+		]
+		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Fill).Padding(110.f, 0.f, 0.f, 0.f)
+		[
+			SNew(SVerticalBox)
+			+ SVerticalBox::Slot().FillHeight(0.6f)
+			+ SVerticalBox::Slot().AutoHeight()
+			[
+				SNew(STextBlock).Text(LOCTEXT("Paused", "PAUSED")).Font(HeistStyle::Font("BlackItalic", 52, 260)).ColorAndOpacity(HeistStyle::Bone)
+			]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f, 0.f, 36.f)[MakeStatus()]
+			+ SVerticalBox::Slot().AutoHeight()[SAssignNew(PageHost, SBox).MinDesiredWidth(560.f)]
+			+ SVerticalBox::Slot().FillHeight(1.f)
+		]
+	];
+	ShowPage(EPage::Main);
+}
+
+void SHeistPauseMenu::Tick(const FGeometry& AllottedGeometry, const double InCurrentTime, const float InDeltaTime)
+{
+	SCompoundWidget::Tick(AllottedGeometry, InCurrentTime, InDeltaTime);
+	Time += InDeltaTime;
+}
+
+FReply SHeistPauseMenu::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent)
+{
+	if ((InKeyEvent.GetKey() == EKeys::Escape || InKeyEvent.GetKey() == EKeys::BackSpace) && Page != EPage::Main)
+	{
+		ShowPage(EPage::Main);
+		return FReply::Handled();
+	}
+	// On the main page Esc falls through to the game's Pause action, which resumes.
+	return SCompoundWidget::OnKeyDown(MyGeometry, InKeyEvent);
+}
+
+TSharedRef<SWidget> SHeistPauseMenu::MakeStatus()
+{
+	return SNew(STextBlock).Font(HeistStyle::Font("Bold", 12, 200)).ColorAndOpacity(HeistStyle::Mist)
+		.Text_Lambda([this]()
+		{
+			const AHeistPlayerController* PC = Owner.Get();
+			const UHeistStorySubsystem* Story = PC ? PC->GetStory() : nullptr;
+			const UGameInstance* GI = PC ? PC->GetGameInstance() : nullptr;
+			const UHeistCampaignSubsystem* C = GI ? GI->GetSubsystem<UHeistCampaignSubsystem>() : nullptr;
+			if (!Story || !C) { return FText::GetEmpty(); }
+			return FText::FromString(FString::Printf(TEXT("SLOT %s   ·   %s   ·   %s"),
+				*UHeistCampaignSubsystem::SlotLetter(C->GetActiveSlot()), *Story->GetProgressTitle().ToUpper(),
+				*HeistStyle::FormatPlayTime(Story->GetState().PlayTimeSeconds)));
+		});
+}
+
+void SHeistPauseMenu::ShowPage(EPage NewPage)
+{
+	Page = NewPage;
+	if (!PageHost.IsValid()) { return; }
+	switch (Page)
+	{
+	case EPage::Settings: PageHost->SetContent(MakeSettings()); break;
+	case EPage::Controls: PageHost->SetContent(MakeControls()); break;
+	case EPage::ConfirmQuit: PageHost->SetContent(MakeConfirmQuit()); break;
+	default: PageHost->SetContent(MakeMain()); break;
+	}
+}
+
+TSharedRef<SWidget> SHeistPauseMenu::MakeMain()
+{
+	TWeakObjectPtr<AHeistPlayerController> PC = Owner;
+	return SNew(SVerticalBox)
+		+ SVerticalBox::Slot().AutoHeight()[HeistMenu::MakeEntry(LOCTEXT("Resume", "RESUME"), [PC]() { if (PC.IsValid()) { PC->ClosePauseMenu(); } })]
+		+ SVerticalBox::Slot().AutoHeight()
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth()
+			[
+				HeistMenu::MakeEntry(LOCTEXT("Save", "SAVE GAME"), [this]()
+				{
+					if (Owner.IsValid()) { bLastSaveOk = Owner->SaveGame(); LastSaveTime = Time; }
+				})
+			]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(18.f, 0.f, 0.f, 0.f)
+			[
+				SNew(STextBlock).Font(HeistStyle::Font("Bold", 12, 160))
+				.ColorAndOpacity_Lambda([this]() { return FSlateColor((bLastSaveOk ? HeistStyle::Good : HeistStyle::Alert).CopyWithNewOpacity(FMath::Clamp(1.f - (Time - LastSaveTime - 2.5f), 0.f, 1.f))); })
+				.Text_Lambda([this]() { return bLastSaveOk ? LOCTEXT("SavedOk", "SAVED") : LOCTEXT("SaveFail", "SAVE FAILED"); })
+			]
+		]
+		+ SVerticalBox::Slot().AutoHeight()[HeistMenu::MakeEntry(LOCTEXT("Settings", "SETTINGS"), [this]() { ShowPage(EPage::Settings); })]
+		+ SVerticalBox::Slot().AutoHeight()[HeistMenu::MakeEntry(LOCTEXT("Controls", "CONTROLS"), [this]() { ShowPage(EPage::Controls); })]
+		+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 18.f, 0.f, 0.f)[HeistMenu::MakeEntry(LOCTEXT("MainMenu", "RETURN TO MAIN MENU"), [this]() { ShowPage(EPage::ConfirmQuit); })];
+}
+
+TSharedRef<SWidget> SHeistPauseMenu::MakeSettings()
+{
+	TSharedRef<SVerticalBox> Rows = SNew(SVerticalBox);
+	auto AddRow = [this, &Rows](const FText& Label, TFunction<FText()> Value, TFunction<void(FHeistSettings&, int32)> Change)
+	{
+		TWeakObjectPtr<AHeistPlayerController> PC = Owner;
+		auto Step = [PC, Change](int32 Dir)
+		{
+			if (!PC.IsValid()) { return; }
+			FHeistSettings S = PC->GetSettings();
+			Change(S, Dir);
+			PC->ApplySettings(S);
+		};
+		Rows->AddSlot().AutoHeight().Padding(0.f, 5.f)
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)
+			[
+				SNew(STextBlock).Text(Label).Font(HeistStyle::Font("Bold", 15)).ColorAndOpacity(HeistStyle::Bone)
+			]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[HeistMenu::MakeSmallButton(LOCTEXT("Prev", "<"), [Step]() { Step(-1); }, true, 44.f)]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			[
+				SNew(SBox).WidthOverride(170.f).HAlign(HAlign_Center)
+				[
+					SNew(STextBlock).Font(HeistStyle::Font("Bold", 14, 60)).ColorAndOpacity(HeistStyle::Bone).Text_Lambda([Value]() { return Value(); })
+				]
+			]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[HeistMenu::MakeSmallButton(LOCTEXT("Next", ">"), [Step]() { Step(1); }, true, 44.f)]
+		];
+	};
+	auto S = [this]() { return Owner.IsValid() ? Owner->GetSettings() : FHeistSettings(); };
+	auto OnOff = [](bool b) { return b ? LOCTEXT("On", "On") : LOCTEXT("Off", "Off"); };
+
+	AddRow(LOCTEXT("Quality", "Graphics quality"), [S]() { return FText::FromString(FHeistSettings::QualityName(S().Quality)); },
+		[](FHeistSettings& X, int32 D) { X.Quality = FMath::Clamp(X.Quality + D, 0, 3); });
+	AddRow(LOCTEXT("FrameCap", "Frame rate limit"), [S]() { return FText::FromString(FHeistSettings::FrameLimitName(S().FrameLimit)); },
+		[](FHeistSettings& X, int32 D) { X.FrameLimit = FMath::Clamp(X.FrameLimit + D, 0, 3); });
+	AddRow(LOCTEXT("VSync", "V-Sync"), [S, OnOff]() { return OnOff(S().bVSync); }, [](FHeistSettings& X, int32) { X.bVSync = !X.bVSync; });
+	AddRow(LOCTEXT("Sens", "Mouse sensitivity"), [S]() { return FText::AsNumber(S().MouseSensitivity, &FNumberFormattingOptions().SetMinimumFractionalDigits(1).SetMaximumFractionalDigits(1)); },
+		[](FHeistSettings& X, int32 D) { X.MouseSensitivity = FMath::Clamp(FMath::RoundToFloat((X.MouseSensitivity + 0.1f * D) * 10.f) / 10.f, 0.2f, 3.f); });
+	AddRow(LOCTEXT("Invert", "Invert vertical look"), [S, OnOff]() { return OnOff(S().bInvertY); }, [](FHeistSettings& X, int32) { X.bInvertY = !X.bInvertY; });
+	AddRow(LOCTEXT("Fov", "Field of view"), [S]() { return FText::FromString(FString::Printf(TEXT("%.0f°"), S().FieldOfView)); },
+		[](FHeistSettings& X, int32 D) { X.FieldOfView = FMath::Clamp(X.FieldOfView + 5.f * D, 60.f, 110.f); });
+	AddRow(LOCTEXT("ShowCtl", "Show controls panel"), [S, OnOff]() { return OnOff(S().bShowControls); }, [](FHeistSettings& X, int32) { X.bShowControls = !X.bShowControls; });
+	AddRow(LOCTEXT("ShowFps", "Show frame rate"), [S, OnOff]() { return OnOff(S().bShowFps); }, [](FHeistSettings& X, int32) { X.bShowFps = !X.bShowFps; });
+
+	return SNew(SBox).WidthOverride(640.f)
+		[
+			SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 14.f)
+			[
+				SNew(STextBlock).Text(LOCTEXT("SettingsHdr", "SETTINGS")).Font(HeistStyle::Font("Bold", 12, 300)).ColorAndOpacity(HeistStyle::Steel)
+			]
+			+ SVerticalBox::Slot().AutoHeight()[Rows]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 10.f, 0.f, 0.f)
+			[
+				SNew(STextBlock).Text(LOCTEXT("SettingsNote", "Changes apply immediately and are kept for both save slots."))
+				.Font(HeistStyle::Font("Regular", 12)).ColorAndOpacity(HeistStyle::Dim)
+			]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Left).Padding(0.f, 22.f, 0.f, 0.f)
+			[
+				HeistMenu::MakeSmallButton(LOCTEXT("Back", "BACK"), [this]() { ShowPage(EPage::Main); }, true, 140.f)
+			]
+		];
+}
+
+TSharedRef<SWidget> SHeistPauseMenu::MakeControls()
+{
+	TSharedRef<SVerticalBox> Rows = SNew(SVerticalBox);
+	for (const TPair<FText, FText>& Pair : SHeistHUD::ControlList())
+	{
+		Rows->AddSlot().AutoHeight().Padding(0.f, 4.f)
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth()[SNew(SBox).WidthOverride(130.f)[SNew(STextBlock).Text(Pair.Key).Font(HeistStyle::Font("Bold", 15, 80)).ColorAndOpacity(HeistStyle::Bone)]]
+			+ SHorizontalBox::Slot().FillWidth(1.f)[SNew(STextBlock).Text(Pair.Value).Font(HeistStyle::Font("Regular", 15)).ColorAndOpacity(HeistStyle::Mist)]
+		];
+	}
+	return SNew(SBox).WidthOverride(640.f)
+		[
+			SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 14.f)
+			[
+				SNew(STextBlock).Text(LOCTEXT("ControlsHdr", "CONTROLS  ·  KEYBOARD AND MOUSE")).Font(HeistStyle::Font("Bold", 12, 300)).ColorAndOpacity(HeistStyle::Steel)
+			]
+			+ SVerticalBox::Slot().AutoHeight()[Rows]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 12.f, 0.f, 0.f)
+			[
+				SNew(STextBlock).Text(LOCTEXT("PadNote", "A gamepad also works: left stick moves, right stick looks, A jumps, X interacts, Start pauses, Back opens the Journal."))
+				.Font(HeistStyle::Font("Regular", 12)).ColorAndOpacity(HeistStyle::Dim).AutoWrapText(true)
+			]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Left).Padding(0.f, 22.f, 0.f, 0.f)
+			[
+				HeistMenu::MakeSmallButton(LOCTEXT("Back2", "BACK"), [this]() { ShowPage(EPage::Main); }, true, 140.f)
+			]
+		];
+}
+
+TSharedRef<SWidget> SHeistPauseMenu::MakeConfirmQuit()
+{
+	TWeakObjectPtr<AHeistPlayerController> PC = Owner;
+	return SNew(SBox).WidthOverride(640.f)
+		[
+			SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight()
+			[
+				SNew(STextBlock).Text(LOCTEXT("QuitQ", "Return to the main menu?")).Font(HeistStyle::Font("Bold", 22)).ColorAndOpacity(HeistStyle::Bone)
+			]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 8.f, 0.f, 22.f)
+			[
+				SNew(STextBlock).Text(LOCTEXT("QuitBody", "Anything since your last save or autosave will be lost unless you save now."))
+				.Font(HeistStyle::Font("Regular", 14)).ColorAndOpacity(HeistStyle::Mist).AutoWrapText(true)
+			]
+			+ SVerticalBox::Slot().AutoHeight()
+			[
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().Padding(0.f, 0.f, 12.f, 0.f)[HeistMenu::MakeSmallButton(LOCTEXT("SaveQuit", "SAVE AND QUIT"), [PC]() { if (PC.IsValid()) { PC->ReturnToMainMenu(true); } })]
+				+ SHorizontalBox::Slot().AutoWidth().Padding(0.f, 0.f, 12.f, 0.f)[HeistMenu::MakeSmallButton(LOCTEXT("JustQuit", "QUIT WITHOUT SAVING"), [PC]() { if (PC.IsValid()) { PC->ReturnToMainMenu(false); } })]
+				+ SHorizontalBox::Slot().AutoWidth()[HeistMenu::MakeSmallButton(LOCTEXT("Cancel", "CANCEL"), [this]() { ShowPage(EPage::Main); })]
+			]
+		];
+}
+
+#undef LOCTEXT_NAMESPACE

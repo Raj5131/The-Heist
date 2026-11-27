@@ -1,0 +1,606 @@
+#include "HeistPlayerController.h"
+
+#include "Engine/Engine.h"
+#include "Engine/GameViewportClient.h"
+#include "Engine/LocalPlayer.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "EnhancedInputComponent.h"
+#include "EnhancedInputSubsystems.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "HeistCampaignSubsystem.h"
+#include "HeistInteractionSubsystem.h"
+#include "HeistMaps.h"
+#include "HeistPlayerCharacter.h"
+#include "HeistWorldActors.h"
+#include "InputAction.h"
+#include "InputMappingContext.h"
+#include "InputModifiers.h"
+#include "Kismet/GameplayStatics.h"
+#include "SHeistHUD.h"
+#include "SHeistJournal.h"
+#include "SHeistLoadingScreen.h"
+#include "SHeistPauseMenu.h"
+#include "SHeistStartScreen.h"
+#include "WorldPartition/WorldPartitionSubsystem.h"
+
+#define LOCTEXT_NAMESPACE "HeistPC"
+
+namespace
+{
+	constexpr float InteractReach = 230.f;
+}
+
+AHeistPlayerController::AHeistPlayerController()
+{
+	bShowMouseCursor = false;
+}
+
+UHeistStorySubsystem* AHeistPlayerController::GetStory() const
+{
+	const UGameInstance* GI = GetGameInstance();
+	return GI ? GI->GetSubsystem<UHeistStorySubsystem>() : nullptr;
+}
+
+int32 AHeistPlayerController::GetCash() const
+{
+	const UGameInstance* GI = GetGameInstance();
+	const UHeistCampaignSubsystem* C = GI ? GI->GetSubsystem<UHeistCampaignSubsystem>() : nullptr;
+	return C ? C->Money : 0;
+}
+
+AHeistPlayerCharacter* AHeistPlayerController::GetHeistCharacter() const
+{
+	return Cast<AHeistPlayerCharacter>(GetPawn());
+}
+
+void AHeistPlayerController::BeginPlay()
+{
+	Super::BeginPlay();
+	if (!IsLocalController()) { return; }
+
+	Settings = FHeistSettings::Load();
+	Settings.ApplyGraphics();
+	LoadingProgress = SHeistStartScreen::HandOffProgress;
+
+	if (UHeistStorySubsystem* Story = GetStory())
+	{
+		Story->OnMissionCompleted.AddUObject(this, &AHeistPlayerController::HandleMissionCompleted);
+		Story->OnToast.AddUObject(this, &AHeistPlayerController::HandleToast);
+	}
+
+	if (GEngine && GEngine->GameViewport)
+	{
+		Hud = SNew(SHeistHUD).Owner(this);
+		HudHost = Hud;
+		GEngine->GameViewport->AddViewportWidgetContent(HudHost.ToSharedRef(), 10);
+	}
+	RefreshInputMode();
+}
+
+void AHeistPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
+{
+	if (UHeistStorySubsystem* Story = GetStory())
+	{
+		Story->OnMissionCompleted.RemoveAll(this);
+		Story->OnToast.RemoveAll(this);
+	}
+	if (GEngine && GEngine->GameViewport)
+	{
+		for (TSharedPtr<SWidget>* W : { &HudHost, &PauseMenu, &Journal })
+		{
+			if (W->IsValid()) { GEngine->GameViewport->RemoveViewportWidgetContent(W->ToSharedRef()); }
+			W->Reset();
+		}
+	}
+	Hud.Reset();
+	Super::EndPlay(EndPlayReason);
+}
+
+// ------------------------------------------------------------------ Input
+
+void AHeistPlayerController::SetupInputComponent()
+{
+	Super::SetupInputComponent();
+	BuildInput();
+	UEnhancedInputComponent* Input = Cast<UEnhancedInputComponent>(InputComponent);
+	if (!Input) { UE_LOG(LogTemp, Error, TEXT("Heist: Enhanced Input component missing")); return; }
+
+	Input->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AHeistPlayerController::OnMove);
+	Input->BindAction(LookAction, ETriggerEvent::Triggered, this, &AHeistPlayerController::OnLook);
+	Input->BindAction(JumpAction, ETriggerEvent::Started, this, &AHeistPlayerController::OnJumpStarted);
+	Input->BindAction(JumpAction, ETriggerEvent::Completed, this, &AHeistPlayerController::OnJumpCompleted);
+	Input->BindActionValueLambda(SprintAction, ETriggerEvent::Started, [this](const FInputActionValue&) { OnSprint(true); });
+	Input->BindActionValueLambda(SprintAction, ETriggerEvent::Completed, [this](const FInputActionValue&) { OnSprint(false); });
+	Input->BindAction(LookPadAction, ETriggerEvent::Triggered, this, &AHeistPlayerController::OnLookPad);
+	Input->BindAction(CrouchAction, ETriggerEvent::Started, this, &AHeistPlayerController::OnCrouch);
+	Input->BindAction(InteractAction, ETriggerEvent::Started, this, &AHeistPlayerController::OnInteract);
+	Input->BindAction(PauseAction, ETriggerEvent::Started, this, &AHeistPlayerController::OnPause);
+	Input->BindAction(JournalAction, ETriggerEvent::Started, this, &AHeistPlayerController::OnJournal);
+	Input->BindAction(ControlsAction, ETriggerEvent::Started, this, &AHeistPlayerController::ToggleControlsPanel);
+	for (int32 i = 0; i < ChoiceActions.Num(); ++i)
+	{
+		Input->BindActionValueLambda(ChoiceActions[i], ETriggerEvent::Started, [this, i](const FInputActionValue&) { OnChoice(i); });
+	}
+}
+
+void AHeistPlayerController::BuildInput()
+{
+	// Actions and the mapping context are built in code, so no input assets are needed.
+	Mapping = NewObject<UInputMappingContext>(this, TEXT("IMC_Heist"));
+	auto MakeAction = [this](const TCHAR* Name, EInputActionValueType Type, bool bWhenPaused = false)
+	{
+		UInputAction* A = NewObject<UInputAction>(this, Name);
+		A->ValueType = Type;
+		A->bTriggerWhenPaused = bWhenPaused;
+		return A;
+	};
+	MoveAction = MakeAction(TEXT("IA_Move"), EInputActionValueType::Axis2D);
+	LookAction = MakeAction(TEXT("IA_Look"), EInputActionValueType::Axis2D);
+	JumpAction = MakeAction(TEXT("IA_Jump"), EInputActionValueType::Boolean);
+	SprintAction = MakeAction(TEXT("IA_Sprint"), EInputActionValueType::Boolean);
+	LookPadAction = MakeAction(TEXT("IA_LookPad"), EInputActionValueType::Axis2D);
+	CrouchAction = MakeAction(TEXT("IA_Crouch"), EInputActionValueType::Boolean);
+	InteractAction = MakeAction(TEXT("IA_Interact"), EInputActionValueType::Boolean);
+	PauseAction = MakeAction(TEXT("IA_Pause"), EInputActionValueType::Boolean, true);
+	JournalAction = MakeAction(TEXT("IA_Journal"), EInputActionValueType::Boolean, true);
+	ControlsAction = MakeAction(TEXT("IA_Controls"), EInputActionValueType::Boolean, true);
+
+	// WASD -> 2D axis (X = right, Y = forward).
+	auto Swizzle = [this]() { return NewObject<UInputModifierSwizzleAxis>(Mapping); };
+	auto Negate = [this]() { return NewObject<UInputModifierNegate>(Mapping); };
+	Mapping->MapKey(MoveAction, EKeys::W).Modifiers.Add(Swizzle());
+	{ FEnhancedActionKeyMapping& S = Mapping->MapKey(MoveAction, EKeys::S); S.Modifiers.Add(Swizzle()); S.Modifiers.Add(Negate()); }
+	Mapping->MapKey(MoveAction, EKeys::A).Modifiers.Add(Negate());
+	Mapping->MapKey(MoveAction, EKeys::D);
+	{ FEnhancedActionKeyMapping& L = Mapping->MapKey(MoveAction, EKeys::Gamepad_Left2D); L.Modifiers.Add(NewObject<UInputModifierDeadZone>(Mapping)); }
+	Mapping->MapKey(LookAction, EKeys::Mouse2D);
+	{ FEnhancedActionKeyMapping& R = Mapping->MapKey(LookPadAction, EKeys::Gamepad_Right2D); R.Modifiers.Add(NewObject<UInputModifierDeadZone>(Mapping)); }
+	Mapping->MapKey(JumpAction, EKeys::SpaceBar);
+	Mapping->MapKey(JumpAction, EKeys::Gamepad_FaceButton_Bottom);
+	Mapping->MapKey(SprintAction, EKeys::LeftShift);
+	Mapping->MapKey(SprintAction, EKeys::Gamepad_LeftThumbstick);
+	Mapping->MapKey(CrouchAction, EKeys::C);
+	Mapping->MapKey(CrouchAction, EKeys::Gamepad_RightThumbstick);
+	Mapping->MapKey(InteractAction, EKeys::E);
+	Mapping->MapKey(InteractAction, EKeys::Gamepad_FaceButton_Left);
+	Mapping->MapKey(PauseAction, EKeys::Escape);
+	Mapping->MapKey(PauseAction, EKeys::P);
+	Mapping->MapKey(PauseAction, EKeys::Gamepad_Special_Right);
+	Mapping->MapKey(JournalAction, EKeys::J);
+	Mapping->MapKey(JournalAction, EKeys::Gamepad_Special_Left);
+	Mapping->MapKey(ControlsAction, EKeys::H);
+	static const FKey ChoiceKeys[] = { EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five };
+	for (int32 i = 0; i < UE_ARRAY_COUNT(ChoiceKeys); ++i)
+	{
+		UInputAction* A = MakeAction(*FString::Printf(TEXT("IA_Choice%d"), i + 1), EInputActionValueType::Boolean);
+		Mapping->MapKey(A, ChoiceKeys[i]);
+		ChoiceActions.Add(A);
+	}
+	// Space and Enter also advance conversations (handled in OnJumpStarted / here).
+	Mapping->MapKey(InteractAction, EKeys::Enter);
+
+	if (ULocalPlayer* LP = GetLocalPlayer())
+	{
+		if (UEnhancedInputLocalPlayerSubsystem* Sub = LP->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>())
+		{
+			Sub->ClearAllMappings();
+			Sub->AddMappingContext(Mapping, 0);
+		}
+	}
+}
+
+void AHeistPlayerController::OnMove(const FInputActionValue& Value)
+{
+	AHeistPlayerCharacter* C = GetHeistCharacter();
+	if (!C || C->IsMovementLocked() || DialogueView.bActive) { return; }
+	const FVector2D Axis = Value.Get<FVector2D>();
+	const FRotator Yaw(0.f, GetControlRotation().Yaw, 0.f);
+	C->AddMovementInput(FRotationMatrix(Yaw).GetUnitAxis(EAxis::X), Axis.Y);
+	C->AddMovementInput(FRotationMatrix(Yaw).GetUnitAxis(EAxis::Y), Axis.X);
+}
+
+void AHeistPlayerController::OnLook(const FInputActionValue& Value)
+{
+	if (DialogueView.bActive || !bWorldReady) { return; }
+	const FVector2D Axis = Value.Get<FVector2D>() * Settings.MouseSensitivity;
+	AddYawInput(Axis.X);
+	AddPitchInput(Settings.bInvertY ? Axis.Y : -Axis.Y);
+}
+
+void AHeistPlayerController::OnLookPad(const FInputActionValue& Value)
+{
+	// A stick reports a position, not a distance: scale by time so turning speed does not
+	// depend on the frame rate (about 150 degrees per second at full tilt).
+	if (DialogueView.bActive || !bWorldReady) { return; }
+	const float Dt = GetWorld()->GetDeltaSeconds();
+	const FVector2D Axis = Value.Get<FVector2D>() * Settings.MouseSensitivity * 150.f * Dt / FMath::Max(InputYawScale_DEPRECATED, 0.01f);
+	AddYawInput(Axis.X);
+	AddPitchInput(Settings.bInvertY ? Axis.Y : -Axis.Y);
+}
+
+void AHeistPlayerController::OnPossess(APawn* InPawn)
+{
+	Super::OnPossess(InPawn);
+	// Saved settings that live on the pawn (field of view) are applied as soon as there is one.
+	if (AHeistPlayerCharacter* C = Cast<AHeistPlayerCharacter>(InPawn)) { C->SetFieldOfView(FHeistSettings::Load().FieldOfView); }
+}
+
+void AHeistPlayerController::OnJumpStarted()
+{
+	if (DialogueView.bActive) { OnInteract(); return; }
+	AHeistPlayerCharacter* C = GetHeistCharacter();
+	if (C && !C->IsMovementLocked())
+	{
+		if (C->bIsCrouched) { C->UnCrouch(); }
+		else { C->Jump(); }
+	}
+}
+
+void AHeistPlayerController::OnJumpCompleted()
+{
+	if (AHeistPlayerCharacter* C = GetHeistCharacter()) { C->StopJumping(); }
+}
+
+void AHeistPlayerController::OnSprint(bool bOn) { if (AHeistPlayerCharacter* C = GetHeistCharacter()) { C->SetSprinting(bOn); } }
+void AHeistPlayerController::OnCrouch()
+{
+	AHeistPlayerCharacter* C = GetHeistCharacter();
+	if (C && !C->IsMovementLocked() && !DialogueView.bActive) { C->ToggleCrouch(); }
+}
+
+void AHeistPlayerController::OnInteract()
+{
+	if (!bWorldReady || IsMenuOpen()) { return; }
+	if (DialogueView.bActive)
+	{
+		if (!bChoicesShowing) { ShowLine(); }
+		return;
+	}
+	IHeistInteractable* Target = GetFocusedInteractable();
+	if (Target && Target->CanInteract(this)) { Target->Interact(this); }
+}
+
+void AHeistPlayerController::OnPause()
+{
+	if (Journal.IsValid()) { CloseJournal(); return; }
+	if (PauseMenu.IsValid()) { ClosePauseMenu(); return; }
+	if (bWorldReady) { OpenPauseMenu(); }
+}
+
+void AHeistPlayerController::OnJournal()
+{
+	if (Journal.IsValid()) { CloseJournal(); return; }
+	if (!PauseMenu.IsValid() && bWorldReady && !DialogueView.bActive) { OpenJournal(); }
+}
+
+void AHeistPlayerController::OnChoice(int32 Index)
+{
+	if (DialogueView.bActive && bChoicesShowing) { PickDialogueChoice(Index); }
+}
+
+void AHeistPlayerController::ToggleControlsPanel()
+{
+	Settings.bShowControls = !Settings.bShowControls;
+	Settings.Save();
+}
+
+// ------------------------------------------------------------------ Tick
+
+void AHeistPlayerController::PlayerTick(float DeltaTime)
+{
+	Super::PlayerTick(DeltaTime);
+	if (!IsLocalController()) { return; }
+	SmoothedFps = FMath::Lerp(SmoothedFps, DeltaTime > 0.f ? 1.f / DeltaTime : 0.f, 0.08f);
+	UpdateWorldLoading(DeltaTime);
+	if (!bWorldReady) { return; }
+
+	if (UHeistStorySubsystem* Story = GetStory())
+	{
+		if (!IsPaused()) { Story->AddPlayTime(DeltaTime); }
+	}
+	UpdateFocus();
+}
+
+void AHeistPlayerController::UpdateWorldLoading(float DeltaTime)
+{
+	if (bWorldReady) { return; }
+	LoadingTime += DeltaTime;
+	AHeistPlayerCharacter* C = GetHeistCharacter();
+	if (C && !C->IsMovementLocked()) { C->SetMovementLocked(true); }
+
+	// Real progress: World Partition cells and streaming levels around the player.
+	UWorld* World = GetWorld();
+	int32 Want = 0, Ready = 0;
+	for (ULevelStreaming* LS : World->GetStreamingLevels())
+	{
+		if (LS && LS->ShouldBeLoaded())
+		{
+			++Want;
+			if (LS->IsLevelVisible()) { ++Ready; }
+		}
+	}
+	UWorldPartitionSubsystem* WP = World->GetSubsystem<UWorldPartitionSubsystem>();
+	const bool bStreamed = (!WP || WP->IsAllStreamingCompleted()) && !IsAsyncLoading() && Ready == Want;
+	const float Fraction = bStreamed ? 1.f : (Want > 0 ? 0.95f * float(Ready) / float(Want) : 0.3f);
+	const float Hand = SHeistStartScreen::HandOffProgress;
+	LoadingProgress = FMath::Max(LoadingProgress, Hand + (1.f - Hand) * FMath::Min(Fraction, FMath::Clamp(LoadingTime / 1.2f, 0.f, 1.f)));
+
+	// Never release the player before there is a floor under them (unless something is wrong).
+	bool bFloor = false;
+	if (C)
+	{
+		FHitResult Hit;
+		const FVector Start = C->GetActorLocation();
+		bFloor = World->LineTraceSingleByChannel(Hit, Start, Start - FVector(0.f, 0.f, 400.f), ECC_Visibility, FCollisionQueryParams(TEXT("HeistFloor"), false, C));
+	}
+	const bool bBarFull = Hud.IsValid() && Hud->GetLoadingDisplayed() >= 0.999f;
+	if ((bStreamed && bFloor && bBarFull && LoadingTime > 1.f) || LoadingTime > 30.f)
+	{
+		if (LoadingTime > 30.f) { UE_LOG(LogTemp, Warning, TEXT("Heist: world streaming timed out (floor=%d streamed=%d)"), bFloor, bStreamed); }
+		bWorldReady = true;
+		LoadingProgress = 1.f;
+		if (C) { C->SetMovementLocked(false); }
+		if (UGameInstance* GI = GetGameInstance())
+		{
+			if (UHeistCampaignSubsystem* Campaign = GI->GetSubsystem<UHeistCampaignSubsystem>()) { Campaign->SetPendingWorldPackage(nullptr); }
+		}
+		UE_LOG(LogTemp, Display, TEXT("Heist: world ready after %.1fs (%d/%d streaming levels)"), LoadingTime, Ready, Want);
+	}
+}
+
+void AHeistPlayerController::UpdateFocus()
+{
+	Focused = nullptr;
+	FocusedActor = nullptr;
+	const APawn* P = GetPawn();
+	if (!P || DialogueView.bActive || IsMenuOpen()) { return; }
+
+	FVector ViewLoc; FRotator ViewRot;
+	GetPlayerViewPoint(ViewLoc, ViewRot);
+	const FVector ViewDir = ViewRot.Vector();
+	const FVector Feet = P->GetActorLocation();
+
+	float BestScore = -1.f;
+	const UHeistInteractionSubsystem* Registry = GetWorld()->GetSubsystem<UHeistInteractionSubsystem>();
+	if (!Registry) { return; }
+	for (const TWeakObjectPtr<AActor>& Weak : Registry->Get())
+	{
+		AActor* Actor = Weak.Get();
+		IHeistInteractable* I = Cast<IHeistInteractable>(Actor);
+		if (!I || Actor == P) { continue; }
+		const FVector Point = I->GetInteractLocation();
+		const float Dist = FVector::Dist2D(Point, Feet);
+		if (Dist > InteractReach || FMath::Abs(Point.Z - Feet.Z) > 180.f) { continue; }
+		if (I->GetInteractPrompt(this).IsEmpty()) { continue; }
+		// Prefer what the camera is pointing at, then what is closest.
+		const float Facing = FVector::DotProduct(ViewDir.GetSafeNormal2D(), (Point - Feet).GetSafeNormal2D());
+		if (Facing < 0.25f) { continue; }
+		// Nothing solid between the player and the object.
+		FHitResult Hit;
+		FCollisionQueryParams Params(TEXT("HeistInteract"), false, P);
+		Params.AddIgnoredActor(Actor);
+		// From eye height, so a counter between Eli and the person behind it does not block the prompt.
+		if (GetWorld()->LineTraceSingleByChannel(Hit, P->GetPawnViewLocation(), Point, ECC_Visibility, Params)) { continue; }
+		const float Score = Facing * 2.f - Dist / InteractReach;
+		if (Score > BestScore)
+		{
+			BestScore = Score;
+			Focused = TWeakInterfacePtr<IHeistInteractable>(Actor);
+			FocusedActor = Actor;
+		}
+	}
+}
+
+IHeistInteractable* AHeistPlayerController::GetFocusedInteractable() const
+{
+	return FocusedActor.IsValid() ? Cast<IHeistInteractable>(FocusedActor.Get()) : nullptr;
+}
+
+// ------------------------------------------------------------------ Conversations
+
+void AHeistPlayerController::StartConversation(AHeistNPC* Npc)
+{
+	UHeistStorySubsystem* Story = GetStory();
+	if (!Npc || !Story || DialogueView.bActive) { return; }
+	Conversation = Story->GetConversation(Npc->NpcId);
+	if (Conversation.Lines.Num() == 0 && Conversation.Choices.Num() == 0) { return; }
+	TalkingTo = Npc;
+	Queue = Conversation.Lines;
+	bChoicesShowing = false;
+	bEndAfterQueue = Conversation.Choices.Num() == 0;
+	DialogueView = FHeistDialogueView();
+	DialogueView.bActive = true;
+	if (AHeistPlayerCharacter* C = GetHeistCharacter())
+	{
+		C->SetMovementLocked(true);
+		C->FaceTowards(Npc->GetActorLocation());
+		Npc->SetTalking(true, C->GetActorLocation());
+	}
+	ShowLine();
+}
+
+void AHeistPlayerController::ShowLine()
+{
+	if (Queue.Num() > 0)
+	{
+		const FHeistDialogueLine Line = Queue[0];
+		Queue.RemoveAt(0);
+		DialogueView.Speaker = Line.Speaker;
+		DialogueView.Text = Line.Text;
+		DialogueView.bIsTip = Line.Speaker.ToString() == TEXT("TIP");
+		DialogueView.Choices.Reset();
+		bChoicesShowing = false;
+		return;
+	}
+	if (bEndAfterQueue || Conversation.Choices.Num() == 0)
+	{
+		EndConversation();
+		return;
+	}
+	// Replies: topics already talked through drop off the list, like a real conversation.
+	DialogueView.Choices.Reset();
+	VisibleChoices.Reset();
+	const UHeistStorySubsystem* Story = GetStory();
+	for (int32 i = 0; i < Conversation.Choices.Num(); ++i)
+	{
+		const FHeistDialogueChoice& Choice = Conversation.Choices[i];
+		if (!Choice.bEndsConversation && !Choice.Flag.IsNone() && Story && Story->HasFlag(Choice.Flag)) { continue; }
+		DialogueView.Choices.Add(Choice.Label);
+		VisibleChoices.Add(i);
+	}
+	DialogueView.bIsTip = false;
+	bChoicesShowing = true;
+}
+
+void AHeistPlayerController::PickDialogueChoice(int32 Index)
+{
+	if (!bChoicesShowing || !VisibleChoices.IsValidIndex(Index)) { return; }
+	const FHeistDialogueChoice& Choice = Conversation.Choices[VisibleChoices[Index]];
+	if (UHeistStorySubsystem* Story = GetStory()) { Story->SetFlag(Choice.Flag); }
+	Queue = Choice.Response;
+	Queue.Insert(FHeistDialogueLine{ LOCTEXT("Eli", "Eli"), Choice.Label }, 0);
+	bEndAfterQueue = Choice.bEndsConversation;
+	bChoicesShowing = false;
+	ShowLine();
+}
+
+void AHeistPlayerController::EndConversation()
+{
+	const FName NpcId = TalkingTo.IsValid() ? TalkingTo->NpcId : NAME_None;
+	if (TalkingTo.IsValid()) { TalkingTo->SetTalking(false, FVector::ZeroVector); }
+	TalkingTo = nullptr;
+	DialogueView = FHeistDialogueView();
+	bChoicesShowing = false;
+	Queue.Reset();
+	if (AHeistPlayerCharacter* C = GetHeistCharacter()) { C->SetMovementLocked(false); }
+	if (UHeistStorySubsystem* Story = GetStory())
+	{
+		Story->SetFlag(Conversation.CompletionFlag);
+		Story->NotifyConversationFinished(NpcId);
+	}
+	Conversation = FHeistConversation();
+}
+
+// ------------------------------------------------------------------ Menus
+
+void AHeistPlayerController::ShowMenuWidget(const TSharedRef<SWidget>& Widget, int32 ZOrder)
+{
+	if (GEngine && GEngine->GameViewport) { GEngine->GameViewport->AddViewportWidgetContent(Widget, ZOrder); }
+}
+
+void AHeistPlayerController::RemoveMenuWidget(TSharedPtr<SWidget>& Widget)
+{
+	if (Widget.IsValid() && GEngine && GEngine->GameViewport) { GEngine->GameViewport->RemoveViewportWidgetContent(Widget.ToSharedRef()); }
+	Widget.Reset();
+}
+
+void AHeistPlayerController::OpenPauseMenu()
+{
+	if (PauseMenu.IsValid()) { return; }
+	PauseMenu = SNew(SHeistPauseMenu).Owner(this);
+	ShowMenuWidget(PauseMenu.ToSharedRef(), 50);
+	SetPause(true);
+	RefreshInputMode();
+}
+
+void AHeistPlayerController::ClosePauseMenu()
+{
+	RemoveMenuWidget(PauseMenu);
+	SetPause(false);
+	RefreshInputMode();
+}
+
+void AHeistPlayerController::OpenJournal()
+{
+	if (Journal.IsValid()) { return; }
+	Journal = SNew(SHeistJournal).Owner(this);
+	ShowMenuWidget(Journal.ToSharedRef(), 50);
+	SetPause(true);
+	RefreshInputMode();
+}
+
+void AHeistPlayerController::CloseJournal()
+{
+	RemoveMenuWidget(Journal);
+	SetPause(false);
+	RefreshInputMode();
+}
+
+void AHeistPlayerController::RefreshInputMode()
+{
+	TSharedPtr<SWidget> Menu = PauseMenu.IsValid() ? PauseMenu : Journal;
+	if (Menu.IsValid())
+	{
+		FInputModeGameAndUI Mode;
+		Mode.SetWidgetToFocus(Menu);
+		Mode.SetLockMouseToViewportBehavior(EMouseLockMode::DoNotLock);
+		Mode.SetHideCursorDuringCapture(false);
+		SetInputMode(Mode);
+		bShowMouseCursor = true;
+	}
+	else
+	{
+		SetInputMode(FInputModeGameOnly());
+		bShowMouseCursor = false;
+	}
+}
+
+FString AHeistPlayerController::CurrentAreaName() const
+{
+	const UHeistStorySubsystem* Story = GetStory();
+	return Story ? Story->GetState().AreaName : FString();
+}
+
+bool AHeistPlayerController::SaveGame()
+{
+	UGameInstance* GI = GetGameInstance();
+	UHeistCampaignSubsystem* Campaign = GI ? GI->GetSubsystem<UHeistCampaignSubsystem>() : nullptr;
+	UHeistStorySubsystem* Story = GetStory();
+	if (!Campaign || !Story) { return false; }
+	if (const APawn* P = GetPawn()) { Story->CapturePlayerTransform(P->GetActorLocation(), P->GetActorRotation(), CurrentAreaName()); }
+	const bool bOk = Campaign->SaveActiveSlot();
+	HandleToast(bOk ? LOCTEXT("Saved", "Game saved") : LOCTEXT("SaveFailed", "Save failed"),
+		bOk ? FText::Format(LOCTEXT("SavedBody", "Slot {0}"), FText::FromString(UHeistCampaignSubsystem::SlotLetter(Campaign->GetActiveSlot())))
+			: LOCTEXT("SaveFailedBody", "The save file could not be written."));
+	UE_LOG(LogTemp, Display, TEXT("Heist: save to Slot %s %s"), *UHeistCampaignSubsystem::SlotLetter(Campaign->GetActiveSlot()), bOk ? TEXT("succeeded") : TEXT("FAILED"));
+	return bOk;
+}
+
+void AHeistPlayerController::ReturnToMainMenu(bool bSaveFirst)
+{
+	if (bSaveFirst) { SaveGame(); }
+	SetPause(false);
+	UGameplayStatics::OpenLevel(this, FName(HeistMaps::MainMenu), true, HeistMaps::MenuGameOption);
+}
+
+void AHeistPlayerController::ApplySettings(const FHeistSettings& NewSettings)
+{
+	Settings = NewSettings;
+	Settings.Save();
+	Settings.ApplyGraphics();
+	if (AHeistPlayerCharacter* C = GetHeistCharacter()) { C->SetFieldOfView(Settings.FieldOfView); }
+}
+
+// ------------------------------------------------------------------ Story events
+
+void AHeistPlayerController::HandleMissionCompleted(const FHeistMissionDef& Mission)
+{
+	if (Hud.IsValid()) { Hud->ShowMissionPassed(Mission); }
+	// Autosave at every mission end, into the slot the player chose.
+	if (UHeistStorySubsystem* Story = GetStory())
+	{
+		if (const APawn* P = GetPawn()) { Story->CapturePlayerTransform(P->GetActorLocation(), P->GetActorRotation(), CurrentAreaName()); }
+	}
+	if (UGameInstance* GI = GetGameInstance())
+	{
+		if (UHeistCampaignSubsystem* Campaign = GI->GetSubsystem<UHeistCampaignSubsystem>()) { Campaign->SaveActiveSlot(); }
+	}
+}
+
+void AHeistPlayerController::HandleToast(const FText& Title, const FText& Body)
+{
+	if (Hud.IsValid()) { Hud->ShowToast(Title, Body); }
+}
+
+#undef LOCTEXT_NAMESPACE

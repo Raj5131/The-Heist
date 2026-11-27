@@ -1,0 +1,13 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "",
+	"Description": "A museum heist where every crew member wants something different.",
+	"Modules": [
+		{
+			"Name": "Heist",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		}
+	]
+}

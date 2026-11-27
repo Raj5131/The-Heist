@@ -1,0 +1,4503 @@
+{
+ "units": "metres; shop frame x east, y north, z up; yaw degrees counter-clockwise from +x",
+ "shop_origin": [
+  180.0,
+  10.0,
+  0.0
+ ],
+ "meshes": {
+  "SM_LP_Mercado": {
+   "tris": 7650,
+   "slots": [
+    "Metal_Aluminum",
+    "Glass_Clear",
+    "Stucco_Teal",
+    "Paint_Door",
+    "Glass_Storefront",
+    "Metal_Brushed",
+    "Stucco_White",
+    "Vinyl_Floor",
+    "Paint_Interior",
+    "Ceiling_Tile",
+    "Light_Troffer",
+    "Metal_PaintedGrey",
+    "Cardboard",
+    "Plastic_CaseRed",
+    "Plastic_CaseTeal",
+    "Laminate_Black",
+    "Roof_Membrane",
+    "Sign_Mercado",
+    "Graffiti_2",
+    "Plastic_White",
+    "Fabric_Grille",
+    "Concrete_Curb",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    30.968,
+    21.18,
+    5.21
+   ]
+  },
+  "SM_LP_AptPink": {
+   "tris": 21092,
+   "slots": [
+    "Paint_Door",
+    "Glass_Storefront",
+    "Metal_Brushed",
+    "Metal_Aluminum",
+    "Glass_Clear",
+    "Stucco_Pink",
+    "Stucco_White",
+    "Concrete_Sidewalk",
+    "Paint_Wall",
+    "Vinyl_Floor",
+    "Paint_Interior",
+    "Ceiling_Tile",
+    "Light_Troffer",
+    "Metal_PaintedGrey",
+    "Cardboard",
+    "Plastic_CaseRed",
+    "Plastic_CaseTeal",
+    "Laminate_Black",
+    "Glass_Window",
+    "Paint_Trim",
+    "Paint_Shutter",
+    "Roof_Membrane",
+    "Tile_Barrel",
+    "Wood_Door",
+    "Sign_Apartamentos",
+    "Plastic_White",
+    "Fabric_Grille",
+    "Concrete_Curb",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    22.968,
+    18.56,
+    8.397
+   ]
+  },
+  "SM_LP_Botanica": {
+   "tris": 6286,
+   "slots": [
+    "Metal_Aluminum",
+    "Glass_Clear",
+    "Stucco_White",
+    "Paint_Door",
+    "Glass_Storefront",
+    "Metal_Brushed",
+    "Stucco_Sky",
+    "Vinyl_Floor",
+    "Paint_Interior",
+    "Ceiling_Tile",
+    "Light_Troffer",
+    "Metal_PaintedGrey",
+    "Cardboard",
+    "Plastic_CaseRed",
+    "Plastic_CaseTeal",
+    "Laminate_Black",
+    "Roof_Membrane",
+    "Tile_Barrel",
+    "Sign_Botanica",
+    "Fabric_AwningNavy",
+    "Plastic_White",
+    "Fabric_Grille",
+    "Concrete_Curb",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    14.968,
+    16.31,
+    6.666
+   ]
+  },
+  "SM_LP_Gomez": {
+   "tris": 4094,
+   "slots": [
+    "Metal_Aluminum",
+    "Glass_Storefront",
+    "Stucco_White",
+    "Paint_Door",
+    "Metal_Brushed",
+    "Glass_Clear",
+    "Stucco_Cream",
+    "Roof_Membrane",
+    "Sign_Gomez",
+    "Plastic_White",
+    "Fabric_Grille",
+    "Metal_PaintedGrey",
+    "Concrete_Curb",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    16.968,
+    15.18,
+    5.21
+   ]
+  },
+  "SM_LP_Primos": {
+   "tris": 5248,
+   "slots": [
+    "Metal_Aluminum",
+    "Glass_Clear",
+    "Stucco_White",
+    "Paint_Door",
+    "Glass_Storefront",
+    "Metal_Brushed",
+    "Stucco_Mint",
+    "Vinyl_Floor",
+    "Paint_Interior",
+    "Ceiling_Tile",
+    "Light_Troffer",
+    "Metal_PaintedGrey",
+    "Cardboard",
+    "Plastic_CaseRed",
+    "Plastic_CaseTeal",
+    "Laminate_Black",
+    "Roof_Membrane",
+    "Sign_Primos",
+    "Fabric_AwningRed",
+    "Plastic_White",
+    "Fabric_Grille",
+    "Mural_NoSeVende",
+    "Concrete_Curb",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    12.768,
+    16.31,
+    6.2
+   ]
+  },
+  "SM_LP_Lavanderia": {
+   "tris": 4692,
+   "slots": [
+    "Metal_Aluminum",
+    "Glass_Clear",
+    "Stucco_White",
+    "Paint_Door",
+    "Glass_Storefront",
+    "Metal_Brushed",
+    "Stucco_Coral",
+    "Vinyl_Floor",
+    "Paint_Interior",
+    "Ceiling_Tile",
+    "Light_Troffer",
+    "Metal_PaintedGrey",
+    "Cardboard",
+    "Plastic_CaseRed",
+    "Plastic_CaseTeal",
+    "Laminate_Black",
+    "Roof_Membrane",
+    "Sign_Lavanderia",
+    "Mural",
+    "Concrete_Curb",
+    "Metal_PaintedBlack",
+    "Plastic_White"
+   ],
+   "size": [
+    14.364,
+    17.18,
+    5.634
+   ]
+  },
+  "SM_LP_Farmacia": {
+   "tris": 7352,
+   "slots": [
+    "Metal_Aluminum",
+    "Glass_Clear",
+    "Stucco_White",
+    "Paint_Door",
+    "Glass_Storefront",
+    "Metal_Brushed",
+    "Stucco_Mint",
+    "Vinyl_Floor",
+    "Paint_Interior",
+    "Ceiling_Tile",
+    "Light_Troffer",
+    "Metal_PaintedGrey",
+    "Cardboard",
+    "Plastic_CaseRed",
+    "Plastic_CaseTeal",
+    "Laminate_Black",
+    "Glass_Window",
+    "Paint_Trim",
+    "Paint_Shutter",
+    "Roof_Membrane",
+    "Sign_Farmacia",
+    "Fabric_Awning",
+    "Mural_Turtle",
+    "Concrete_Curb",
+    "Metal_PaintedBlack",
+    "Plastic_White",
+    "Fabric_Grille"
+   ],
+   "size": [
+    14.364,
+    18.73,
+    8.834
+   ]
+  },
+  "SM_LP_Arcade": {
+   "tris": 10184,
+   "slots": [
+    "Stucco_Cream",
+    "Stucco_White",
+    "Concrete_Sidewalk",
+    "Paint_Wall",
+    "Metal_Aluminum",
+    "Glass_Clear",
+    "Stucco_Teal",
+    "Vinyl_Floor",
+    "Paint_Interior",
+    "Ceiling_Tile",
+    "Light_Troffer",
+    "Metal_PaintedGrey",
+    "Cardboard",
+    "Plastic_CaseRed",
+    "Plastic_CaseTeal",
+    "Laminate_Black",
+    "Roof_Membrane",
+    "Tile_Barrel",
+    "Sign_FixIt",
+    "Mural_Rebuild",
+    "Concrete_Curb",
+    "Metal_PaintedBlack",
+    "Plastic_White"
+   ],
+   "size": [
+    16.364,
+    15.15,
+    6.666
+   ]
+  },
+  "SM_LP_Bodega": {
+   "tris": 3874,
+   "slots": [
+    "Metal_Aluminum",
+    "Glass_Clear",
+    "Stucco_White",
+    "Paint_Door",
+    "Glass_Storefront",
+    "Metal_Brushed",
+    "Metal_Shutter",
+    "Metal_PaintedGrey",
+    "Stucco_Pink",
+    "Vinyl_Floor",
+    "Paint_Interior",
+    "Ceiling_Tile",
+    "Light_Troffer",
+    "Cardboard",
+    "Plastic_CaseRed",
+    "Plastic_CaseTeal",
+    "Laminate_Black",
+    "Roof_Membrane",
+    "Sign_Bodega",
+    "Fabric_AwningRed",
+    "Concrete_Curb",
+    "Metal_PaintedBlack",
+    "Plastic_White"
+   ],
+   "size": [
+    14.16,
+    16.31,
+    5.634
+   ]
+  },
+  "SM_LP_Damaged": {
+   "tris": 4086,
+   "slots": [
+    "Paint_Interior",
+    "Plywood",
+    "Stucco_White",
+    "Graffiti_1",
+    "Stucco_Peach",
+    "Roof_Membrane",
+    "Wood_Board",
+    "Sign_ForSale",
+    "Metal_PaintedGrey",
+    "Concrete_Curb",
+    "Metal_PaintedBlack",
+    "Fabric_Tarp",
+    "Fabric_Sandbag"
+   ],
+   "size": [
+    16.12,
+    17.15,
+    5.2
+   ]
+  },
+  "SM_LP_Panaderia": {
+   "tris": 14942,
+   "slots": [
+    "Metal_Aluminum",
+    "Glass_Clear",
+    "Stucco_Coral",
+    "Paint_Door",
+    "Glass_Storefront",
+    "Metal_Brushed",
+    "Stucco_White",
+    "Vinyl_Floor",
+    "Paint_Interior",
+    "Ceiling_Tile",
+    "Light_Troffer",
+    "Metal_PaintedGrey",
+    "Cardboard",
+    "Plastic_CaseRed",
+    "Plastic_CaseTeal",
+    "Laminate_Black",
+    "Glass_Window",
+    "Paint_Trim",
+    "Paint_Shutter",
+    "Roof_Membrane",
+    "Tile_Barrel",
+    "Wood_Door",
+    "Sign_Panaderia",
+    "Fabric_AwningRed",
+    "Plastic_White",
+    "Fabric_Grille",
+    "Concrete_Curb",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    22.684,
+    18.73,
+    8.397
+   ]
+  },
+  "SM_LP_Iglesia": {
+   "tris": 4312,
+   "slots": [
+    "Stucco_White",
+    "Wood_Door",
+    "Metal_PaintedBlack",
+    "Stucco_Cream",
+    "Roof_Membrane",
+    "Tile_Barrel",
+    "Glass_Window",
+    "Plastic_Black",
+    "Concrete_Sidewalk",
+    "Concrete_Curb",
+    "Sign_Iglesia",
+    "Plastic_White",
+    "Fabric_Grille",
+    "Metal_PaintedGrey"
+   ],
+   "size": [
+    23.0,
+    33.05,
+    18.6
+   ]
+  },
+  "SM_LP_Taller": {
+   "tris": 4042,
+   "slots": [
+    "Metal_Shutter",
+    "Metal_PaintedGrey",
+    "Paint_Door",
+    "Glass_Storefront",
+    "Metal_Brushed",
+    "Metal_Aluminum",
+    "Glass_Clear",
+    "Stucco_Teal",
+    "Stucco_White",
+    "Roof_Membrane",
+    "Sign_Taller",
+    "Graffiti_1",
+    "Plastic_White",
+    "Fabric_Grille",
+    "Concrete_Curb",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    22.968,
+    19.25,
+    5.634
+   ]
+  },
+  "SM_LP_AptCoral": {
+   "tris": 9862,
+   "slots": [
+    "Glass_Window",
+    "Stucco_White",
+    "Paint_Trim",
+    "Paint_Door",
+    "Glass_Storefront",
+    "Metal_Brushed",
+    "Metal_Aluminum",
+    "Glass_Clear",
+    "Stucco_Coral",
+    "Paint_Shutter",
+    "Roof_Membrane",
+    "Sign_Apartamentos",
+    "Plastic_White",
+    "Fabric_Grille",
+    "Metal_PaintedGrey",
+    "Concrete_Curb",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    26.968,
+    18.56,
+    8.834
+   ]
+  },
+  "SM_LP_Centro": {
+   "tris": 6012,
+   "slots": [
+    "Metal_Aluminum",
+    "Glass_Clear",
+    "Stucco_Teal",
+    "Paint_Door",
+    "Glass_Storefront",
+    "Metal_Brushed",
+    "Stucco_White",
+    "Vinyl_Floor",
+    "Paint_Interior",
+    "Ceiling_Tile",
+    "Light_Troffer",
+    "Metal_PaintedGrey",
+    "Cardboard",
+    "Plastic_CaseRed",
+    "Plastic_CaseTeal",
+    "Laminate_Black",
+    "Roof_Membrane",
+    "Sign_Centro",
+    "Mural",
+    "Plastic_White",
+    "Fabric_Grille",
+    "Concrete_Curb",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    24.968,
+    19.15,
+    6.2
+   ]
+  },
+  "SM_LP_Marisol": {
+   "tris": 7508,
+   "slots": [
+    "Metal_Aluminum",
+    "Glass_Clear",
+    "Stucco_Teal",
+    "Paint_Door",
+    "Glass_Storefront",
+    "Metal_Brushed",
+    "Wood_Counter",
+    "Metal_PaintedBlack",
+    "Stucco_Cream",
+    "Vinyl_Floor",
+    "Paint_Interior",
+    "Ceiling_Tile",
+    "Light_Troffer",
+    "Metal_PaintedGrey",
+    "Cardboard",
+    "Plastic_CaseRed",
+    "Plastic_CaseTeal",
+    "Laminate_Black",
+    "Roof_Membrane",
+    "Tile_Barrel",
+    "Sign_Marisol",
+    "Fabric_AwningRed",
+    "Plastic_White",
+    "Fabric_Grille",
+    "Mural_NoSeVende",
+    "Concrete_Curb"
+   ],
+   "size": [
+    24.768,
+    18.31,
+    6.666
+   ]
+  },
+  "SM_LP_NinetyNine": {
+   "tris": 6438,
+   "slots": [
+    "Metal_Aluminum",
+    "Glass_Clear",
+    "Stucco_White",
+    "Paint_Door",
+    "Glass_Storefront",
+    "Metal_Brushed",
+    "Stucco_Sky",
+    "Vinyl_Floor",
+    "Paint_Interior",
+    "Ceiling_Tile",
+    "Light_Troffer",
+    "Metal_PaintedGrey",
+    "Cardboard",
+    "Plastic_CaseRed",
+    "Plastic_CaseTeal",
+    "Laminate_Black",
+    "Roof_Membrane",
+    "Sign_99Plus",
+    "Plastic_White",
+    "Fabric_Grille",
+    "Concrete_Curb",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    24.564,
+    19.18,
+    5.634
+   ]
+  },
+  "SM_LP_Llantas": {
+   "tris": 2612,
+   "slots": [
+    "Metal_Shutter",
+    "Metal_PaintedGrey",
+    "Metal_Aluminum",
+    "Glass_Storefront",
+    "Stucco_Coral",
+    "Stucco_Cream",
+    "Roof_Membrane",
+    "Sign_Llantas",
+    "Graffiti_2",
+    "Plastic_White",
+    "Fabric_Grille",
+    "Concrete_Curb",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    18.564,
+    17.25,
+    5.21
+   ]
+  },
+  "SM_LP_FloresInn": {
+   "tris": 13526,
+   "slots": [
+    "Metal_Aluminum",
+    "Glass_Storefront",
+    "Stucco_White",
+    "Paint_Door",
+    "Metal_Brushed",
+    "Glass_Clear",
+    "Glass_Window",
+    "Paint_Trim",
+    "Stucco_Pink",
+    "Roof_Membrane",
+    "Sign_FloresInn",
+    "Plastic_White",
+    "Fabric_Grille",
+    "Metal_PaintedGrey",
+    "Concrete_Curb",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    32.968,
+    16.56,
+    8.41
+   ]
+  },
+  "SM_LP_Ground_0": {
+   "tris": 276,
+   "slots": [
+    "Asphalt_Road",
+    "Concrete_Curb",
+    "Concrete_Sidewalk",
+    "Asphalt_Lot"
+   ],
+   "size": [
+    80.0,
+    88.0,
+    0.6
+   ]
+  },
+  "SM_LP_Ground_1": {
+   "tris": 1044,
+   "slots": [
+    "Asphalt_Road",
+    "Concrete_Curb",
+    "Concrete_Sidewalk",
+    "Asphalt_Lot",
+    "Grass"
+   ],
+   "size": [
+    80.0,
+    88.0,
+    0.6
+   ]
+  },
+  "SM_LP_Ground_2": {
+   "tris": 1056,
+   "slots": [
+    "Asphalt_Road",
+    "Concrete_Curb",
+    "Concrete_Sidewalk",
+    "Asphalt_Lot",
+    "Grass"
+   ],
+   "size": [
+    80.0,
+    88.0,
+    0.6
+   ]
+  },
+  "SM_LP_Ground_3": {
+   "tris": 276,
+   "slots": [
+    "Asphalt_Road",
+    "Concrete_Curb",
+    "Concrete_Sidewalk",
+    "Asphalt_Lot"
+   ],
+   "size": [
+    80.0,
+    88.0,
+    0.6
+   ]
+  },
+  "SM_LP_Markings": {
+   "tris": 1248,
+   "slots": [
+    "Paint_Yellow",
+    "Paint_White"
+   ],
+   "size": [
+    320.0,
+    88.0,
+    0.143
+   ]
+  },
+  "SM_StopSign": {
+   "tris": 66,
+   "slots": [
+    "Metal_Brushed",
+    "StopSign"
+   ],
+   "size": [
+    0.76,
+    0.07,
+    2.73
+   ]
+  },
+  "SM_BarberPole": {
+   "tris": 892,
+   "slots": [
+    "Metal_Chrome",
+    "Paint_Red",
+    "Plastic_White",
+    "Paint_Blue"
+   ],
+   "size": [
+    0.18,
+    0.33,
+    1.0
+   ]
+  },
+  "SM_TireStack": {
+   "tris": 1280,
+   "slots": [
+    "Rubber_Black"
+   ],
+   "size": [
+    0.74,
+    0.74,
+    0.88
+   ]
+  },
+  "SM_CafeTable": {
+   "tris": 836,
+   "slots": [
+    "Metal_PaintedBlack",
+    "Metal_Brushed",
+    "Fabric_AwningRed"
+   ],
+   "size": [
+    2.5,
+    2.5,
+    2.425
+   ]
+  },
+  "SM_NewsBox": {
+   "tris": 336,
+   "slots": [
+    "Paint_Blue",
+    "Glass_Clear",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    0.45,
+    0.41,
+    1.075
+   ]
+  },
+  "SM_ChainLink_10m": {
+   "tris": 218,
+   "slots": [
+    "Metal_Brushed",
+    "ChainLink"
+   ],
+   "size": [
+    10.067,
+    0.07,
+    1.95
+   ]
+  },
+  "SM_FenceSign": {
+   "tris": 110,
+   "slots": [
+    "Metal_PaintedGrey",
+    "Sign_NoTrespass"
+   ],
+   "size": [
+    1.24,
+    0.034,
+    0.64
+   ]
+  },
+  "SM_Hedge": {
+   "tris": 784,
+   "slots": [
+    "Foliage_Hedge"
+   ],
+   "size": [
+    2.98,
+    0.825,
+    0.935
+   ]
+  },
+  "SM_CrotonPlanter": {
+   "tris": 624,
+   "slots": [
+    "Concrete_Curb",
+    "Mulch",
+    "Foliage_Croton",
+    "Foliage_Hedge"
+   ],
+   "size": [
+    1.28,
+    0.5,
+    1.008
+   ]
+  },
+  "SM_RoadBarrier": {
+   "tris": 1208,
+   "slots": [
+    "Concrete_Curb",
+    "Metal_PaintedGrey",
+    "Sign_RoadClosed"
+   ],
+   "size": [
+    0.6,
+    11.9,
+    2.175
+   ]
+  },
+  "SM_RoofAC": {
+   "tris": 572,
+   "slots": [
+    "Metal_PaintedGrey",
+    "Metal_PaintedBlack",
+    "Plastic_Black"
+   ],
+   "size": [
+    1.5,
+    1.2,
+    1.065
+   ]
+  },
+  "SM_TreeGrate": {
+   "tris": 60,
+   "slots": [
+    "Mulch",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    1.6,
+    1.6,
+    0.062
+   ]
+  },
+  "SM_PalmTree_Short": {
+   "tris": 2264,
+   "slots": [
+    "PalmTrunk",
+    "PalmFrond"
+   ],
+   "size": [
+    5.018,
+    5.099,
+    6.588
+   ]
+  },
+  "SM_PalmTree": {
+   "tris": 2264,
+   "slots": [
+    "PalmTrunk",
+    "PalmFrond"
+   ],
+   "size": [
+    5.018,
+    5.099,
+    8.388
+   ]
+  },
+  "SM_StreetLight": {
+   "tris": 448,
+   "slots": [
+    "Concrete_Curb",
+    "Concrete_Pole",
+    "Metal_PaintedGrey",
+    "Light_Street"
+   ],
+   "size": [
+    0.32,
+    2.985,
+    8.545
+   ]
+  },
+  "SM_TrashBin": {
+   "tris": 232,
+   "slots": [
+    "Metal_PaintedBlack",
+    "Plastic_Black"
+   ],
+   "size": [
+    0.66,
+    0.66,
+    1.02
+   ]
+  },
+  "SM_FireHydrant": {
+   "tris": 492,
+   "slots": [
+    "Paint_Red"
+   ],
+   "size": [
+    0.36,
+    0.31,
+    0.71
+   ]
+  },
+  "SM_BusStop": {
+   "tris": 804,
+   "slots": [
+    "Wood_Board",
+    "Metal_PaintedBlack",
+    "Metal_Brushed",
+    "BusStopSign"
+   ],
+   "size": [
+    2.36,
+    0.503,
+    2.9
+   ]
+  },
+  "SM_StreetSignPole": {
+   "tris": 268,
+   "slots": [
+    "Metal_Brushed",
+    "StreetSign_Flores",
+    "StreetSign_8th"
+   ],
+   "size": [
+    1.1,
+    0.84,
+    3.44
+   ]
+  },
+  "SM_WheelStop": {
+   "tris": 108,
+   "slots": [
+    "Concrete_Curb"
+   ],
+   "size": [
+    1.8,
+    0.15,
+    0.1
+   ]
+  },
+  "SM_Dumpster": {
+   "tris": 500,
+   "slots": [
+    "Paint_Dumpster",
+    "Plastic_Black",
+    "Rubber_Black"
+   ],
+   "size": [
+    2.1,
+    1.285,
+    1.402
+   ]
+  }
+ },
+ "instances": [
+  {
+   "mesh": "SM_LP_Mercado",
+   "loc": [
+    -158,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    -152.7058823529412,
+    12.0,
+    4.2
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    -143.88235294117646,
+    12.0,
+    4.2
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    -135.05882352941177,
+    12.0,
+    4.2
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_AptPink",
+   "loc": [
+    -126,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    -116.57142857142857,
+    9.6,
+    7.4
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_Botanica",
+   "loc": [
+    -102,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    -96.0,
+    8.4,
+    4.2
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_Gomez",
+   "loc": [
+    -86,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    -79.14285714285714,
+    8.4,
+    4.2
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_Primos",
+   "loc": [
+    -68,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    -62.85714285714286,
+    8.4,
+    4.2
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_BarberPole",
+   "loc": [
+    -67.4,
+    -0.1,
+    2.1
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_Lavanderia",
+   "loc": [
+    31,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    34.5,
+    9.6,
+    4.2
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    40.333333333333336,
+    9.6,
+    4.2
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_Farmacia",
+   "loc": [
+    46,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    52.0,
+    9.6,
+    7.4
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_Arcade",
+   "loc": [
+    81,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    87.85714285714286,
+    8.4,
+    4.2
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_Bodega",
+   "loc": [
+    98,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    104.0,
+    8.4,
+    4.2
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_Damaged",
+   "loc": [
+    113,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_Panaderia",
+   "loc": [
+    130,
+    0.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    135.5,
+    9.6,
+    7.4
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    144.66666666666666,
+    9.6,
+    7.4
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_Iglesia",
+   "loc": [
+    -136,
+    -24.3,
+    0.0
+   ],
+   "yaw": 180.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_Taller",
+   "loc": [
+    -112,
+    -19.3,
+    0.0
+   ],
+   "yaw": 180.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    -124.57142857142857,
+    -30.1,
+    4.2
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TireStack",
+   "loc": [
+    -113.0,
+    -18.7,
+    0.0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TireStack",
+   "loc": [
+    -113.7,
+    -18.7,
+    0.0
+   ],
+   "yaw": 30,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TireStack",
+   "loc": [
+    -114.4,
+    -18.7,
+    0.0
+   ],
+   "yaw": 60,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_AptCoral",
+   "loc": [
+    -84,
+    -19.3,
+    0.0
+   ],
+   "yaw": 180.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    -103.5,
+    -28.9,
+    7.4
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    -92.66666666666666,
+    -28.9,
+    7.4
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_Centro",
+   "loc": [
+    -58,
+    -19.3,
+    0.0
+   ],
+   "yaw": 180.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    -76.0,
+    -30.1,
+    4.2
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    -66.0,
+    -30.1,
+    4.2
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_Marisol",
+   "loc": [
+    -32,
+    -19.3,
+    0.0
+   ],
+   "yaw": 180.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    -50.0,
+    -28.9,
+    4.2
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    -40.0,
+    -28.9,
+    4.2
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_CafeTable",
+   "loc": [
+    -36.0,
+    -17.900000000000002,
+    0.0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_CafeTable",
+   "loc": [
+    -40.2,
+    -17.900000000000002,
+    0.0
+   ],
+   "yaw": 35,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_CafeTable",
+   "loc": [
+    -44.4,
+    -17.900000000000002,
+    0.0
+   ],
+   "yaw": 70,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_NinetyNine",
+   "loc": [
+    105,
+    -19.3,
+    0.0
+   ],
+   "yaw": 180.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    87.0,
+    -30.1,
+    4.2
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    97.0,
+    -30.1,
+    4.2
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_Llantas",
+   "loc": [
+    124,
+    -19.3,
+    0.0
+   ],
+   "yaw": 180.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    113.71428571428571,
+    -28.9,
+    4.2
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TireStack",
+   "loc": [
+    123.0,
+    -18.7,
+    0.0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TireStack",
+   "loc": [
+    122.3,
+    -18.7,
+    0.0
+   ],
+   "yaw": 30,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TireStack",
+   "loc": [
+    121.6,
+    -18.7,
+    0.0
+   ],
+   "yaw": 60,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_FloresInn",
+   "loc": [
+    158,
+    -19.3,
+    0.0
+   ],
+   "yaw": 180.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    131.64705882352942,
+    -27.700000000000003,
+    7.4
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    141.05882352941177,
+    -27.700000000000003,
+    7.4
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    150.47058823529412,
+    -27.700000000000003,
+    7.4
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 150,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_Ground_0",
+   "loc": [
+    0,
+    0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_Ground_1",
+   "loc": [
+    0,
+    0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_Ground_2",
+   "loc": [
+    0,
+    0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_Ground_3",
+   "loc": [
+    0,
+    0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_LP_Markings",
+   "loc": [
+    0,
+    0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_TreeGrate",
+   "loc": [
+    -152.0,
+    -2.0,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_PalmTree_Short",
+   "loc": [
+    -152.0,
+    -2.0,
+    0
+   ],
+   "yaw": -2584.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TreeGrate",
+   "loc": [
+    -144.0,
+    -17.5,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_PalmTree",
+   "loc": [
+    -144.0,
+    -17.5,
+    0
+   ],
+   "yaw": -1672.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetLight",
+   "loc": [
+    -136.0,
+    -3.0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetLight",
+   "loc": [
+    -128.0,
+    -16.45,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TreeGrate",
+   "loc": [
+    -120.0,
+    -2.0,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_PalmTree",
+   "loc": [
+    -120.0,
+    -2.0,
+    0
+   ],
+   "yaw": -2040.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TreeGrate",
+   "loc": [
+    -112.0,
+    -17.5,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_PalmTree_Short",
+   "loc": [
+    -112.0,
+    -17.5,
+    0
+   ],
+   "yaw": -1320.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetLight",
+   "loc": [
+    -104.0,
+    -3.0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetLight",
+   "loc": [
+    -96.0,
+    -16.45,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TreeGrate",
+   "loc": [
+    -88.0,
+    -2.0,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_PalmTree_Short",
+   "loc": [
+    -88.0,
+    -2.0,
+    0
+   ],
+   "yaw": -1496.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TreeGrate",
+   "loc": [
+    -80.0,
+    -17.5,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_PalmTree",
+   "loc": [
+    -80.0,
+    -17.5,
+    0
+   ],
+   "yaw": -968.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetLight",
+   "loc": [
+    -72.0,
+    -3.0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetLight",
+   "loc": [
+    -64.0,
+    -16.45,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TreeGrate",
+   "loc": [
+    -56.0,
+    -2.0,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_PalmTree",
+   "loc": [
+    -56.0,
+    -2.0,
+    0
+   ],
+   "yaw": -952.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TreeGrate",
+   "loc": [
+    -48.0,
+    -17.5,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_PalmTree_Short",
+   "loc": [
+    -48.0,
+    -17.5,
+    0
+   ],
+   "yaw": -616.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetLight",
+   "loc": [
+    -40.0,
+    -3.0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetLight",
+   "loc": [
+    -32.0,
+    -16.45,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetLight",
+   "loc": [
+    56.0,
+    -3.0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetLight",
+   "loc": [
+    64.0,
+    -16.45,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetLight",
+   "loc": [
+    88.0,
+    -3.0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetLight",
+   "loc": [
+    96.0,
+    -16.45,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TreeGrate",
+   "loc": [
+    104.0,
+    -2.0,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_PalmTree_Short",
+   "loc": [
+    104.0,
+    -2.0,
+    0
+   ],
+   "yaw": 1768.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TreeGrate",
+   "loc": [
+    112.0,
+    -17.5,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_PalmTree",
+   "loc": [
+    112.0,
+    -17.5,
+    0
+   ],
+   "yaw": 1144.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetLight",
+   "loc": [
+    120.0,
+    -3.0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetLight",
+   "loc": [
+    128.0,
+    -16.45,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TreeGrate",
+   "loc": [
+    136.0,
+    -2.0,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_PalmTree",
+   "loc": [
+    136.0,
+    -2.0,
+    0
+   ],
+   "yaw": 2312.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TreeGrate",
+   "loc": [
+    144.0,
+    -17.5,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_PalmTree_Short",
+   "loc": [
+    144.0,
+    -17.5,
+    0
+   ],
+   "yaw": 1496.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetLight",
+   "loc": [
+    152.0,
+    -3.0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetLight",
+   "loc": [
+    160.0,
+    -16.45,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StopSign",
+   "loc": [
+    -28.8,
+    1.2,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StopSign",
+   "loc": [
+    -15.2,
+    -20.5,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StopSign",
+   "loc": [
+    63.2,
+    1.2,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StopSign",
+   "loc": [
+    76.8,
+    -20.5,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TrashBin",
+   "loc": [
+    -74.0,
+    -2.6,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 12.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TrashBin",
+   "loc": [
+    88.0,
+    -2.6,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 12.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TrashBin",
+   "loc": [
+    -120.0,
+    -17.2,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 12.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TrashBin",
+   "loc": [
+    110.0,
+    -17.2,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 12.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TrashBin",
+   "loc": [
+    -40.0,
+    -17.2,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 12.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_NewsBox",
+   "loc": [
+    -62.0,
+    -3.0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_NewsBox",
+   "loc": [
+    -60.0,
+    -3.0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_NewsBox",
+   "loc": [
+    101.0,
+    -3.0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_NewsBox",
+   "loc": [
+    -36.0,
+    -16.4,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_FireHydrant",
+   "loc": [
+    -90.0,
+    -3.1,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_FireHydrant",
+   "loc": [
+    62.5,
+    -3.1,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_FireHydrant",
+   "loc": [
+    120.0,
+    -16.4,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_FireHydrant",
+   "loc": [
+    -140.0,
+    -16.4,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_BusStop",
+   "loc": [
+    -46.0,
+    -16.6,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetSignPole",
+   "loc": [
+    63.4,
+    -3.2,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetSignPole",
+   "loc": [
+    -28.6,
+    -16.2,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WheelStop",
+   "loc": [
+    -52.5,
+    8.0,
+    -0.01
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WheelStop",
+   "loc": [
+    -49.8,
+    8.0,
+    -0.01
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WheelStop",
+   "loc": [
+    -47.1,
+    8.0,
+    -0.01
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WheelStop",
+   "loc": [
+    -44.4,
+    8.0,
+    -0.01
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WheelStop",
+   "loc": [
+    -41.7,
+    8.0,
+    -0.01
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WheelStop",
+   "loc": [
+    -39.0,
+    8.0,
+    -0.01
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WheelStop",
+   "loc": [
+    -36.3,
+    8.0,
+    -0.01
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WheelStop",
+   "loc": [
+    -33.599999999999994,
+    8.0,
+    -0.01
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Dumpster",
+   "loc": [
+    -149.0,
+    22.0,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 80,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Dumpster",
+   "loc": [
+    -97.8,
+    16.0,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 80,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Dumpster",
+   "loc": [
+    -64.4,
+    16.0,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 80,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Dumpster",
+   "loc": [
+    50.2,
+    18.0,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 80,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Dumpster",
+   "loc": [
+    102.2,
+    16.0,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 80,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Dumpster",
+   "loc": [
+    136.6,
+    18.0,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 80,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Dumpster",
+   "loc": [
+    -118.6,
+    -39.3,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 80,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Dumpster",
+   "loc": [
+    -65.2,
+    -39.3,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 80,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Dumpster",
+   "loc": [
+    97.8,
+    -39.3,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 80,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Dumpster",
+   "loc": [
+    148.4,
+    -35.3,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 80,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_ChainLink_10m",
+   "loc": [
+    -12.4,
+    -19.55,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 120,
+   "shadow": false,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_ChainLink_10m",
+   "loc": [
+    -2.4000000000000004,
+    -19.55,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 120,
+   "shadow": false,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_ChainLink_10m",
+   "loc": [
+    7.6,
+    -19.55,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 120,
+   "shadow": false,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_ChainLink_10m",
+   "loc": [
+    17.6,
+    -19.55,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 120,
+   "shadow": false,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_ChainLink_10m",
+   "loc": [
+    27.6,
+    -19.55,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 120,
+   "shadow": false,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_ChainLink_10m",
+   "loc": [
+    37.6,
+    -19.55,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 120,
+   "shadow": false,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_ChainLink_10m",
+   "loc": [
+    47.6,
+    -19.55,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 120,
+   "shadow": false,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_ChainLink_10m",
+   "loc": [
+    57.6,
+    -19.55,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 120,
+   "shadow": false,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_FenceSign",
+   "loc": [
+    30.5,
+    -19.57,
+    1.1
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_FenceSign",
+   "loc": [
+    -2.0,
+    -19.57,
+    1.1
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Hedge",
+   "loc": [
+    -87.25,
+    -18.75,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 60,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Hedge",
+   "loc": [
+    -93.75,
+    -18.75,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 60,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Hedge",
+   "loc": [
+    -100.25,
+    -18.75,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 60,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Hedge",
+   "loc": [
+    -106.75,
+    -18.75,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 60,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Hedge",
+   "loc": [
+    -82.0,
+    -0.55,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 60,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Hedge",
+   "loc": [
+    -74.0,
+    -0.55,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 60,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Hedge",
+   "loc": [
+    154.8,
+    -18.75,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 60,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Hedge",
+   "loc": [
+    148.4,
+    -18.75,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 60,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Hedge",
+   "loc": [
+    142.0,
+    -18.75,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 60,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Hedge",
+   "loc": [
+    135.6,
+    -18.75,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 60,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Hedge",
+   "loc": [
+    129.2,
+    -18.75,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 60,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_CrotonPlanter",
+   "loc": [
+    -95.0,
+    -0.45,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 60,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_CrotonPlanter",
+   "loc": [
+    -89.5,
+    -0.45,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 60,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_CrotonPlanter",
+   "loc": [
+    133.0,
+    -0.45,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 60,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_CrotonPlanter",
+   "loc": [
+    149.0,
+    -0.45,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 60,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_CrotonPlanter",
+   "loc": [
+    -152.0,
+    -20.0,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 60,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_CrotonPlanter",
+   "loc": [
+    -142.0,
+    -20.0,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 60,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoadBarrier",
+   "loc": [
+    -159.0,
+    -9.65,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoadBarrier",
+   "loc": [
+    159.0,
+    -9.65,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoadBarrier",
+   "loc": [
+    -22.0,
+    35.0,
+    0
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoadBarrier",
+   "loc": [
+    -22.0,
+    -51.0,
+    0
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoadBarrier",
+   "loc": [
+    70.0,
+    35.0,
+    0
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoadBarrier",
+   "loc": [
+    70.0,
+    -51.0,
+    0
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  }
+ ],
+ "doors": [],
+ "usables": [],
+ "npcs": [],
+ "areas": [
+  {
+   "id": "MercadoFlores",
+   "name": "Mercado Flores, Las Palmas",
+   "min": [
+    -158,
+    -3.5,
+    -0.5
+   ],
+   "max": [
+    -128,
+    1.0,
+    4.0
+   ],
+   "discoverable": true
+  },
+  {
+   "id": "Botanica",
+   "name": "Bot\u00e1nica Yemay\u00e1, Las Palmas",
+   "min": [
+    -102,
+    -3.5,
+    -0.5
+   ],
+   "max": [
+    -88,
+    1.0,
+    4.0
+   ],
+   "discoverable": true
+  },
+  {
+   "id": "FixItCell",
+   "name": "Fix-It Cell (Kenji's stall), Las Palmas",
+   "min": [
+    81,
+    -3.5,
+    -0.5
+   ],
+   "max": [
+    97,
+    1.0,
+    4.0
+   ],
+   "discoverable": true
+  },
+  {
+   "id": "Bodega",
+   "name": "Bodega La Esquina, Las Palmas",
+   "min": [
+    98,
+    -3.5,
+    -0.5
+   ],
+   "max": [
+    112,
+    1.0,
+    4.0
+   ],
+   "discoverable": true
+  },
+  {
+   "id": "Panaderia",
+   "name": "Panader\u00eda La Gaviota, Las Palmas",
+   "min": [
+    130,
+    -3.5,
+    -0.5
+   ],
+   "max": [
+    152,
+    1.0,
+    4.0
+   ],
+   "discoverable": true
+  },
+  {
+   "id": "Iglesia",
+   "name": "Iglesia de la Caridad, Las Palmas",
+   "min": [
+    -158,
+    -25.3,
+    -0.5
+   ],
+   "max": [
+    -136,
+    -15.8,
+    4.0
+   ],
+   "discoverable": true
+  },
+  {
+   "id": "CafeMarisol",
+   "name": "Caf\u00e9 Marisol, Las Palmas",
+   "min": [
+    -56,
+    -20.3,
+    -0.5
+   ],
+   "max": [
+    -32,
+    -15.8,
+    4.0
+   ],
+   "discoverable": true
+  },
+  {
+   "id": "EighthSt",
+   "name": "8th Street & Avenida Flores",
+   "min": [
+    -28.0,
+    -15.6,
+    -0.5
+   ],
+   "max": [
+    -16.0,
+    -3.7,
+    4.0
+   ],
+   "discoverable": false
+  }
+ ],
+ "blockers": [
+  {
+   "min": [
+    -161.0,
+    -53.0,
+    -2
+   ],
+   "max": [
+    -160.0,
+    37.0,
+    12
+   ]
+  },
+  {
+   "min": [
+    160.0,
+    -53.0,
+    -2
+   ],
+   "max": [
+    161.0,
+    37.0,
+    12
+   ]
+  },
+  {
+   "min": [
+    -160.0,
+    -53.0,
+    -2
+   ],
+   "max": [
+    160.0,
+    -52.0,
+    12
+   ]
+  },
+  {
+   "min": [
+    -160.0,
+    36.0,
+    -2
+   ],
+   "max": [
+    160.0,
+    37.0,
+    12
+   ]
+  }
+ ],
+ "lights": [],
+ "cameras": [
+  {
+   "name": "HeistShot_10_AvenidaWest",
+   "loc": [
+    -24.0,
+    -10.0,
+    1.7
+   ],
+   "target": [
+    -80.0,
+    -6.0,
+    3.0
+   ],
+   "fov": 70
+  },
+  {
+   "name": "HeistShot_11_CafeMarisol",
+   "loc": [
+    -38.0,
+    -11.0,
+    1.7
+   ],
+   "target": [
+    -46.0,
+    -20.0,
+    2.6
+   ],
+   "fov": 72
+  },
+  {
+   "name": "HeistShot_12_AvenidaEast",
+   "loc": [
+    70.0,
+    -11.0,
+    1.7
+   ],
+   "target": [
+    130.0,
+    -6.0,
+    3.0
+   ],
+   "fov": 70
+  },
+  {
+   "name": "HeistShot_13_Iglesia",
+   "loc": [
+    -124.0,
+    -10.5,
+    1.7
+   ],
+   "target": [
+    -147.0,
+    -26.0,
+    6.5
+   ],
+   "fov": 70
+  },
+  {
+   "name": "HeistShot_14_StreetAerial",
+   "loc": [
+    -40.0,
+    -70.0,
+    40.0
+   ],
+   "target": [
+    20.0,
+    -5.0,
+    0.0
+   ],
+   "fov": 65
+  },
+  {
+   "name": "HeistShot_15_NinthSt",
+   "loc": [
+    70.0,
+    -6.0,
+    1.7
+   ],
+   "target": [
+    70.0,
+    20.0,
+    2.5
+   ],
+   "fov": 80
+  },
+  {
+   "name": "HeistShot_16_RearStairs",
+   "loc": [
+    -98.0,
+    31.0,
+    2.0
+   ],
+   "target": [
+    -118.0,
+    16.0,
+    2.5
+   ],
+   "fov": 75
+  },
+  {
+   "name": "HeistShot_17_FencedLot",
+   "loc": [
+    22.0,
+    -11.0,
+    1.7
+   ],
+   "target": [
+    22.0,
+    -26.0,
+    1.4
+   ],
+   "fov": 75
+  },
+  {
+   "name": "HeistShot_18_ProtestMural",
+   "loc": [
+    -38.0,
+    -1.5,
+    1.7
+   ],
+   "target": [
+    -56.0,
+    7.5,
+    2.4
+   ],
+   "fov": 75
+  }
+ ]
+}

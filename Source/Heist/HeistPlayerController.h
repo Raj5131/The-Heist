@@ -1,0 +1,147 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/PlayerController.h"
+#include "HeistSettings.h"
+#include "HeistStorySubsystem.h"
+#include "HeistPlayerController.generated.h"
+
+class AHeistNPC;
+class AHeistPlayerCharacter;
+class IHeistInteractable;
+class SHeistHUD;
+class SHeistPauseMenu;
+class SHeistJournal;
+class SWidget;
+class UInputAction;
+class UInputMappingContext;
+struct FInputActionValue;
+
+/** What the HUD needs to draw the conversation box. */
+struct FHeistDialogueView
+{
+	bool bActive = false;
+	FText Speaker;
+	FText Text;
+	/** Choices are shown once the opening lines are done. */
+	TArray<FText> Choices;
+	bool bIsTip = false;
+};
+
+/**
+ * Player input (Enhanced Input, built in code), interaction, conversations, and the
+ * in-game UI: HUD, pause menu (Esc), journal (J), controls panel (H).
+ */
+UCLASS()
+class HEIST_API AHeistPlayerController : public APlayerController
+{
+	GENERATED_BODY()
+
+public:
+	AHeistPlayerController();
+	virtual void BeginPlay() override;
+	virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
+	virtual void PlayerTick(float DeltaTime) override;
+	virtual void SetupInputComponent() override;
+	virtual void OnPossess(APawn* InPawn) override;
+
+	// Conversations
+	void StartConversation(AHeistNPC* Npc);
+	const FHeistDialogueView& GetDialogueView() const { return DialogueView; }
+	void PickDialogueChoice(int32 Index);
+
+	// Menus
+	void OpenPauseMenu();
+	void ClosePauseMenu();
+	void OpenJournal();
+	void CloseJournal();
+	bool IsMenuOpen() const { return PauseMenu.IsValid() || Journal.IsValid(); }
+	/** Saves to the active slot and reports the result on screen. */
+	bool SaveGame();
+	void ReturnToMainMenu(bool bSaveFirst);
+	void ToggleControlsPanel();
+
+	// Settings
+	const FHeistSettings& GetSettings() const { return Settings; }
+	void ApplySettings(const FHeistSettings& NewSettings);
+
+	// HUD data
+	IHeistInteractable* GetFocusedInteractable() const;
+	bool IsWorldReady() const { return bWorldReady; }
+	float GetLoadingProgress() const { return LoadingProgress; }
+	float GetFps() const { return SmoothedFps; }
+	UHeistStorySubsystem* GetStory() const;
+	int32 GetCash() const;
+
+#if !UE_BUILD_SHIPPING
+	/** Dev hooks for the automated visual check. */
+	void DevInteract() { OnInteract(); }
+	bool DevIsDialogueActive() const { return DialogueView.bActive; }
+#endif
+
+private:
+	void BuildInput();
+	void OnMove(const FInputActionValue& Value);
+	void OnLook(const FInputActionValue& Value);
+	void OnLookPad(const FInputActionValue& Value);
+	void OnJumpStarted();
+	void OnJumpCompleted();
+	void OnSprint(bool bOn);
+	void OnCrouch();
+	void OnInteract();
+	void OnPause();
+	void OnJournal();
+	void OnChoice(int32 Index);
+
+	void UpdateFocus();
+	void UpdateWorldLoading(float DeltaTime);
+	void ShowLine();
+	void EndConversation();
+	void RefreshInputMode();
+	void ShowMenuWidget(const TSharedRef<SWidget>& Widget, int32 ZOrder);
+	void RemoveMenuWidget(TSharedPtr<SWidget>& Widget);
+	AHeistPlayerCharacter* GetHeistCharacter() const;
+	FString CurrentAreaName() const;
+
+	void HandleMissionCompleted(const FHeistMissionDef& Mission);
+	void HandleToast(const FText& Title, const FText& Body);
+
+	UPROPERTY() UInputMappingContext* Mapping;
+	UPROPERTY() UInputAction* MoveAction;
+	UPROPERTY() UInputAction* LookAction;
+	UPROPERTY() UInputAction* JumpAction;
+	UPROPERTY() UInputAction* SprintAction;
+	UPROPERTY() UInputAction* LookPadAction;
+	UPROPERTY() UInputAction* CrouchAction;
+	UPROPERTY() UInputAction* InteractAction;
+	UPROPERTY() UInputAction* PauseAction;
+	UPROPERTY() UInputAction* JournalAction;
+	UPROPERTY() UInputAction* ControlsAction;
+	UPROPERTY() TArray<UInputAction*> ChoiceActions;
+
+	TSharedPtr<SHeistHUD> Hud;
+	TSharedPtr<SWidget> HudHost;
+	TSharedPtr<SWidget> PauseMenu;
+	TSharedPtr<SWidget> Journal;
+
+	TWeakInterfacePtr<IHeistInteractable> Focused;
+	TWeakObjectPtr<AActor> FocusedActor;
+
+	// Conversation state
+	TWeakObjectPtr<AHeistNPC> TalkingTo;
+	FHeistConversation Conversation;
+	/** Conversation.Choices index for each reply on screen (topics already asked are hidden). */
+	TArray<int32> VisibleChoices;
+	TArray<FHeistDialogueLine> Queue;
+	bool bChoicesShowing = false;
+	bool bEndAfterQueue = false;
+	FHeistDialogueView DialogueView;
+
+	FHeistSettings Settings;
+	bool bWorldReady = false;
+	float LoadingProgress = 0.f;
+	float LoadingTime = 0.f;
+	float ReadyTime = 0.f;
+	float SmoothedFps = 0.f;
+	float AreaRefreshTimer = 0.f;
+};

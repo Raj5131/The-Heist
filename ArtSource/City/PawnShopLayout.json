@@ -1,0 +1,6389 @@
+{
+ "units": "metres; shop frame x east, y north, z up; yaw degrees counter-clockwise from +x",
+ "shop_origin": [
+  180.0,
+  10.0,
+  0.0
+ ],
+ "meshes": {
+  "SM_Amp": {
+   "tris": 648,
+   "slots": [
+    "Plastic_Black",
+    "Fabric_Grille",
+    "Metal_Brushed",
+    "Rubber_Black"
+   ],
+   "size": [
+    0.56,
+    0.295,
+    0.497
+   ]
+  },
+  "SM_Awning": {
+   "tris": 792,
+   "slots": [
+    "Fabric_Awning",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    13.628,
+    1.514,
+    0.879
+   ]
+  },
+  "SM_Box_Large": {
+   "tris": 132,
+   "slots": [
+    "Cardboard",
+    "Tape",
+    "Paper"
+   ],
+   "size": [
+    0.702,
+    0.502,
+    0.502
+   ]
+  },
+  "SM_Box_Medium": {
+   "tris": 132,
+   "slots": [
+    "Cardboard",
+    "Tape",
+    "Paper"
+   ],
+   "size": [
+    0.502,
+    0.402,
+    0.402
+   ]
+  },
+  "SM_Box_Small": {
+   "tris": 132,
+   "slots": [
+    "Cardboard",
+    "Tape",
+    "Paper"
+   ],
+   "size": [
+    0.352,
+    0.302,
+    0.252
+   ]
+  },
+  "SM_BusStop": {
+   "tris": 804,
+   "slots": [
+    "Wood_Board",
+    "Metal_PaintedBlack",
+    "Metal_Brushed",
+    "BusStopSign"
+   ],
+   "size": [
+    2.36,
+    0.503,
+    2.9
+   ]
+  },
+  "SM_CCTVMonitor": {
+   "tris": 326,
+   "slots": [
+    "Plastic_Black",
+    "Screen_CCTV"
+   ],
+   "size": [
+    0.52,
+    0.16,
+    0.47
+   ]
+  },
+  "SM_CeilingTroffer": {
+   "tris": 120,
+   "slots": [
+    "Metal_TBar",
+    "Light_Troffer"
+   ],
+   "size": [
+    0.6,
+    1.2,
+    0.106
+   ]
+  },
+  "SM_CorkBoard": {
+   "tris": 110,
+   "slots": [
+    "Wood_Counter",
+    "CorkBoard"
+   ],
+   "size": [
+    1.2,
+    0.035,
+    0.9
+   ]
+  },
+  "SM_Desk": {
+   "tris": 1368,
+   "slots": [
+    "Wood_Counter",
+    "Metal_PaintedGrey",
+    "Metal_Brushed",
+    "Paper",
+    "Leather_Brown",
+    "Porcelain_White",
+    "Plastic_Black"
+   ],
+   "size": [
+    1.5,
+    0.75,
+    0.863
+   ]
+  },
+  "SM_DeskLamp": {
+   "tris": 488,
+   "slots": [
+    "Metal_PaintedBlack",
+    "Light_Warm"
+   ],
+   "size": [
+    0.376,
+    0.16,
+    0.447
+   ]
+  },
+  "SM_DevBillboard": {
+   "tris": 326,
+   "slots": [
+    "Wood_Board",
+    "Sign_Meridian"
+   ],
+   "size": [
+    6.2,
+    0.18,
+    4.6
+   ]
+  },
+  "SM_DisplayCase": {
+   "tris": 9856,
+   "slots": [
+    "Rubber_Black",
+    "Laminate_Black",
+    "Wood_Counter",
+    "Fabric_Velvet",
+    "Metal_Aluminum",
+    "Glass_Display",
+    "LED_Strip",
+    "Metal_Brushed",
+    "Metal_Chrome",
+    "Glass_Clear"
+   ],
+   "size": [
+    1.82,
+    0.62,
+    1.0
+   ]
+  },
+  "SM_DiveHelmet": {
+   "tris": 2700,
+   "slots": [
+    "Wood_Door",
+    "Metal_Chrome",
+    "Metal_Brushed",
+    "Glass_Dark"
+   ],
+   "size": [
+    0.42,
+    0.42,
+    0.482
+   ]
+  },
+  "SM_DiveTank": {
+   "tris": 1372,
+   "slots": [
+    "Metal_Safe",
+    "Metal_Chrome",
+    "Plastic_Black"
+   ],
+   "size": [
+    0.184,
+    0.184,
+    0.706
+   ]
+  },
+  "SM_DoorFrame_Interior": {
+   "tris": 292,
+   "slots": [
+    "Paint_Trim"
+   ],
+   "size": [
+    0.18,
+    1.04,
+    2.17
+   ]
+  },
+  "SM_DoorFrame_Narrow": {
+   "tris": 292,
+   "slots": [
+    "Paint_Trim"
+   ],
+   "size": [
+    0.18,
+    0.94,
+    2.17
+   ]
+  },
+  "SM_Door_GlassLeaf": {
+   "tris": 1364,
+   "slots": [
+    "Metal_Aluminum",
+    "Glass_Clear",
+    "Metal_Brushed"
+   ],
+   "size": [
+    0.172,
+    0.9,
+    2.4
+   ]
+  },
+  "SM_Door_InteriorLeaf": {
+   "tris": 1216,
+   "slots": [
+    "Paint_Door",
+    "Metal_Brushed"
+   ],
+   "size": [
+    0.134,
+    0.885,
+    2.08
+   ]
+  },
+  "SM_Door_MetalLeaf": {
+   "tris": 336,
+   "slots": [
+    "Metal_PaintedGrey",
+    "Metal_Brushed"
+   ],
+   "size": [
+    0.1,
+    0.98,
+    2.13
+   ]
+  },
+  "SM_Downspout": {
+   "tris": 324,
+   "slots": [
+    "Metal_PaintedGrey"
+   ],
+   "size": [
+    0.22,
+    0.36,
+    4.933
+   ]
+  },
+  "SM_Dumpster": {
+   "tris": 500,
+   "slots": [
+    "Paint_Dumpster",
+    "Plastic_Black",
+    "Rubber_Black"
+   ],
+   "size": [
+    2.1,
+    1.285,
+    1.402
+   ]
+  },
+  "SM_ElectricMeter": {
+   "tris": 416,
+   "slots": [
+    "Metal_PaintedGrey",
+    "Glass_Clear"
+   ],
+   "size": [
+    0.36,
+    0.21,
+    2.7
+   ]
+  },
+  "SM_ExitSign": {
+   "tris": 112,
+   "slots": [
+    "Plastic_White",
+    "ExitSign"
+   ],
+   "size": [
+    0.34,
+    0.06,
+    0.2
+   ]
+  },
+  "SM_FilingCabinet": {
+   "tris": 1020,
+   "slots": [
+    "Metal_PaintedGrey",
+    "Metal_Brushed",
+    "Paper"
+   ],
+   "size": [
+    0.46,
+    0.735,
+    1.32
+   ]
+  },
+  "SM_FireHydrant": {
+   "tris": 492,
+   "slots": [
+    "Paint_Red"
+   ],
+   "size": [
+    0.36,
+    0.31,
+    0.71
+   ]
+  },
+  "SM_FloorMat": {
+   "tris": 108,
+   "slots": [
+    "Rubber_Mat"
+   ],
+   "size": [
+    1.5,
+    0.9,
+    0.012
+   ]
+  },
+  "SM_GameConsole": {
+   "tris": 324,
+   "slots": [
+    "Plastic_White",
+    "Plastic_Black"
+   ],
+   "size": [
+    0.57,
+    0.26,
+    0.088
+   ]
+  },
+  "SM_Gondola": {
+   "tris": 768,
+   "slots": [
+    "Metal_PaintedGrey",
+    "Pegboard"
+   ],
+   "size": [
+    1.2,
+    0.9,
+    1.52
+   ]
+  },
+  "SM_GooseneckLamp": {
+   "tris": 1364,
+   "slots": [
+    "Metal_PaintedBlack",
+    "Light_Warm"
+   ],
+   "size": [
+    0.32,
+    0.774,
+    0.516
+   ]
+  },
+  "SM_Guitar_Acoustic": {
+   "tris": 2320,
+   "slots": [
+    "Guitar_Sunburst",
+    "Plastic_Black",
+    "Wood_Counter",
+    "Wood_Door",
+    "Wood_Neck",
+    "Metal_Chrome",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    0.392,
+    0.109,
+    1.29
+   ]
+  },
+  "SM_Guitar_Electric": {
+   "tris": 2076,
+   "slots": [
+    "Guitar_Body",
+    "Wood_Neck",
+    "Wood_Door",
+    "Metal_Chrome",
+    "Plastic_Black",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    0.446,
+    0.09,
+    1.259
+   ]
+  },
+  "SM_Jukebox": {
+   "tris": 1312,
+   "slots": [
+    "Wood_Door",
+    "Glass_Clear",
+    "Light_Warm",
+    "Fabric_Grille",
+    "Metal_Chrome"
+   ],
+   "size": [
+    0.9,
+    0.645,
+    1.7
+   ]
+  },
+  "SM_Kitchenette": {
+   "tris": 1168,
+   "slots": [
+    "Wood_Door",
+    "Laminate_Grey",
+    "Metal_Brushed",
+    "Metal_Chrome",
+    "Plastic_Black",
+    "Glass_Dark",
+    "Glass_Clear"
+   ],
+   "size": [
+    1.82,
+    0.62,
+    1.28
+   ]
+  },
+  "SM_Laptop": {
+   "tris": 108,
+   "slots": [
+    "Metal_Brushed"
+   ],
+   "size": [
+    0.34,
+    0.24,
+    0.018
+   ]
+  },
+  "SM_Lockbox_Body": {
+   "tris": 580,
+   "slots": [
+    "Metal_PaintedBlack",
+    "Fabric_Velvet",
+    "Metal_Chrome",
+    "Metal_Brushed",
+    "Rubber_Black",
+    "Plastic_Black",
+    "Paper"
+   ],
+   "size": [
+    0.4,
+    0.271,
+    0.115
+   ]
+  },
+  "SM_Lockbox_Lid": {
+   "tris": 216,
+   "slots": [
+    "Metal_PaintedBlack",
+    "Metal_Chrome"
+   ],
+   "size": [
+    0.4,
+    0.26,
+    0.04
+   ]
+  },
+  "SM_Lot_Ground": {
+   "tris": 180,
+   "slots": [
+    "Asphalt_Lot",
+    "Grass",
+    "Concrete_Curb",
+    "Mulch"
+   ],
+   "size": [
+    44.0,
+    27.0,
+    0.435
+   ]
+  },
+  "SM_MiniFridge": {
+   "tris": 324,
+   "slots": [
+    "Plastic_White",
+    "Metal_Chrome"
+   ],
+   "size": [
+    0.5,
+    0.595,
+    0.85
+   ]
+  },
+  "SM_NeonOpen": {
+   "tris": 150,
+   "slots": [
+    "Plastic_Black",
+    "Neon_Open",
+    "Metal_Chrome"
+   ],
+   "size": [
+    0.92,
+    0.035,
+    1.065
+   ]
+  },
+  "SM_OfficeChair": {
+   "tris": 1732,
+   "slots": [
+    "Fabric_Seat",
+    "Metal_Chrome",
+    "Plastic_Black"
+   ],
+   "size": [
+    0.609,
+    0.615,
+    1.123
+   ]
+  },
+  "SM_OutboardMotor": {
+   "tris": 1728,
+   "slots": [
+    "Wood_Door",
+    "Metal_PaintedBlack",
+    "Plastic_White",
+    "Plastic_Black",
+    "Metal_Brushed"
+   ],
+   "size": [
+    0.72,
+    0.876,
+    1.58
+   ]
+  },
+  "SM_PalmTree": {
+   "tris": 2264,
+   "slots": [
+    "PalmTrunk",
+    "PalmFrond"
+   ],
+   "size": [
+    5.018,
+    5.099,
+    8.388
+   ]
+  },
+  "SM_PalmTree_Short": {
+   "tris": 2264,
+   "slots": [
+    "PalmTrunk",
+    "PalmFrond"
+   ],
+   "size": [
+    5.018,
+    5.099,
+    6.588
+   ]
+  },
+  "SM_PawnShop_Ceiling": {
+   "tris": 516,
+   "slots": [
+    "Ceiling_Tile",
+    "Metal_TBar"
+   ],
+   "size": [
+    15.5,
+    21.5,
+    0.032
+   ]
+  },
+  "SM_PawnShop_Shell": {
+   "tris": 2958,
+   "slots": [
+    "Stucco_Cream",
+    "Stucco_Teal",
+    "Stucco_White",
+    "Tile_Barrel",
+    "Paint_Wall",
+    "Roof_Membrane",
+    "Vinyl_Floor",
+    "Concrete_Floor",
+    "Rubber_Black",
+    "Sign_Quintero",
+    "Mural"
+   ],
+   "size": [
+    16.22,
+    22.23,
+    7.58
+   ]
+  },
+  "SM_PlasticBin": {
+   "tris": 216,
+   "slots": [
+    "Plastic_Grey",
+    "Plastic_Case"
+   ],
+   "size": [
+    0.63,
+    0.43,
+    0.34
+   ]
+  },
+  "SM_Poster_Fight": {
+   "tris": 14,
+   "slots": [
+    "Paper",
+    "Poster_Fight"
+   ],
+   "size": [
+    0.62,
+    0.011,
+    0.82
+   ]
+  },
+  "SM_Poster_Layaway": {
+   "tris": 14,
+   "slots": [
+    "Paper",
+    "Poster_Layaway"
+   ],
+   "size": [
+    0.62,
+    0.011,
+    0.82
+   ]
+  },
+  "SM_Poster_NoRefunds": {
+   "tris": 14,
+   "slots": [
+    "Paper",
+    "Poster_NoRefunds"
+   ],
+   "size": [
+    0.62,
+    0.011,
+    0.82
+   ]
+  },
+  "SM_Poster_WeBuy": {
+   "tris": 14,
+   "slots": [
+    "Paper",
+    "Poster_WeBuy"
+   ],
+   "size": [
+    0.62,
+    0.011,
+    0.82
+   ]
+  },
+  "SM_PottedPalm": {
+   "tris": 552,
+   "slots": [
+    "Plastic_Grey",
+    "Mulch",
+    "PalmTrunk",
+    "PalmFrond"
+   ],
+   "size": [
+    1.691,
+    1.716,
+    1.316
+   ]
+  },
+  "SM_PowerDrill": {
+   "tris": 368,
+   "slots": [
+    "Plastic_Case",
+    "Plastic_Black",
+    "Metal_Brushed"
+   ],
+   "size": [
+    0.26,
+    0.08,
+    0.245
+   ]
+  },
+  "SM_Register": {
+   "tris": 552,
+   "slots": [
+    "Plastic_Black",
+    "Glass_Dark",
+    "Plastic_White"
+   ],
+   "size": [
+    0.58,
+    0.58,
+    0.506
+   ]
+  },
+  "SM_RoadMarkings": {
+   "tris": 72,
+   "slots": [
+    "Paint_White"
+   ],
+   "size": [
+    13.1,
+    5.5,
+    0.004
+   ]
+  },
+  "SM_RoofAC": {
+   "tris": 572,
+   "slots": [
+    "Metal_PaintedGrey",
+    "Metal_PaintedBlack",
+    "Plastic_Black"
+   ],
+   "size": [
+    1.5,
+    1.2,
+    1.065
+   ]
+  },
+  "SM_Safe": {
+   "tris": 1012,
+   "slots": [
+    "Metal_Safe",
+    "Metal_Chrome",
+    "Plastic_Black",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    0.84,
+    0.825,
+    1.32
+   ]
+  },
+  "SM_SecurityDome": {
+   "tris": 620,
+   "slots": [
+    "Plastic_White",
+    "Glass_Dark"
+   ],
+   "size": [
+    0.14,
+    0.14,
+    0.096
+   ]
+  },
+  "SM_SlatwallPanel": {
+   "tris": 12,
+   "slots": [
+    "Slatwall_White"
+   ],
+   "size": [
+    1.2,
+    0.02,
+    2.4
+   ]
+  },
+  "SM_SpeakerTower": {
+   "tris": 892,
+   "slots": [
+    "Wood_Door",
+    "Plastic_Black",
+    "Plastic_Grey"
+   ],
+   "size": [
+    0.24,
+    0.326,
+    1.0
+   ]
+  },
+  "SM_StorageShelf": {
+   "tris": 1344,
+   "slots": [
+    "Metal_Rack",
+    "Wood_Board"
+   ],
+   "size": [
+    1.8,
+    0.59,
+    2.415
+   ]
+  },
+  "SM_Storefront": {
+   "tris": 1670,
+   "slots": [
+    "Metal_Aluminum",
+    "Glass_Clear",
+    "Window_Vinyl",
+    "Metal_PaintedGrey"
+   ],
+   "size": [
+    13.4,
+    0.52,
+    3.72
+   ]
+  },
+  "SM_StreetLight": {
+   "tris": 448,
+   "slots": [
+    "Concrete_Curb",
+    "Concrete_Pole",
+    "Metal_PaintedGrey",
+    "Light_Street"
+   ],
+   "size": [
+    0.32,
+    2.985,
+    8.545
+   ]
+  },
+  "SM_StreetSignPole": {
+   "tris": 268,
+   "slots": [
+    "Metal_Brushed",
+    "StreetSign_Flores",
+    "StreetSign_8th"
+   ],
+   "size": [
+    1.1,
+    0.84,
+    3.44
+   ]
+  },
+  "SM_TV_CRT": {
+   "tris": 324,
+   "slots": [
+    "Plastic_Grey",
+    "Glass_Dark",
+    "Plastic_Black"
+   ],
+   "size": [
+    0.56,
+    0.5,
+    0.46
+   ]
+  },
+  "SM_TV_Flat": {
+   "tris": 336,
+   "slots": [
+    "Plastic_Black",
+    "Screen_Off"
+   ],
+   "size": [
+    0.96,
+    0.18,
+    0.68
+   ]
+  },
+  "SM_TV_Wall": {
+   "tris": 122,
+   "slots": [
+    "Plastic_Black",
+    "Screen_Weather",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    1.45,
+    0.105,
+    0.83
+   ]
+  },
+  "SM_Toilet": {
+   "tris": 740,
+   "slots": [
+    "Porcelain_White",
+    "Metal_Chrome"
+   ],
+   "size": [
+    0.38,
+    0.69,
+    0.81
+   ]
+  },
+  "SM_ToolCase": {
+   "tris": 444,
+   "slots": [
+    "Plastic_Case",
+    "Plastic_Black",
+    "Metal_Brushed"
+   ],
+   "size": [
+    0.46,
+    0.375,
+    0.12
+   ]
+  },
+  "SM_TrashBin": {
+   "tris": 232,
+   "slots": [
+    "Metal_PaintedBlack",
+    "Plastic_Black"
+   ],
+   "size": [
+    0.66,
+    0.66,
+    1.02
+   ]
+  },
+  "SM_TreeGrate": {
+   "tris": 60,
+   "slots": [
+    "Mulch",
+    "Metal_PaintedBlack"
+   ],
+   "size": [
+    1.6,
+    1.6,
+    0.062
+   ]
+  },
+  "SM_WallCase": {
+   "tris": 1994,
+   "slots": [
+    "Laminate_Black",
+    "Wood_Counter",
+    "Glass_Display",
+    "LED_Strip",
+    "Plastic_Black",
+    "Metal_Brushed",
+    "Metal_Chrome",
+    "Wood_Door",
+    "Plastic_Grey"
+   ],
+   "size": [
+    1.2,
+    0.45,
+    2.1
+   ]
+  },
+  "SM_WallPack": {
+   "tris": 120,
+   "slots": [
+    "Metal_PaintedGrey",
+    "Light_Street"
+   ],
+   "size": [
+    0.32,
+    0.215,
+    0.24
+   ]
+  },
+  "SM_WallShelf": {
+   "tris": 1524,
+   "slots": [
+    "Metal_PaintedGrey"
+   ],
+   "size": [
+    1.2,
+    0.455,
+    2.1
+   ]
+  },
+  "SM_WallSink": {
+   "tris": 696,
+   "slots": [
+    "Porcelain_White",
+    "Metal_Chrome",
+    "Mirror",
+    "Plastic_White"
+   ],
+   "size": [
+    0.89,
+    0.42,
+    1.5
+   ]
+  },
+  "SM_WaterCooler": {
+   "tris": 308,
+   "slots": [
+    "Plastic_White",
+    "Glass_Water",
+    "Plastic_Grey"
+   ],
+   "size": [
+    0.32,
+    0.345,
+    1.38
+   ]
+  },
+  "SM_WaterHeater": {
+   "tris": 288,
+   "slots": [
+    "Plastic_White",
+    "Metal_Brushed",
+    "Metal_Copper"
+   ],
+   "size": [
+    0.56,
+    0.56,
+    2.22
+   ]
+  },
+  "SM_WheelStop": {
+   "tris": 108,
+   "slots": [
+    "Concrete_Curb"
+   ],
+   "size": [
+    1.8,
+    0.15,
+    0.1
+   ]
+  },
+  "SM_WorkCounter": {
+   "tris": 648,
+   "slots": [
+    "Laminate_Black",
+    "Wood_Counter",
+    "Metal_Brushed"
+   ],
+   "size": [
+    1.64,
+    0.645,
+    0.94
+   ]
+  }
+ },
+ "instances": [
+  {
+   "mesh": "SM_PawnShop_Shell",
+   "loc": [
+    0,
+    0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PawnShop_Ceiling",
+   "loc": [
+    0,
+    0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_Storefront",
+   "loc": [
+    0,
+    0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Awning",
+   "loc": [
+    0,
+    0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Lot_Ground",
+   "loc": [
+    0,
+    0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoadMarkings",
+   "loc": [
+    0,
+    0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_GooseneckLamp",
+   "loc": [
+    5.2,
+    -0.03,
+    6.75
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_GooseneckLamp",
+   "loc": [
+    8.0,
+    -0.03,
+    6.75
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_GooseneckLamp",
+   "loc": [
+    10.8,
+    -0.03,
+    6.75
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_NeonOpen",
+   "loc": [
+    12.6,
+    0.42,
+    2.05
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Downspout",
+   "loc": [
+    0.6,
+    22.0,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Downspout",
+   "loc": [
+    15.4,
+    22.0,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_ElectricMeter",
+   "loc": [
+    -0.0,
+    19.5,
+    0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WallPack",
+   "loc": [
+    12.75,
+    22.0,
+    2.6
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    4.5,
+    15.0,
+    4.6
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_RoofAC",
+   "loc": [
+    10.5,
+    17.5,
+    4.6
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_ExitSign",
+   "loc": [
+    8.0,
+    0.4,
+    3.0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_ExitSign",
+   "loc": [
+    12.75,
+    21.6,
+    2.4
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_FloorMat",
+   "loc": [
+    8.0,
+    1.0,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_DisplayCase",
+   "loc": [
+    4.1,
+    9.6,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_DisplayCase",
+   "loc": [
+    5.9,
+    9.6,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_DisplayCase",
+   "loc": [
+    7.7,
+    9.6,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_DisplayCase",
+   "loc": [
+    9.5,
+    9.6,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_DisplayCase",
+   "loc": [
+    11.3,
+    9.6,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_DisplayCase",
+   "loc": [
+    2.9,
+    10.8,
+    0.0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_DiveHelmet",
+   "loc": [
+    2.9,
+    10.8,
+    1.0
+   ],
+   "yaw": -45,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WorkCounter",
+   "loc": [
+    9.4,
+    12.63,
+    0.0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Register",
+   "loc": [
+    9.0,
+    12.55,
+    0.94
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WallCase",
+   "loc": [
+    2.0,
+    12.73,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WallCase",
+   "loc": [
+    3.25,
+    12.73,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WallCase",
+   "loc": [
+    4.5,
+    12.73,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WallCase",
+   "loc": [
+    5.75,
+    12.73,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_CCTVMonitor",
+   "loc": [
+    10.0,
+    12.75,
+    0.94
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TV_Wall",
+   "loc": [
+    15.68,
+    10.2,
+    2.45
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_SlatwallPanel",
+   "loc": [
+    0.27,
+    2.2,
+    0.0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_SlatwallPanel",
+   "loc": [
+    0.27,
+    3.4,
+    0.0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_SlatwallPanel",
+   "loc": [
+    0.27,
+    4.6,
+    0.0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_SlatwallPanel",
+   "loc": [
+    0.27,
+    5.799999999999999,
+    0.0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_SlatwallPanel",
+   "loc": [
+    0.27,
+    7.0,
+    0.0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_SlatwallPanel",
+   "loc": [
+    0.27,
+    8.2,
+    0.0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_Guitar_Electric",
+   "loc": [
+    0.36,
+    2.0,
+    2.35
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Guitar_Body": "Guitar_Red"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Guitar_Acoustic",
+   "loc": [
+    0.36,
+    2.85,
+    2.35
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Guitar_Electric",
+   "loc": [
+    0.36,
+    3.7,
+    2.35
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Guitar_Body": "Guitar_White"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Guitar_Electric",
+   "loc": [
+    0.36,
+    4.55,
+    2.35
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Guitar_Body": "Guitar_Teal"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Guitar_Acoustic",
+   "loc": [
+    0.36,
+    5.4,
+    2.35
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Guitar_Electric",
+   "loc": [
+    0.36,
+    6.25,
+    2.35
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Guitar_Body": "Guitar_Black"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Guitar_Electric",
+   "loc": [
+    0.36,
+    7.1,
+    2.35
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Guitar_Body": "Guitar_Red"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Guitar_Acoustic",
+   "loc": [
+    0.36,
+    7.95,
+    2.35
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Amp",
+   "loc": [
+    0.6,
+    2.4,
+    0.0
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Amp",
+   "loc": [
+    0.6,
+    4.6,
+    0.0
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Amp",
+   "loc": [
+    0.6,
+    6.8,
+    0.0
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WallShelf",
+   "loc": [
+    15.48,
+    1.9,
+    0.0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WallShelf",
+   "loc": [
+    15.48,
+    3.12,
+    0.0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WallShelf",
+   "loc": [
+    15.48,
+    4.34,
+    0.0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WallShelf",
+   "loc": [
+    15.48,
+    5.5600000000000005,
+    0.0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WallShelf",
+   "loc": [
+    15.48,
+    6.779999999999999,
+    0.0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WallShelf",
+   "loc": [
+    15.48,
+    8.0,
+    0.0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TV_Flat",
+   "loc": [
+    15.45,
+    1.9,
+    1.98
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_SpeakerTower",
+   "loc": [
+    15.45,
+    1.5999999999999999,
+    0.145
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Laptop",
+   "loc": [
+    15.45,
+    2.15,
+    1.065
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_GameConsole",
+   "loc": [
+    15.45,
+    2.1,
+    0.605
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TV_CRT",
+   "loc": [
+    15.45,
+    3.12,
+    1.52
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_GameConsole",
+   "loc": [
+    15.45,
+    2.8200000000000003,
+    0.145
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Laptop",
+   "loc": [
+    15.45,
+    3.37,
+    1.065
+   ],
+   "yaw": -80,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_GameConsole",
+   "loc": [
+    15.45,
+    3.3200000000000003,
+    0.605
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TV_Flat",
+   "loc": [
+    15.45,
+    4.34,
+    1.98
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_GameConsole",
+   "loc": [
+    15.45,
+    4.04,
+    0.145
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Laptop",
+   "loc": [
+    15.45,
+    4.59,
+    1.065
+   ],
+   "yaw": -70,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_GameConsole",
+   "loc": [
+    15.45,
+    4.54,
+    0.605
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TV_CRT",
+   "loc": [
+    15.45,
+    5.5600000000000005,
+    1.52
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_SpeakerTower",
+   "loc": [
+    15.45,
+    5.260000000000001,
+    0.145
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Laptop",
+   "loc": [
+    15.45,
+    5.8100000000000005,
+    1.065
+   ],
+   "yaw": -60,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_GameConsole",
+   "loc": [
+    15.45,
+    5.760000000000001,
+    0.605
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TV_Flat",
+   "loc": [
+    15.45,
+    6.779999999999999,
+    1.98
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_GameConsole",
+   "loc": [
+    15.45,
+    6.4799999999999995,
+    0.145
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Laptop",
+   "loc": [
+    15.45,
+    7.029999999999999,
+    1.065
+   ],
+   "yaw": -50,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_GameConsole",
+   "loc": [
+    15.45,
+    6.9799999999999995,
+    0.605
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TV_CRT",
+   "loc": [
+    15.45,
+    8.0,
+    1.52
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_GameConsole",
+   "loc": [
+    15.45,
+    7.7,
+    0.145
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Laptop",
+   "loc": [
+    15.45,
+    8.25,
+    1.065
+   ],
+   "yaw": -40,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_GameConsole",
+   "loc": [
+    15.45,
+    8.2,
+    0.605
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Gondola",
+   "loc": [
+    5.6,
+    4.4,
+    0.0
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_ToolCase",
+   "loc": [
+    5.34,
+    4.15,
+    0.47
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Plastic_Case": "Plastic_CaseTeal"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PowerDrill",
+   "loc": [
+    5.35,
+    4.7,
+    0.92
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Plastic_Case": "Plastic_CaseTeal"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    5.35,
+    4.550000000000001,
+    0.135
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 4.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_ToolCase",
+   "loc": [
+    5.859999999999999,
+    4.15,
+    0.47
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Plastic_Case": "Plastic_CaseTeal"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PowerDrill",
+   "loc": [
+    5.85,
+    4.7,
+    0.92
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Plastic_Case": "Plastic_CaseTeal"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    5.85,
+    4.550000000000001,
+    0.135
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 4.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Gondola",
+   "loc": [
+    5.6,
+    5.6,
+    0.0
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_ToolCase",
+   "loc": [
+    5.34,
+    5.35,
+    0.47
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Plastic_Case": "Plastic_CaseRed"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PowerDrill",
+   "loc": [
+    5.35,
+    5.8999999999999995,
+    0.92
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Plastic_Case": "Plastic_CaseTeal"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    5.35,
+    5.75,
+    0.135
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 4.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_ToolCase",
+   "loc": [
+    5.859999999999999,
+    5.35,
+    0.47
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Plastic_Case": "Plastic_CaseRed"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PowerDrill",
+   "loc": [
+    5.85,
+    5.8999999999999995,
+    0.92
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Plastic_Case": "Plastic_CaseTeal"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    5.85,
+    5.75,
+    0.135
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 4.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Gondola",
+   "loc": [
+    10.4,
+    4.4,
+    0.0
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_ToolCase",
+   "loc": [
+    10.14,
+    4.15,
+    0.47
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Plastic_Case": "Plastic_CaseTeal"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PowerDrill",
+   "loc": [
+    10.15,
+    4.7,
+    0.92
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Plastic_Case": "Plastic_CaseRed"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    10.15,
+    4.550000000000001,
+    0.135
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 4.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_ToolCase",
+   "loc": [
+    10.66,
+    4.15,
+    0.47
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Plastic_Case": "Plastic_CaseTeal"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PowerDrill",
+   "loc": [
+    10.65,
+    4.7,
+    0.92
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Plastic_Case": "Plastic_CaseRed"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    10.65,
+    4.550000000000001,
+    0.135
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 4.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Gondola",
+   "loc": [
+    10.4,
+    5.6,
+    0.0
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_ToolCase",
+   "loc": [
+    10.14,
+    5.35,
+    0.47
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Plastic_Case": "Plastic_CaseRed"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PowerDrill",
+   "loc": [
+    10.15,
+    5.8999999999999995,
+    0.92
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Plastic_Case": "Plastic_CaseRed"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    10.15,
+    5.75,
+    0.135
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 4.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_ToolCase",
+   "loc": [
+    10.66,
+    5.35,
+    0.47
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Plastic_Case": "Plastic_CaseRed"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PowerDrill",
+   "loc": [
+    10.65,
+    5.8999999999999995,
+    0.92
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {
+    "Plastic_Case": "Plastic_CaseRed"
+   },
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    10.65,
+    5.75,
+    0.135
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 4.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_OutboardMotor",
+   "loc": [
+    13.4,
+    2.1,
+    0
+   ],
+   "yaw": -130,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_DiveTank",
+   "loc": [
+    14.6,
+    11.6,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 14.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_DiveTank",
+   "loc": [
+    14.85,
+    11.35,
+    0
+   ],
+   "yaw": 40,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 14.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_DiveTank",
+   "loc": [
+    14.35,
+    11.3,
+    0
+   ],
+   "yaw": 80,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 14.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Jukebox",
+   "loc": [
+    1.0,
+    11.9,
+    0
+   ],
+   "yaw": 60,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PottedPalm",
+   "loc": [
+    1.05,
+    0.95,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PottedPalm",
+   "loc": [
+    14.95,
+    0.95,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_SecurityDome",
+   "loc": [
+    2.5,
+    7.0,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_SecurityDome",
+   "loc": [
+    13.5,
+    7.0,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_SecurityDome",
+   "loc": [
+    8.0,
+    12.4,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_Desk",
+   "loc": [
+    9.0,
+    17.7,
+    0.0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_OfficeChair",
+   "loc": [
+    9.0,
+    18.45,
+    0.0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 12.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Safe",
+   "loc": [
+    7.0,
+    18.45,
+    0.0
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_FilingCabinet",
+   "loc": [
+    11.2,
+    18.55,
+    0.0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_FilingCabinet",
+   "loc": [
+    11.2,
+    17.85,
+    0.0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_CCTVMonitor",
+   "loc": [
+    9.55,
+    17.95,
+    0.76
+   ],
+   "yaw": 200,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_DeskLamp",
+   "loc": [
+    8.35,
+    17.95,
+    0.76
+   ],
+   "yaw": -30,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_CorkBoard",
+   "loc": [
+    6.53,
+    16.0,
+    1.55
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Medium",
+   "loc": [
+    7.1,
+    13.7,
+    0
+   ],
+   "yaw": 10,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 6.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StorageShelf",
+   "loc": [
+    0.6,
+    14.3,
+    0.0
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StorageShelf",
+   "loc": [
+    0.6,
+    16.2,
+    0.0
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StorageShelf",
+   "loc": [
+    0.6,
+    18.1,
+    0.0
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StorageShelf",
+   "loc": [
+    0.6,
+    20.0,
+    0.0
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StorageShelf",
+   "loc": [
+    2.6,
+    21.4,
+    0.0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StorageShelf",
+   "loc": [
+    4.5,
+    21.4,
+    0.0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StorageShelf",
+   "loc": [
+    8.6,
+    21.4,
+    0.0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    0.62,
+    13.8,
+    0.225
+   ],
+   "yaw": -93,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Medium",
+   "loc": [
+    0.62,
+    14.65,
+    0.225
+   ],
+   "yaw": -86,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Large",
+   "loc": [
+    0.62,
+    13.8,
+    0.975
+   ],
+   "yaw": -99,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PlasticBin",
+   "loc": [
+    0.62,
+    14.65,
+    0.975
+   ],
+   "yaw": -92,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    0.62,
+    13.8,
+    1.725
+   ],
+   "yaw": -85,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Medium",
+   "loc": [
+    0.62,
+    14.65,
+    1.725
+   ],
+   "yaw": -98,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Large",
+   "loc": [
+    0.62,
+    15.7,
+    0.225
+   ],
+   "yaw": -91,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PlasticBin",
+   "loc": [
+    0.62,
+    16.55,
+    0.225
+   ],
+   "yaw": -84,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    0.62,
+    15.7,
+    0.975
+   ],
+   "yaw": -97,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Medium",
+   "loc": [
+    0.62,
+    16.55,
+    0.975
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    0.62,
+    15.7,
+    1.725
+   ],
+   "yaw": -83,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PlasticBin",
+   "loc": [
+    0.62,
+    16.55,
+    1.725
+   ],
+   "yaw": -96,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    0.62,
+    17.6,
+    0.225
+   ],
+   "yaw": -89,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Medium",
+   "loc": [
+    0.62,
+    18.450000000000003,
+    0.225
+   ],
+   "yaw": -82,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Large",
+   "loc": [
+    0.62,
+    17.6,
+    0.975
+   ],
+   "yaw": -95,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PlasticBin",
+   "loc": [
+    0.62,
+    18.450000000000003,
+    0.975
+   ],
+   "yaw": -88,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    0.62,
+    17.6,
+    1.725
+   ],
+   "yaw": -81,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Medium",
+   "loc": [
+    0.62,
+    18.450000000000003,
+    1.725
+   ],
+   "yaw": -94,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Large",
+   "loc": [
+    0.62,
+    19.5,
+    0.225
+   ],
+   "yaw": -87,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PlasticBin",
+   "loc": [
+    0.62,
+    20.35,
+    0.225
+   ],
+   "yaw": -100,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    0.62,
+    19.5,
+    0.975
+   ],
+   "yaw": -93,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Medium",
+   "loc": [
+    0.62,
+    20.35,
+    0.975
+   ],
+   "yaw": -86,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    0.62,
+    19.5,
+    1.725
+   ],
+   "yaw": -99,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PlasticBin",
+   "loc": [
+    0.62,
+    20.35,
+    1.725
+   ],
+   "yaw": -92,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    2.15,
+    21.38,
+    0.225
+   ],
+   "yaw": 179,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Medium",
+   "loc": [
+    3.0,
+    21.38,
+    0.225
+   ],
+   "yaw": 190,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Large",
+   "loc": [
+    2.15,
+    21.38,
+    0.975
+   ],
+   "yaw": 177,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PlasticBin",
+   "loc": [
+    3.0,
+    21.38,
+    0.975
+   ],
+   "yaw": 188,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    4.05,
+    21.38,
+    0.225
+   ],
+   "yaw": 175,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Medium",
+   "loc": [
+    4.9,
+    21.38,
+    0.225
+   ],
+   "yaw": 186,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Large",
+   "loc": [
+    4.05,
+    21.38,
+    0.975
+   ],
+   "yaw": 173,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PlasticBin",
+   "loc": [
+    4.9,
+    21.38,
+    0.975
+   ],
+   "yaw": 184,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    8.15,
+    21.38,
+    0.225
+   ],
+   "yaw": 171,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Medium",
+   "loc": [
+    9.0,
+    21.38,
+    0.225
+   ],
+   "yaw": 182,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Large",
+   "loc": [
+    8.15,
+    21.38,
+    0.975
+   ],
+   "yaw": 169,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PlasticBin",
+   "loc": [
+    9.0,
+    21.38,
+    0.975
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": 30.0,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Large",
+   "loc": [
+    3.4,
+    15.4,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 9.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Medium",
+   "loc": [
+    3.9,
+    15.9,
+    0.0
+   ],
+   "yaw": 23.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 6.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    3.5,
+    16.6,
+    0.0
+   ],
+   "yaw": 46.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 3.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PlasticBin",
+   "loc": [
+    4.2,
+    18.6,
+    0.0
+   ],
+   "yaw": 69.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 4.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Medium",
+   "loc": [
+    3.1,
+    19.6,
+    0.0
+   ],
+   "yaw": 92.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 6.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Large",
+   "loc": [
+    9.8,
+    20.3,
+    0.0
+   ],
+   "yaw": 115.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 9.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    3.45,
+    15.4,
+    0.5
+   ],
+   "yaw": 31,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 3.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_DiveTank",
+   "loc": [
+    5.6,
+    20.9,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 14.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WaterHeater",
+   "loc": [
+    5.9,
+    21.3,
+    0.0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WaterCooler",
+   "loc": [
+    13.45,
+    17.2,
+    0.0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Toilet",
+   "loc": [
+    15.35,
+    15.6,
+    0.0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WallSink",
+   "loc": [
+    14.75,
+    16.5,
+    0.0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Kitchenette",
+   "loc": [
+    15.45,
+    19.0,
+    0.0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_MiniFridge",
+   "loc": [
+    15.45,
+    20.6,
+    0.0
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Box_Small",
+   "loc": [
+    14.4,
+    21.3,
+    0
+   ],
+   "yaw": 12,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 3.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetLight",
+   "loc": [
+    -6.0,
+    -3.0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetLight",
+   "loc": [
+    22.0,
+    -3.0,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TreeGrate",
+   "loc": [
+    -2.5,
+    -2.0,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_PalmTree",
+   "loc": [
+    -2.5,
+    -2.0,
+    0
+   ],
+   "yaw": -32.5,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TreeGrate",
+   "loc": [
+    18.5,
+    -2.0,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_PalmTree",
+   "loc": [
+    18.5,
+    -2.0,
+    0
+   ],
+   "yaw": 240.5,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PalmTree",
+   "loc": [
+    -12.0,
+    -18.0,
+    0
+   ],
+   "yaw": -84.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PalmTree_Short",
+   "loc": [
+    2.0,
+    -18.0,
+    0
+   ],
+   "yaw": 14.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PalmTree",
+   "loc": [
+    16.0,
+    -18.0,
+    0
+   ],
+   "yaw": 112.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PalmTree_Short",
+   "loc": [
+    30.0,
+    -18.0,
+    0
+   ],
+   "yaw": 210.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_PalmTree",
+   "loc": [
+    -7.0,
+    11.0,
+    0.13
+   ],
+   "yaw": 40,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_BusStop",
+   "loc": [
+    3.6,
+    -2.75,
+    0
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_FireHydrant",
+   "loc": [
+    16.6,
+    -3.05,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_TrashBin",
+   "loc": [
+    6.4,
+    -2.6,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": 12.0,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_StreetSignPole",
+   "loc": [
+    -13.4,
+    -3.2,
+    0
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_Dumpster",
+   "loc": [
+    3.0,
+    24.4,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_DevBillboard",
+   "loc": [
+    9.0,
+    -24.0,
+    0
+   ],
+   "yaw": 180,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WheelStop",
+   "loc": [
+    -12.2,
+    20.0,
+    -0.02
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WheelStop",
+   "loc": [
+    -9.6,
+    20.0,
+    -0.02
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WheelStop",
+   "loc": [
+    -6.999999999999999,
+    20.0,
+    -0.02
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WheelStop",
+   "loc": [
+    -4.399999999999999,
+    20.0,
+    -0.02
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WheelStop",
+   "loc": [
+    -1.799999999999999,
+    20.0,
+    -0.02
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_WheelStop",
+   "loc": [
+    0.8000000000000007,
+    20.0,
+    -0.02
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": true,
+   "collision": "complex"
+  },
+  {
+   "mesh": "SM_CeilingTroffer",
+   "loc": [
+    2.95,
+    2.45,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_CeilingTroffer",
+   "loc": [
+    2.95,
+    5.45,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_CeilingTroffer",
+   "loc": [
+    2.95,
+    8.45,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_CeilingTroffer",
+   "loc": [
+    2.95,
+    11.45,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_CeilingTroffer",
+   "loc": [
+    7.75,
+    2.45,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_CeilingTroffer",
+   "loc": [
+    7.75,
+    5.45,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_CeilingTroffer",
+   "loc": [
+    7.75,
+    8.45,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_CeilingTroffer",
+   "loc": [
+    7.75,
+    11.45,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_CeilingTroffer",
+   "loc": [
+    12.55,
+    2.45,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_CeilingTroffer",
+   "loc": [
+    12.55,
+    5.45,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_CeilingTroffer",
+   "loc": [
+    12.55,
+    8.45,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_CeilingTroffer",
+   "loc": [
+    12.55,
+    11.45,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_CeilingTroffer",
+   "loc": [
+    9.0,
+    16.0,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_CeilingTroffer",
+   "loc": [
+    12.75,
+    15.6,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_CeilingTroffer",
+   "loc": [
+    12.75,
+    20.4,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_CeilingTroffer",
+   "loc": [
+    3.3,
+    15.6,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_CeilingTroffer",
+   "loc": [
+    3.3,
+    19.8,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_CeilingTroffer",
+   "loc": [
+    14.8,
+    14.9,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_CeilingTroffer",
+   "loc": [
+    14.8,
+    19.0,
+    3.3
+   ],
+   "yaw": 0.0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_Poster_WeBuy",
+   "loc": [
+    0.29,
+    10.6,
+    1.7
+   ],
+   "yaw": 90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_Poster_Fight",
+   "loc": [
+    15.71,
+    12.0,
+    1.7
+   ],
+   "yaw": -90,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_Poster_Layaway",
+   "loc": [
+    7.3,
+    12.97,
+    1.8
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  },
+  {
+   "mesh": "SM_Poster_NoRefunds",
+   "loc": [
+    10.95,
+    12.97,
+    1.9
+   ],
+   "yaw": 0,
+   "scale": [
+    1,
+    1,
+    1
+   ],
+   "overrides": {},
+   "physics": null,
+   "cull": null,
+   "shadow": false,
+   "collision": "none"
+  }
+ ],
+ "doors": [
+  {
+   "leaf": "SM_Door_GlassLeaf",
+   "frame": null,
+   "loc": [
+    7.1,
+    0.12,
+    0.0
+   ],
+   "yaw": 90.0,
+   "width": 0.9,
+   "name": "front door",
+   "locked": false
+  },
+  {
+   "leaf": "SM_Door_GlassLeaf",
+   "frame": null,
+   "loc": [
+    8.9,
+    0.12,
+    0.0
+   ],
+   "yaw": 270.0,
+   "width": 0.9,
+   "name": "front door",
+   "locked": false
+  },
+  {
+   "leaf": "SM_Door_InteriorLeaf",
+   "frame": "SM_DoorFrame_Interior",
+   "loc": [
+    12.3,
+    13.075,
+    0.0
+   ],
+   "yaw": 90.0,
+   "width": 0.9,
+   "name": "back room door",
+   "locked": false
+  },
+  {
+   "leaf": "SM_Door_InteriorLeaf",
+   "frame": "SM_DoorFrame_Interior",
+   "loc": [
+    11.675,
+    14.4,
+    0.0
+   ],
+   "yaw": 180.0,
+   "width": 0.9,
+   "name": "office door",
+   "locked": false
+  },
+  {
+   "leaf": "SM_Door_InteriorLeaf",
+   "frame": "SM_DoorFrame_Interior",
+   "loc": [
+    11.675,
+    20.5,
+    0.0
+   ],
+   "yaw": 0.0,
+   "width": 0.9,
+   "name": "storage room door",
+   "locked": false
+  },
+  {
+   "leaf": "SM_Door_InteriorLeaf",
+   "frame": "SM_DoorFrame_Narrow",
+   "loc": [
+    13.825,
+    14.3,
+    0.0
+   ],
+   "yaw": 180.0,
+   "width": 0.8,
+   "name": "restroom door",
+   "locked": false
+  },
+  {
+   "leaf": "SM_Door_MetalLeaf",
+   "frame": null,
+   "loc": [
+    12.25,
+    21.9,
+    0.0
+   ],
+   "yaw": 90.0,
+   "width": 1.0,
+   "name": "back door",
+   "locked": false
+  }
+ ],
+ "usables": [
+  {
+   "id": "Lockbox",
+   "body": "SM_Lockbox_Body",
+   "lid": "SM_Lockbox_Lid",
+   "lid_offset": [
+    0,
+    0.13,
+    0.1
+   ],
+   "loc": [
+    9.0,
+    17.55,
+    0.763
+   ],
+   "yaw": 0,
+   "prompt": "Open the lockbox",
+   "locked_prompt": "Rosa's lockbox. Locked.",
+   "required_flag": "Rosa_Intro",
+   "spent_flag": "Item_TruckKeys"
+  }
+ ],
+ "npcs": [
+  {
+   "id": "Rosa",
+   "name": "Rosa Quintero",
+   "loc": [
+    7.2,
+    10.85,
+    0.0
+   ],
+   "yaw": -90
+  }
+ ],
+ "player_start": {
+  "loc": [
+   8.0,
+   1.7,
+   0.0
+  ],
+  "yaw": 90
+ },
+ "areas": [
+  {
+   "id": "QuinteroPawn",
+   "name": "Quintero Pawn & Loan, Las Palmas",
+   "min": [
+    0.4,
+    0.4,
+    0
+   ],
+   "max": [
+    15.6,
+    12.9,
+    3.2
+   ],
+   "discoverable": true
+  },
+  {
+   "id": "AvenidaFlores",
+   "name": "Avenida Flores, Las Palmas",
+   "min": [
+    -160,
+    -19.0,
+    -0.6
+   ],
+   "max": [
+    160,
+    -0.7,
+    4
+   ],
+   "discoverable": true
+  },
+  {
+   "id": "BackAlley",
+   "name": "Back alley, Las Palmas",
+   "min": [
+    -14,
+    22.3,
+    -0.4
+   ],
+   "max": [
+    30,
+    27,
+    4
+   ],
+   "discoverable": false
+  }
+ ],
+ "blockers": [],
+ "lights": [
+  {
+   "type": "rect",
+   "loc": [
+    2.95,
+    3.95,
+    3.27
+   ],
+   "lumens": 7600,
+   "kelvin": 4300,
+   "radius": 9.0,
+   "shadows": false,
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "size": [
+    0.55,
+    3.0
+   ],
+   "cone": [
+    30,
+    55
+   ]
+  },
+  {
+   "type": "rect",
+   "loc": [
+    2.95,
+    9.95,
+    3.27
+   ],
+   "lumens": 7600,
+   "kelvin": 4300,
+   "radius": 9.0,
+   "shadows": false,
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "size": [
+    0.55,
+    3.0
+   ],
+   "cone": [
+    30,
+    55
+   ]
+  },
+  {
+   "type": "rect",
+   "loc": [
+    7.75,
+    3.95,
+    3.27
+   ],
+   "lumens": 7600,
+   "kelvin": 4300,
+   "radius": 9.0,
+   "shadows": true,
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "size": [
+    0.55,
+    3.0
+   ],
+   "cone": [
+    30,
+    55
+   ]
+  },
+  {
+   "type": "rect",
+   "loc": [
+    7.75,
+    9.95,
+    3.27
+   ],
+   "lumens": 7600,
+   "kelvin": 4300,
+   "radius": 9.0,
+   "shadows": true,
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "size": [
+    0.55,
+    3.0
+   ],
+   "cone": [
+    30,
+    55
+   ]
+  },
+  {
+   "type": "rect",
+   "loc": [
+    12.55,
+    3.95,
+    3.27
+   ],
+   "lumens": 7600,
+   "kelvin": 4300,
+   "radius": 9.0,
+   "shadows": false,
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "size": [
+    0.55,
+    3.0
+   ],
+   "cone": [
+    30,
+    55
+   ]
+  },
+  {
+   "type": "rect",
+   "loc": [
+    12.55,
+    9.95,
+    3.27
+   ],
+   "lumens": 7600,
+   "kelvin": 4300,
+   "radius": 9.0,
+   "shadows": false,
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "size": [
+    0.55,
+    3.0
+   ],
+   "cone": [
+    30,
+    55
+   ]
+  },
+  {
+   "type": "spot",
+   "loc": [
+    7.6,
+    8.6,
+    3.25
+   ],
+   "lumens": 900,
+   "kelvin": 3500,
+   "radius": 6.0,
+   "shadows": true,
+   "dir": [
+    0,
+    0.45,
+    -1
+   ],
+   "size": [
+    0.5,
+    1.1
+   ],
+   "cone": [
+    25,
+    50
+   ]
+  },
+  {
+   "type": "point",
+   "loc": [
+    7.7,
+    9.6,
+    0.95
+   ],
+   "lumens": 120,
+   "kelvin": 5000,
+   "radius": 3.0,
+   "shadows": false,
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "size": [
+    0.5,
+    1.1
+   ],
+   "cone": [
+    30,
+    55
+   ]
+  },
+  {
+   "type": "rect",
+   "loc": [
+    9.0,
+    16.0,
+    3.27
+   ],
+   "lumens": 3800,
+   "kelvin": 4000,
+   "radius": 6.0,
+   "shadows": true,
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "size": [
+    0.55,
+    1.1
+   ],
+   "cone": [
+    30,
+    55
+   ]
+  },
+  {
+   "type": "rect",
+   "loc": [
+    12.75,
+    15.6,
+    3.27
+   ],
+   "lumens": 3800,
+   "kelvin": 4000,
+   "radius": 6.0,
+   "shadows": false,
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "size": [
+    0.55,
+    1.1
+   ],
+   "cone": [
+    30,
+    55
+   ]
+  },
+  {
+   "type": "rect",
+   "loc": [
+    12.75,
+    20.4,
+    3.27
+   ],
+   "lumens": 3800,
+   "kelvin": 4000,
+   "radius": 6.0,
+   "shadows": false,
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "size": [
+    0.55,
+    1.1
+   ],
+   "cone": [
+    30,
+    55
+   ]
+  },
+  {
+   "type": "rect",
+   "loc": [
+    3.3,
+    15.6,
+    3.27
+   ],
+   "lumens": 3800,
+   "kelvin": 4000,
+   "radius": 6.0,
+   "shadows": true,
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "size": [
+    0.55,
+    1.1
+   ],
+   "cone": [
+    30,
+    55
+   ]
+  },
+  {
+   "type": "rect",
+   "loc": [
+    3.3,
+    19.8,
+    3.27
+   ],
+   "lumens": 3800,
+   "kelvin": 4000,
+   "radius": 6.0,
+   "shadows": false,
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "size": [
+    0.55,
+    1.1
+   ],
+   "cone": [
+    30,
+    55
+   ]
+  },
+  {
+   "type": "rect",
+   "loc": [
+    14.8,
+    14.9,
+    3.27
+   ],
+   "lumens": 3800,
+   "kelvin": 4000,
+   "radius": 6.0,
+   "shadows": false,
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "size": [
+    0.55,
+    1.1
+   ],
+   "cone": [
+    30,
+    55
+   ]
+  },
+  {
+   "type": "rect",
+   "loc": [
+    14.8,
+    19.0,
+    3.27
+   ],
+   "lumens": 3800,
+   "kelvin": 4000,
+   "radius": 6.0,
+   "shadows": false,
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "size": [
+    0.55,
+    1.1
+   ],
+   "cone": [
+    30,
+    55
+   ]
+  },
+  {
+   "type": "point",
+   "loc": [
+    8.55,
+    17.95,
+    1.1
+   ],
+   "lumens": 300,
+   "kelvin": 2700,
+   "radius": 3.0,
+   "shadows": true,
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "size": [
+    0.5,
+    1.1
+   ],
+   "cone": [
+    30,
+    55
+   ]
+  },
+  {
+   "type": "spot",
+   "loc": [
+    5.2,
+    -0.62,
+    6.62
+   ],
+   "lumens": 1400,
+   "kelvin": 3000,
+   "radius": 5.0,
+   "shadows": false,
+   "dir": [
+    0,
+    0.55,
+    -1
+   ],
+   "size": [
+    0.5,
+    1.1
+   ],
+   "cone": [
+    20,
+    45
+   ]
+  },
+  {
+   "type": "spot",
+   "loc": [
+    8.0,
+    -0.62,
+    6.62
+   ],
+   "lumens": 1400,
+   "kelvin": 3000,
+   "radius": 5.0,
+   "shadows": false,
+   "dir": [
+    0,
+    0.55,
+    -1
+   ],
+   "size": [
+    0.5,
+    1.1
+   ],
+   "cone": [
+    20,
+    45
+   ]
+  },
+  {
+   "type": "spot",
+   "loc": [
+    10.8,
+    -0.62,
+    6.62
+   ],
+   "lumens": 1400,
+   "kelvin": 3000,
+   "radius": 5.0,
+   "shadows": false,
+   "dir": [
+    0,
+    0.55,
+    -1
+   ],
+   "size": [
+    0.5,
+    1.1
+   ],
+   "cone": [
+    20,
+    45
+   ]
+  },
+  {
+   "type": "spot",
+   "loc": [
+    12.75,
+    21.8,
+    2.5
+   ],
+   "lumens": 1800,
+   "kelvin": 4500,
+   "radius": 10.0,
+   "shadows": false,
+   "dir": [
+    0,
+    1,
+    -0.6
+   ],
+   "size": [
+    0.5,
+    1.1
+   ],
+   "cone": [
+    40,
+    70
+   ]
+  },
+  {
+   "type": "spot",
+   "loc": [
+    -6.0,
+    -5.45,
+    8.35
+   ],
+   "lumens": 12000,
+   "kelvin": 4000,
+   "radius": 24.0,
+   "shadows": false,
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "size": [
+    0.5,
+    1.1
+   ],
+   "cone": [
+    55,
+    75
+   ]
+  },
+  {
+   "type": "spot",
+   "loc": [
+    22.0,
+    -5.45,
+    8.35
+   ],
+   "lumens": 12000,
+   "kelvin": 4000,
+   "radius": 24.0,
+   "shadows": false,
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "size": [
+    0.5,
+    1.1
+   ],
+   "cone": [
+    55,
+    75
+   ]
+  },
+  {
+   "type": "point",
+   "loc": [
+    12.6,
+    0.3,
+    2.05
+   ],
+   "lumens": 200,
+   "kelvin": 2200,
+   "radius": 3.5,
+   "shadows": false,
+   "dir": [
+    0,
+    0,
+    -1
+   ],
+   "size": [
+    0.5,
+    1.1
+   ],
+   "cone": [
+    30,
+    55
+   ]
+  }
+ ],
+ "cameras": [
+  {
+   "name": "HeistShot_01_Street",
+   "loc": [
+    -6.0,
+    -13.5,
+    1.7
+   ],
+   "target": [
+    8.0,
+    0.0,
+    3.4
+   ],
+   "fov": 72
+  },
+  {
+   "name": "HeistShot_02_Entrance",
+   "loc": [
+    8.4,
+    1.0,
+    1.65
+   ],
+   "target": [
+    6.5,
+    11.0,
+    1.1
+   ],
+   "fov": 78
+  },
+  {
+   "name": "HeistShot_03_GuitarWall",
+   "loc": [
+    6.0,
+    2.6,
+    1.6
+   ],
+   "target": [
+    0.4,
+    5.4,
+    1.7
+   ],
+   "fov": 70
+  },
+  {
+   "name": "HeistShot_04_Counter",
+   "loc": [
+    10.2,
+    7.0,
+    1.55
+   ],
+   "target": [
+    6.8,
+    12.3,
+    1.0
+   ],
+   "fov": 70
+  },
+  {
+   "name": "HeistShot_05_Electronics",
+   "loc": [
+    9.0,
+    3.0,
+    1.6
+   ],
+   "target": [
+    15.5,
+    6.5,
+    1.3
+   ],
+   "fov": 72
+  },
+  {
+   "name": "HeistShot_06_Office",
+   "loc": [
+    11.3,
+    13.7,
+    1.7
+   ],
+   "target": [
+    8.0,
+    18.2,
+    0.8
+   ],
+   "fov": 80
+  },
+  {
+   "name": "HeistShot_07_Storage",
+   "loc": [
+    6.0,
+    20.8,
+    1.8
+   ],
+   "target": [
+    1.0,
+    15.0,
+    0.9
+   ],
+   "fov": 80
+  },
+  {
+   "name": "HeistShot_08_Aerial",
+   "loc": [
+    -22.0,
+    -32.0,
+    15.0
+   ],
+   "target": [
+    8.0,
+    8.0,
+    2.0
+   ],
+   "fov": 60
+  },
+  {
+   "name": "HeistShot_09_Mural",
+   "loc": [
+    31.0,
+    -8.0,
+    1.8
+   ],
+   "target": [
+    16.0,
+    11.0,
+    2.6
+   ],
+   "fov": 70
+  }
+ ],
+ "sun": {
+  "dir": [
+   0.42,
+   0.78,
+   -0.46
+  ],
+  "lux": 75000.0,
+  "kelvin": 5200
+ }
+}

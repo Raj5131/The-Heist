@@ -1,0 +1,62 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Widgets/SCompoundWidget.h"
+#include "Widgets/DeclarativeSyntaxSupport.h"
+
+class AHeistPlayerController;
+class SHeistLoadingScreen;
+class SVerticalBox;
+struct FHeistMissionDef;
+
+/**
+ * In-game HUD: objective box (top left), cash (top right), controls panel (right,
+ * toggled with H), interaction prompt, conversation box, toasts, the mission-passed
+ * banner and the world's loading cover. Reads everything live from the controller.
+ */
+class SHeistHUD : public SCompoundWidget
+{
+public:
+	SLATE_BEGIN_ARGS(SHeistHUD) {}
+		SLATE_ARGUMENT(TWeakObjectPtr<AHeistPlayerController>, Owner)
+	SLATE_END_ARGS()
+
+	void Construct(const FArguments& InArgs);
+	virtual void Tick(const FGeometry& AllottedGeometry, const double InCurrentTime, const float InDeltaTime) override;
+
+	void ShowToast(const FText& Title, const FText& Body);
+	void ShowMissionPassed(const FHeistMissionDef& Mission);
+	float GetLoadingDisplayed() const;
+
+	/** Key / action pairs shown in the controls panel (also used by the pause menu). */
+	static const TArray<TPair<FText, FText>>& ControlList();
+
+private:
+	TSharedRef<SWidget> MakeObjectiveBox();
+	TSharedRef<SWidget> MakeControlsPanel();
+	TSharedRef<SWidget> MakePrompt();
+	TSharedRef<SWidget> MakeDialogue();
+	TSharedRef<SWidget> MakeToast();
+	TSharedRef<SWidget> MakeMissionPassed();
+
+	FText ObjectiveHeader() const;
+	FText ObjectiveTitle() const;
+	FText ObjectiveLine() const;
+	FText ObjectiveHelp() const;
+	bool InGame() const;
+
+	TWeakObjectPtr<AHeistPlayerController> Owner;
+	TSharedPtr<SHeistLoadingScreen> LoadingCover;
+	TSharedPtr<SVerticalBox> ChoiceBox;
+	int32 ChoiceCount = -1;
+
+	struct FToast { FText Title; FText Body; };
+	TArray<FToast> Toasts;
+	float ToastTime = 0.f;
+	FText PassedTitle;
+	float PassedTime = -1.f;
+	float CoverFade = 0.f;
+	float Time = 0.f;
+	float ObjectiveFlash = 0.f;
+	FString LastObjective;
+};

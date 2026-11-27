@@ -1,0 +1,332 @@
+"""Create /Game/Maps/MainMenu and /Game/Maps/PortAlamar (World Partition) from the layout.
+
+Run headless after Tools/City/ImportCityAssets.py:
+  UnrealEditor-Cmd Heist.uproject -run=pythonscript -script="$PWD/Tools/City/BuildPortAlamar.py" -EnablePlugins=PythonScriptPlugin -unattended
+
+PortAlamar is a World Partition map: every actor is its own package and is streamed in
+cells around the player at runtime (see Docs/TECHNICAL_DESIGN.md). It is rebuilt from
+ArtSource/City/PawnShopLayout.json each run, so hand edits belong in the Blender layout
+or in this script.
+"""
+import json
+import math
+import os
+
+import unreal
+
+ROOT = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())
+_SRC = os.path.join(ROOT, "ArtSource", "City")
+# The pawn shop block and the Las Palmas street share one frame; merge them into one layout.
+_LAYOUTS = [json.load(open(os.path.join(_SRC, f))) for f in ("PawnShopLayout.json", "LasPalmasLayout.json") if os.path.exists(os.path.join(_SRC, f))]
+LAYOUT = dict(_LAYOUTS[0])
+LAYOUT["meshes"] = {}
+for _key in ("instances", "doors", "usables", "npcs", "areas", "blockers", "lights", "cameras"):
+    LAYOUT[_key] = []
+for _l in _LAYOUTS:
+    LAYOUT["meshes"].update(_l["meshes"])
+    for _key in ("instances", "doors", "usables", "npcs", "areas", "blockers", "lights", "cameras"):
+        LAYOUT[_key] += _l.get(_key, [])
+MESH_DST = "/Game/Art/City/Meshes"
+MAT_DST = "/Game/Art/City/Materials"
+MAP_MENU = "/Game/Maps/MainMenu"
+MAP_WORLD = "/Game/Maps/PortAlamar"
+
+eal = unreal.EditorAssetLibrary
+actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
+levels = unreal.get_editor_subsystem(unreal.LevelEditorSubsystem)
+
+
+def log(msg):
+    unreal.log_warning("HEIST_BUILD " + msg)
+
+
+def load_mesh(name):
+    return unreal.load_asset("%s/%s/StaticMeshes/%s" % (MESH_DST, name, name)) or unreal.load_asset("%s/%s" % (MESH_DST, name))
+
+
+# ------------------------------------------------------------------ axis mapping (from the import)
+shell = load_mesh("SM_PawnShop_Shell")
+bb = shell.get_bounding_box()
+SX = 1 if bb.max.x > 800 else -1
+SY = 1 if bb.max.y > 1000 else -1
+YAW_SIGN = SX * SY
+log("axis mapping sx=%d sy=%d (shell bounds y %.0f..%.0f)" % (SX, SY, bb.min.y, bb.max.y))
+OX, OY, OZ = LAYOUT["shop_origin"]
+
+
+def P(v, local=False):
+    """Shop-frame metres -> Unreal centimetres (city frame unless local)."""
+    x, y, z = v
+    if not local:
+        x, y, z = x + OX, y + OY, z + OZ
+    return unreal.Vector(SX * x * 100.0, SY * y * 100.0, z * 100.0)
+
+
+def D(v):
+    return unreal.Vector(SX * v[0], SY * v[1], v[2])
+
+
+def yaw(b):
+    return unreal.Rotator(0.0, 0.0, YAW_SIGN * b)  # Rotator(roll, pitch, yaw)
+
+
+def rot_from_dir(d):
+    return unreal.MathLibrary.make_rot_from_x(D(d))
+
+
+def spawn(cls, loc, rot=None, label=None, folder=None):
+    a = actors.spawn_actor_from_class(cls, loc, rot or unreal.Rotator(0, 0, 0))
+    if label:
+        a.set_actor_label(label)
+    if folder:
+        a.set_folder_path(folder)
+    return a
+
+
+# ------------------------------------------------------------------ main menu map
+def new_map(path, partitioned):
+    if eal.does_asset_exist(path):
+        eal.delete_asset(path)
+    try:
+        ok = levels.new_level(path, partitioned)
+    except TypeError:
+        ok = levels.new_level(path)
+    log("new_level %s partitioned=%s -> %s" % (path, partitioned, ok))
+    return unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
+
+
+world = new_map(MAP_MENU, False)
+world.get_world_settings().set_editor_property("default_game_mode", unreal.HeistGameMode.static_class())
+levels.save_current_level()
+log("MainMenu saved")
+
+# ------------------------------------------------------------------ Port Alamar (World Partition)
+world = new_map(MAP_WORLD, True)
+ws = world.get_world_settings()
+ws.set_editor_property("default_game_mode", unreal.HeistWorldGameMode.static_class())
+wp = None
+try:
+    wp = world.get_world_partition()
+except Exception:  # noqa: BLE001
+    pass
+log("world partition object visible to Python: %s (external actors are the real check)" % (wp is not None))
+
+# Sky, sun, fog, exposure: late-afternoon Gulf light from the south-west.
+sun = spawn(unreal.DirectionalLight, unreal.Vector(0, 0, 3000), rot_from_dir(LAYOUT["sun"]["dir"]), "Sun", "Environment")
+sc = sun.light_component
+sc.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
+sc.set_editor_property("intensity", LAYOUT["sun"]["lux"])
+sc.set_editor_property("atmosphere_sun_light", True)
+sc.set_editor_property("light_source_angle", 0.53)
+sc.set_editor_property("dynamic_shadow_distance_movable_light", 9000.0)
+sc.set_editor_property("dynamic_shadow_cascades", 3)
+sc.set_editor_property("cascade_distribution_exponent", 2.2)
+spawn(unreal.SkyAtmosphere, unreal.Vector(0, 0, 0), label="SkyAtmosphere", folder="Environment")
+sky = spawn(unreal.SkyLight, unreal.Vector(0, 0, 500), label="SkyLight", folder="Environment")
+skc = sky.light_component
+skc.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
+skc.set_editor_property("real_time_capture", True)
+skc.set_editor_property("cast_shadows", True)  # distance-field sky occlusion keeps interiors dark
+skc.set_editor_property("lower_hemisphere_is_black", True)
+# Let the roof (4.4 m up) occlude the sky for rooms under it, not just nearby walls.
+skc.set_editor_property("occlusion_max_distance", 3000.0)
+fog = spawn(unreal.ExponentialHeightFog, unreal.Vector(0, 0, -100), label="HeightFog", folder="Environment")
+fc = fog.component
+fc.set_editor_property("fog_density", 0.008)
+fc.set_editor_property("fog_height_falloff", 0.25)
+fc.set_editor_property("start_distance", 2500.0)
+
+ppv = spawn(unreal.PostProcessVolume, unreal.Vector(0, 0, 0), label="GlobalPostProcess", folder="Environment")
+ppv.set_editor_property("unbound", True)
+s = ppv.settings
+
+
+def pp(name, value):
+    s.set_editor_property("override_" + name, True)
+    s.set_editor_property(name, value)
+
+
+pp("auto_exposure_method", unreal.AutoExposureMethod.AEM_HISTOGRAM)
+pp("auto_exposure_min_brightness", 4.5)     # EV100, interiors
+pp("auto_exposure_max_brightness", 14.0)    # EV100, Florida sun
+pp("auto_exposure_speed_up", 2.5)
+pp("auto_exposure_speed_down", 2.4)
+pp("auto_exposure_bias", 0.6)
+pp("local_exposure_highlight_contrast_scale", 0.75)
+pp("local_exposure_shadow_contrast_scale", 0.85)
+pp("bloom_intensity", 0.55)
+pp("vignette_intensity", 0.28)
+pp("ambient_occlusion_intensity", 0.6)
+pp("ambient_occlusion_radius", 90.0)
+pp("color_saturation", unreal.Vector4(1.06, 1.04, 1.0, 1.0))
+pp("color_contrast", unreal.Vector4(1.05, 1.05, 1.05, 1.0))
+pp("white_temp", 6900.0)                    # above 6500 K warms the image (lower cools it)
+pp("screen_space_reflection_intensity", 80.0)
+pp("screen_space_reflection_quality", 60.0)
+ppv.set_editor_property("settings", s)
+
+# Inside the shop: the open sky is not visible, so cut sky (indirect) light that the coarse
+# distance fields let through, and grade toward the warm-white of the fluorescent troffers.
+inside = spawn(unreal.HeistInteriorVolume, P((8.0, 11.0, 1.7)), label="Interior_QuinteroPawn", folder="Environment")
+inside.get_editor_property("box").set_box_extent(unreal.Vector(770.0, 1070.0, 170.0))
+
+for name, loc, radius in (("Showroom", (8.0, 7.0, 1.7), 1100), ("BackRooms", (9.0, 17.5, 1.7), 900), ("Street", (8.0, -8.0, 2.0), 3000)):
+    cap = spawn(unreal.SphereReflectionCapture, P(loc), label="Reflection_" + name, folder="Environment")
+    cap.capture_component.set_editor_property("influence_radius", float(radius))
+
+# ------------------------------------------------------------------ meshes
+mesh_cache = {}
+
+
+def mesh(name):
+    if name not in mesh_cache:
+        mesh_cache[name] = load_mesh(name)
+        if not mesh_cache[name]:
+            log("ERROR missing mesh " + name)
+    return mesh_cache[name]
+
+
+FOLDERS = {"SM_LP_Ground": "LasPalmas/Ground", "SM_LP_Markings": "LasPalmas/Ground", "SM_LP_": "LasPalmas/Buildings",
+           "SM_StopSign": "LasPalmas/Street", "SM_CafeTable": "LasPalmas/Street", "SM_NewsBox": "LasPalmas/Street",
+           "SM_TireStack": "LasPalmas/Street", "SM_BarberPole": "LasPalmas/Street",
+           "SM_PawnShop": "QuinteroPawn/Architecture", "SM_Storefront": "QuinteroPawn/Architecture", "SM_Awning": "QuinteroPawn/Architecture",
+           "SM_Lot_Ground": "Street", "SM_RoadMarkings": "Street", "SM_Street": "Street", "SM_Palm": "Street", "SM_Tree": "Street",
+           "SM_Bus": "Street", "SM_Fire": "Street", "SM_Trash": "Street", "SM_Dumpster": "Street", "SM_DevBill": "Street", "SM_Wheel": "Street"}
+
+count = 0
+for inst in LAYOUT["instances"]:
+    m = mesh(inst["mesh"])
+    if not m:
+        continue
+    folder = next((f for k, f in FOLDERS.items() if inst["mesh"].startswith(k)), "QuinteroPawn/Props")
+    a = spawn(unreal.StaticMeshActor, P(inst["loc"]), yaw(inst["yaw"]), folder=folder)
+    a.set_actor_label("%s_%03d" % (inst["mesh"][3:], count))
+    c = a.static_mesh_component
+    c.set_static_mesh(m)
+    for slot, mi_name in inst["overrides"].items():
+        mi = unreal.load_asset("%s/MI_%s" % (MAT_DST, mi_name))
+        if mi:
+            c.set_material_by_name(slot, mi)
+    size = LAYOUT["meshes"][inst["mesh"]]["size"]
+    biggest = max(size)
+    cull = inst.get("cull")
+    if cull is None:
+        cull = 25.0 if biggest < 0.35 else (50.0 if biggest < 1.0 else (120.0 if biggest < 3.0 else 0.0))
+    if cull:
+        c.set_editor_property("ld_max_draw_distance", cull * 100.0)
+    if not inst["shadow"] or biggest < 0.12:
+        c.set_editor_property("cast_shadow", False)
+    if inst["collision"] == "none":
+        c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+    if inst.get("physics"):
+        c.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
+        c.set_collision_profile_name("PhysicsActor")
+        c.set_simulate_physics(True)
+        c.set_mass_override_in_kg("", float(inst["physics"]), True)
+        c.set_editor_property("generate_overlap_events", False)
+    count += 1
+log("static meshes placed: %d" % count)
+
+# ------------------------------------------------------------------ doors, usables, NPCs
+for i, d in enumerate(LAYOUT["doors"]):
+    a = spawn(unreal.HeistDoor, P(d["loc"]), yaw(d["yaw"]), "Door_%02d_%s" % (i, d["name"].replace(" ", "_")), "QuinteroPawn/Doors")
+    leaf = mesh(d["leaf"])
+    a.set_editor_property("leaf_mesh", leaf)
+    a.get_editor_property("leaf").set_static_mesh(leaf)
+    if d["frame"]:
+        frame = mesh(d["frame"])
+        a.set_editor_property("frame_mesh", frame)
+        a.get_editor_property("frame").set_static_mesh(frame)
+    a.set_editor_property("leaf_width", d["width"] * 100.0)
+    a.set_editor_property("door_name", d["name"])
+    a.set_editor_property("locked", d["locked"])
+
+for u in LAYOUT["usables"]:
+    a = spawn(unreal.HeistUsableActor, P(u["loc"]), yaw(u["yaw"]), "Usable_" + u["id"], "QuinteroPawn/Gameplay")
+    body, lid = mesh(u["body"]), mesh(u["lid"])
+    a.set_editor_property("body_mesh", body)
+    a.set_editor_property("lid_mesh", lid)
+    a.get_editor_property("body").set_static_mesh(body)
+    a.get_editor_property("lid").set_static_mesh(lid)
+    off = P(u["lid_offset"], local=True)
+    a.set_editor_property("lid_offset", off)
+    a.get_editor_property("lid").set_editor_property("relative_location", off)
+    for key in ("prompt", "locked_prompt"):
+        a.set_editor_property(key, u[key])
+    a.set_editor_property("usable_id", u["id"])
+    a.set_editor_property("required_flag", u["required_flag"])
+    a.set_editor_property("spent_flag", u["spent_flag"])
+
+for n in LAYOUT["npcs"]:
+    loc = P(n["loc"])
+    loc.z += 90.5  # capsule half height: NPCs do not simulate gravity, so feet must touch the floor
+    a = spawn(unreal.HeistNPC, loc, yaw(n["yaw"]), "NPC_" + n["id"], "QuinteroPawn/Gameplay")
+    a.set_editor_property("npc_id", n["id"])
+    a.set_editor_property("display_name", n["name"])
+    a.set_editor_property("body_tint", unreal.LinearColor(0.36, 0.12, 0.10, 1.0))
+
+ps = LAYOUT["player_start"]
+loc = P(ps["loc"])
+loc.z += 92.0
+start = spawn(unreal.PlayerStart, loc, yaw(ps["yaw"]), "PlayerStart_NewGame", "QuinteroPawn/Gameplay")
+start.set_editor_property("player_start_tag", "NewGame")
+
+for ar in LAYOUT["areas"]:
+    lo, hi = P(ar["min"]), P(ar["max"])
+    mn = unreal.Vector(min(lo.x, hi.x), min(lo.y, hi.y), min(lo.z, hi.z))
+    mx = unreal.Vector(max(lo.x, hi.x), max(lo.y, hi.y), max(lo.z, hi.z))
+    centre = unreal.Vector((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, (mn.z + mx.z) / 2)
+    a = spawn(unreal.HeistAreaVolume, centre, label="Area_" + ar["id"], folder="Gameplay")
+    a.get_editor_property("box").set_box_extent(unreal.Vector((mx.x - mn.x) / 2, (mx.y - mn.y) / 2, (mx.z - mn.z) / 2))
+    a.set_editor_property("area_id", ar["id"])
+    a.set_editor_property("display_name", ar["name"])
+    a.set_editor_property("discoverable", ar["discoverable"])
+
+cube = unreal.load_asset("/Engine/BasicShapes/Cube")
+for i, b in enumerate(LAYOUT["blockers"]):
+    lo, hi = P(b["min"]), P(b["max"])
+    centre = unreal.Vector((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, (lo.z + hi.z) / 2)
+    a = spawn(unreal.StaticMeshActor, centre, label="EdgeBlocker_%d" % i, folder="Gameplay")
+    a.static_mesh_component.set_static_mesh(cube)
+    a.set_actor_scale3d(unreal.Vector(abs(hi.x - lo.x) / 100, abs(hi.y - lo.y) / 100, abs(hi.z - lo.z) / 100))
+    a.set_actor_hidden_in_game(True)
+    a.static_mesh_component.set_editor_property("cast_shadow", False)
+    a.static_mesh_component.set_collision_profile_name("BlockAll")
+
+# ------------------------------------------------------------------ lights
+for i, l in enumerate(LAYOUT["lights"]):
+    cls = {"rect": unreal.RectLight, "spot": unreal.SpotLight, "point": unreal.PointLight}[l["type"]]
+    rot = rot_from_dir(l["dir"]) if l["type"] != "point" else unreal.Rotator(0, 0, 0)
+    a = spawn(cls, P(l["loc"]), rot, "Light_%02d_%s" % (i, l["type"]), "Lights")
+    c = a.light_component
+    c.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
+    c.set_editor_property("intensity_units", unreal.LightUnits.LUMENS)
+    c.set_editor_property("intensity", float(l["lumens"]))
+    c.set_editor_property("attenuation_radius", l["radius"] * 100.0)
+    c.set_editor_property("use_temperature", True)
+    c.set_editor_property("temperature", float(l["kelvin"]))
+    c.set_editor_property("cast_shadows", bool(l["shadows"]))
+    # Interior lights switch off when the player is far away (outdoor ones reach further).
+    outdoor = l["loc"][1] < 0.3 or l["loc"][1] > 21.7 or l["loc"][2] > 4.0
+    c.set_editor_property("max_draw_distance", 9000.0 if outdoor else 4500.0)
+    c.set_editor_property("max_distance_fade_range", 1000.0)
+    if l["type"] == "rect":
+        c.set_editor_property("source_width", l["size"][0] * 100.0)
+        c.set_editor_property("source_height", l["size"][1] * 100.0)
+        c.set_editor_property("barn_door_angle", 75.0)
+    if l["type"] == "spot":
+        c.set_editor_property("inner_cone_angle", float(l["cone"][0]))
+        c.set_editor_property("outer_cone_angle", float(l["cone"][1]))
+
+# ------------------------------------------------------------------ review cameras (-HeistShots)
+for cam in LAYOUT["cameras"]:
+    eye, target = P(cam["loc"]), P(cam["target"])
+    a = spawn(unreal.CameraActor, eye, unreal.MathLibrary.find_look_at_rotation(eye, target), cam["name"], "Review")
+    a.camera_component.set_editor_property("field_of_view", float(cam["fov"]))
+    a.camera_component.set_editor_property("constrain_aspect_ratio", False)
+    a.tags = [cam["name"]]
+    a.set_editor_property("is_spatially_loaded", False)  # review cameras are always loaded
+
+unreal.EditorLoadingAndSavingUtils.save_dirty_packages(True, True)
+log("PortAlamar saved")
+log("BUILD_DONE")

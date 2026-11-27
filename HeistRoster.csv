@@ -1,0 +1,6 @@
+Name,DisplayName,Role,PublicMotive,SecretMotive,Skill,Cost,StartingTrust,Temptation
+June,June Lindquist,Mastermind,Money,Revenge,80,0,60,25
+Kenji,Kenji Mori,Hacker,Ideology,Money,85,1500,45,40
+Dominic,Dominic Reyes,Safecracker,Debt,Redemption,75,1200,55,35
+Mara,Mara Okafor,Infiltrator,Fame,Debt,70,1000,50,55
+Alex,Alex Kessler,Muscle,Money,Revenge,60,800,40,60
