@@ -11,6 +11,8 @@ namespace HeistMenu
 {
 	/** Large left-aligned menu entry: zooms and gains a bone bar on hover. */
 	TSharedRef<SWidget> MakeEntry(const FText& Label, TFunction<void()> OnClick, TAttribute<bool> Enabled = true, int32 FontSize = 22);
+	/** A button with no visuals of its own (rows draw their own). */
+	const FButtonStyle& InvisibleButton();
 	/** Small outlined button used for dialogs and steppers. */
 	TSharedRef<SWidget> MakeSmallButton(const FText& Label, TFunction<void()> OnClick, TAttribute<bool> Enabled = true, float Width = 0.f);
 }

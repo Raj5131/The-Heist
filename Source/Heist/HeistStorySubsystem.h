@@ -86,6 +86,12 @@ public:
 	/** "Meet June Lindquist at Café Marisol." for the objective box when no mission is active. */
 	FText GetNextStepText() const;
 
+	// Side jobs (any number of givers at once; one job running alongside the main mission)
+	const TArray<FHeistMissionDef>& GetSideQuests() const { return SideQuests; }
+	const FHeistMissionDef* GetActiveSideQuest() const;
+	const FHeistObjectiveStep* GetActiveSideStep() const;
+	bool IsSideQuestAvailable(FName QuestId) const;
+
 	// Missions
 	const TArray<FHeistMissionDef>& GetMissions() const { return Missions; }
 	/** The mission being played, only in Storyline mode. */
@@ -134,6 +140,9 @@ private:
 	FHeistConversation KenjiConversation() const;
 	FHeistConversation DominicConversation() const;
 	FHeistConversation BennyConversation() const;
+	FHeistConversation OrtegaConversation() const;
+	bool SideStepMatches(EHeistObjectiveType Type, FName Id) const;
+	void AdvanceSideStep();
 	/** True when the active step is "talk to NpcId". */
 	bool IsTalkStep(FName NpcId) const;
 	bool StepMatches(EHeistObjectiveType Type, FName Id) const;
@@ -141,6 +150,7 @@ private:
 	void CompleteActiveMission();
 
 	TArray<FHeistMissionDef> Missions;
+	TArray<FHeistMissionDef> SideQuests;
 	TArray<FHeistChapterDef> Chapters;
 	TArray<FHeistCrewDef> CrewDefs;
 	FHeistWorldState State;

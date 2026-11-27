@@ -104,6 +104,19 @@ if os.path.exists(vig):
     log("vignette imported")
 
 
+# The in-game map (minimap and pause map): a UI texture with mips so the minimap stays clean when scaled.
+_map = os.path.join(ROOT, "ArtSource", "UI", "T_HeistMap.png")
+if os.path.exists(_map):
+    import_files([_map], "/Game/Art/UI")
+    m = unreal.load_asset("/Game/Art/UI/T_HeistMap")
+    m.set_editor_property("lod_group", unreal.TextureGroup.TEXTUREGROUP_UI)
+    m.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_SIMPLE_AVERAGE)
+    m.set_editor_property("never_stream", True)
+    m.set_editor_property("srgb", True)
+    eal.save_loaded_asset(m)
+    log("game map imported")
+
+
 def tex(name):
     path = name if name.startswith("/") else "%s/%s" % (TEX_DST, name)
     t = unreal.load_asset(path)

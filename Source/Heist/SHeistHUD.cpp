@@ -5,6 +5,7 @@
 #include "HeistStorySubsystem.h"
 #include "HeistStyle.h"
 #include "SHeistLoadingScreen.h"
+#include "SHeistMapView.h"
 #include "SHeistStartScreen.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
@@ -50,6 +51,7 @@ const TArray<TPair<FText, FText>>& SHeistHUD::ControlList()
 		{ LOCTEXT("KCrouch", "C"), LOCTEXT("Crouch", "Crouch / stand") },
 		{ LOCTEXT("KUse", "E"), LOCTEXT("Use", "Talk, open doors, use objects") },
 		{ LOCTEXT("KReply", "1 - 5"), LOCTEXT("Reply", "Pick a reply in conversations") },
+		{ LOCTEXT("KMap", "M"), LOCTEXT("Map", "Map") },
 		{ LOCTEXT("KJournal", "J"), LOCTEXT("Journal", "Journal") },
 		{ LOCTEXT("KHelp", "H"), LOCTEXT("Help", "Hide these controls") },
 		{ LOCTEXT("KSave", "F5"), LOCTEXT("QuickSave", "Quick save") },
@@ -106,6 +108,18 @@ void SHeistHUD::Construct(const FArguments& InArgs)
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(8.f, 0.f, 0.f, 0.f)
 			[
 				SNew(STextBlock).Text(LOCTEXT("ShowControls", "Controls")).Font(HeistStyle::Font("Bold", 11, 60)).ColorAndOpacity(HeistStyle::White).ShadowOffset(FVector2D(1.f, 1.f)).ShadowColorAndOpacity(TextShadow)
+			]
+		]
+		// Minimap, bottom left.
+		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Bottom).Padding(40.f, 0.f, 0.f, 34.f)
+		[
+			SNew(SBox).WidthOverride(320.f).HeightOverride(200.f)
+			.Visibility_Lambda([this]() { return InGame() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+			[
+				SNew(SBorder).BorderImage(HeistStyle::Solid()).BorderBackgroundColor(HeistStyle::Black.CopyWithNewOpacity(0.85f)).Padding(3.f)
+				[
+					SNew(SHeistMapView).Owner(Owner).bMinimap(true)
+				]
 			]
 		]
 		// Subtitles: what someone just said about the job, under the action (GTA-style).
@@ -306,6 +320,18 @@ TSharedRef<SWidget> SHeistHUD::MakeObjectiveBox()
 					[
 						// Fixed wrap width (auto-wrap inside an auto-sized box collapses to a narrow column).
 						SNew(STextBlock).Font(HeistStyle::Font("Bold", 16)).ColorAndOpacity(HeistStyle::White).WrapTextAt(360.f).Text_Lambda([this]() { return ObjectiveLine(); })
+					]
+					// A side job running alongside: one smaller line.
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 8.f, 0.f, 0.f)
+					[
+						SNew(STextBlock).Font(HeistStyle::Font("Bold", 12)).ColorAndOpacity(HeistStyle::Grey).WrapTextAt(360.f)
+						.Visibility_Lambda([this]() { const UHeistStorySubsystem* S = Owner.IsValid() ? Owner->GetStory() : nullptr; return S && S->GetActiveSideStep() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+						.Text_Lambda([this]()
+						{
+							const UHeistStorySubsystem* S = Owner.IsValid() ? Owner->GetStory() : nullptr;
+							const FHeistObjectiveStep* Step = S ? S->GetActiveSideStep() : nullptr;
+							return Step ? FText::Format(LOCTEXT("SideLine", "SIDE JOB  ·  {0}"), Step->Objective) : FText::GetEmpty();
+						})
 					]
 				]
 			]

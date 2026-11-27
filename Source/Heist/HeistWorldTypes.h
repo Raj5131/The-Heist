@@ -130,4 +130,9 @@ struct FHeistWorldState
 	UPROPERTY() TMap<FName, FName> Decisions;
 	/** Crew candidates by id -> status. */
 	UPROPERTY() TMap<FName, EHeistCrewStatus> Crew;
+
+	// Side jobs: one can run alongside the main mission.
+	UPROPERTY() FName ActiveSideQuest;
+	UPROPERTY() int32 SideQuestStep = 0;
+	UPROPERTY() TArray<FName> CompletedSideQuests;
 };

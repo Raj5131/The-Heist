@@ -1029,6 +1029,7 @@ npcs = [
     dict(id="Kenji", name="Kenji Mori", loc=[270.8, 11.2, 0.0], yaw=-90.0, tint=[0.05, 0.30, 0.30]),          # Fix-It Cell arcade
     dict(id="Dominic", name="Dominic Reyes", loc=[57.0, -8.4, 0.0], yaw=90.0, tint=[0.30, 0.22, 0.12]),       # Taller Ruiz
     dict(id="Benny", name="Benny Salas", loc=[288.6, 8.4, 0.0], yaw=-90.0, tint=[0.35, 0.03, 0.04]),          # Bodega La Esquina
+    dict(id="Ortega", name="Mrs. Ortega", loc=[293.8, 172.4, 0.0], yaw=-90.0, tint=[0.42, 0.32, 0.45]),       # side job: Parque Delphine
 ]
 areas.append(dict(id="VargaPlaza", name="Meridian Tower, Calusa Boulevard", min=[-462.0, 140.0, -0.5], max=[-436.0, 200.0, 6.0], discoverable=True))
 

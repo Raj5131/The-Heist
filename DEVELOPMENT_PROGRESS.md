@@ -33,8 +33,8 @@ import, map build, HLOD build and the `-HeistShots` check in one go.
 | 5 UI redesign | **Done (first pass)**: new palette and components on every screen. See below. |
 | 6 Chapter campaign | **Done (system + Chapter 1)**: chapters, givers, decisions, crew. See below. |
 | 7 Save slots and start | **Done**: start screen on Play, slot-bound saves with chapter state, F5. See below. |
-| 8 Map and navigation | Next |
-| 9 Integration and QA | Not started |
+| 8 Map and navigation | **Done**: minimap, full map, waypoints with street routes, NPC markers, side jobs. See below. |
+| 9 Integration and QA | Next |
 
 Owner's saves: backed up to `Saved/SaveGames/Backup_2026-11-27_before_stage1_test/` before the automated
 checks (which play Mission 1 in Slot A). Restore them from there if needed.
@@ -166,7 +166,27 @@ checks (which play Mission 1 in Slot A). Restore them from there if needed.
 - Automated check: saves, wipes, reloads and compares chapter, missions, step, decisions, crew and cash
   (identical), and checks the other slot's file did not change.
 
-**Next (Stage 8)**: minimap and full map with markers, waypoints and side quests (see the brief).
+### Stage 8: map, navigation, side jobs (2026-11-27)
+- **Map image**: `Tools/City/MakeGameMap.py` draws Port Alamar from the city data (streets with brighter
+  arterials, building footprints, parks, shore, bay, the island and causeway) into a 4096 px UI texture.
+- **Map data**: `AHeistMapData` (always loaded, placed by the map build) holds every NPC, area and usable
+  object position and the street grid, so markers and routes work for parts of the city that haven't streamed.
+- **Minimap** (bottom left): centred on Eli, turns with the camera, player arrow, markers, the waypoint and its
+  route; objective and waypoint markers stay pinned to the edge when off the minimap.
+- **Full map** (M): a frosted-glass panel in the middle of the screen (the game shows around it), real cursor,
+  drag to pan, wheel or IN/OUT to zoom around the cursor, right-click to set or remove a waypoint, hover for
+  names (markers, else the nearest named place), FIND ME, a legend that jumps to each marker, M/Esc to close.
+- **Waypoints**: a route along the street grid (Dijkstra over the intersections) drawn in deep red on both maps,
+  cleared on arrival.
+- **Markers**: the one available main-mission giver (turquoise), mission objectives (turquoise), givers with
+  missions later (hollow grey "not yet"), side-job givers (white), the waypoint (deep red).
+- **Side jobs**: a separate list that runs alongside the story (one at a time, any number of givers); the
+  objective box shows a SIDE JOB line. First one: Mrs. Ortega's Letter (Parque Delphine -> the Iglesia -> back,
+  $60). New side jobs are data plus a conversation, no map changes needed.
+- Automated check: map data loaded (27 points, 20 streets), markers (1 available giver, 2 locked, 1 side job),
+  a 634 m street route to City Hall, map/minimap screenshots, the side job end to end.
+
+**Next (Stage 9)**: integration and QA across everything (see the brief).
 
 Performance note: a late run measured the pawn shop interior at 37-49 fps on LOW (56 earlier in the night) while
 the city views held ~60; worth re-measuring on a cool machine before optimising.

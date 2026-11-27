@@ -1,5 +1,7 @@
 #include "HeistPlayerController.h"
 
+#include "SHeistMapScreen.h"
+
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/LocalPlayer.h"
@@ -122,6 +124,11 @@ void AHeistPlayerController::SetupInputComponent()
 	Input->BindAction(CrouchAction, ETriggerEvent::Started, this, &AHeistPlayerController::OnCrouch);
 	Input->BindAction(InteractAction, ETriggerEvent::Started, this, &AHeistPlayerController::OnInteract);
 	Input->BindAction(PauseAction, ETriggerEvent::Started, this, &AHeistPlayerController::OnPause);
+	Input->BindActionValueLambda(MapAction, ETriggerEvent::Started, [this](const FInputActionValue&)
+	{
+		if (MapScreen.IsValid()) { CloseMap(); }
+		else if (bWorldReady && !PauseMenu.IsValid() && !Journal.IsValid() && !DialogueView.bActive) { OpenMap(); }
+	});
 	// F5: save to your slot any time you're free to move (not mid-conversation, not in a menu).
 	Input->BindActionValueLambda(QuickSaveAction, ETriggerEvent::Started, [this](const FInputActionValue&)
 	{
@@ -155,6 +162,7 @@ void AHeistPlayerController::BuildInput()
 	InteractAction = MakeAction(TEXT("IA_Interact"), EInputActionValueType::Boolean);
 	PauseAction = MakeAction(TEXT("IA_Pause"), EInputActionValueType::Boolean, true);
 	QuickSaveAction = MakeAction(TEXT("IA_QuickSave"), EInputActionValueType::Boolean);
+	MapAction = MakeAction(TEXT("IA_Map"), EInputActionValueType::Boolean, true);
 	JournalAction = MakeAction(TEXT("IA_Journal"), EInputActionValueType::Boolean, true);
 	ControlsAction = MakeAction(TEXT("IA_Controls"), EInputActionValueType::Boolean, true);
 
@@ -177,6 +185,8 @@ void AHeistPlayerController::BuildInput()
 	Mapping->MapKey(InteractAction, EKeys::E);
 	Mapping->MapKey(InteractAction, EKeys::Gamepad_FaceButton_Left);
 	Mapping->MapKey(QuickSaveAction, EKeys::F5);
+	Mapping->MapKey(MapAction, EKeys::M);
+	Mapping->MapKey(MapAction, EKeys::Gamepad_Special_Left);
 	Mapping->MapKey(PauseAction, EKeys::Escape);
 	Mapping->MapKey(PauseAction, EKeys::P);
 	Mapping->MapKey(PauseAction, EKeys::Gamepad_Special_Right);
@@ -313,6 +323,12 @@ void AHeistPlayerController::PlayerTick(float DeltaTime)
 		if (!IsPaused()) { Story->AddPlayTime(DeltaTime); }
 	}
 	UpdateFocus();
+	// Arriving at a waypoint clears it.
+	if (bHasWaypoint && GetPawn() && FVector2D::Distance(FVector2D(GetPawn()->GetActorLocation()), Waypoint) < 1500.f)
+	{
+		ClearWaypoint();
+		HandleToast(LOCTEXT("Arrived", "Waypoint"), LOCTEXT("ArrivedBody", "You're here."));
+	}
 }
 
 void AHeistPlayerController::UpdateWorldLoading(float DeltaTime)
@@ -531,6 +547,33 @@ void AHeistPlayerController::ClosePauseMenu()
 	RefreshInputMode();
 }
 
+void AHeistPlayerController::OpenMap()
+{
+	if (MapScreen.IsValid()) { return; }
+	MapScreen = SNew(SHeistMapScreen).Owner(this);
+	ShowMenuWidget(MapScreen.ToSharedRef(), 45);
+	SetPause(true);
+	RefreshInputMode();
+}
+
+void AHeistPlayerController::CloseMap()
+{
+	RemoveMenuWidget(MapScreen);
+	SetPause(false);
+	RefreshInputMode();
+}
+
+void AHeistPlayerController::SetWaypoint(const FVector2D& World)
+{
+	bHasWaypoint = true;
+	Waypoint = World;
+}
+
+void AHeistPlayerController::ClearWaypoint()
+{
+	bHasWaypoint = false;
+}
+
 void AHeistPlayerController::OpenJournal()
 {
 	if (Journal.IsValid()) { return; }
@@ -549,7 +592,7 @@ void AHeistPlayerController::CloseJournal()
 
 void AHeistPlayerController::RefreshInputMode()
 {
-	TSharedPtr<SWidget> Menu = PauseMenu.IsValid() ? PauseMenu : Journal;
+	TSharedPtr<SWidget> Menu = PauseMenu.IsValid() ? PauseMenu : (Journal.IsValid() ? Journal : MapScreen);
 	if (Menu.IsValid())
 	{
 		FInputModeGameAndUI Mode;

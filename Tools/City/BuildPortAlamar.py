@@ -376,6 +376,55 @@ for i, w in enumerate(LAYOUT["water"]):
     a.set_editor_property("is_spatially_loaded", False)
 log("water bodies: %d" % len(LAYOUT["water"]))
 
+# Map data for the minimap and the pause map: every NPC, area and usable object, and the street grid
+# for routes. Always loaded, so markers work for parts of the city that have not streamed in.
+import sys as _sys
+_sys.path.insert(0, os.path.join(ROOT, "Tools", "City"))
+import CityPlan as _CP  # noqa: E402
+_kind = unreal.HeistMapPointKind
+_K_NPC = getattr(_kind, "NPC", None) or getattr(_kind, "Npc")
+_K_AREA = getattr(_kind, "AREA", None) or getattr(_kind, "Area")
+_K_OBJ = getattr(_kind, "OBJECT", None) or getattr(_kind, "Object")
+
+
+def _point(pid, name, loc, kind):
+    p = unreal.HeistMapPoint()
+    p.set_editor_property("id", pid)
+    p.set_editor_property("name", name)
+    p.set_editor_property("location", loc)
+    p.set_editor_property("kind", kind)
+    return p
+
+
+_points = []
+for n in LAYOUT["npcs"]:
+    _points.append(_point(n["id"], n["name"], P(n["loc"]), _K_NPC))
+for ar in LAYOUT["areas"]:
+    c = [(ar["min"][i] + ar["max"][i]) / 2 for i in range(3)]
+    _points.append(_point(ar["id"], ar["name"], P(c), _K_AREA))
+for u in LAYOUT["usables"]:
+    _points.append(_point(u["id"], u.get("prompt", u["id"]), P(u["loc"]), _K_OBJ))
+_streets = []
+for st in _CP.STREETS:
+    m = unreal.HeistMapStreet()
+    if st.axis == "x":
+        m.set_editor_property("along_x", True)
+        m.set_editor_property("c", -st.c * 100.0)
+        m.set_editor_property("lo", st.lo * 100.0)
+        m.set_editor_property("hi", st.hi * 100.0)
+    else:
+        m.set_editor_property("along_x", False)
+        m.set_editor_property("c", st.c * 100.0)
+        m.set_editor_property("lo", -st.hi * 100.0)
+        m.set_editor_property("hi", -st.lo * 100.0)
+    _streets.append(m)
+md = spawn(unreal.HeistMapData, unreal.Vector(0, 0, 0), label="MapData", folder="Gameplay")
+md.set_editor_property("points", _points)
+md.set_editor_property("streets", _streets)
+md.set_editor_property("world_rect", unreal.Box2D(unreal.Vector2D(-120000.0, -135000.0), unreal.Vector2D(130000.0, 115000.0)))
+md.set_editor_property("is_spatially_loaded", False)
+log("map data: %d points, %d streets" % (len(_points), len(_streets)))
+
 # ------------------------------------------------------------------ lights
 for i, l in enumerate(LAYOUT["lights"]):
     cls = {"rect": unreal.RectLight, "spot": unreal.SpotLight, "point": unreal.PointLight}[l["type"]]

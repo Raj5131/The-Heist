@@ -96,8 +96,10 @@ void AHeistNPC::Tick(float DeltaSeconds)
 FText AHeistNPC::GetInteractPrompt(const AHeistPlayerController* PC) const
 {
 	// "Rosa Quintero" -> "Talk to Rosa": first names, the way people actually talk.
+	// Titles stay ("Mrs. Ortega"), everyone else by first name.
 	FString First = DisplayName.ToString();
-	First.Split(TEXT(" "), &First, nullptr);
+	FString Rest;
+	if (First.Split(TEXT(" "), &First, &Rest) && First.EndsWith(TEXT("."))) { First += TEXT(" ") + Rest; }
 	return FText::Format(LOCTEXT("Talk", "Talk to {0}"), FText::FromString(First));
 }
 

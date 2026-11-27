@@ -147,6 +147,26 @@ void UHeistStorySubsystem::BuildMissions()
 				LOCTEXT("C1c2h", "Benny: \"Tell Dominic I said hi. He'll know what that means.\"")),
 		});
 
+	// ---- Side jobs: givers around the city, available alongside the story (Chapter = first chapter offered).
+	{
+		FHeistMissionDef Q;
+		Q.Id = TEXT("S_OrtegasLetter");
+		Q.Chapter = 1;
+		Q.GiverId = TEXT("Ortega");
+		Q.GiverPlace = LOCTEXT("PlPark", "Parque Delphine, Las Palmas");
+		Q.Title = LOCTEXT("SQ1", "Mrs. Ortega's Letter");
+		Q.Synopsis = LOCTEXT("SQ1S", "A letter for the priest at the Iglesia de la Caridad, and Mrs. Ortega's knees aren't what they were.");
+		Q.CashReward = 60;
+		Q.Steps = {
+			Step(EHeistObjectiveType::TalkTo, TEXT("Ortega"), LOCTEXT("SQ1a", "Talk to Mrs. Ortega in Parque Delphine."), FText::GetEmpty()),
+			Step(EHeistObjectiveType::ReachArea, TEXT("Iglesia"), LOCTEXT("SQ1b", "Drop the letter at the Iglesia de la Caridad."),
+				LOCTEXT("SQ1bh", "Mrs. Ortega: \"Father Ruiz. Hand it to him, not the secretary. She reads everything.\"")),
+			Step(EHeistObjectiveType::TalkTo, TEXT("Ortega"), LOCTEXT("SQ1c", "Tell Mrs. Ortega it's delivered."), FText::GetEmpty()),
+		};
+		Q.bPlayable = true;
+		SideQuests.Add(Q);
+	}
+
 	// ---- Chapters 2-5: outlined, built one chapter at a time.
 	Add(TEXT("C2_GalaSeason"), 2, nullptr, FText::GetEmpty(), LOCTEXT("C2a", "Gala Season"), LOCTEXT("C2aS", "Mara Okafor can get two people inside the Meridian Gala."), 0, {});
 	Add(TEXT("C2_OpenHouse"), 2, nullptr, FText::GetEmpty(), LOCTEXT("C2b", "Open House"), LOCTEXT("C2bS", "Walk the Meridian Pavilion as a visitor. Count the cameras."), 0, {});
@@ -288,6 +308,49 @@ FString UHeistStorySubsystem::GetProgressTitle() const
 	return TEXT("Story complete");
 }
 
+const FHeistMissionDef* UHeistStorySubsystem::GetActiveSideQuest() const
+{
+	return State.ActiveSideQuest.IsNone() ? nullptr : SideQuests.FindByPredicate([this](const FHeistMissionDef& Q) { return Q.Id == State.ActiveSideQuest; });
+}
+
+const FHeistObjectiveStep* UHeistStorySubsystem::GetActiveSideStep() const
+{
+	const FHeistMissionDef* Q = GetActiveSideQuest();
+	return Q && Q->Steps.IsValidIndex(State.SideQuestStep) ? &Q->Steps[State.SideQuestStep] : nullptr;
+}
+
+bool UHeistStorySubsystem::IsSideQuestAvailable(FName QuestId) const
+{
+	const FHeistMissionDef* Q = SideQuests.FindByPredicate([QuestId](const FHeistMissionDef& D) { return D.Id == QuestId; });
+	return Q && State.ActiveSideQuest.IsNone() && !State.CompletedSideQuests.Contains(QuestId) && State.Chapter >= Q->Chapter
+		&& HasFlag(TEXT("Rosa_Briefing"));   // after the first morning at the shop
+}
+
+bool UHeistStorySubsystem::SideStepMatches(EHeistObjectiveType Type, FName Id) const
+{
+	const FHeistObjectiveStep* S = GetActiveSideStep();
+	return S && S->Type == Type && S->TargetId == Id;
+}
+
+void UHeistStorySubsystem::AdvanceSideStep()
+{
+	const FHeistMissionDef* Q = GetActiveSideQuest();
+	if (!Q) { return; }
+	if (State.SideQuestStep + 1 >= Q->Steps.Num())
+	{
+		State.CompletedSideQuests.AddUnique(Q->Id);
+		if (UHeistCampaignSubsystem* Campaign = GetGameInstance()->GetSubsystem<UHeistCampaignSubsystem>()) { Campaign->Money += Q->CashReward; }
+		OnToast.Broadcast(LOCTEXT("SideDone", "Side job done"), FText::Format(LOCTEXT("SideDoneB", "{0}  ·  +${1}"), Q->Title, FText::AsNumber(Q->CashReward)));
+		State.ActiveSideQuest = NAME_None;
+		State.SideQuestStep = 0;
+	}
+	else
+	{
+		++State.SideQuestStep;
+	}
+	OnObjectiveChanged.Broadcast();
+}
+
 bool UHeistStorySubsystem::IsObjectiveTarget(FName Id) const
 {
 	const FHeistObjectiveStep* S = GetActiveStep();
@@ -320,6 +383,22 @@ void UHeistStorySubsystem::NotifyConversationFinished(FName NpcId)
 		return;
 	}
 	if (StepMatches(EHeistObjectiveType::TalkTo, NpcId)) { AdvanceStep(); }
+	// Side jobs: a free giver starts one; the running one advances like a mission.
+	if (State.ActiveSideQuest.IsNone())
+	{
+		for (const FHeistMissionDef& Q : SideQuests)
+		{
+			if (Q.GiverId == NpcId && IsSideQuestAvailable(Q.Id))
+			{
+				State.ActiveSideQuest = Q.Id;
+				State.SideQuestStep = 0;
+				OnToast.Broadcast(LOCTEXT("SideStart", "Side job"), Q.Title);
+				AdvanceSideStep();   // the first step was talking to the giver
+				return;
+			}
+		}
+	}
+	else if (SideStepMatches(EHeistObjectiveType::TalkTo, NpcId)) { AdvanceSideStep(); }
 }
 
 void UHeistStorySubsystem::NotifyInteracted(FName ObjectId)
@@ -337,11 +416,13 @@ void UHeistStorySubsystem::NotifyInteracted(FName ObjectId)
 			LOCTEXT("CollectedBody", "A final notice from your landlord. Your old phone, dead since the storm. A letter from Meridian Shores Sales. And your pay, $400, with a note from Rosa: \"Eat something.\""));
 	}
 	if (StepMatches(EHeistObjectiveType::Interact, ObjectId)) { AdvanceStep(); }
+	if (SideStepMatches(EHeistObjectiveType::Interact, ObjectId)) { AdvanceSideStep(); }
 }
 
 void UHeistStorySubsystem::NotifyReachedArea(FName AreaId)
 {
 	if (StepMatches(EHeistObjectiveType::ReachArea, AreaId)) { AdvanceStep(); }
+	if (SideStepMatches(EHeistObjectiveType::ReachArea, AreaId)) { AdvanceSideStep(); }
 }
 
 bool UHeistStorySubsystem::DiscoverPlace(FName PlaceId, const FText& DisplayName)
@@ -409,6 +490,7 @@ FHeistConversation UHeistStorySubsystem::GetConversation(FName NpcId) const
 	if (NpcId == TEXT("Kenji")) { return KenjiConversation(); }
 	if (NpcId == TEXT("Dominic")) { return DominicConversation(); }
 	if (NpcId == TEXT("Benny")) { return BennyConversation(); }
+	if (NpcId == TEXT("Ortega")) { return OrtegaConversation(); }
 	return FHeistConversation();
 }
 
@@ -698,6 +780,34 @@ FHeistConversation UHeistStorySubsystem::BennyConversation() const
 	C.Lines = { Line(Benny, GetCrewStatus(TEXT("Benny")) == EHeistCrewStatus::Recruited
 		? LOCTEXT("N5", "You need something moved, sold or forgotten, you know where I am.")
 		: LOCTEXT("N6", "Nice day for it. Whatever it is.")) };
+	return C;
+}
+
+FHeistConversation UHeistStorySubsystem::OrtegaConversation() const
+{
+	FHeistConversation C;
+	const FText Ortega = LOCTEXT("SpkOrtega", "Mrs. Ortega");
+	const FText Eli = SpkEli();
+	if (IsSideQuestAvailable(TEXT("S_OrtegasLetter")))
+	{
+		C.Lines = {
+			Line(Ortega, LOCTEXT("O1", "You're Rosa's boy. The tall one.")),
+			Line(Eli, LOCTEXT("O2", "That's me.")),
+			Line(Ortega, LOCTEXT("O3", "Take this to Father Ruiz at the Iglesia de la Caridad. My knees and that church don't agree anymore.")),
+		};
+		return C;
+	}
+	if (SideStepMatches(EHeistObjectiveType::TalkTo, TEXT("Ortega")))
+	{
+		C.Lines = {
+			Line(Eli, LOCTEXT("O4", "Father Ruiz has your letter.")),
+			Line(Ortega, LOCTEXT("O5", "Good. Here, for the bus. Don't argue with me, I was arguing with men before your father was born.")),
+		};
+		return C;
+	}
+	C.Lines = { Line(Ortega, State.CompletedSideQuests.Contains(TEXT("S_OrtegasLetter"))
+		? LOCTEXT("O6", "The pigeons in this park have better manners than the city council.")
+		: LOCTEXT("O7", "Not now, mijo. I'm counting pigeons.")) };
 	return C;
 }
 

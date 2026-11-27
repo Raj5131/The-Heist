@@ -8,6 +8,8 @@
 #include "GameFramework/PlayerStart.h"
 #include "HeistDevShots.h"
 #include "HeistMaps.h"
+#include "SHeistMapView.h"
+#include "HeistMap.h"
 #include "HeistPlayerCharacter.h"
 #include "HeistPlayerController.h"
 #include "HeistSettings.h"
@@ -557,6 +559,19 @@ void AHeistWorldGameMode::RunWorldShots()
 		};
 		Seq->Do([Story]() { Story()->SetPlayMode(EHeistPlayMode::Storyline); });
 		Log(TEXT("start"));
+		Seq->Do([PC]() { if (PC()) { PC()->OpenMap(); } })
+		.Wait(0.8f)
+		.Do([PC]()
+		{
+			TArray<FHeistMapMarker> M;
+			HeistMap::CollectMarkers(PC(), M);
+			int32 Avail = 0, Locked = 0, Side = 0;
+			for (const FHeistMapMarker& K : M) { Avail += K.Priority == 30 ? 1 : 0; Locked += K.bHollow ? 1 : 0; Side += K.Priority == 15 ? 1 : 0; }
+			UE_LOG(LogTemp, Display, TEXT("HeistShots: map markers: %d available main giver, %d locked givers, %d side jobs"), Avail, Locked, Side);
+		})
+		.Shot(TEXT("HeistMapGivers"))
+		.Do([PC]() { if (PC()) { PC()->CloseMap(); } })
+		.Wait(0.3f);
 		GoTo(Ch1World(271.0, 7.0, 0.97), TEXT("Kenji"));       // out of order: Kenji is not the giver yet
 		Talk(TEXT(""));
 		Log(TEXT("after talking to Kenji first (must not start)"));
@@ -622,6 +637,42 @@ void AHeistWorldGameMode::RunWorldShots()
 				bSaved, bLoaded, bSame, After.Chapter, After.CompletedMissions.Num(), After.Decisions.Num(), After.Crew.Num(), C->Money,
 				OtherBefore.SavedAt == OtherAfter.SavedAt && OtherBefore.MissionTitle == OtherAfter.MissionTitle);
 		});
+
+		// Side job: Mrs. Ortega's letter (any time; runs alongside the story).
+		GoTo(Ch1World(296.0, 169.0, 0.97), TEXT("Ortega"));
+		Talk(TEXT(""));
+		Seq->Do([Story]() { UE_LOG(LogTemp, Display, TEXT("HeistShots: side job active=%s step %d"), *Story()->GetState().ActiveSideQuest.ToString(), Story()->GetState().SideQuestStep); })
+		.Shot(TEXT("HeistSideJob"));
+		GoTo(Ch1World(33.0, -8.0, 0.97), NAME_None);               // Iglesia de la Caridad
+		Seq->Do([Story]() { UE_LOG(LogTemp, Display, TEXT("HeistShots: side job at the church step %d"), Story()->GetState().SideQuestStep); });
+		GoTo(Ch1World(296.0, 169.0, 0.97), TEXT("Ortega"));
+		Talk(TEXT(""));
+		Seq->Do([Story, this]()
+		{
+			const UHeistCampaignSubsystem* C = GetGameInstance()->GetSubsystem<UHeistCampaignSubsystem>();
+			UE_LOG(LogTemp, Display, TEXT("HeistShots: side job done=%d cash=%d"), Story()->GetState().CompletedSideQuests.Contains(TEXT("S_OrtegasLetter")), C ? C->Money : -1);
+		});
+
+		// The map: open, waypoint at City Hall with a street route, close, the minimap shows it.
+		GoTo(Ch1World(186.0, 4.0, 0.97), NAME_None);                // outside the pawn shop
+		Seq->Do([PC]() { if (PC()) { PC()->OpenMap(); } })
+		.Wait(0.8f).Shot(TEXT("HeistMapOpen"))
+		.Do([PC]()
+		{
+			if (!PC()) { return; }
+			PC()->SetWaypoint(FVector2D(-405.0 * 100.0, -40.0 * 100.0));
+			const AHeistMapData* D = AHeistMapData::Get(PC()->GetWorld());
+			const TArray<FVector2D> R = D && PC()->GetPawn() ? D->Route(FVector2D(PC()->GetPawn()->GetActorLocation()), PC()->GetWaypoint()) : TArray<FVector2D>();
+			float Len = 0.f;
+			for (int32 i = 1; i < R.Num(); ++i) { Len += FVector2D::Distance(R[i - 1], R[i]); }
+			TArray<FHeistMapMarker> M;
+			HeistMap::CollectMarkers(PC(), M);
+			UE_LOG(LogTemp, Display, TEXT("HeistShots: map data=%d points=%d route points=%d length %.0f m markers=%d"), D != nullptr, D ? D->Points.Num() : 0, R.Num(), Len / 100.f, M.Num());
+		})
+		.Wait(0.6f).Shot(TEXT("HeistMapWaypoint"))
+		.Do([PC]() { if (PC()) { PC()->CloseMap(); } })
+		.Wait(1.0f).Shot(TEXT("HeistMinimap"))
+		.Do([PC]() { if (PC()) { PC()->ClearWaypoint(); } });
 	}
 	Seq->Wait(0.2f)
 	.Do([Story]() { Story()->SetPlayMode(EHeistPlayMode::FreeRoam); UE_LOG(LogTemp, Display, TEXT("HeistShots: free roam=%d"), Story()->GetPlayMode() == EHeistPlayMode::FreeRoam); })
