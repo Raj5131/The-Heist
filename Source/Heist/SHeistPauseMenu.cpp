@@ -133,7 +133,7 @@ FReply SHeistPauseMenu::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& 
 {
 	if ((InKeyEvent.GetKey() == EKeys::Escape || InKeyEvent.GetKey() == EKeys::BackSpace) && Page != EPage::Main)
 	{
-		ShowPage(EPage::Main);
+		ShowPage(Page == EPage::ConfirmHigh ? EPage::Settings : EPage::Main);
 		return FReply::Handled();
 	}
 	// On the main page Esc falls through to the game's Pause action, which resumes.
@@ -165,6 +165,7 @@ void SHeistPauseMenu::ShowPage(EPage NewPage)
 	case EPage::Settings: PageHost->SetContent(MakeSettings()); break;
 	case EPage::Controls: PageHost->SetContent(MakeControls()); break;
 	case EPage::ConfirmQuit: PageHost->SetContent(MakeConfirmQuit()); break;
+	case EPage::ConfirmHigh: PageHost->SetContent(MakeConfirmHigh()); break;
 	default: PageHost->SetContent(MakeMain()); break;
 	}
 }
@@ -230,8 +231,44 @@ TSharedRef<SWidget> SHeistPauseMenu::MakeSettings()
 	auto S = [this]() { return Owner.IsValid() ? Owner->GetSettings() : FHeistSettings(); };
 	auto OnOff = [](bool b) { return b ? LOCTEXT("On", "On") : LOCTEXT("Off", "Off"); };
 
-	AddRow(LOCTEXT("Quality", "Graphics quality"), [S]() { return FText::FromString(FHeistSettings::QualityName(S().Quality)); },
-		[](FHeistSettings& X, int32 D) { X.Quality = FMath::Clamp(X.Quality + D, 0, 3); });
+	// Graphics: LOW applies at once; HIGH asks first (it can cost a lot of frame rate).
+	{
+		TWeakObjectPtr<AHeistPlayerController> PC = Owner;
+		auto Toggle = [this, PC](int32)
+		{
+			if (!PC.IsValid()) { return; }
+			if (PC->GetSettings().Graphics == EHeistGraphics::High)
+			{
+				FHeistSettings X = PC->GetSettings();
+				X.Graphics = EHeistGraphics::Low;
+				PC->ApplySettings(X);
+			}
+			else { ShowPage(EPage::ConfirmHigh); }
+		};
+		Rows->AddSlot().AutoHeight().Padding(0.f, 5.f)
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text(LOCTEXT("Graphics", "Graphics")).Font(HeistStyle::Font("Bold", 15)).ColorAndOpacity(HeistStyle::Bone)]
+				+ SVerticalBox::Slot().AutoHeight()
+				[
+					SNew(STextBlock).Font(HeistStyle::Font("Regular", 12)).ColorAndOpacity(HeistStyle::Dim)
+					.Text_Lambda([S]() { return S().Graphics == EHeistGraphics::High ? LOCTEXT("HighSub", "Enhanced lighting, shadows and reflections") : LOCTEXT("LowSub", "Optimized for a steady frame rate"); })
+				]
+			]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[HeistMenu::MakeSmallButton(LOCTEXT("Prev", "<"), [Toggle]() { Toggle(-1); }, true, 44.f)]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			[
+				SNew(SBox).WidthOverride(170.f).HAlign(HAlign_Center)
+				[
+					SNew(STextBlock).Font(HeistStyle::Font("Bold", 14, 60)).ColorAndOpacity(HeistStyle::Bone).Text_Lambda([S]() { return FHeistSettings::GraphicsName(S().Graphics); })
+				]
+			]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[HeistMenu::MakeSmallButton(LOCTEXT("Next", ">"), [Toggle]() { Toggle(1); }, true, 44.f)]
+		];
+	}
 	AddRow(LOCTEXT("FrameCap", "Frame rate limit"), [S]() { return FText::FromString(FHeistSettings::FrameLimitName(S().FrameLimit)); },
 		[](FHeistSettings& X, int32 D) { X.FrameLimit = FMath::Clamp(X.FrameLimit + D, 0, 3); });
 	AddRow(LOCTEXT("VSync", "V-Sync"), [S, OnOff]() { return OnOff(S().bVSync); }, [](FHeistSettings& X, int32) { X.bVSync = !X.bVSync; });
@@ -291,6 +328,48 @@ TSharedRef<SWidget> SHeistPauseMenu::MakeControls()
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Left).Padding(0.f, 22.f, 0.f, 0.f)
 			[
 				HeistMenu::MakeSmallButton(LOCTEXT("Back2", "BACK"), [this]() { ShowPage(EPage::Main); }, true, 140.f)
+			]
+		];
+}
+
+TSharedRef<SWidget> SHeistPauseMenu::MakeConfirmHigh()
+{
+	TWeakObjectPtr<AHeistPlayerController> PC = Owner;
+	const bool bLumen = FHeistSettings::SupportsLumen();
+	const bool bRT = FHeistSettings::SupportsHardwareRayTracing();
+	const FText Detail = bRT ? LOCTEXT("HighRT", "This machine supports hardware ray tracing, so High uses it for lighting and reflections.")
+		: (bLumen ? LOCTEXT("HighLumen", "Lighting and reflections switch to Lumen. Hardware ray tracing isn't available on this machine, so it stays off.")
+			: LOCTEXT("HighNoLumen", "This machine can't run Lumen, so High improves shadows, reflections and draw distance only."));
+	return SNew(SBox).WidthOverride(640.f)
+		[
+			SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight()
+			[
+				SNew(STextBlock).Text(LOCTEXT("HighQ", "Switch to High?")).Font(HeistStyle::Font("Bold", 22)).ColorAndOpacity(HeistStyle::Bone)
+			]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 8.f, 0.f, 6.f)
+			[
+				SNew(STextBlock).Text(LOCTEXT("HighBody", "High needs a powerful graphics card. Expect a much lower frame rate on laptops and older machines. You can switch back here at any time."))
+				.Font(HeistStyle::Font("Regular", 14)).ColorAndOpacity(HeistStyle::Mist).AutoWrapText(true)
+			]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 22.f)
+			[
+				SNew(STextBlock).Text(Detail).Font(HeistStyle::Font("Regular", 12)).ColorAndOpacity(HeistStyle::Dim).AutoWrapText(true)
+			]
+			+ SVerticalBox::Slot().AutoHeight()
+			[
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().Padding(0.f, 0.f, 12.f, 0.f)[HeistMenu::MakeSmallButton(LOCTEXT("UseHigh", "USE HIGH"), [this, PC]()
+				{
+					if (PC.IsValid())
+					{
+						FHeistSettings X = PC->GetSettings();
+						X.Graphics = EHeistGraphics::High;
+						PC->ApplySettings(X);
+					}
+					ShowPage(EPage::Settings);
+				})]
+				+ SHorizontalBox::Slot().AutoWidth()[HeistMenu::MakeSmallButton(LOCTEXT("KeepLow", "KEEP LOW"), [this]() { ShowPage(EPage::Settings); })]
 			]
 		];
 }

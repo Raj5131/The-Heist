@@ -94,6 +94,23 @@ repeating tiles do not read as a grid.
 | **Distance-field shadows** | On | Cascaded shadow maps to 120 m for detail, ray-traced distance-field shadows to 600 m for the towers' long shadows. Cheap because the distance fields are already built for sky occlusion; disabled per mesh for flat things (markings, water, cars). |
 | **Data layers for interiors** | Not needed yet | Only the pawn shop is enterable; its props cull at 25-50 m and the closed shell occludes them. The lit shop windows elsewhere are a few quads inside each building mesh. Data layers come with the first enterable interiors (Café Marisol). |
 
+## Graphics presets (`HeistSettings`)
+
+Two presets, applied by `FHeistSettings::ApplyGraphics` (engine scalability groups plus renderer variables set
+with SetByCode priority, so they override DefaultEngine.ini) and `ApplyToWorld` (the sun's cascade distance,
+cascade count, distance-field shadow distance and contact shadows):
+
+| | LOW (default) | HIGH |
+|---|---|---|
+| Scalability | High; effects, foliage, GI groups lowered | Epic; GI group at High (Lumen standard tier) |
+| GI / reflections | none (sky light + DFAO) / SSR quality 2 | Lumen GI / Lumen reflections (software tracing) |
+| Sun shadows | CSM 2048, 3 cascades, 120 m; DF shadows 600 m | CSM 4096, 4 cascades, 200 m; DF shadows 1 km; contact shadows |
+| Other | view distance 1.0, 8x aniso | view distance 1.6, 16x aniso, SSR 4 |
+
+Hardware ray tracing needs `r.RayTracing` in the project and a supporting GPU; it is used only when
+`IsRayTracingEnabled()` is true. `r.EyeAdaptation.CachedLightingPreExposure` is 6.5 so Lumen's cached lighting
+covers EV -5.5..14.5 (the midday Florida sun reaches EV 14).
+
 ## Physics
 
 Chaos physics with real masses: Eli is 80 kg; cardboard boxes 3-9 kg, dive tanks 14 kg, the office chair

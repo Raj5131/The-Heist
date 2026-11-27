@@ -27,14 +27,17 @@ public:
 	virtual bool SupportsKeyboardFocus() const override { return true; }
 	virtual FReply OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent) override;
 	virtual void Tick(const FGeometry& AllottedGeometry, const double InCurrentTime, const float InDeltaTime) override;
+	/** Dev check only: open the Settings page (or the HIGH confirmation) directly. */
+	void DevShowSettings(bool bConfirmHigh) { ShowPage(bConfirmHigh ? EPage::ConfirmHigh : EPage::Settings); }
 
 private:
-	enum class EPage : uint8 { Main, Settings, Controls, ConfirmQuit };
+	enum class EPage : uint8 { Main, Settings, Controls, ConfirmQuit, ConfirmHigh };
 	void ShowPage(EPage NewPage);
 	TSharedRef<SWidget> MakeMain();
 	TSharedRef<SWidget> MakeSettings();
 	TSharedRef<SWidget> MakeControls();
 	TSharedRef<SWidget> MakeConfirmQuit();
+	TSharedRef<SWidget> MakeConfirmHigh();
 	TSharedRef<SWidget> MakeStatus();
 
 	TWeakObjectPtr<AHeistPlayerController> Owner;

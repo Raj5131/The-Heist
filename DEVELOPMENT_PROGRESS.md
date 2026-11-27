@@ -1,6 +1,6 @@
 # Development Progress
 
-Last updated: 2026-11-26. Keep this file current: completed features, work in progress, known bugs, next steps.
+Last updated: 2026-11-27. Keep this file current: completed features, work in progress, known bugs, next steps.
 
 ## Roadmap status
 
@@ -18,25 +18,61 @@ Last updated: 2026-11-26. Keep this file current: completed features, work in pr
 
 ## Overhaul status and handoff
 
-The owner's full request is in `Docs/OVERHAUL_BRIEF.md` (stages 1-9). Work happens on branch `stage-1-world`
-(stage branches are merged to `main` only with the owner). An hourly scheduled task resumes the work if a session
-stops (it checks `Saved/Agent/heartbeat`; create `Saved/Agent/STOP` to stop it).
+The owner's full request is in `Docs/OVERHAUL_BRIEF.md` (stages 1-9). Each stage has its own branch
+(`stage-1-world`, `stage-2-graphics`, ...; each starts from the previous one). Nothing is merged to `main` without
+the owner. An hourly scheduled task resumes the work if a session stops (it checks `Saved/Agent/heartbeat`;
+create `Saved/Agent/STOP` to stop it). `Saved/Agent/rebuild.sh [noimport|noshots|shotsonly]` runs the incremental
+import, map build, HLOD build and the `-HeistShots` check in one go.
 
-**Stage 1 (world expansion): in progress.**
-- Done: `Tools/City/CityPlan.py` (street grid, 112 blocks, recipes), `city_kit.py` (towers, condos, offices, deco and
-  MiMo hotels, City Hall, Hotel Alcazar, Meridian Pavilion, garages, supermarket, gas station, houses, cars, palms,
-  signals, props), `lowrise_kit.py` (shared with Las Palmas; LP output verified identical), `BuildCity.py`
-  (481 meshes, 4177 placements, ground in 128 m tiles, markings, furniture, parked cars, edge barriers/fences/
-  blockers, water and far-land planes, review cameras), new textures (pavers, 29 signs, screens, memorial plaque,
-  water), `M_HeistCurtainWall` + `M_HeistWater` + ~110 new material instances in `ImportCityAssets.py`,
-  `BuildPortAlamar.py` (merges three layouts into the city frame, HLOD layer for buildings/ground, DF shadows, fog,
-  reflection captures), `-HeistShots` camera tour waits for streaming and logs fps per view.
-- Next: (1) finish/verify the mesh import (`Saved/Logs/ImportCity.txt`, look for `HEIST_CITY IMPORT_DONE`);
-  (2) compile C++ (HeistWorldGameMode.cpp changed); (3) run BuildPortAlamar.py; (4) build HLODs with the
-  WorldPartitionHLODsBuilder commandlet (README step 5); (5) run `-game -HeistShots` (back up Saved/SaveGames
-  first), review the `HeistView_2x_*` screenshots in Saved/Screenshots/MacEditor/ and fix what looks wrong
-  (UV/orientation of new typologies, floating or buried props, z-fighting, material look, edge views); (6) record
-  fps; (7) commit, push, move to Stage 2 (graphics presets: `HeistSettings` already applies a quality level).
+| Stage | Status |
+|---|---|
+| 1 World expansion | **Done (first pass)**: downtown Bayfront + Las Palmas back streets, streaming, HLOD, lighting. See below. |
+| 2 Graphics settings | **Done**: LOW / HIGH presets with a HIGH warning, applied and saved. See below. |
+| 3 Water, boundaries, physics, crouch | Next |
+| 4-9 | Not started |
+
+Owner's saves: backed up to `Saved/SaveGames/Backup_2026-11-27_before_stage1_test/` before the automated
+checks (which play Mission 1 in Slot A). Restore them from there if needed.
+
+### Stage 1: world expansion (2026-11-27)
+- **Size**: playable area 1.18 x 0.58 km (was 0.32 x 0.09 km), inside a 1.37 x 0.98 km built backdrop and the bay.
+  60 playable blocks, 20 streets, 91 intersections. Target 2.4 x 2 km when Route 19, Seabreeze, Harbor,
+  Meridian Shores and Gulf Strand are built (their land is backdrop massing now).
+- **Content**: 481 new meshes and ~4,200 placements from `CityPlan.py` + `city_kit.py` + `lowrise_kit.py` via
+  `BuildCity.py`: 12 downtown landmarks (Calusa Trust Tower, Varga's Meridian Tower, One Bayshore, Hotel Alcazar,
+  City Hall, The Sandpiper, deco row, Sunfresh Market, Meridian Pavilion, marina, promenade, Bayfront Park),
+  generated towers / condos / offices / garages / low-rise shops, ~340 Las Palmas houses in six types, garden
+  apartments, Coral Way shops, a school, Calusa Gas, Parque Delphine with the hurricane memorial; streetlights,
+  palms (three species), signals, stop signs, ~830 parked cars, hydrants, bins, bus stops.
+- **Streaming and performance**: World Partition (128 m cells, 256 m range), ground in 128 m tiles, an instanced
+  HLOD layer for buildings and ground (100 HLOD actors), LODs on everything over 1,500 triangles, distance culling
+  on props, cars and houses; Nanite stays off (see TECHNICAL_DESIGN). Measured in the automated run: ~60 fps
+  (the cap) at every review view on LOW, 56 fps in the shop.
+- **Lighting**: cascaded shadows to 120 m plus distance-field shadows to 600 m for the towers, Gulf haze, nine
+  reflection captures, the curtain-wall material (per-pane reflections, blinds, mullions).
+- **Edge**: seawall (invisible wall until swimming exists), closed streets with ROAD CLOSED barriers and fences,
+  backdrop buildings and Meridian Shores cranes beyond; the bay is a first-pass water plane (Stage 3 replaces it).
+- **Pipeline**: incremental import (geometry hashes; 14-mesh change imports in ~1 min instead of ~50), the map
+  build keeps MainMenu (it used to fail trying to recreate it), the camera tour waits for streaming.
+
+### Stage 2: graphics presets (2026-11-27)
+- Settings > Graphics: **LOW** (Optimized, default) or **HIGH** (Enhanced). HIGH asks first: "Switch to High?"
+  with what it costs and whether Lumen / ray tracing will be used on this machine. Applied immediately, saved in
+  GameUserSettings.ini, re-applied at launch (title screen and world). Old 0-3 quality values migrate.
+- LOW: High scalability with lighter effects/foliage/GI groups, CSM 2048 x 3 cascades to 120 m, DF shadows to
+  600 m, SSR quality 2, screen-space GI off.
+- HIGH: Epic scalability (Lumen GI at its standard tier), Lumen global illumination and reflections (software
+  tracing through distance fields), CSM 4096 x 4 cascades to 200 m, DF shadows to 1 km, contact shadows, SSR 4,
+  1.6x view distance, 16x anisotropic filtering. Hardware ray tracing is used only if the project is built with it
+  and the GPU supports it (`IsRayTracingEnabled()`); it is not, so it stays off.
+- Measured (frame cap off, 1600x900, M4): LOW 60 fps outdoors / 56 in the shop; HIGH 38-43 fps outdoors / 27 in
+  the shop. The automated check captures `HeistLow_*` / `HeistHigh_*` pairs and the Settings and warning pages.
+- Known: Lumen runs without mesh cards (`r.MeshCardRepresentation=0` keeps LOW lean), so its far-field bounce
+  is approximate; turning cards on is an option if HIGH should look richer at a memory cost.
+
+**Next (Stage 3)**: replace the bay plane with real water (waves, shoreline, reflections) around all edges, a
+world boundary, swimming, the prop-launch physics bug, and real crouching. Inspect `HeistPlayerCharacter`,
+`HeistPlayerController` (pushing props), the mannequin anim BP, and whether the engine Water plugin is usable.
 
 ## Completed
 

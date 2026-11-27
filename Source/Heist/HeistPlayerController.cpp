@@ -61,6 +61,7 @@ void AHeistPlayerController::BeginPlay()
 
 	Settings = FHeistSettings::Load();
 	Settings.ApplyGraphics();
+	Settings.ApplyToWorld(GetWorld());
 	LoadingProgress = SHeistStartScreen::HandOffProgress;
 
 	if (UHeistStorySubsystem* Story = GetStory())
@@ -504,6 +505,12 @@ void AHeistPlayerController::OpenPauseMenu()
 	RefreshInputMode();
 }
 
+void AHeistPlayerController::DevOpenSettings(bool bConfirmHigh)
+{
+	OpenPauseMenu();
+	if (PauseMenu.IsValid()) { StaticCastSharedPtr<SHeistPauseMenu>(PauseMenu)->DevShowSettings(bConfirmHigh); }
+}
+
 void AHeistPlayerController::ClosePauseMenu()
 {
 	RemoveMenuWidget(PauseMenu);
@@ -579,6 +586,7 @@ void AHeistPlayerController::ApplySettings(const FHeistSettings& NewSettings)
 	Settings = NewSettings;
 	Settings.Save();
 	Settings.ApplyGraphics();
+	Settings.ApplyToWorld(GetWorld());
 	if (AHeistPlayerCharacter* C = GetHeistCharacter()) { C->SetFieldOfView(Settings.FieldOfView); }
 }
 

@@ -53,6 +53,8 @@ public:
 	// Menus
 	void OpenPauseMenu();
 	void ClosePauseMenu();
+	/** Dev check only: pause and show the Settings page or the HIGH confirmation. */
+	void DevOpenSettings(bool bConfirmHigh);
 	void OpenJournal();
 	void CloseJournal();
 	bool IsMenuOpen() const { return PauseMenu.IsValid() || Journal.IsValid(); }

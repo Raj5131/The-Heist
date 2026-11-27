@@ -5,6 +5,7 @@
 #include "HeistDevShots.h"
 #include "HeistPlayerCharacter.h"
 #include "HeistPlayerController.h"
+#include "HeistSettings.h"
 #include "HeistStorySubsystem.h"
 #include "HeistWorldActors.h"
 #include "HeistCampaignSubsystem.h"
@@ -114,6 +115,11 @@ void AHeistWorldGameMode::RunWorldShots()
 	.Do([PC]() { if (PC()) { PC()->OpenPauseMenu(); } })
 	.Wait(0.6f).Shot(TEXT("HeistPause"))
 	.Do([PC]() { if (PC()) { const bool bOk = PC()->SaveGame(); UE_LOG(LogTemp, Display, TEXT("HeistShots: pause-menu save ok=%d"), bOk); PC()->ClosePauseMenu(); } })
+	.Do([PC]() { if (PC()) { PC()->DevOpenSettings(false); } })
+	.Wait(0.6f).Shot(TEXT("HeistSettings"))
+	.Do([PC]() { if (PC()) { PC()->ClosePauseMenu(); PC()->DevOpenSettings(true); } })
+	.Wait(0.6f).Shot(TEXT("HeistSettingsHighWarning"))
+	.Do([PC]() { if (PC()) { PC()->ClosePauseMenu(); } })
 	.Do([PC]() { if (PC()) { PC()->OpenJournal(); } })
 	.Wait(0.6f).Shot(TEXT("HeistJournal"))
 	.Do([PC]() { if (PC()) { PC()->CloseJournal(); } });
@@ -152,6 +158,62 @@ void AHeistWorldGameMode::RunWorldShots()
 		})
 		.Shot(*Name.Replace(TEXT("HeistShot_"), TEXT("HeistView_")));
 	}
+	// Graphics presets: the same views in HIGH and LOW with the frame cap off, so the cost shows in
+	// the log ("HeistShots: preset ..."). The player's own settings are restored afterwards.
+	{
+		const FHeistSettings Original = FHeistSettings::Load();
+		TArray<TWeakObjectPtr<AActor>> PresetViews;
+		for (AActor* View : Views)
+		{
+			for (const FName& Tag : View->Tags)
+			{
+				const FString T = Tag.ToString();
+				if (T.Contains(TEXT("20_Skyline")) || T.Contains(TEXT("22_Calusa")) || T.Contains(TEXT("23_CityHall")) || T.Contains(TEXT("04_Counter"))) { PresetViews.Add(View); }
+			}
+		}
+		for (const EHeistGraphics G : { EHeistGraphics::High, EHeistGraphics::Low })
+		{
+			Seq->Do([this, G]()
+			{
+				if (AHeistPlayerController* P = Cast<AHeistPlayerController>(UGameplayStatics::GetPlayerController(this, 0)))
+				{
+					FHeistSettings S = P->GetSettings();
+					S.Graphics = G;
+					S.FrameLimit = 3;
+					S.bVSync = false;
+					P->ApplySettings(S);
+				}
+			});
+			for (const TWeakObjectPtr<AActor>& WeakView : PresetViews)
+			{
+				FString Name;
+				if (WeakView.IsValid()) { for (const FName& Tag : WeakView->Tags) { if (Tag.ToString().StartsWith(TEXT("HeistShot_"))) { Name = Tag.ToString(); } } }
+				const FString Shot = Name.Replace(TEXT("HeistShot_"), G == EHeistGraphics::High ? TEXT("HeistHigh_") : TEXT("HeistLow_"));
+				Seq->Do([this, WeakView]()
+				{
+					APlayerController* P = UGameplayStatics::GetPlayerController(this, 0);
+					if (P && WeakView.IsValid()) { P->SetViewTargetWithBlend(WeakView.Get(), 0.f); }
+				})
+				.Wait(0.5f).WaitUntil([this]()
+				{
+					UWorldPartitionSubsystem* WP = GetWorld()->GetSubsystem<UWorldPartitionSubsystem>();
+					return (!WP || WP->IsAllStreamingCompleted()) && !IsAsyncLoading();
+				}, 25.f)
+				.Wait(4.0f)
+				.Do([this, Shot]()
+				{
+					const AHeistPlayerController* P = Cast<AHeistPlayerController>(UGameplayStatics::GetPlayerController(this, 0));
+					UE_LOG(LogTemp, Display, TEXT("HeistShots: preset %s fps %.1f"), *Shot, P ? P->GetFps() : 0.f);
+				})
+				.Shot(*Shot);
+			}
+		}
+		Seq->Do([this, Original]()
+		{
+			if (AHeistPlayerController* P = Cast<AHeistPlayerController>(UGameplayStatics::GetPlayerController(this, 0))) { P->ApplySettings(Original); }
+		});
+	}
+
 	Seq->Do([this]()
 	{
 		APlayerController* P = UGameplayStatics::GetPlayerController(this, 0);
