@@ -18,12 +18,12 @@ namespace
 {
 	const FSlateBrush* JournalPanel()
 	{
-		static FSlateRoundedBoxBrush Brush = HeistStyle::Panel(0.8f, 0.12f, 6.f);
+		static FSlateRoundedBoxBrush Brush = HeistStyle::Panel(0.8f);
 		return &Brush;
 	}
 	TSharedRef<STextBlock> Heading(const FText& T)
 	{
-		return SNew(STextBlock).Text(T).Font(HeistStyle::Font("Bold", 11, 300)).ColorAndOpacity(HeistStyle::Steel);
+		return SNew(STextBlock).Text(T).Font(HeistStyle::Font("Bold", 12, 120)).ColorAndOpacity(HeistStyle::Turquoise);
 	}
 }
 
@@ -33,7 +33,7 @@ void SHeistJournal::Construct(const FArguments& InArgs)
 	ChildSlot
 	[
 		SNew(SOverlay)
-		+ SOverlay::Slot()[SNew(SBorder).BorderImage(HeistStyle::White()).BorderBackgroundColor(FLinearColor(0.f, 0.005f, 0.01f, 0.74f))]
+		+ SOverlay::Slot()[SNew(SBorder).BorderImage(HeistStyle::Solid()).BorderBackgroundColor(FLinearColor(0.f, 0.005f, 0.01f, 0.74f))]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[SAssignNew(Host, SBox).WidthOverride(1320.f).HeightOverride(720.f)]
 	];
 	Rebuild();
@@ -49,11 +49,11 @@ void SHeistJournal::Rebuild()
 			SNew(SHorizontalBox)
 			+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Bottom)
 			[
-				SNew(STextBlock).Text(LOCTEXT("Journal", "JOURNAL")).Font(HeistStyle::Font("BlackItalic", 44, 240)).ColorAndOpacity(HeistStyle::Bone)
+				SNew(STextBlock).Text(LOCTEXT("Journal", "JOURNAL")).Font(HeistStyle::Font("BlackItalic", 44, 60)).ColorAndOpacity(HeistStyle::White)
 			]
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
 			[
-				HeistMenu::MakeSmallButton(LOCTEXT("Close", "CLOSE  (J)"), [PC]() { if (PC.IsValid()) { PC->CloseJournal(); } }, true, 150.f)
+				HeistMenu::MakeSmallButton(LOCTEXT("Close", "CLOSE"), [PC]() { if (PC.IsValid()) { PC->CloseJournal(); } }, true, 150.f)
 			]
 		]
 		+ SVerticalBox::Slot().FillHeight(1.f).Padding(0.f, 18.f, 0.f, 0.f)
@@ -78,14 +78,8 @@ TSharedRef<SWidget> SHeistJournal::MakeStoryColumn()
 	TWeakObjectPtr<AHeistPlayerController> PC = Owner;
 
 	TSharedRef<SVerticalBox> Box = SNew(SVerticalBox);
-	Box->AddSlot().AutoHeight()[Heading(bFree ? LOCTEXT("ModeFree", "MODE  ·  FREE ROAM") : LOCTEXT("ModeStory", "MODE  ·  STORYLINE"))];
-	Box->AddSlot().AutoHeight().Padding(0.f, 8.f, 0.f, 0.f)
-	[
-		SNew(STextBlock).AutoWrapText(true).Font(HeistStyle::Font("Regular", 13)).ColorAndOpacity(HeistStyle::Mist)
-		.Text(bFree ? LOCTEXT("FreeDesc", "Off the clock. Walk the neighborhood, find places, meet people. The plan waits for you.")
-			: LOCTEXT("StoryDesc", "Working toward the Meridian job, one step at a time. Nothing moves until you say so."))
-	];
-	Box->AddSlot().AutoHeight().HAlign(HAlign_Left).Padding(0.f, 12.f, 0.f, 26.f)
+	Box->AddSlot().AutoHeight()[Heading(bFree ? LOCTEXT("ModeFree", "FREE ROAM") : LOCTEXT("ModeStory", "STORY"))];
+	Box->AddSlot().AutoHeight().HAlign(HAlign_Left).Padding(0.f, 10.f, 0.f, 26.f)
 	[
 		HeistMenu::MakeSmallButton(bFree ? LOCTEXT("ToStory", "SWITCH TO STORYLINE") : LOCTEXT("ToFree", "SWITCH TO FREE ROAM"), [this, PC, bFree]()
 		{
@@ -107,15 +101,9 @@ TSharedRef<SWidget> SHeistJournal::MakeStoryColumn()
 	Box->AddSlot().AutoHeight()[Heading(Active ? LOCTEXT("Current", "CURRENT MISSION") : LOCTEXT("NextHdr", "NEXT MISSION"))];
 	if (Shown)
 	{
-		const int32 Number = Story->GetState().MissionIndex + 1;
 		Box->AddSlot().AutoHeight().Padding(0.f, 8.f, 0.f, 0.f)
 		[
-			SNew(STextBlock).Font(HeistStyle::Font("Bold", 11, 200)).ColorAndOpacity(HeistStyle::Dim)
-			.Text(FText::Format(LOCTEXT("ActNum", "{0}  ·  MISSION {1}"), Shown->Act.ToUpper(), FText::AsNumber(Number)))
-		];
-		Box->AddSlot().AutoHeight().Padding(0.f, 4.f, 0.f, 0.f)
-		[
-			SNew(STextBlock).Text(Shown->Title).Font(HeistStyle::Font("BlackItalic", 30, 40)).ColorAndOpacity(HeistStyle::Bone)
+			SNew(STextBlock).Text(Shown->Title).Font(HeistStyle::Font("BlackItalic", 30, 20)).ColorAndOpacity(HeistStyle::White)
 		];
 		Box->AddSlot().AutoHeight().Padding(0.f, 8.f, 0.f, 0.f)
 		[
@@ -126,7 +114,7 @@ TSharedRef<SWidget> SHeistJournal::MakeStoryColumn()
 			Box->AddSlot().AutoHeight().Padding(0.f, 10.f, 0.f, 0.f)
 			[
 				SNew(STextBlock).AutoWrapText(true).Font(HeistStyle::Font("Regular", 13)).ColorAndOpacity(HeistStyle::Mist)
-				.Text(LOCTEXT("Paused", "On hold while you're off the clock. Switch back and it picks up right where you left it."))
+				.Text(LOCTEXT("Paused", "On hold. Switch back to pick it up where you left it."))
 			];
 		}
 	}
@@ -161,25 +149,20 @@ TSharedRef<SWidget> SHeistJournal::MakeMissionList()
 	if (Story)
 	{
 		const TArray<FHeistMissionDef>& All = Story->GetMissions();
-		FText LastAct;
 		for (int32 i = 0; i < All.Num(); ++i)
 		{
 			const FHeistMissionDef& M = All[i];
 			const bool bDone = Story->GetState().CompletedMissions.Contains(M.Id);
 			const bool bCurrent = i == Story->GetState().MissionIndex;
 			const bool bKnown = bDone || bCurrent;
-			if (!M.Act.EqualTo(LastAct))
-			{
-				LastAct = M.Act;
-				List->AddSlot().AutoHeight().Padding(0.f, i == 0 ? 0.f : 12.f, 0.f, 4.f)
-				[
-					SNew(STextBlock).Text(M.Act.ToUpper()).Font(HeistStyle::Font("Bold", 10, 240)).ColorAndOpacity(HeistStyle::Dim)
-				];
-			}
 			// Later missions stay hidden until the story reaches them.
 			const FText Label = bKnown ? M.Title : LOCTEXT("Unknown", "· · ·");
 			List->AddSlot().AutoHeight().Padding(0.f, 2.f)
 			[
+				SNew(SBorder).BorderImage(HeistStyle::Solid())
+				.BorderBackgroundColor(bCurrent ? HeistStyle::White.CopyWithNewOpacity(0.1f) : FLinearColor::Transparent)
+				.Padding(FMargin(10.f, 7.f))
+				[
 				SNew(SHorizontalBox)
 				+ SHorizontalBox::Slot().AutoWidth().Padding(0.f, 0.f, 10.f, 0.f)
 				[
@@ -197,7 +180,8 @@ TSharedRef<SWidget> SHeistJournal::MakeMissionList()
 				[
 					SNew(STextBlock).Font(HeistStyle::Font("Bold", 10, 200))
 					.Text(bDone ? LOCTEXT("Done", "PASSED") : (bCurrent ? (Story->GetState().bMissionActive ? LOCTEXT("Active", "ACTIVE") : LOCTEXT("Ready", "NEXT")) : FText::GetEmpty()))
-					.ColorAndOpacity(bDone ? HeistStyle::Good : HeistStyle::Steel)
+					.ColorAndOpacity(bDone ? HeistStyle::Turquoise : HeistStyle::White)
+				]
 				]
 			];
 		}
@@ -215,7 +199,7 @@ TSharedRef<SWidget> SHeistJournal::MakePlaces()
 	{
 		List->AddSlot().AutoHeight()
 		[
-			SNew(STextBlock).Text(LOCTEXT("NoPlaces", "Nowhere yet. Four years is a long time; the neighborhood's waiting to be relearned."))
+			SNew(STextBlock).Text(LOCTEXT("NoPlaces", "Nowhere yet. Walk around and see what's changed."))
 			.AutoWrapText(true).Font(HeistStyle::Font("Regular", 13)).ColorAndOpacity(HeistStyle::Mist)
 		];
 	}

@@ -38,6 +38,7 @@ private:
 	TSharedRef<SWidget> MakeDialogue();
 	TSharedRef<SWidget> MakeToast();
 	TSharedRef<SWidget> MakeMissionPassed();
+	TSharedRef<SWidget> MakeSubtitle();
 
 	FText ObjectiveHeader() const;
 	FText ObjectiveTitle() const;
@@ -58,5 +59,9 @@ private:
 	float CoverFade = 0.f;
 	float Time = 0.f;
 	float ObjectiveFlash = 0.f;
+	FText SubtitleText;
+	float SubtitleTime = 100.f;
+	FString LastArea;
+	float AreaShownTime = 100.f;
 	FString LastObjective;
 };

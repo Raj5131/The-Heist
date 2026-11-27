@@ -30,8 +30,9 @@ import, map build, HLOD build and the `-HeistShots` check in one go.
 | 2 Graphics settings | **Done**: LOW / HIGH presets with a HIGH warning, applied and saved. See below. |
 | 3 Water, boundaries, physics, crouch | **Done**: bay all around, waves and foam, swimming, vaulting, climb-out, push fix, real crouch. See below. |
 | 4 Doors | **Done**: room doors swing into their rooms, entrances swing outward (data-driven). See below. |
-| 5 UI redesign | Next |
-| 6-9 | Not started |
+| 5 UI redesign | **Done (first pass)**: new palette and components on every screen. See below. |
+| 6 Chapter campaign | Next |
+| 7-9 | Not started |
 
 Owner's saves: backed up to `Saved/SaveGames/Backup_2026-11-27_before_stage1_test/` before the automated
 checks (which play Mission 1 in Slot A). Restore them from there if needed.
@@ -113,9 +114,24 @@ checks (which play Mission 1 in Slot A). Restore them from there if needed.
 - Pawn shop: front double doors and the back door swing outward; the back-room, office, storage and restroom
   doors swing into their rooms. Automated check opens every door and verifies the side: 7/7.
 
-**Next (Stage 5)**: UI redesign (black / white / turquoise / deep red, GTA-level polish, selected item grows with a
-small pop, concise human text, no storyline text above mission boxes). Files: `HeistStyle.h`, `SHeistStartScreen`,
-`SHeistLoadingScreen`, `SHeistHUD`, `SHeistPauseMenu`, `SHeistJournal`.
+### Stage 5: UI redesign (2026-11-27)
+- **Palette** (`HeistStyle.h`): black glass, white type, turquoise (#19C7B5) for anything selected, yours or in
+  progress, deep red (#A3121F) for warnings. Square boxes, no outlines. Old colour names map onto it.
+- **Selection**: menu rows (pause menu, Journal), buttons (title, slots, dialogs, steppers) and slot cards turn
+  white with black type when selected (mouse or keyboard), a turquoise edge slides in, and they grow a little
+  with a short eased overshoot (a "pop"), 0.16 s in / 0.12 s out.
+- **HUD**: a compact objective box (turquoise mission name, one white line); quotes that used to sit in the box
+  are subtitles at the bottom that fade; money top right with separators ($6,400); the area name shows bottom
+  right when you enter it and fades; conversations are subtitles (speaker in turquoise) with reply rows above;
+  key prompts are white keycaps; MISSION PASSED sits on a black band.
+- **Journal**: the act / "storyline" lines above the mission title and between mission groups are gone; each
+  mission is one row with its status; mode descriptions removed.
+- **Text**: shorter, in-world lines ("Start the next job from your Journal.", "No job today. Go wherever you
+  like.", "Walk around and see what's changed.").
+- Still to do with Stage 6: the slot-card blurb and the Journal's mission panel change with the chapter system;
+  the "opens in a future build" line goes away when chapters exist.
+
+**Next (Stage 6)**: chapter-based campaign replacing the J-key NEXT MISSION flow (see the brief).
 
 Performance note: a late run measured the pawn shop interior at 37-49 fps on LOW (56 earlier in the night) while
 the city views held ~60; worth re-measuring on a cool machine before optimising.

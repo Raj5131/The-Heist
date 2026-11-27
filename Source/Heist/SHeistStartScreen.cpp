@@ -50,12 +50,12 @@ void SHeistStartScreen::Construct(const FArguments& InArgs)
 		VignetteBrush.DrawAs = ESlateBrushDrawType::Image;
 	}
 
-	// Dark outlined pill. No colour change on hover: buttons zoom instead (see MakeButton).
+	// Buttons draw their own fill (black at rest, white when selected; see MakeButton).
 	ButtonStyle = FCoreStyle::Get().GetWidgetStyle<FButtonStyle>("Button");
-	ButtonStyle.SetNormal(FSlateRoundedBoxBrush(FLinearColor(0.01f, 0.012f, 0.016f, 0.82f), 4.f, HeistStyle::Bone.CopyWithNewOpacity(0.8f), 2.f));
-	ButtonStyle.SetHovered(ButtonStyle.Normal);
-	ButtonStyle.SetPressed(FSlateRoundedBoxBrush(FLinearColor(0.f, 0.f, 0.f, 0.9f), 4.f, HeistStyle::Bone.CopyWithNewOpacity(0.8f), 2.f));
-	ButtonStyle.SetDisabled(FSlateRoundedBoxBrush(FLinearColor(0.01f, 0.012f, 0.016f, 0.45f), 4.f, HeistStyle::Bone.CopyWithNewOpacity(0.16f), 2.f));
+	ButtonStyle.SetNormal(*HeistStyle::None());
+	ButtonStyle.SetHovered(*HeistStyle::None());
+	ButtonStyle.SetPressed(*HeistStyle::None());
+	ButtonStyle.SetDisabled(*HeistStyle::None());
 	ButtonStyle.SetNormalPadding(FMargin(0.f));
 	ButtonStyle.SetPressedPadding(FMargin(0.f));
 
@@ -64,9 +64,9 @@ void SHeistStartScreen::Construct(const FArguments& InArgs)
 	CardStyle.SetNormal(*HeistStyle::None());
 	CardStyle.SetHovered(*HeistStyle::None());
 	CardStyle.SetPressed(*HeistStyle::None());
-	CardBrush = FSlateRoundedBoxBrush(FLinearColor(0.006f, 0.008f, 0.011f, 0.80f), 6.f, HeistStyle::Bone.CopyWithNewOpacity(0.16f), 1.f);
-	CardHoverBrush = FSlateRoundedBoxBrush(FLinearColor(0.010f, 0.013f, 0.017f, 0.86f), 6.f, HeistStyle::Bone.CopyWithNewOpacity(0.42f), 1.f);
-	CardSelectedBrush = FSlateRoundedBoxBrush(FLinearColor(0.016f, 0.021f, 0.028f, 0.92f), 6.f, HeistStyle::Bone, 3.f);
+	CardBrush = FSlateRoundedBoxBrush(HeistStyle::Black.CopyWithNewOpacity(0.78f), 0.f);
+	CardHoverBrush = FSlateRoundedBoxBrush(HeistStyle::Black.CopyWithNewOpacity(0.86f), 0.f, HeistStyle::White.CopyWithNewOpacity(0.5f), 1.f);
+	CardSelectedBrush = FSlateRoundedBoxBrush(HeistStyle::Black.CopyWithNewOpacity(0.9f), 0.f, HeistStyle::Turquoise, 3.f);
 
 	TSharedRef<SWidget> VignetteLayer = VignetteTexture.IsValid()
 		? StaticCastSharedRef<SWidget>(SNew(SImage).Image(&VignetteBrush).Visibility(EVisibility::HitTestInvisible)
@@ -80,7 +80,7 @@ void SHeistStartScreen::Construct(const FArguments& InArgs)
 		// Dim the vault behind the slot cards so their text reads cleanly.
 		+ SOverlay::Slot()
 		[
-			SNew(SBorder).Visibility(EVisibility::HitTestInvisible).BorderImage(HeistStyle::White())
+			SNew(SBorder).Visibility(EVisibility::HitTestInvisible).BorderImage(HeistStyle::Solid())
 			.BorderBackgroundColor_Lambda([this]() { return FLinearColor(0.f, 0.f, 0.f, 0.45f * PageAlpha(EPage::Slots)); })
 		]
 		+ SOverlay::Slot()[MakeTitlePage()]
@@ -98,7 +98,7 @@ void SHeistStartScreen::Construct(const FArguments& InArgs)
 		// Fade in from black on launch.
 		+ SOverlay::Slot()
 		[
-			SNew(SBorder).Visibility(EVisibility::HitTestInvisible).BorderImage(HeistStyle::White())
+			SNew(SBorder).Visibility(EVisibility::HitTestInvisible).BorderImage(HeistStyle::Solid())
 			.BorderBackgroundColor_Lambda([this]() { return FLinearColor(0.f, 0.f, 0.f, 1.f - FMath::Clamp(Elapsed / 0.8f, 0.f, 1.f)); })
 		]
 	];
@@ -192,35 +192,57 @@ TSharedRef<SWidget> SHeistStartScreen::MakeTitle()
 
 TSharedRef<SWidget> SHeistStartScreen::MakeButton(const FText& Label, TFunction<void()> Action, float Width, float Height, int32 FontSize, TAttribute<bool> Enabled)
 {
+	// Black box with white type; selected (hover or keyboard focus) it fills white with black type,
+	// a turquoise edge slides in and it grows a little with a short pop.
 	TSharedPtr<SButton> Button;
 	SAssignNew(Button, SButton)
 		.ButtonStyle(&ButtonStyle)
-		.HAlign(HAlign_Center)
-		.VAlign(VAlign_Center)
+		.HAlign(HAlign_Fill)
+		.VAlign(VAlign_Fill)
 		.IsEnabled(Enabled)
 		.OnClicked_Lambda([Action]() { Action(); return FReply::Handled(); });
 	TWeakPtr<SButton> Weak = Button;
+	TSharedRef<float> Sel = MakeShared<float>(0.f);
 	Button->SetContent(
-		SNew(STextBlock)
-		.Text(Label)
-		.Font(HeistStyle::Font("BlackItalic", FontSize, 220))
-		.ColorAndOpacity_Lambda([Weak]()
+		SNew(SBorder)
+		.BorderImage(HeistStyle::Solid())
+		.BorderBackgroundColor_Lambda([Weak, Sel]()
 		{
 			const TSharedPtr<SButton> B = Weak.Pin();
-			return FSlateColor(B && !B->IsEnabled() ? HeistStyle::Bone.CopyWithNewOpacity(0.28f) : HeistStyle::Bone);
-		}));
+			const FLinearColor Rest = HeistStyle::Black.CopyWithNewOpacity(B && !B->IsEnabled() ? 0.4f : 0.8f);
+			return FLinearColor::LerpUsingHSV(Rest, HeistStyle::White, *Sel);
+		})
+		.Padding(0.f)
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth()
+			[
+				SNew(SBox).WidthOverride(5.f)[SNew(SBorder).BorderImage(HeistStyle::Solid()).BorderBackgroundColor_Lambda([Sel]() { return HeistStyle::Turquoise.CopyWithNewOpacity(*Sel); })]
+			]
+			+ SHorizontalBox::Slot().FillWidth(1.f).HAlign(HAlign_Center).VAlign(VAlign_Center).Padding(0.f, 0.f, 5.f, 0.f)
+			[
+				SNew(STextBlock)
+				.Text(Label)
+				.Font(HeistStyle::Font("Bold", FontSize, 80))
+				.ColorAndOpacity_Lambda([Weak, Sel]()
+				{
+					const TSharedPtr<SButton> B = Weak.Pin();
+					if (B && !B->IsEnabled()) { return FSlateColor(HeistStyle::White.CopyWithNewOpacity(0.3f)); }
+					return FSlateColor(FLinearColor::LerpUsingHSV(HeistStyle::White, HeistStyle::Black, *Sel));
+				})
+			]
+		]);
 
-	// Smooth zoom toward 1.08x while hovered (slightly less while pressed). Disabled buttons stay still.
-	TSharedRef<float> Scale = MakeShared<float>(1.f);
 	return SNew(SBox).WidthOverride(Width).HeightOverride(Height)
 		.RenderTransformPivot(FVector2D(0.5f, 0.5f))
-		.RenderTransform_Lambda([Weak, Scale]()
+		.RenderTransform_Lambda([Weak, Sel]()
 		{
 			const TSharedPtr<SButton> B = Weak.Pin();
-			const float Target = !B || !B->IsEnabled() || !B->IsHovered() ? 1.f : (B->IsPressed() ? 1.04f : 1.08f);
+			const bool bOn = B && B->IsEnabled() && (B->IsHovered() || B->HasKeyboardFocus());
 			const float Dt = FMath::Min(FSlateApplication::Get().GetDeltaTime(), 0.05f);
-			*Scale = FMath::FInterpTo(*Scale, Target, Dt, 16.f);
-			return FSlateRenderTransform(FScale2D(*Scale));
+			*Sel = FMath::Clamp(*Sel + (bOn ? Dt / 0.16f : -Dt / 0.12f), 0.f, 1.f);
+			const float Pop = *Sel > 0.f ? HeistStyle::EaseOutBack(*Sel) : 0.f;
+			return FSlateRenderTransform(FScale2D((B && B->IsPressed() ? 0.98f : 1.f) * (1.f + 0.06f * Pop)));
 		})
 		[Button.ToSharedRef()];
 }
@@ -272,7 +294,7 @@ TSharedRef<SWidget> SHeistStartScreen::MakeSlotsPage()
 			]
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 8.f, 0.f, 30.f)
 			[
-				SNew(STextBlock).Text(LOCTEXT("SelectSlot", "SELECT A SAVE SLOT")).Font(HeistStyle::Font("Bold", 15, 420)).ColorAndOpacity(HeistStyle::Mist)
+				SNew(STextBlock).Text(LOCTEXT("SelectSlot", "CHOOSE A SAVE SLOT")).Font(HeistStyle::Font("Bold", 15, 140)).ColorAndOpacity(HeistStyle::Mist)
 			]
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
 			[
@@ -319,7 +341,7 @@ TSharedRef<SWidget> SHeistStartScreen::MakeSlotCard(int32 SlotIndex)
 	auto Stat = [&Text](const FText& Label, const FText& Value)
 	{
 		return SNew(SVerticalBox)
-			+ SVerticalBox::Slot().AutoHeight()[Text(Label, "Bold", 10, HeistStyle::Dim, 260)]
+			+ SVerticalBox::Slot().AutoHeight()[Text(Label, "Bold", 10, HeistStyle::Grey, 120)]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f, 0.f, 0.f)[Text(Value, "Bold", 19, HeistStyle::Bone)];
 	};
 
@@ -335,7 +357,7 @@ TSharedRef<SWidget> SHeistStartScreen::MakeSlotCard(int32 SlotIndex)
 		Body->AddSlot().AutoHeight()
 		[
 			SNew(SHorizontalBox)
-			+ SHorizontalBox::Slot().FillWidth(1.f)[Stat(LOCTEXT("Cash", "CASH"), FText::FromString(FString::Printf(TEXT("$%d"), Info.Cash)))]
+			+ SHorizontalBox::Slot().FillWidth(1.f)[Stat(LOCTEXT("Cash", "CASH"), FText::FromString(HeistStyle::FormatMoney(Info.Cash)))]
 			+ SHorizontalBox::Slot().FillWidth(1.f)[Stat(LOCTEXT("PlayTime", "PLAY TIME"), FText::FromString(Info.bLegacy ? TEXT("—") : HeistStyle::FormatPlayTime(Info.PlayTimeSeconds)))]
 			+ SHorizontalBox::Slot().FillWidth(1.f)[Stat(LOCTEXT("Story", "STORY"), FText::FromString(FString::Printf(TEXT("%d%%"), FMath::RoundToInt(Info.StoryProgress * 100.f))))]
 		];
@@ -344,11 +366,11 @@ TSharedRef<SWidget> SHeistStartScreen::MakeSlotCard(int32 SlotIndex)
 			SNew(SBox).HeightOverride(4.f)
 			[
 				SNew(SOverlay)
-				+ SOverlay::Slot()[SNew(SBorder).BorderImage(HeistStyle::White()).BorderBackgroundColor(HeistStyle::Bone.CopyWithNewOpacity(0.1f))]
+				+ SOverlay::Slot()[SNew(SBorder).BorderImage(HeistStyle::Solid()).BorderBackgroundColor(HeistStyle::Bone.CopyWithNewOpacity(0.1f))]
 				+ SOverlay::Slot().HAlign(HAlign_Left)
 				[
 					SNew(SBox).WidthOverride(FMath::Max(4.f, (HeistStart::CardWidth - 68.f) * Info.StoryProgress))
-					[SNew(SBorder).BorderImage(HeistStyle::White()).BorderBackgroundColor(HeistStyle::Steel)]
+					[SNew(SBorder).BorderImage(HeistStyle::Solid()).BorderBackgroundColor(HeistStyle::Steel)]
 				]
 			]
 		];
@@ -369,7 +391,7 @@ TSharedRef<SWidget> SHeistStartScreen::MakeSlotCard(int32 SlotIndex)
 			.Font(HeistStyle::Font("Regular", 14)).ColorAndOpacity(HeistStyle::Mist).AutoWrapText(true)
 		];
 		Body->AddSlot().FillHeight(1.f)[SNew(SSpacer)];
-		Body->AddSlot().AutoHeight()[Text(LOCTEXT("NewGame", "+   NEW GAME"), "Bold", 15, HeistStyle::Bone, 260)];
+		Body->AddSlot().AutoHeight()[Text(LOCTEXT("NewGame", "NEW GAME"), "Bold", 15, HeistStyle::Turquoise, 120)];
 	}
 
 	TSharedPtr<SButton> Button;
@@ -406,38 +428,40 @@ TSharedRef<SWidget> SHeistStartScreen::MakeSlotCard(int32 SlotIndex)
 						SNew(SHorizontalBox)
 						+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center)
 						[
-							Text(FText::Format(LOCTEXT("SlotName", "SLOT {0}"), Letter), "BlackItalic", 26, HeistStyle::Bone, 180)
+							Text(FText::Format(LOCTEXT("SlotName", "SLOT {0}"), Letter), "BlackItalic", 26, HeistStyle::White, 60)
 						]
 						+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
 						[
 							SNew(STextBlock).Font(HeistStyle::Font("Bold", 11, 260))
 							.Text_Lambda([this, SlotIndex, bUsed]()
 							{
-								if (SelectedSlot == SlotIndex) { return LOCTEXT("Selected", "●  SELECTED"); }
+								if (SelectedSlot == SlotIndex) { return LOCTEXT("Selected", "SELECTED"); }
 								return bUsed ? LOCTEXT("Saved", "SAVED GAME") : LOCTEXT("Free", "EMPTY");
 							})
-							.ColorAndOpacity_Lambda([this, SlotIndex]() { return FSlateColor(SelectedSlot == SlotIndex ? HeistStyle::Steel : HeistStyle::Dim); })
+							.ColorAndOpacity_Lambda([this, SlotIndex]() { return FSlateColor(SelectedSlot == SlotIndex ? HeistStyle::Turquoise : HeistStyle::Grey); })
 						]
 					]
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 14.f, 0.f, 22.f)
 					[
-						SNew(SBox).HeightOverride(1.f)[SNew(SBorder).BorderImage(HeistStyle::White()).BorderBackgroundColor(HeistStyle::Bone.CopyWithNewOpacity(0.12f))]
+						SNew(SBox).HeightOverride(1.f)[SNew(SBorder).BorderImage(HeistStyle::Solid()).BorderBackgroundColor(HeistStyle::Bone.CopyWithNewOpacity(0.12f))]
 					]
 					+ SVerticalBox::Slot().FillHeight(1.f)[Body]
 				]
 			]
 		]);
 
-	TSharedRef<float> Scale = MakeShared<float>(1.f);
+	TSharedRef<float> Scale = MakeShared<float>(0.f);
 	return SNew(SBox)
 		.RenderTransformPivot(FVector2D(0.5f, 0.5f))
 		.RenderTransform_Lambda([this, Weak, Scale, SlotIndex]()
 		{
 			const TSharedPtr<SButton> B = Weak.Pin();
-			const float Target = SelectedSlot == SlotIndex ? 1.03f : (B && B->IsHovered() ? 1.015f : 1.f);
+			// Selected: grows with a short pop (eased overshoot); hovered: a slight lift.
 			const float Dt = FMath::Min(FSlateApplication::Get().GetDeltaTime(), 0.05f);
-			*Scale = FMath::FInterpTo(*Scale, Target, Dt, 14.f);
-			return FSlateRenderTransform(FScale2D(*Scale));
+			const bool bSel = SelectedSlot == SlotIndex;
+			*Scale = FMath::Clamp(*Scale + (bSel ? Dt / 0.2f : -Dt / 0.15f), 0.f, 1.f);
+			const float Hover = B && B->IsHovered() && !bSel ? 0.012f : 0.f;
+			return FSlateRenderTransform(FScale2D(1.f + Hover + 0.035f * (*Scale > 0.f ? HeistStyle::EaseOutBack(*Scale) : 0.f)));
 		})
 		[Button.ToSharedRef()];
 }

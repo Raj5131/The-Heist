@@ -32,53 +32,64 @@ namespace HeistMenu
 
 	const FButtonStyle& OutlineButton()
 	{
-		static FButtonStyle Style = []()
-		{
-			FButtonStyle S = FCoreStyle::Get().GetWidgetStyle<FButtonStyle>("Button");
-			S.SetNormal(FSlateRoundedBoxBrush(FLinearColor(0.01f, 0.012f, 0.016f, 0.8f), 4.f, HeistStyle::Bone.CopyWithNewOpacity(0.55f), 1.f));
-			S.SetHovered(FSlateRoundedBoxBrush(FLinearColor(0.02f, 0.024f, 0.03f, 0.9f), 4.f, HeistStyle::Bone, 1.f));
-			S.SetPressed(FSlateRoundedBoxBrush(FLinearColor(0.f, 0.f, 0.f, 0.9f), 4.f, HeistStyle::Bone, 1.f));
-			S.SetDisabled(FSlateRoundedBoxBrush(FLinearColor(0.01f, 0.012f, 0.016f, 0.5f), 4.f, HeistStyle::Bone.CopyWithNewOpacity(0.15f), 1.f));
-			S.SetNormalPadding(FMargin(16.f, 8.f)); S.SetPressedPadding(FMargin(16.f, 8.f));
-			return S;
-		}();
-		return Style;
+		return InvisibleButton();
 	}
+
+	/** Shared selection state for a row or button: 0..1 eased, with a short overshoot ("pop") as it
+	 *  becomes selected. Hover and keyboard focus both select. */
+	struct FSelectAnim
+	{
+		float T = 0.f;
+		float Tick(bool bSelected)
+		{
+			const float Dt = FMath::Min(FSlateApplication::Get().GetDeltaTime(), 0.05f);
+			T = FMath::Clamp(T + (bSelected ? Dt / 0.16f : -Dt / 0.12f), 0.f, 1.f);
+			return T;
+		}
+		float Scale(float Amount) const { return 1.f + Amount * (T > 0.f ? HeistStyle::EaseOutBack(T) : 0.f); }
+	};
 
 	TSharedRef<SWidget> MakeEntry(const FText& Label, TFunction<void()> OnClick, TAttribute<bool> Enabled, int32 FontSize)
 	{
+		// A full-width row: black glass at rest; selected it turns white with black type, grows a
+		// little with a quick pop, and shows a turquoise edge.
 		TSharedPtr<SButton> Button;
 		SAssignNew(Button, SButton).ButtonStyle(&InvisibleButton()).IsEnabled(Enabled)
 			.OnClicked_Lambda([OnClick]() { OnClick(); return FReply::Handled(); });
 		TWeakPtr<SButton> Weak = Button;
-		TSharedRef<float> Hover = MakeShared<float>(0.f);
+		TSharedRef<FSelectAnim> Sel = MakeShared<FSelectAnim>();
+		const int32 Size = FMath::Clamp(FontSize - 4, 12, 30);
 		Button->SetContent(
-			SNew(SHorizontalBox)
-			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)
+			SNew(SBorder)
+			.BorderImage(HeistStyle::Solid())
+			.BorderBackgroundColor_Lambda([Sel]() { return FLinearColor::LerpUsingHSV(HeistStyle::Black.CopyWithNewOpacity(0.62f), HeistStyle::White, Sel->T); })
+			.Padding(0.f)
 			[
-				SNew(SBox).WidthOverride_Lambda([Hover]() { return FOptionalSize(4.f + 22.f * *Hover); }).HeightOverride(3.f)
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth()
 				[
-					SNew(SBorder).BorderImage(HeistStyle::White()).BorderBackgroundColor_Lambda([Hover]() { return HeistStyle::Bone.CopyWithNewOpacity(0.25f + 0.75f * *Hover); })
+					SNew(SBox).WidthOverride(5.f)[SNew(SBorder).BorderImage(HeistStyle::Solid()).BorderBackgroundColor_Lambda([Sel]() { return HeistStyle::Turquoise.CopyWithNewOpacity(Sel->T); })]
 				]
-			]
-			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(14.f, 6.f, 0.f, 6.f)
-			[
-				SNew(STextBlock).Text(Label).Font(HeistStyle::Font("BlackItalic", FontSize, 140))
-				.ColorAndOpacity_Lambda([Weak, Hover]()
-				{
-					const TSharedPtr<SButton> B = Weak.Pin();
-					if (B && !B->IsEnabled()) { return FSlateColor(HeistStyle::Bone.CopyWithNewOpacity(0.25f)); }
-					return FSlateColor(FLinearColor::LerpUsingHSV(HeistStyle::Mist, HeistStyle::Bone, *Hover));
-				})
+				+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center).Padding(18.f, 11.f, 24.f, 11.f)
+				[
+					SNew(STextBlock).Text(Label).Font(HeistStyle::Font("Bold", Size, 60))
+					.ColorAndOpacity_Lambda([Weak, Sel]()
+					{
+						const TSharedPtr<SButton> B = Weak.Pin();
+						if (B && !B->IsEnabled()) { return FSlateColor(HeistStyle::White.CopyWithNewOpacity(0.3f)); }
+						return FSlateColor(FLinearColor::LerpUsingHSV(HeistStyle::White, HeistStyle::Black, Sel->T));
+					})
+				]
 			]);
 		return SNew(SBox)
+			.WidthOverride(440.f)
+			.Padding(FMargin(0.f, 2.f))
 			.RenderTransformPivot(FVector2D(0.f, 0.5f))
-			.RenderTransform_Lambda([Weak, Hover]()
+			.RenderTransform_Lambda([Weak, Sel]()
 			{
 				const TSharedPtr<SButton> B = Weak.Pin();
-				const float Target = B && B->IsEnabled() && (B->IsHovered() || B->HasKeyboardFocus()) ? 1.f : 0.f;
-				*Hover = FMath::FInterpTo(*Hover, Target, FMath::Min(FSlateApplication::Get().GetDeltaTime(), 0.05f), 14.f);
-				return FSlateRenderTransform(FScale2D(1.f + 0.05f * *Hover));
+				Sel->Tick(B && B->IsEnabled() && (B->IsHovered() || B->HasKeyboardFocus()));
+				return FSlateRenderTransform(FScale2D(Sel->Scale(0.035f)));
 			})
 			[Button.ToSharedRef()];
 	}
@@ -86,13 +97,41 @@ namespace HeistMenu
 	TSharedRef<SWidget> MakeSmallButton(const FText& Label, TFunction<void()> OnClick, TAttribute<bool> Enabled, float Width)
 	{
 		TSharedPtr<SButton> Button;
-		SAssignNew(Button, SButton).ButtonStyle(&OutlineButton()).IsEnabled(Enabled).HAlign(HAlign_Center).VAlign(VAlign_Center)
+		SAssignNew(Button, SButton).ButtonStyle(&InvisibleButton()).IsEnabled(Enabled).HAlign(HAlign_Fill).VAlign(VAlign_Fill)
 			.OnClicked_Lambda([OnClick]() { OnClick(); return FReply::Handled(); });
 		TWeakPtr<SButton> Weak = Button;
-		Button->SetContent(SNew(STextBlock).Text(Label).Font(HeistStyle::Font("Bold", 13, 160))
-			.ColorAndOpacity_Lambda([Weak]() { const TSharedPtr<SButton> B = Weak.Pin(); return FSlateColor(B && !B->IsEnabled() ? HeistStyle::Dim : HeistStyle::Bone); }));
-		if (Width <= 0.f) { return Button.ToSharedRef(); }
-		return SNew(SBox).WidthOverride(Width)[Button.ToSharedRef()];
+		TSharedRef<FSelectAnim> Sel = MakeShared<FSelectAnim>();
+		Button->SetContent(
+			SNew(SBorder)
+			.BorderImage(HeistStyle::Solid())
+			.BorderBackgroundColor_Lambda([Sel, Weak]()
+			{
+				const TSharedPtr<SButton> B = Weak.Pin();
+				const FLinearColor Rest = HeistStyle::Black.CopyWithNewOpacity(B && !B->IsEnabled() ? 0.35f : 0.7f);
+				return FLinearColor::LerpUsingHSV(Rest, HeistStyle::White, Sel->T);
+			})
+			.HAlign(HAlign_Center).VAlign(VAlign_Center)
+			.Padding(FMargin(16.f, 8.f))
+			[
+				SNew(STextBlock).Text(Label).Font(HeistStyle::Font("Bold", 13, 120))
+				.ColorAndOpacity_Lambda([Weak, Sel]()
+				{
+					const TSharedPtr<SButton> B = Weak.Pin();
+					if (B && !B->IsEnabled()) { return FSlateColor(HeistStyle::DarkGrey); }
+					return FSlateColor(FLinearColor::LerpUsingHSV(HeistStyle::White, HeistStyle::Black, Sel->T));
+				})
+			]);
+		TSharedRef<SWidget> Content = SNew(SBox)
+			.RenderTransformPivot(FVector2D(0.5f, 0.5f))
+			.RenderTransform_Lambda([Weak, Sel]()
+			{
+				const TSharedPtr<SButton> B = Weak.Pin();
+				Sel->Tick(B && B->IsEnabled() && (B->IsHovered() || B->HasKeyboardFocus()));
+				return FSlateRenderTransform(FScale2D(Sel->Scale(0.06f)));
+			})
+			[Button.ToSharedRef()];
+		if (Width <= 0.f) { return Content; }
+		return SNew(SBox).WidthOverride(Width)[Content];
 	}
 }
 
@@ -104,8 +143,8 @@ void SHeistPauseMenu::Construct(const FArguments& InArgs)
 		SNew(SOverlay)
 		+ SOverlay::Slot()
 		[
-			SNew(SBorder).BorderImage(HeistStyle::White())
-			.BorderBackgroundColor_Lambda([this]() { return FLinearColor(0.f, 0.005f, 0.01f, 0.72f * FMath::Clamp(Time / 0.2f, 0.f, 1.f)); })
+			SNew(SBorder).BorderImage(HeistStyle::Solid())
+			.BorderBackgroundColor_Lambda([this]() { return HeistStyle::Black.CopyWithNewOpacity(0.62f * FMath::Clamp(Time / 0.2f, 0.f, 1.f)); })
 		]
 		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Fill).Padding(110.f, 0.f, 0.f, 0.f)
 		[
@@ -113,7 +152,11 @@ void SHeistPauseMenu::Construct(const FArguments& InArgs)
 			+ SVerticalBox::Slot().FillHeight(0.6f)
 			+ SVerticalBox::Slot().AutoHeight()
 			[
-				SNew(STextBlock).Text(LOCTEXT("Paused", "PAUSED")).Font(HeistStyle::Font("BlackItalic", 52, 260)).ColorAndOpacity(HeistStyle::Bone)
+				SNew(STextBlock).Text(LOCTEXT("Paused", "PAUSED")).Font(HeistStyle::Font("BlackItalic", 52, 40)).ColorAndOpacity(HeistStyle::White)
+			]
+			+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 2.f, 0.f, 0.f)
+			[
+				SNew(SBox).WidthOverride(64.f).HeightOverride(4.f)[SNew(SBorder).BorderImage(HeistStyle::Solid()).BorderBackgroundColor(HeistStyle::Turquoise)]
 			]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f, 0.f, 36.f)[MakeStatus()]
 			+ SVerticalBox::Slot().AutoHeight()[SAssignNew(PageHost, SBox).MinDesiredWidth(560.f)]
@@ -285,12 +328,12 @@ TSharedRef<SWidget> SHeistPauseMenu::MakeSettings()
 			SNew(SVerticalBox)
 			+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 0.f, 0.f, 14.f)
 			[
-				SNew(STextBlock).Text(LOCTEXT("SettingsHdr", "SETTINGS")).Font(HeistStyle::Font("Bold", 12, 300)).ColorAndOpacity(HeistStyle::Steel)
+				SNew(STextBlock).Text(LOCTEXT("SettingsHdr", "SETTINGS")).Font(HeistStyle::Font("Bold", 13, 120)).ColorAndOpacity(HeistStyle::Turquoise)
 			]
 			+ SVerticalBox::Slot().AutoHeight()[Rows]
 			+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 10.f, 0.f, 0.f)
 			[
-				SNew(STextBlock).Text(LOCTEXT("SettingsNote", "Changes apply immediately and are kept for both save slots."))
+				SNew(STextBlock).Text(LOCTEXT("SettingsNote", "Changes apply right away and count for both save slots."))
 				.Font(HeistStyle::Font("Regular", 12)).ColorAndOpacity(HeistStyle::Dim)
 			]
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Left).Padding(0.f, 22.f, 0.f, 0.f)
