@@ -9,6 +9,7 @@
 #include "HeistWorldActors.h"
 #include "HeistCampaignSubsystem.h"
 #include "Kismet/GameplayStatics.h"
+#include "WorldPartition/WorldPartitionSubsystem.h"
 
 AHeistWorldGameMode::AHeistWorldGameMode()
 {
@@ -137,7 +138,19 @@ void AHeistWorldGameMode::RunWorldShots()
 		// Outdoor views wait for the eye to adapt from the interior (as the player's would).
 		const bool bOutdoor = !Name.Contains(TEXT("Entrance")) && !Name.Contains(TEXT("Guitar")) && !Name.Contains(TEXT("Counter"))
 			&& !Name.Contains(TEXT("Electronics")) && !Name.Contains(TEXT("Office")) && !Name.Contains(TEXT("Storage"));
-		Seq->Wait(bOutdoor ? 4.0f : 2.5f).Shot(*Name.Replace(TEXT("HeistShot_"), TEXT("HeistView_")));
+		// The city streams around the camera: wait for its cells before judging the view.
+		Seq->Wait(0.5f).WaitUntil([this]()
+		{
+			const UWorldPartitionSubsystem* WP = GetWorld()->GetSubsystem<UWorldPartitionSubsystem>();
+			return (!WP || WP->IsAllStreamingCompleted()) && !IsAsyncLoading();
+		}, 25.f)
+		.Wait(bOutdoor ? 3.0f : 2.0f)
+		.Do([this, Name]()
+		{
+			const AHeistPlayerController* P = Cast<AHeistPlayerController>(UGameplayStatics::GetPlayerController(this, 0));
+			UE_LOG(LogTemp, Display, TEXT("HeistShots: view %s fps %.1f"), *Name, P ? P->GetFps() : 0.f);
+		})
+		.Shot(*Name.Replace(TEXT("HeistShot_"), TEXT("HeistView_")));
 	}
 	Seq->Do([this]()
 	{

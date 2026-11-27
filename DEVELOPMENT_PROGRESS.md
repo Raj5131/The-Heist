@@ -16,6 +16,28 @@ Last updated: 2026-11-26. Keep this file current: completed features, work in pr
 | 7 | Initial playable experience (spawn, objective box, controls, Rosa, interactions, pause menu) | **Done** |
 | 8 | Two gameplay modes + storyline | **Started**: Free Roam / Storyline switch, NEXT MISSION, Mission 1 playable; missions 2-15 outlined |
 
+## Overhaul status and handoff
+
+The owner's full request is in `Docs/OVERHAUL_BRIEF.md` (stages 1-9). Work happens on branch `stage-1-world`
+(stage branches are merged to `main` only with the owner). An hourly scheduled task resumes the work if a session
+stops (it checks `Saved/Agent/heartbeat`; create `Saved/Agent/STOP` to stop it).
+
+**Stage 1 (world expansion): in progress.**
+- Done: `Tools/City/CityPlan.py` (street grid, 112 blocks, recipes), `city_kit.py` (towers, condos, offices, deco and
+  MiMo hotels, City Hall, Hotel Alcazar, Meridian Pavilion, garages, supermarket, gas station, houses, cars, palms,
+  signals, props), `lowrise_kit.py` (shared with Las Palmas; LP output verified identical), `BuildCity.py`
+  (481 meshes, 4177 placements, ground in 128 m tiles, markings, furniture, parked cars, edge barriers/fences/
+  blockers, water and far-land planes, review cameras), new textures (pavers, 29 signs, screens, memorial plaque,
+  water), `M_HeistCurtainWall` + `M_HeistWater` + ~110 new material instances in `ImportCityAssets.py`,
+  `BuildPortAlamar.py` (merges three layouts into the city frame, HLOD layer for buildings/ground, DF shadows, fog,
+  reflection captures), `-HeistShots` camera tour waits for streaming and logs fps per view.
+- Next: (1) finish/verify the mesh import (`Saved/Logs/ImportCity.txt`, look for `HEIST_CITY IMPORT_DONE`);
+  (2) compile C++ (HeistWorldGameMode.cpp changed); (3) run BuildPortAlamar.py; (4) build HLODs with the
+  WorldPartitionHLODsBuilder commandlet (README step 5); (5) run `-game -HeistShots` (back up Saved/SaveGames
+  first), review the `HeistView_2x_*` screenshots in Saved/Screenshots/MacEditor/ and fix what looks wrong
+  (UV/orientation of new typologies, floating or buried props, z-fighting, material look, edge views); (6) record
+  fps; (7) commit, push, move to Stage 2 (graphics presets: `HeistSettings` already applies a quality level).
+
 ## Completed
 
 ### Front end

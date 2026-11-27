@@ -57,6 +57,25 @@ night. Storm days (Tropical Storm Ines) arrive for Act III. The current build ha
    Caridad, Taller Mecánico Ruiz, two apartment blocks, the Centro Comunitario, Café Marisol with its
    ventanita, 99¢ Plus, Llantas Express, Flores Inn). Building data lives in `Tools/City/LasPalmasData.py`.
    Next for Las Palmas: rear facades and side-wall murals, walkable interiors for Café Marisol (Mission 3).
-3. Route 19 strip (gas station, motel, strip mall, impound lot) for mission 2.
-4. Downtown Bayfront and the Meridian Pavilion exterior.
-5. Seabreeze, Harbor District, Gulf Strand.
+3. **Done (Stage 1, first pass)**: the city grid and downtown. `Tools/City/CityPlan.py` lays out 20 streets
+   (Bayshore Drive and Calusa Boulevard with palm medians, Avenida Flores, Coral Way, the downtown avenues and
+   numbered Las Palmas streets, Route 19 and Meridian Blvd as backdrop) and 112 blocks; 60 are playable.
+   `BuildCity.py` fills them:
+   - **Downtown Bayfront** (x -610..-20): the skyline steps down from the bay. Landmarks: Calusa Trust Tower
+     (210 m, lit crown with the bank's name), Varga's Meridian Tower (190 m, bronze glass, "VARGA" crown),
+     One Bayshore (wavy-balcony condo tower), Hotel Alcazar (1925 Mediterranean-revival tower and cupola),
+     City Hall (arcade, clock tower, plaza and fountain), The Sandpiper (MiMo slab hotel with a boomerang
+     canopy), a deco hotel row, Sunfresh Market, the Meridian Pavilion (raised white gallery under a louvered
+     canopy running out over the bay), the marina, the promenade and Bayfront Park. Other blocks come from
+     seeded recipes: glass towers on podiums, condo towers with pool decks, precast office blocks, garages,
+     low-rise shops and surface lots.
+   - **Las Palmas back streets** (x 0..570): six house types on 14-16 m lots with driveways, cars, palms and
+     fences; garden apartments; shops along Coral Way; a school; Calusa Gas; Parque Delphine with the
+     hurricane memorial, a playground and a basketball court.
+   - Streets: sidewalks and curbs, crosswalks and stop bars, lane lines, mast-arm signals on arterials,
+     stop signs elsewhere, streetlights, palms, parked cars, hydrants, bins, bus stops.
+   - **Edge**: the playable area is the seawall, 12th St, Pelican St and Royal Palm Ave. Streets leaving it
+     are closed for flood repair (barriers, fences); beyond them stand backdrop masses (and Meridian Shores'
+     half-built towers and cranes to the north), so no street looks into a void.
+4. Route 19 strip (gas station, motel, strip mall, impound lot) for mission 2: the backdrop east of 12th St.
+5. Seabreeze, Harbor District (the backdrop south of Pelican St), Meridian Shores proper, Gulf Strand.

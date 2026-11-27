@@ -44,10 +44,16 @@ All scripted and repeatable; details in `Docs/TECHNICAL_DESIGN.md`. Close the ed
    (meshes -> `ArtSource/City/Meshes`, layout -> `ArtSource/City/PawnShopLayout.json`, editable `PawnShop.blend`)
    then `... --python Tools/City/BuildLasPalmas.py` (Avenida Flores: 19 buildings generated from
    `Tools/City/LasPalmasData.py`, streets, markings, furniture -> `LasPalmasLayout.json`, `LasPalmas.blend`)
+   then `... --python Tools/City/BuildCity.py` (the rest of the city from `Tools/City/CityPlan.py`: street grid,
+   downtown Bayfront towers and landmarks, Las Palmas houses and shops, the waterfront, props, parked cars and
+   the playable edge -> `CityLayout.json`, `CityPlan.json`, `City.blend`)
 3. `"/Users/Shared/Epic Games/UE_5.8/Engine/Binaries/Mac/UnrealEditor-Cmd" "$PWD/Heist.uproject" -run=pythonscript -script="$PWD/Tools/City/ImportCityAssets.py" -EnablePlugins=PythonScriptPlugin -unattended`
-4. Same command with `Tools/City/BuildPortAlamar.py` (rebuilds MainMenu and the World Partition PortAlamar map).
+4. Same command with `Tools/City/BuildPortAlamar.py` (rebuilds the World Partition PortAlamar map; MainMenu is
+   created only if it is missing).
+5. Build the HLODs (distant stand-ins for buildings outside the streaming range):
+   `"/Users/Shared/Epic Games/UE_5.8/Engine/Binaries/Mac/UnrealEditor-Cmd" "$PWD/Heist.uproject" /Game/Maps/PortAlamar -run=WorldPartitionBuilderCommandlet -Builder=WorldPartitionHLODsBuilder -AllowCommandletRendering -unattended`
 
-`python3 Tools/City/MakeCityMap.py` redraws the planning map in `Docs/`.
+`python3 Tools/City/MakeCityMap.py` redraws the planning map in `Docs/`; `python3 Tools/City/CityPlan.py` prints every block and what stands on it.
 
 ## Planning model (used by the crew missions and the heist)
 

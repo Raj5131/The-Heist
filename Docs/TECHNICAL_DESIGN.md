@@ -44,9 +44,25 @@ Blender -b --python Tools/City/BuildPawnShop.py
                                             79 meshes -> ArtSource/City/Meshes/*.glb
                                             layout   -> ArtSource/City/PawnShopLayout.json
                                             editable -> ArtSource/City/PawnShop.blend
+Blender -b --python Tools/City/BuildLasPalmas.py   Avenida Flores (LasPalmasData.py + lowrise_kit.py)
+Blender -b --python Tools/City/BuildCity.py        the rest of the city (CityPlan.py + city_kit.py + lowrise_kit.py)
+                                            -> CityLayout.json (city frame), CityPlan.json (roads/blocks/footprints
+                                               for the map), City.blend
 UnrealEditor-Cmd ... Tools/City/ImportCityAssets.py   textures, masters, MIs, meshes, LODs, collision
-UnrealEditor-Cmd ... Tools/City/BuildPortAlamar.py    MainMenu + PortAlamar (World Partition) maps
+UnrealEditor-Cmd ... Tools/City/BuildPortAlamar.py    PortAlamar (World Partition) map from all three layouts
+UnrealEditor-Cmd ... /Game/Maps/PortAlamar -run=WorldPartitionBuilderCommandlet -Builder=WorldPartitionHLODsBuilder
+                                            HLOD actors for the buildings and ground
 ```
+
+The pawn shop and Las Palmas layouts are in the shop frame (`shop_origin` = city (180, 10)); `CityLayout.json`
+is in the city frame. `BuildPortAlamar.py` moves everything into the city frame when it merges them.
+
+City generator (`city_kit.py`): typologies take a parcel (front on a street) and return one mesh plus prop
+placements. Towers are a podium, a shaft (optionally stepped or chamfered) and a crown; the facade itself is
+`M_HeistCurtainWall`, which draws mullions, spandrels, per-pane tint, blinds and lit rooms from metre UVs,
+so a 50-storey face is one box plus one slab band per floor and one fin per module instead of thousands
+of windows. Real geometry is kept where light catches it (slab edges, fins, piers, balconies, canopies,
+crowns, arcades). Houses and cars are shared meshes recoloured per placement with material overrides.
 
 Asset rules (enforced by `Tools/City/blender_kit.py`):
 - Metres in Blender, centimetres in Unreal, Z up, pivot at the natural base of each object.
@@ -56,8 +72,8 @@ Asset rules (enforced by `Tools/City/blender_kit.py`):
 - Material slots are named after the Unreal material instance (`Stucco_Cream` -> `MI_Stucco_Cream`).
 - Reuse: each unique mesh is exported once and placed many times (232 placements from 79 meshes).
 
-Materials: five masters (`M_HeistSurface`, `M_HeistGraphic`, `M_HeistGraphicMasked`, `M_HeistGlass`,
-`M_HeistEmissive`) and about 90 instances. The surface master adds a world-space macro variation so
+Materials: seven masters (`M_HeistSurface`, `M_HeistGraphic`, `M_HeistGraphicMasked`, `M_HeistGlass`,
+`M_HeistEmissive`, `M_HeistCurtainWall`, `M_HeistWater`) and about 180 instances. The surface master adds a world-space macro variation so
 repeating tiles do not read as a grid.
 
 ## Performance and optimisation
@@ -72,8 +88,11 @@ repeating tiles do not read as a grid.
 | **Texture optimisation** | On | Tileable 1024 sets (BC1/BC5/BC7), mips, texture streaming; graphics capped at 2048. |
 | **Efficient lighting** | On | Fully dynamic, no baking. Only a handful of lights cast shadows; cascaded shadow maps instead of virtual shadow maps; no Lumen. Distance-field ambient occlusion for sky occlusion indoors. |
 | **Nanite** | Off on purpose | On this Mac Unreal renders the coarse Nanite fallback mesh (the vault's round parts went polygonal). Classic LODs are used instead. Revisit on hardware where Nanite renders natively. |
-| **HLOD** | Next | Needs more than one block to be worthwhile; planned with the Las Palmas kit. |
-| **Data layers for interiors** | Next | Interiors will load only near their doors once there are several. |
+| **HLOD** | On | Instancing HLOD layer for buildings and ground tiles (cell 512 m, loading range 4 km): beyond the 256 m streaming range the city stays on screen as instanced stand-ins at their lowest LOD. Props are excluded (`Include in HLOD` off) and cull by distance instead. Instancing needs no material baking, so it builds headless on this Mac; merged/simplified layers are a later option. |
+| **Ground tiling** | On | Roads, sidewalks and lots are cut into 128 m tiles that match the streaming grid, so ground streams with its cell (99 tiles + 99 marking tiles). |
+| **Always-loaded actors** | Minimal | Only the bay plane and the far land plane (two quads). Everything else is spatially loaded. |
+| **Distance-field shadows** | On | Cascaded shadow maps to 120 m for detail, ray-traced distance-field shadows to 600 m for the towers' long shadows. Cheap because the distance fields are already built for sky occlusion; disabled per mesh for flat things (markings, water, cars). |
+| **Data layers for interiors** | Not needed yet | Only the pawn shop is enterable; its props cull at 25-50 m and the closed shell occludes them. The lit shop windows elsewhere are a few quads inside each building mesh. Data layers come with the first enterable interiors (Café Marisol). |
 
 ## Physics
 

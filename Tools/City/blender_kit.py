@@ -142,6 +142,42 @@ class Asset:
         self._merge(tmp, material, self._xf(loc, rot), smooth=False)
         return self
 
+    def extrude_xy(self, points, z0, z1, material="Concrete_Curb", loc=(0, 0, 0), rot=(0, 0, 0)):
+        """Extrude a 2D footprint (x, y pairs, counter-clockwise seen from above) from z0 up to z1."""
+        tmp = self._new_tmp()
+        verts = [tmp.verts.new((p[0], p[1], z0)) for p in points]
+        face = tmp.faces.new(verts)
+        res = bmesh.ops.extrude_face_region(tmp, geom=[face])
+        moved = [e for e in res["geom"] if isinstance(e, bmesh.types.BMVert)]
+        bmesh.ops.translate(tmp, vec=(0, 0, z1 - z0), verts=moved)
+        bmesh.ops.recalc_face_normals(tmp, faces=tmp.faces)
+        self._merge(tmp, material, self._xf(loc, rot), smooth=False)
+        return self
+
+    def mesh(self, verts, faces, material, smooth=False):
+        """Raw polygons: verts = [(x, y, z)], faces = [(i, j, k, ...)] counter-clockwise from outside."""
+        tmp = self._new_tmp()
+        vs = [tmp.verts.new(v) for v in verts]
+        for f in faces:
+            tmp.faces.new([vs[i] for i in f])
+        self._merge(tmp, material, Matrix.Identity(4), smooth=smooth)
+        return self
+
+    def hip_roof(self, x0, x1, y0, y1, z, h, material="Tile_Barrel", overhang=0.4):
+        """A four-sided hip roof over the rectangle, ridge along the longer side."""
+        x0, x1, y0, y1 = x0 - overhang, x1 + overhang, y0 - overhang, y1 + overhang
+        w, d = x1 - x0, y1 - y0
+        if w >= d:
+            r0, r1 = (x0 + d / 2, (y0 + y1) / 2, z + h), (x1 - d / 2, (y0 + y1) / 2, z + h)
+        else:
+            r0, r1 = ((x0 + x1) / 2, y0 + w / 2, z + h), ((x0 + x1) / 2, y1 - w / 2, z + h)
+        v = [(x0, y0, z), (x1, y0, z), (x1, y1, z), (x0, y1, z), r0, r1]
+        if w >= d:
+            faces = [(0, 1, 5, 4), (2, 3, 4, 5), (1, 2, 5), (3, 0, 4), (3, 2, 1, 0)]
+        else:
+            faces = [(1, 2, 5, 4), (3, 0, 4, 5), (0, 1, 4), (2, 3, 5), (3, 2, 1, 0)]
+        return self.mesh(v, faces, material)
+
     def frond(self, length, width, base, yaw, lift, droop, material="PalmFrond", segments=5):
         """An arched palm frond: a folded strip that leaves the crown at `lift` degrees above
         horizontal and bends down by `droop` degrees toward the tip. UV v runs base -> tip."""
