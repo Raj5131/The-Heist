@@ -373,7 +373,8 @@ def export(obj):
 mesh_info = {}
 for name, obj in objects.items():
     export(obj)
-    mesh_info[name] = dict(tris=blender_kit.tri_count(obj), slots=[m.name for m in obj.data.materials], size=[round(v, 3) for v in obj.dimensions])
+    mesh_info[name] = dict(tris=blender_kit.tri_count(obj), slots=[m.name for m in obj.data.materials], size=[round(v, 3) for v in obj.dimensions],
+                          hash=blender_kit.mesh_hash(obj))
 for inst in instances:  # reused pawn-shop props keep their size info for culling
     if inst["mesh"] not in mesh_info:
         mesh_info[inst["mesh"]] = SHOP_LAYOUT["meshes"][inst["mesh"]]

@@ -459,9 +459,11 @@ def downtown_block(b, rec):
                 px0 = x0 + k * (x1 - x0) / n
                 px1 = px0 + (x1 - x0) / n - 1.0
                 origin, yaw, W, D = frame((px0, px1, y0, y1), face)
+                D -= 3.4
                 sign = r.choice(["Sign_Coral", "Sign_Breakers", "Sign_Tropicaire", "Sign_Seminole"])
                 put(CK.deco_hotel("City_Deco_%s_%s%d" % (key, face, k), W, D, floors=r.choice([3, 3, 4]), wall=r.choice(["Stucco_White", "Stucco_Lemon", "Stucco_Pink", "Stucco_Mint", "Stucco_Lavender", "Stucco_Sky"]),
-                                  trim=r.choice(["Stucco_Teal", "Stucco_Coral", "Stucco_White"]), sign=sign, corner=(k == n - 1 and r.random() < 0.5)), (px0, px1, y0, y1), face, "hotel")
+                                  trim=r.choice(["Stucco_Teal", "Stucco_Coral", "Stucco_White"]), sign=sign, corner=(k == n - 1 and r.random() < 0.5)), (px0, px1, y0, y1), face, "hotel",
+                    inset=3.4)   # the terrace (3 m) stays on the lot, the sidewalk stays clear
         parking_lot((rect[0] + 2, rect[1] - 2, rect[2] + 27.0, rect[3] - 27.0), key)
     elif rec == "garage_and_lowrise":
         a_r, b_r = split(rect, long_axis, 0.45, 2.0)
@@ -924,7 +926,7 @@ areas += [
 cameras += [
     dict(name="HeistShot_20_SkylineFromLP", loc=[30.0, 0.5, 1.7], target=[-400.0, 40.0, 60.0], fov=70),
     dict(name="HeistShot_21_BayshoreDr", loc=[-560.0, -60.0, 1.7], target=[-570.0, 200.0, 25.0], fov=75),
-    dict(name="HeistShot_22_CalusaBlvd", loc=[-462.0, -100.0, 1.8], target=[-462.0, 200.0, 30.0], fov=72),
+    dict(name="HeistShot_22_CalusaBlvd", loc=[-455.0, -96.0, 1.8], target=[-460.0, 200.0, 30.0], fov=72),
     dict(name="HeistShot_23_CityHall", loc=[-405.0, -6.0, 1.7], target=[-405.0, 60.0, 18.0], fov=75),
     dict(name="HeistShot_24_Pavilion", loc=[-572.0, 150.0, 2.0], target=[-640.0, 170.0, 10.0], fov=78),
     dict(name="HeistShot_25_DecoRow", loc=[-200.0, 0.5, 1.7], target=[-160.0, 30.0, 8.0], fov=72),
@@ -933,6 +935,12 @@ cameras += [
     dict(name="HeistShot_28_Aerial", loc=[-150.0, -420.0, 160.0], target=[-300.0, 80.0, 0.0], fov=60),
     dict(name="HeistShot_29_ParqueDelphine", loc=[262.0, 160.0, 1.7], target=[300.0, 170.0, 2.0], fov=78),
     dict(name="HeistShot_30_EdgeEast", loc=[530.0, 0.4, 1.7], target=[600.0, 0.4, 3.0], fov=70),
+    dict(name="HeistShot_31_Alcazar", loc=[-565.0, 205.0, 1.7], target=[-515.0, 280.0, 60.0], fov=70),
+    dict(name="HeistShot_32_Sandpiper", loc=[-300.0, -4.0, 1.7], target=[-300.0, 40.0, 18.0], fov=78),
+    dict(name="HeistShot_33_VargaCalusa", loc=[-380.0, 225.0, 1.7], target=[-410.0, 160.0, 110.0], fov=75),
+    dict(name="HeistShot_34_Marina", loc=[-600.0, -100.0, 2.5], target=[-650.0, -60.0, 0.0], fov=75),
+    dict(name="HeistShot_35_GasStation", loc=[380.0, -0.5, 1.7], target=[385.0, 25.0, 3.0], fov=78),
+    dict(name="HeistShot_36_CalusaTrustBase", loc=[-466.0, -44.0, 1.7], target=[-520.0, -55.0, 40.0], fov=75),
 ]
 
 # ===================================================================== export
@@ -952,7 +960,8 @@ known.update(LP_LAYOUT["meshes"])
 mesh_info = {}
 for name, obj in objects.items():
     export(obj)
-    mesh_info[name] = dict(tris=blender_kit.tri_count(obj), slots=[m.name for m in obj.data.materials], size=[round(v, 3) for v in obj.dimensions])
+    mesh_info[name] = dict(tris=blender_kit.tri_count(obj), slots=[m.name for m in obj.data.materials], size=[round(v, 3) for v in obj.dimensions],
+                          hash=blender_kit.mesh_hash(obj))
 missing = set()
 for inst in instances:
     if inst["mesh"] not in mesh_info:

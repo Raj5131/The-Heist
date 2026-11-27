@@ -276,3 +276,20 @@ class Asset:
 
 def tri_count(obj):
     return sum(len(p.vertices) - 2 for p in obj.data.polygons)
+
+
+def mesh_hash(obj):
+    """Content hash of a mesh (vertices, faces, UVs, material slots): lets the Unreal import skip
+    meshes that did not change, since Blender rewrites every .glb on each run."""
+    import hashlib
+    h = hashlib.md5()
+    me = obj.data
+    h.update(";".join(m.name for m in me.materials).encode())
+    for v in me.vertices:
+        h.update(("%.4f,%.4f,%.4f;" % tuple(v.co)).encode())
+    for p in me.polygons:
+        h.update((",".join(str(i) for i in p.vertices) + ":%d;" % p.material_index).encode())
+    if me.uv_layers:
+        for d in me.uv_layers[0].data:
+            h.update(("%.4f,%.4f;" % tuple(d.uv)).encode())
+    return h.hexdigest()

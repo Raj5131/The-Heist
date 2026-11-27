@@ -644,8 +644,29 @@ if brass:
 
 # ------------------------------------------------------------------ meshes
 mesh_dir = os.path.join(SRC, "Meshes")
-names = sorted(layout["meshes"].keys())
-tasks = import_files([os.path.join(mesh_dir, n + ".glb") for n in names], MESH_DST)
+all_names = sorted(layout["meshes"].keys())
+# Incremental import: a mesh is re-imported only when its geometry hash (written by the Blender
+# scripts) or, for meshes without one, its .glb modification time changed since the last import,
+# or when the asset is missing. Pass -HeistFullImport to re-import everything.
+CACHE = os.path.join(ROOT, "Saved", "ImportCache.json")
+cache = json.load(open(CACHE)) if os.path.exists(CACHE) and "-HeistFullImport" not in unreal.SystemLibrary.get_command_line() else {}
+
+
+def mesh_key(n):
+    info = layout["meshes"][n]
+    if info.get("hash"):
+        return info["hash"]
+    f = os.path.join(mesh_dir, n + ".glb")
+    return "mtime:%d" % int(os.path.getmtime(f)) if os.path.exists(f) else "missing"
+
+
+def asset_exists(n):
+    return eal.does_asset_exist("%s/%s/StaticMeshes/%s" % (MESH_DST, n, n)) or eal.does_asset_exist("%s/%s" % (MESH_DST, n))
+
+
+names = [n for n in all_names if cache.get(n) != mesh_key(n) or not asset_exists(n)]
+log("meshes to import: %d of %d (unchanged skipped)" % (len(names), len(all_names)))
+tasks = import_files([os.path.join(mesh_dir, n + ".glb") for n in names], MESH_DST) if names else []
 
 physics_meshes = {i["mesh"] for i in layout["instances"] if i.get("physics")}
 # The subsystem is not available in every commandlet; the older library has the same calls.
@@ -710,6 +731,11 @@ for n in names:
         eal.delete_directory(folder)
         removed += 1
 log("meshes %d imported, %d temp material folders removed, missing slots: %s" % (len(names), removed, sorted(missing_slots)))
+for n in names:
+    if asset_exists(n):
+        cache[n] = mesh_key(n)
+os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+json.dump(cache, open(CACHE, "w"), indent=0)
 
 # Axis probe: tells BuildPortAlamar.py how glTF import mapped Blender axes.
 shell = unreal.load_asset("%s/SM_PawnShop_Shell/StaticMeshes/SM_PawnShop_Shell" % MESH_DST) or unreal.load_asset("%s/SM_PawnShop_Shell" % MESH_DST)

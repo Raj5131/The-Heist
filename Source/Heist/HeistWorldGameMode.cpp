@@ -141,7 +141,7 @@ void AHeistWorldGameMode::RunWorldShots()
 		// The city streams around the camera: wait for its cells before judging the view.
 		Seq->Wait(0.5f).WaitUntil([this]()
 		{
-			const UWorldPartitionSubsystem* WP = GetWorld()->GetSubsystem<UWorldPartitionSubsystem>();
+			UWorldPartitionSubsystem* WP = GetWorld()->GetSubsystem<UWorldPartitionSubsystem>();
 			return (!WP || WP->IsAllStreamingCompleted()) && !IsAsyncLoading();
 		}, 25.f)
 		.Wait(bOutdoor ? 3.0f : 2.0f)
