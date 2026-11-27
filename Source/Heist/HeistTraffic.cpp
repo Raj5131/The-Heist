@@ -362,6 +362,15 @@ EHeistSignal UHeistTrafficSubsystem::GetSignal(int32 Node, bool bAlongX) const
 	return EHeistSignal::Red;
 }
 
+float UHeistTrafficSubsystem::GreenLeft(int32 Node, bool bAlongX) const
+{
+	if (!Nodes.IsValidIndex(Node) || !Nodes[Node].bSignal) { return 0.f; }
+	const float Half = Green + Yellow + AllRed;
+	float T = FMath::Fmod(Time + Nodes[Node].Offset, CycleLength());
+	if (!bAlongX) { T = FMath::Fmod(T + Half, CycleLength()); }
+	return T < Green ? Green - T : 0.f;
+}
+
 int32 UHeistTrafficSubsystem::FindNode(const FVector& Where, float MaxDistance) const
 {
 	int32 Best = INDEX_NONE;

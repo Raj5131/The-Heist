@@ -19,6 +19,39 @@ the plan for the next session.
 | 7 | Initial playable experience (spawn, objective box, controls, Rosa, interactions, pause menu) | **Done** |
 | 8 | Two gameplay modes + storyline | **Done**: Free Roam / Storyline; Chapters 1-3 playable; Chapters 4-5 outlined |
 
+## People, crowd, swimming and car doors (2026-11-27, branch `people-overhaul`)
+
+Cut from `cleanup-audit`. Details and rebuild steps: `Tools/Characters/README.md`.
+
+- **30 real people replace the mannequins** (Microsoft Rocketbox, MIT licence, from Microsoft's GitHub, no
+  login): Eli, the 11 story characters (each their own body) and 18 crowd bodies (men and women; young,
+  adult and older; casual, business, street, work clothes). They are rebuilt on the mannequin skeleton, so
+  `ABP_Unarmed`, crouch, swim, car seats, doors and NPC routes all work unchanged.
+- **Pedestrians** (`HeistCrowd.cpp`, new): walk the sidewalks of the traffic grid, keep right, round
+  corners, wait at signalled corners and cross on green, stop to look around, turn back now and then,
+  step out of Eli's way and run from a car coming at them. Mocap walks/runs/idles/look-arounds/turns
+  (gendered), played by a native animation instance (no Blueprint). Cap 36 (LOW) / 56 (HIGH);
+  `-HeistPeds=N`, `-HeistNoPeds`.
+- **Drivers** are crowd people; a driver pulled out of a car keeps their body.
+- **Performance**: 4 LODs per body (about 4-7k vertices down to 0.6-1k), no shadow on the last LOD,
+  shadows only within 35 m, update-rate optimisation, no pose update off screen, far walkers updated
+  every third frame, spawned out of sight 35-100 m away and recycled beyond 120 m, bodies loaded in
+  the background. Measured: crowd tick ~0.07 ms; city views within noise of `-HeistNoPeds`.
+- **Swimming** rewritten: a real front crawl (flat body, ~30 degree roll toward the pulling arm,
+  high-elbow recovery, a breath to the right each cycle, six-beat flutter kick) and treading water
+  (eggbeater kick, sculling hands).
+- **Getting in and out of cars** rewritten: the body stays anchored to the seat and the clip does the whole
+  movement (hands to the door frame and seat, hips swivel, left leg out and down to the road, right leg
+  follows, slide out ducking under the roof, stand). Getting in backs into the seat and swings the legs in.
+  Separate clips for low sports cars. The old clip bent sideways because its forward lean was applied
+  about the wrong axis once the body had turned.
+- Check: `Tools/Test/quickshots.sh people` (lineup, crowd, pulled-out driver, get in/out, swim).
+- **Not done / needs the owner**: MetaHumans for the main cast need an Epic sign-in (steps in
+  `Tools/Characters/README.md`).
+- **Known**: the `chapters` check is timing-flaky on this machine. Different checks fail on each run,
+  with or without the crowd (with `-HeistNoPeds` it failed 14 at 55 fps). The car's suspension can
+  kick when a frame takes ~1 s (seen during screenshot captures).
+
 ## Expansion 2 status and handoff
 
 The owner's second brief is in `Docs/EXPANSION_BRIEF.md` (admin mode, ~30 original vehicles, car theft and

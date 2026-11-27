@@ -65,10 +65,16 @@ namespace HeistVehicles
 
 	/** Seated hip (pelvis) position of the mannequin in component space, per pose (from the animation tool). */
 	inline FVector SitPelvis(bool bLow) { return bLow ? FVector(0.f, -5.7f, 39.9f) : FVector(0.f, -3.7f, 45.9f); }
-	/** How far sideways (toward the door, component +X) the get-out clip moves the body by its end. */
-	constexpr float ExitClipSideways = 45.f;
+	/**
+	 * Where the get-out clip puts the feet, from the seated mesh origin (component space: +X the door
+	 * side, +Y forward, Z down to the road). The clip carries the whole movement; the game only adds the
+	 * few centimetres by which a given car differs (Tools/Anims/BuildMannequinAnims.py, EXIT_END).
+	 */
+	inline FVector ExitClipEnd(bool bLow) { return bLow ? FVector(111.f, 2.f, -40.f) : FVector(104.f, 2.f, -51.f); }
 	constexpr float ExitClipTurn = -82.f;     // degrees of yaw at the end of the get-out clip
-	constexpr float ExitSeconds = 1.6f;
+	constexpr float ExitSeconds = 2.2f;
+	inline const TCHAR* ExitClip(bool bLow) { return bLow ? TEXT("A_Heist_CarExitLow") : TEXT("A_Heist_CarExit"); }
+	inline const TCHAR* EnterClip(bool bLow) { return bLow ? TEXT("A_Heist_CarEnterLow") : TEXT("A_Heist_CarEnter"); }
 	HEIST_API UAnimSequence* Anim(const TCHAR* Name);
 
 	// Model streaming: traffic keeps a working set of models in memory and swaps them over time.
@@ -132,12 +138,16 @@ public:
 	EHeistSeat GetSeat() const { return Seat; }
 	/** Puts a seated driver in (traffic) or takes them away (no animation). */
 	void SetNpcDriver(bool bOn, const FLinearColor& Tint = FLinearColor(0.2f, 0.25f, 0.3f));
+	/** Which person is at the wheel (HeistPeople id). */
+	FName NpcBody;
 	/** Where a person's feet go to stand outside the driver's door (world), facing away from the car. */
 	FTransform GetDoorStandTransform() const;
 	/** World transform of the mannequin's mesh origin while seated (the seated clip puts the hips on the seat). */
 	FTransform GetSeatedMeshTransform() const;
 	/** Mesh origin along the get-out path, T 0 (seated) .. 1 (standing by the door). Reverse for getting in. */
 	FTransform GetExitPathMeshTransform(float T) const;
+	/** Mesh transform of someone standing at the door, turned as the get-out clip ends (start of getting in). */
+	FTransform GetDoorStandMeshTransform() const;
 	/** Player in / out (called by the character when its getting-in / getting-out moves finish or start). */
 	void OnPlayerSeated(AHeistPlayerCharacter* Driver);
 	void OnPlayerLeft();

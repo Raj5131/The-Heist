@@ -108,6 +108,11 @@ public:
 	static UHeistTrafficSubsystem* Get(const UObject* Context);
 
 	EHeistSignal GetSignal(int32 Node, bool bAlongX) const;
+	/** Seconds of green left for traffic along that axis (0 if not green or no signal). */
+	float GreenLeft(int32 Node, bool bAlongX) const;
+	const TArray<FHeistTrafficRoad>& GetRoads() const { return Roads; }
+	const TArray<FHeistTrafficNode>& GetNodes() const { return Nodes; }
+	bool IsActive() const { return bActive; }
 	int32 FindNode(const FVector& Where, float MaxDistance) const;
 	bool IsTrafficCar(const AHeistVehicle* V) const;
 	/** The player is at this car's door: it stays put (and the cars behind queue up). */

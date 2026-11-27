@@ -21,6 +21,8 @@ public:
 	virtual void Tick(float DeltaSeconds) override;
 
 	void SetTint(const FLinearColor& Tint);
+	/** Dresses the civilian as one of the people (HeistPeople); false if that body is missing. */
+	bool SetBody(FName PersonId);
 	void BeginExitVehicle(AHeistVehicle* Vehicle, AActor* Threat);
 	bool IsFleeing() const { return State == EState::Fleeing; }
 

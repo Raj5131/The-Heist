@@ -29,5 +29,7 @@ private:
 	void AddExpansionShots(TSharedRef<class HeistDevShots::FSequence> Seq, const TArray<FString>& Only);
 	/** Chapters 2 and 3 played start to finish (HeistChapterShots.cpp). */
 	void AddChapterShots(TSharedRef<class HeistDevShots::FSequence> Seq);
+	/** The people pass: bodies, crowd, car doors, swimming (HeistPeopleShots.cpp). */
+	void AddPeopleShots(TSharedRef<class HeistDevShots::FSequence> Seq);
 #endif
 };

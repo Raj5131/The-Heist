@@ -30,3 +30,5 @@ __pycache__/
 
 # macOS
 .DS_Store
+ArtSource/Characters/Rocketbox/_raw/
+ArtSource/Characters/Rocketbox/previews/

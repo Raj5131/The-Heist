@@ -10,6 +10,7 @@
 #include "Engine/World.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "HeistCivilian.h"
+#include "HeistPeople.h"
 #include "HeistInteractionSubsystem.h"
 #include "HeistPlayerCharacter.h"
 #include "HeistPlayerController.h"
@@ -411,11 +412,22 @@ void AHeistVehicle::SetNpcDriver(bool bOn, const FLinearColor& Tint)
 		NpcDriverMesh->RegisterComponent();
 		AddInstanceComponent(NpcDriverMesh);
 	}
+	// A person from the crowd at the wheel (a new one each time a car gets a driver).
+	FRandomStream Rng(int32(GetUniqueID() * 7919u) ^ int32(GFrameCounter));
+	NpcBody = HeistPeople::PickCrowd(Rng);
+	const bool bPerson = HeistPeople::Apply(NpcDriverMesh, NpcBody);
+	if (bPerson)
+	{
+		HeistPeople::ConfigureComponent(NpcDriverMesh, true);
+		NpcDriverMesh->LDMaxDrawDistance = 7000.f;
+		NpcDriverMesh->CachedMaxDrawDistance = 7000.f;
+		NpcDriverMesh->CastShadow = false;
+	}
 	NpcDriverMesh->SetAnimationMode(EAnimationMode::AnimationSingleNode);
 	NpcDriverMesh->PlayAnimation(HeistVehicles::Anim(Spec->IsLow() ? TEXT("A_Heist_SitLow") : TEXT("A_Heist_SitDrive")), true);
 	const FTransform Seated = GetSeatedMeshTransform().GetRelativeTransform(Visual->GetComponentTransform());
 	NpcDriverMesh->SetRelativeTransform(Seated);
-	for (int32 i = 0; i < NpcDriverMesh->GetNumMaterials(); ++i)
+	for (int32 i = 0; !bPerson && i < NpcDriverMesh->GetNumMaterials(); ++i)
 	{
 		if (UMaterialInstanceDynamic* MID = NpcDriverMesh->CreateAndSetMaterialInstanceDynamic(i))
 		{
@@ -454,17 +466,26 @@ FTransform AHeistVehicle::GetExitPathMeshTransform(float T) const
 {
 	if (!Spec) { return GetActorTransform(); }
 	T = FMath::Clamp(T, 0.f, 1.f);
-	const FVector P = HeistVehicles::SitPelvis(Spec->IsLow());
+	const bool bLow = Spec->IsLow();
+	const FVector P = HeistVehicles::SitPelvis(bLow);
 	const FVector O0 = Spec->Seat - FVector(P.Y, -P.X, P.Z);
-	// The clip itself moves the body 45 cm toward the door (car -Y); the mesh origin slides the rest
-	// of the way and drops from seat height to the ground, mostly in the second half.
+	// The clip moves the body from the seat to the road beside the door; the origin stays at the seat
+	// except for this car's difference from the clip's standard car (a few cm), eased in while the
+	// legs are reaching down and the body slides out.
 	const FVector Feet(Spec->Seat.X + 6.f, -(Spec->Width * 0.5f + 48.f), 0.f);
-	const FVector O1 = Feet + FVector(0.f, HeistVehicles::ExitClipSideways, 0.f);
+	const FVector E = HeistVehicles::ExitClipEnd(bLow);
+	const FVector ClipFeet = O0 + FVector(E.Y, -E.X, E.Z);          // component (x, y, z) -> car (y, -x, z)
+	const FVector Residual = Feet - ClipFeet;
 	auto Smooth = [](float A, float B, float X) { const float U = FMath::Clamp((X - A) / (B - A), 0.f, 1.f); return U * U * (3.f - 2.f * U); };
-	const float H = Smooth(0.15f, 1.f, T);
-	const float V = Smooth(0.3f, 0.95f, T);
-	const FVector O(FMath::Lerp(O0.X, O1.X, H), FMath::Lerp(O0.Y, O1.Y, H), FMath::Lerp(O0.Z, O1.Z, V));
+	const FVector O = O0 + FVector(Residual.X * Smooth(0.3f, 0.9f, T), Residual.Y * Smooth(0.3f, 0.9f, T), Residual.Z * Smooth(0.25f, 0.65f, T));
 	return FTransform(FRotator(0.f, -90.f, 0.f), O) * Visual->GetComponentTransform();
+}
+
+FTransform AHeistVehicle::GetDoorStandMeshTransform() const
+{
+	if (!Spec) { return GetActorTransform(); }
+	const FTransform Stand = GetDoorStandTransform();
+	return FTransform(FRotator(0.f, Stand.Rotator().Yaw - 90.f, 0.f), Stand.GetLocation());
 }
 
 void AHeistVehicle::OnPlayerSeated(AHeistPlayerCharacter* Driver)
@@ -582,7 +603,7 @@ void AHeistVehicle::PullDriverOut(AHeistPlayerController* PC)
 	AHeistCivilian* Civ = GetWorld()->SpawnActor<AHeistCivilian>(AHeistCivilian::StaticClass(), FTransform(Start.GetRotation(), Start.GetLocation() + FVector(0, 0, 90)), P);
 	if (Civ)
 	{
-		Civ->SetTint(NpcTint);
+		if (!Civ->SetBody(NpcBody)) { Civ->SetTint(NpcTint); }
 		Civ->BeginExitVehicle(this, Eli);
 	}
 	static const TCHAR* Lines[] = { TEXT("Okay, okay! Take it!"), TEXT("Don't hurt me, it's yours!"), TEXT("You're out of your mind!"), TEXT("Fine! It's insured anyway!") };

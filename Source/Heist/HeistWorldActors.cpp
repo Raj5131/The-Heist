@@ -1,4 +1,5 @@
 #include "HeistWorldActors.h"
+#include "HeistPeople.h"
 
 #include "Animation/AnimInstance.h"
 #include "Components/BoxComponent.h"
@@ -62,8 +63,14 @@ AHeistNPC::AHeistNPC(const FObjectInitializer& ObjectInitializer)
 void AHeistNPC::BeginPlay()
 {
 	Super::BeginPlay();
+	bool bPerson = false;
 	if (USkeletalMesh* Mesh = BodyMesh.LoadSynchronous()) { GetMesh()->SetSkeletalMesh(Mesh); }
-	for (int32 i = 0; i < GetMesh()->GetNumMaterials(); ++i)
+	else if (HeistPeople::Apply(GetMesh(), HeistPeople::CastBody(NpcId)))
+	{
+		bPerson = true;
+		HeistPeople::ConfigureComponent(GetMesh(), false);
+	}
+	for (int32 i = 0; !bPerson && i < GetMesh()->GetNumMaterials(); ++i)
 	{
 		if (UMaterialInstanceDynamic* MID = GetMesh()->CreateAndSetMaterialInstanceDynamic(i))
 		{

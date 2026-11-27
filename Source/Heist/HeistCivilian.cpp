@@ -7,6 +7,7 @@
 #include "Engine/SkeletalMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
+#include "HeistPeople.h"
 #include "HeistVehicles.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -46,6 +47,13 @@ void AHeistCivilian::SetTint(const FLinearColor& Tint)
 	}
 }
 
+bool AHeistCivilian::SetBody(FName PersonId)
+{
+	if (!HeistPeople::Apply(GetMesh(), PersonId)) { return false; }
+	HeistPeople::ConfigureComponent(GetMesh(), false);
+	return true;
+}
+
 void AHeistCivilian::PlaceMeshAt(const FTransform& MeshWorld)
 {
 	SetActorTransform(GetMesh()->GetRelativeTransform().Inverse() * MeshWorld, false, nullptr, ETeleportType::TeleportPhysics);
@@ -62,7 +70,7 @@ void AHeistCivilian::BeginExitVehicle(AHeistVehicle* Vehicle, AActor* InThreat)
 	if (Vehicle) { PlaceMeshAt(Vehicle->GetExitPathMeshTransform(0.f)); }
 	if (UAnimInstance* Anim = GetMesh()->GetAnimInstance())
 	{
-		if (UAnimSequence* Clip = HeistVehicles::Anim(TEXT("A_Heist_CarExit")))
+		if (UAnimSequence* Clip = HeistVehicles::Anim(HeistVehicles::ExitClip(Vehicle && Vehicle->GetSpec() && Vehicle->GetSpec()->IsLow())))
 		{
 			Anim->PlaySlotAnimationAsDynamicMontage(Clip, TEXT("DefaultSlot"), 0.0f, 0.2f, Clip->GetPlayLength() / HeistVehicles::ExitSeconds);
 		}

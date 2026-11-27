@@ -1,4 +1,5 @@
 #include "HeistPlayerCharacter.h"
+#include "HeistPeople.h"
 
 #include "Animation/AnimInstance.h"
 #include "Camera/CameraComponent.h"
@@ -108,8 +109,14 @@ void AHeistPlayerCharacter::BeginPlay()
 		TEXT("/Game/Characters/Mannequins/Anims/Heist/A_Heist_SwimTread.A_Heist_SwimTread"),
 		TEXT("/Game/Characters/Mannequins/Anims/Heist/A_Heist_SwimForward.A_Heist_SwimForward") };
 	for (const TCHAR* Path : AnimPaths) { BodyAnims.Add(LoadObject<UAnimSequence>(nullptr, Path)); }
-	// Stand-in mannequin: dark charcoal so Eli never reads the same as Rosa.
-	for (int32 i = 0; i < GetMesh()->GetNumMaterials(); ++i)
+	// Eli's own body; the dark mannequin only if the people have not been imported.
+	const bool bPerson = HeistPeople::Apply(GetMesh(), HeistPeople::CastBody(TEXT("Eli")));
+	if (bPerson)
+	{
+		GetMesh()->bEnableUpdateRateOptimizations = false;   // always close to the camera
+		GetMesh()->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
+	}
+	for (int32 i = 0; !bPerson && i < GetMesh()->GetNumMaterials(); ++i)
 	{
 		if (UMaterialInstanceDynamic* MID = GetMesh()->CreateAndSetMaterialInstanceDynamic(i))
 		{
@@ -356,7 +363,7 @@ void AHeistPlayerCharacter::UpdateVehicleMove(float Dt)
 		// Step to the door, turned to face the car's front (the get-in clip starts from there).
 		const float T = FMath::Clamp(VehicleMoveTime / Approach, 0.f, 1.f);
 		const float E = T * T * (3.f - 2.f * T);
-		const FTransform Start = V->GetExitPathMeshTransform(1.f);
+		const FTransform Start = V->GetDoorStandMeshTransform();
 		const FTransform To = GetMesh()->GetRelativeTransform().Inverse() * Start;
 		const FVector L = FMath::Lerp(ApproachFrom.GetLocation(), To.GetLocation(), E);
 		const FQuat R = FQuat::Slerp(ApproachFrom.GetRotation(), To.GetRotation(), E);
@@ -368,9 +375,10 @@ void AHeistPlayerCharacter::UpdateVehicleMove(float Dt)
 			AttachToComponent(V->Visual, FAttachmentTransformRules::KeepWorldTransform);
 			if (Anim)
 			{
-				if (UAnimSequence* Clip = HeistVehicles::Anim(TEXT("A_Heist_CarEnter")))
+				if (UAnimSequence* Clip = HeistVehicles::Anim(HeistVehicles::EnterClip(V->GetSpec() && V->GetSpec()->IsLow())))
 				{
-					Anim->PlaySlotAnimationAsDynamicMontage(Clip, TEXT("DefaultSlot"), 0.15f, 0.0f, Clip->GetPlayLength() / HeistVehicles::ExitSeconds);
+					// No blend in: the mesh origin jumps to the seat as the clip starts (standing at the door).
+					Anim->PlaySlotAnimationAsDynamicMontage(Clip, TEXT("DefaultSlot"), 0.0f, 0.0f, Clip->GetPlayLength() / HeistVehicles::ExitSeconds);
 				}
 			}
 		}
@@ -408,7 +416,7 @@ void AHeistPlayerCharacter::UpdateVehicleMove(float Dt)
 		if (!bExitClipStarted && Anim)
 		{
 			bExitClipStarted = true;
-			if (UAnimSequence* Clip = HeistVehicles::Anim(TEXT("A_Heist_CarExit")))
+			if (UAnimSequence* Clip = HeistVehicles::Anim(HeistVehicles::ExitClip(V->GetSpec() && V->GetSpec()->IsLow())))
 			{
 				Anim->PlaySlotAnimationAsDynamicMontage(Clip, TEXT("DefaultSlot"), 0.15f, 0.25f, Clip->GetPlayLength() / HeistVehicles::ExitSeconds);
 			}
