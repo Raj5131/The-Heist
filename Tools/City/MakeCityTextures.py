@@ -112,12 +112,28 @@ def concrete():
 
 
 def asphalt():
+    """Worn city asphalt: aggregate, sun-faded patches, oil drips, a network of sealed cracks and a
+    few square repair patches (tileable; the road material tiles it every 4 m)."""
     agg = noise(0.9) ** 2
     fine = noise(2.5)
     patches = norm01(fbm(300, 3)) ** 3
     oil = norm01(fbm(150, 4)) ** 6
-    h = agg * 0.7 + fine * 0.3
-    save_set("Asphalt", None, norm01(agg * 0.5 + patches * 0.5 - oil * 0.5), norm01(fine * 0.4 + agg * 0.3 - oil * 0.6 + 0.3), oil, h, 3.5)
+    # Cracks: thin lines where a low-frequency field crosses its middle value (ridged noise).
+    field = norm01(fbm(90, 4))
+    cracks = np.clip(1.0 - np.abs(field - 0.5) * 70.0, 0.0, 1.0) * (norm01(fbm(200, 3)) > 0.45)
+    # Repairs: square patches of newer, darker, smoother asphalt with a sealed edge.
+    rep = np.zeros((S, S))
+    edge = np.zeros((S, S))
+    for _ in range(3):
+        x0, y0 = rng.integers(0, S - 300), rng.integers(0, S - 300)
+        w, h_ = rng.integers(120, 300), rng.integers(90, 260)
+        rep[y0:y0 + h_, x0:x0 + w] = 1.0
+        edge[y0:y0 + 3, x0:x0 + w] = edge[y0 + h_ - 3:y0 + h_, x0:x0 + w] = 1.0
+        edge[y0:y0 + h_, x0:x0 + 3] = edge[y0:y0 + h_, x0 + w - 3:x0 + w] = 1.0
+    h = agg * 0.7 + fine * 0.3 - cracks * 0.8 - edge * 0.3
+    albedo = norm01(agg * 0.5 + patches * 0.5 - oil * 0.5) * (1 - 0.35 * rep) * (1 - 0.5 * cracks)
+    rough = norm01(fine * 0.4 + agg * 0.3 - oil * 0.6 + 0.3) * (1 - 0.15 * rep)
+    save_set("Asphalt", None, albedo, rough, np.maximum(oil, np.maximum(cracks * 0.8, edge * 0.6)), h, 3.5)
 
 
 def vinyl_tile():

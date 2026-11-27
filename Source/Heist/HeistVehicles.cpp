@@ -15,6 +15,10 @@
 #include "HeistPlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "Engine/AssetManager.h"
+#include "Engine/StreamableManager.h"
+#include "Misc/PackageName.h"
+#include "HeistTraffic.h"
 
 #define LOCTEXT_NAMESPACE "HeistVehicle"
 
@@ -61,21 +65,63 @@ namespace HeistVehicles
 		return M;
 	}
 
+	static TMap<FName, FMeshes>& MeshCache() { static TMap<FName, FMeshes> Cache; return Cache; }
+	static TMap<FName, TSharedPtr<FStreamableHandle>>& Pending() { static TMap<FName, TSharedPtr<FStreamableHandle>> P; return P; }
+
+	static FSoftObjectPath MeshPath(const FString& Name)
+	{
+		const FString A = FString::Printf(TEXT("/Game/Art/Vehicles/Meshes/%s/StaticMeshes/%s"), *Name, *Name);
+		if (FPackageName::DoesPackageExist(A)) { return FSoftObjectPath(A + TEXT(".") + Name); }
+		return FSoftObjectPath(FString::Printf(TEXT("/Game/Art/Vehicles/Meshes/%s.%s"), *Name, *Name));
+	}
+
+	void RequestModel(FName Id)
+	{
+		if (MeshCache().Contains(Id) || Pending().Contains(Id)) { return; }
+		const FHeistVehicleSpec* S = Find(Id);
+		if (!S) { return; }
+		const FString P = FString::Printf(TEXT("SM_Veh_%s_"), *Id.ToString());
+		TArray<FSoftObjectPath> Paths = { MeshPath(P + TEXT("Body")), MeshPath(P + TEXT("Wheel")), MeshPath(P + TEXT("Steer")), MeshPath(P + TEXT("Parked")) };
+		for (const FHeistVehicleDoorSpec& D : S->Doors) { Paths.Add(MeshPath(P + TEXT("Door_") + D.Name.ToString())); }
+		Pending().Add(Id, UAssetManager::GetStreamableManager().RequestAsyncLoad(Paths, FStreamableDelegate::CreateLambda([Id]()
+		{
+			Meshes(Id);           // everything is in memory now: this only fills the cache
+			Pending().Remove(Id);
+		})));
+	}
+
+	bool IsModelLoaded(FName Id)
+	{
+		return MeshCache().Contains(Id);
+	}
+
+	void ReleaseModel(FName Id)
+	{
+		if (FMeshes* M = MeshCache().Find(Id))
+		{
+			for (UStaticMesh* Mesh : { M->Body, M->Wheel, M->Steer, M->Merged }) { if (Mesh) { Mesh->RemoveFromRoot(); } }
+			for (TPair<FName, UStaticMesh*>& D : M->Doors) { if (D.Value) { D.Value->RemoveFromRoot(); } }
+			MeshCache().Remove(Id);
+		}
+		Pending().Remove(Id);
+	}
+
 	const FMeshes& Meshes(FName Id)
 	{
-		static TMap<FName, FMeshes> Cache;
+		TMap<FName, FMeshes>& Cache = MeshCache();
 		if (const FMeshes* Found = Cache.Find(Id)) { return *Found; }
 		FMeshes M;
 		const FString P = FString::Printf(TEXT("SM_Veh_%s_"), *Id.ToString());
 		M.Body = LoadVehicleMesh(P + TEXT("Body"));
 		M.Wheel = LoadVehicleMesh(P + TEXT("Wheel"));
 		M.Steer = LoadVehicleMesh(P + TEXT("Steer"));
+		M.Merged = LoadVehicleMesh(P + TEXT("Parked"));
 		if (const FHeistVehicleSpec* S = Find(Id))
 		{
 			for (const FHeistVehicleDoorSpec& D : S->Doors) { M.Doors.Add(D.Name, LoadVehicleMesh(P + TEXT("Door_") + D.Name.ToString())); }
 		}
 		// Keep them alive for the session: a model's meshes are shared by every car of that model.
-		for (UStaticMesh* Mesh : { M.Body, M.Wheel, M.Steer }) { if (Mesh) { Mesh->AddToRoot(); } }
+		for (UStaticMesh* Mesh : { M.Body, M.Wheel, M.Steer, M.Merged }) { if (Mesh) { Mesh->AddToRoot(); } }
 		for (TPair<FName, UStaticMesh*>& D : M.Doors) { if (D.Value) { D.Value->AddToRoot(); } }
 		return Cache.Add(Id, M);
 	}
@@ -131,6 +177,7 @@ AHeistVehicle::AHeistVehicle()
 	Box->SetLinearDamping(0.02f);
 	Box->SetAngularDamping(0.6f);
 	Box->BodyInstance.bUseCCD = true;
+	Box->BodyInstance.bNotifyRigidBodyCollision = true;   // hit events (bumping traffic)
 	RootComponent = Box;
 
 	Visual = CreateDefaultSubobject<USceneComponent>(TEXT("Visual"));
@@ -235,6 +282,13 @@ void AHeistVehicle::Build()
 		DoorStates.AddDefaulted();
 	}
 	SteeringWheel = MakePart(this, Visual, TEXT("Steer"), M.Steer, 2500.f, false);
+	if (FarProxy) { FarProxy->DestroyComponent(); FarProxy = nullptr; }
+	bFarLOD = false;
+	if (M.Merged)
+	{
+		FarProxy = MakePart(this, Visual, TEXT("FarProxy"), M.Merged, 60000.f, true);
+		FarProxy->SetVisibility(false);
+	}
 	SteeringWheel->SetRelativeLocationAndRotation(Spec->Steer, FRotator(-25.f, 0.f, 0.f));
 
 	// Camera far enough behind to see the whole car.
@@ -251,6 +305,7 @@ void AHeistVehicle::Build()
 	BrakeMID = nullptr;
 	TArray<UStaticMeshComponent*> Painted = DoorMeshes;
 	Painted.Add(Body);
+	if (FarProxy) { Painted.Add(FarProxy); }
 	for (UStaticMeshComponent* C : Painted)
 	{
 		if (!C || !C->GetStaticMesh()) { continue; }
@@ -485,12 +540,13 @@ FText AHeistVehicle::GetInteractPrompt(const AHeistPlayerController* PC) const
 
 bool AHeistVehicle::CanInteract(const AHeistPlayerController* PC) const
 {
-	return Seat != EHeistSeat::Player && GetVelocity().Size() < 150.f;
+	return Seat != EHeistSeat::Player && GetVelocity().Size() < 150.f && (!bInTraffic || TrafficSpeed < 150.f);
 }
 
 void AHeistVehicle::Interact(AHeistPlayerController* PC)
 {
 	AHeistPlayerCharacter* Eli = PC ? Cast<AHeistPlayerCharacter>(PC->GetPawn()) : nullptr;
+	UE_LOG(LogTemp, Display, TEXT("Heist: use %s seat=%d can=%d speed=%.0f traffic=%d"), Spec ? *Spec->DisplayName() : TEXT("?"), (int32)Seat, CanInteract(PC), GetVelocity().Size(), bInTraffic);
 	if (!Spec || !Eli || !CanInteract(PC)) { return; }
 	const int32 D = NearestDoor(Eli->GetActorLocation());
 	if (D == INDEX_NONE) { return; }
@@ -502,6 +558,7 @@ void AHeistVehicle::Interact(AHeistPlayerController* PC)
 			{
 				Eli->PlayReach(DoorHandleWorld(D));
 				SetDoorTarget(D, 1.f);
+				if (UHeistTrafficSubsystem* T = UHeistTrafficSubsystem::Get(this)) { T->HoldCar(this, true); }
 				static const TCHAR* Lines[] = { TEXT("Hey! What are you doing?"), TEXT("Whoa, whoa, hey!"), TEXT("Get away from my car!"), TEXT("Are you crazy?") };
 				PC->ShowSpeech(LOCTEXT("Driver", "Driver"), FText::FromString(Lines[FMath::RandRange(0, UE_ARRAY_COUNT(Lines) - 1)]));
 			}
@@ -525,6 +582,7 @@ void AHeistVehicle::PullDriverOut(AHeistPlayerController* PC)
 	if (Eli) { Eli->PlayReach(DoorHandleWorld(DriverDoor())); }
 	Seat = EHeistSeat::Empty;
 	if (NpcDriverMesh) { NpcDriverMesh->SetVisibility(false); }
+	if (UHeistTrafficSubsystem* T = UHeistTrafficSubsystem::Get(this)) { T->ReleaseCar(this); }
 	FActorSpawnParameters P;
 	P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 	const FTransform Start = GetSeatedMeshTransform();
@@ -738,6 +796,65 @@ void AHeistVehicle::UpdateWheelVisuals(float Dt)
 		Wheels[i]->SetRelativeLocationAndRotation(Spec->Wheels[i] + FVector(0.f, 0.f, W.VisualDrop), FRotator(-W.Spin, bFront ? SteerAngle : 0.f, 0.f));
 	}
 	if (SteeringWheel) { SteeringWheel->SetRelativeRotation(FRotator(-25.f, 0.f, SteerAngle * 9.f)); }
+}
+
+// ------------------------------------------------------------------ traffic
+
+void AHeistVehicle::SetFarLOD(bool bFar)
+{
+	if (bFar == bFarLOD || !FarProxy) { return; }
+	bFarLOD = bFar;
+	FarProxy->SetVisibility(bFar);
+	Body->SetVisibility(!bFar);
+	for (UStaticMeshComponent* C : Wheels) { if (C) { C->SetVisibility(!bFar); } }
+	for (UStaticMeshComponent* C : DoorMeshes) { if (C) { C->SetVisibility(!bFar); } }
+	if (SteeringWheel) { SteeringWheel->SetVisibility(!bFar); }
+	if (NpcDriverMesh && bFar) { NpcDriverMesh->SetVisibility(false); }
+}
+
+void AHeistVehicle::SetInTraffic(bool bOn)
+{
+	bInTraffic = bOn;
+	if (bOn) { StopSimulating(); }
+	else
+	{
+		TrafficSpeed = 0.f;
+		Box->ComponentVelocity = FVector::ZeroVector;
+		SetBrakeLights(false);
+		SetFarLOD(false);
+	}
+	UpdateTickNeed();
+}
+
+void AHeistVehicle::SetTrafficPose(const FVector& BoxCentre, const FRotator& Rotation, float Speed, float SteerDeg, bool bBrake, bool bDetail, float Dt)
+{
+	SetActorLocationAndRotation(BoxCentre, Rotation, false, nullptr, ETeleportType::None);
+	TrafficSpeed = Speed;
+	Box->ComponentVelocity = Rotation.Vector() * Speed;     // GetVelocity() for prompts and other drivers
+	SetBrakeLights(bBrake);
+	if (NpcDriverMesh) { NpcDriverMesh->SetVisibility(Seat == EHeistSeat::Npc && bDetail); }
+	if (!bDetail || !Spec) { return; }
+	SteerAngle = SteerDeg;
+	for (int32 i = 0; i < Wheels.Num() && i < WheelStates.Num(); ++i)
+	{
+		FWheelState& W = WheelStates[i];
+		W.Spin = FMath::Fmod(W.Spin + FMath::RadiansToDegrees(Speed / FMath::Max(Spec->WheelRadius, 10.f)) * Dt, 360.f);
+		Wheels[i]->SetRelativeRotation(FRotator(-W.Spin, Spec->Wheels[i].X > 0.f ? SteerDeg : 0.f, 0.f));
+	}
+	if (SteeringWheel) { SteeringWheel->SetRelativeRotation(FRotator(-25.f, 0.f, SteerDeg * 9.f)); }
+}
+
+void AHeistVehicle::NotifyHit(UPrimitiveComponent* MyComp, AActor* Other, UPrimitiveComponent* OtherComp, bool bSelfMoved, FVector HitLocation, FVector HitNormal, FVector NormalImpulse, const FHitResult& Hit)
+{
+	Super::NotifyHit(MyComp, Other, OtherComp, bSelfMoved, HitLocation, HitNormal, NormalImpulse, Hit);
+	// The player's car hitting a traffic car knocks it out of traffic: it becomes a physics car.
+	if (Seat == EHeistSeat::Player)
+	{
+		if (AHeistVehicle* V = Cast<AHeistVehicle>(Other); V && V->IsInTraffic())
+		{
+			if (UHeistTrafficSubsystem* T = UHeistTrafficSubsystem::Get(this)) { T->BumpCar(V); }
+		}
+	}
 }
 
 #if !UE_BUILD_SHIPPING

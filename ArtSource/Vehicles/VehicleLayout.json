@@ -3,3478 +3,3423 @@
 "SM_Veh_CorvanAvera_Body": {
 "tris": 22905,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Paint",
-"Car_Trim",
 "Car_Glass",
-"Car_Int_charcoal",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_DRL",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Bars",
-"Badge_Corvan",
-"Car_TailLight",
-"Car_BrakeLight",
-"CarName_CorvanAvera",
-"Plate_PortAlamar",
-"Car_Chrome",
-"Car_Caliper_Silver",
-"Car_Int_black",
-"Car_Screen",
-"Car_Seat_charcoal"
+"CarDecal_CorvanAvera",
+"Car_BrakeLight"
 ],
 "size": [
 4.995,
 1.852,
 1.29
 ],
-"hash": "bd44487d896700286f2a5ac5e5e8a0e4"
+"hash": "821ca19bc66f7809d487a7f1dd9e3045"
 },
 "SM_Veh_CorvanAvera_Wheel": {
 "tris": 1122,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Silver",
-"Car_Under",
-"Car_Chrome",
-"Badge_Corvan",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_CorvanAvera"
 ],
 "size": [
 0.66,
 0.225,
 0.67
 ],
-"hash": "7561f34fd22fa3d2e0f3efb0e4e14f44"
+"hash": "dbef777084d06d1dbf8c4a03f210881e"
 },
 "SM_Veh_CorvanAvera_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Corvan"
+"Car_Atlas",
+"CarDecal_CorvanAvera"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "6bc9212a4fda2ea6a7001c2b807c3965"
+"hash": "66ff7e98f4a969e8f6ef26f601a42900"
 },
 "SM_Veh_CorvanAvera_Door_FL": {
 "tris": 1680,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_charcoal",
-"Car_Mirror",
-"Car_Chrome"
+"Car_AtlasMetal"
 ],
 "size": [
 1.253,
 0.472,
 1.189
 ],
-"hash": "cda197c13bb82138c466080d782af3d2"
+"hash": "e36f0350ef1b986dc17c6d257da7f32a"
 },
 "SM_Veh_CorvanAvera_Door_FR": {
 "tris": 1680,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_charcoal",
-"Car_Mirror",
-"Car_Chrome"
+"Car_AtlasMetal"
 ],
 "size": [
 1.253,
 0.472,
 1.189
 ],
-"hash": "6eb19e137d118f3780882fca45e3aa62"
+"hash": "d72c84a94d418476e74e28cf3e0dbb53"
 },
 "SM_Veh_CorvanAvera_Door_RL": {
 "tris": 912,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_charcoal",
-"Car_Chrome"
+"Car_AtlasMetal"
 ],
 "size": [
 0.538,
 0.351,
 1.189
 ],
-"hash": "dbb1ff3b950b01d3ccd4ac6d2c3f9609"
+"hash": "b93b0be4a811d79a96191681ec02a244"
 },
 "SM_Veh_CorvanAvera_Door_RR": {
 "tris": 912,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_charcoal",
-"Car_Chrome"
+"Car_AtlasMetal"
 ],
 "size": [
 0.538,
 0.351,
 1.189
 ],
-"hash": "adc237a38ffe7e6b80b4da2ed44126d6"
+"hash": "586a24998606b3a446872222b1c6ffd8"
 },
 "SM_Veh_CorvanDash_Body": {
 "tris": 21190,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Paint",
-"Car_Trim",
 "Car_Glass",
-"Car_Int_charcoal",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_DRL",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Honey",
-"Badge_Corvan",
-"Car_TailLight",
-"Car_BrakeLight",
-"CarName_CorvanDash",
-"Plate_PortAlamar",
-"Car_Chrome",
-"Car_Caliper_Silver",
-"Car_Int_black",
-"Car_Screen",
-"Car_Seat_charcoal"
+"CarDecal_CorvanDash",
+"Car_BrakeLight"
 ],
 "size": [
 4.391,
 1.8,
 1.32
 ],
-"hash": "ee71e02670d4f012ddeed78737da0929"
+"hash": "aca0794ac8558000aca1d59b38b5744b"
 },
 "SM_Veh_CorvanDash_Wheel": {
 "tris": 1062,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Silver",
-"Car_Under",
-"Car_Chrome",
-"Badge_Corvan",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_CorvanDash"
 ],
 "size": [
 0.63,
 0.205,
 0.64
 ],
-"hash": "fe1e0f4c466fbb192d76fb572b482936"
+"hash": "f353f03bb74b744d3bbadaa8e3d13f7b"
 },
 "SM_Veh_CorvanDash_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Corvan"
+"Car_Atlas",
+"CarDecal_CorvanDash"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "6bc9212a4fda2ea6a7001c2b807c3965"
+"hash": "5faeb5043d965fc8a6c6e5edb60cee02"
 },
 "SM_Veh_CorvanDash_Door_FL": {
 "tris": 1730,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_charcoal",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.383,
 0.459,
 1.219
 ],
-"hash": "c907b584e388bc049c222b5fb528b34f"
+"hash": "e021eee16a33b946b1eb64b8cbe276b0"
 },
 "SM_Veh_CorvanDash_Door_FR": {
 "tris": 1730,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_charcoal",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.383,
 0.459,
 1.219
 ],
-"hash": "3bec8582cc5dfd5af90d93b944776783"
+"hash": "a8933bff7530baf2a514f86a937db58b"
 },
 "SM_Veh_CorvanDash_Door_RL": {
 "tris": 616,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
-"Car_Glass",
-"Car_Int_charcoal"
+"Car_Atlas",
+"Car_Glass"
 ],
 "size": [
 0.315,
 0.339,
 1.219
 ],
-"hash": "31a8dd79e1821212330f3e8a260abfa9"
+"hash": "7c987a1f7ca3219595b4ed9627d9f181"
 },
 "SM_Veh_CorvanDash_Door_RR": {
 "tris": 616,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
-"Car_Glass",
-"Car_Int_charcoal"
+"Car_Atlas",
+"Car_Glass"
 ],
 "size": [
 0.315,
 0.339,
 1.219
 ],
-"hash": "2eb8bd06b64ec613abcb755b1e53a11e"
+"hash": "d114eb91868c787449873f18c2290630"
 },
 "SM_Veh_CorvanTerra_Body": {
 "tris": 23634,
 "slots": [
-"Car_Under",
-"Car_Trim",
+"Car_Atlas",
 "Car_Paint",
 "Car_Glass",
-"Car_Int_charcoal",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_DRL",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Honey",
-"Badge_Corvan",
-"Car_TailLight",
-"Car_BrakeLight",
-"Car_Reverse",
-"CarName_CorvanTerra",
-"Plate_PortAlamar",
-"Car_Chrome",
-"Car_Caliper_Silver",
-"Car_Int_black",
-"Car_Screen",
-"Car_Seat_charcoal"
+"CarDecal_CorvanTerra",
+"Car_BrakeLight"
 ],
 "size": [
 4.735,
 1.86,
 1.52
 ],
-"hash": "fe6e4aaf1e442d4bce4cced329f885c6"
+"hash": "cf54359470598dbb3bc4790f15df58f8"
 },
 "SM_Veh_CorvanTerra_Wheel": {
 "tris": 1122,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Silver",
-"Car_Under",
-"Car_Chrome",
-"Badge_Corvan",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_CorvanTerra"
 ],
 "size": [
 0.709,
 0.225,
 0.72
 ],
-"hash": "417c2441cbcfbfeaf9b1abd8d8a023da"
+"hash": "5c9ed6173312a56a1877d196e971f21a"
 },
 "SM_Veh_CorvanTerra_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Corvan"
+"Car_Atlas",
+"CarDecal_CorvanTerra"
 ],
 "size": [
 0.059,
 0.412,
 0.412
 ],
-"hash": "fa695df2861e62aec2fc2bb55872c00c"
+"hash": "ea0bc8ec4fec7ab15124456a77b90d17"
 },
 "SM_Veh_CorvanTerra_Door_FL": {
 "tris": 1886,
 "slots": [
-"Car_Under",
-"Car_Trim",
+"Car_Atlas",
 "Car_Paint",
 "Car_Glass",
-"Car_Int_charcoal",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.661,
 0.455,
 1.379
 ],
-"hash": "e9097c7bee7604c11cb2b280e640081f"
+"hash": "19002be8da2b12a2b24fc7164861e2ce"
 },
 "SM_Veh_CorvanTerra_Door_FR": {
 "tris": 1886,
 "slots": [
-"Car_Under",
-"Car_Trim",
 "Car_Paint",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_charcoal",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.661,
 0.455,
 1.379
 ],
-"hash": "3b6f1930a9f5a59e21fc7c00dcef89b1"
+"hash": "1eabdaf261c92be6fddb38b10308248b"
 },
 "SM_Veh_CorvanTerra_Door_RL": {
 "tris": 384,
 "slots": [
-"Car_Under",
-"Car_Trim",
+"Car_Atlas",
 "Car_Paint",
-"Car_Glass",
-"Car_Int_charcoal"
+"Car_Glass"
 ],
 "size": [
 0.224,
 0.334,
 1.379
 ],
-"hash": "d4585c0c43945943d91d54208920f805"
+"hash": "261058d582df0853f1db4f1c0c3100c9"
 },
 "SM_Veh_CorvanTerra_Door_RR": {
 "tris": 384,
 "slots": [
-"Car_Under",
-"Car_Trim",
 "Car_Paint",
-"Car_Glass",
-"Car_Int_charcoal"
+"Car_Atlas",
+"Car_Glass"
 ],
 "size": [
 0.224,
 0.334,
 1.379
 ],
-"hash": "28797e28896f2c53b84fc4209ce44a26"
+"hash": "418c3002f3171a3ef67746004c9ec7e2"
 },
 "SM_Veh_MarlowePilgrim_Body": {
 "tris": 31732,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Paint",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_tan",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_Chrome",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Egg",
-"Badge_Marlowe",
-"Car_TailLight",
-"Car_Reverse",
-"Car_BrakeLight",
-"CarName_MarlowePilgrim",
-"Plate_PortAlamar",
-"Car_Caliper_Silver",
-"Car_Int_black",
-"Car_Screen",
-"Car_Seat_tan"
+"CarDecal_MarlowePilgrim",
+"Car_BrakeLight"
 ],
 "size": [
 5.378,
 1.914,
 1.32
 ],
-"hash": "50bcac72fd607a41e801c4efec4d5534"
+"hash": "e6df28874392e13d16ad7513ddc54f9b"
 },
 "SM_Veh_MarlowePilgrim_Wheel": {
 "tris": 1314,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Steel",
-"Car_Under",
-"Car_Rim_Chrome",
-"Car_Chrome",
-"Badge_Marlowe",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_MarlowePilgrim"
 ],
 "size": [
 0.68,
 0.235,
 0.69
 ],
-"hash": "c3c4bf4c9f10548afd9f388715e32e85"
+"hash": "a8023449be5dbd0bf2dab047d5debc80"
 },
 "SM_Veh_MarlowePilgrim_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Marlowe"
+"Car_Atlas",
+"CarDecal_MarlowePilgrim"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "b00fef2e81dd62a137fd2d2b0d526805"
+"hash": "78a88f6fbc824aac70b0e7b40a1d097f"
 },
 "SM_Veh_MarlowePilgrim_Door_FL": {
 "tris": 1580,
 "slots": [
-"Car_Under",
 "Car_Paint",
+"Car_Atlas",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_tan",
-"Car_Mirror",
-"Car_Chrome"
+"Car_AtlasMetal"
 ],
 "size": [
 1.27,
 0.458,
 1.218
 ],
-"hash": "ca9ddf51898a362c6ef12e6467276bd6"
+"hash": "dbe26db35d8d489e43ceb0101a6a9da4"
 },
 "SM_Veh_MarlowePilgrim_Door_FR": {
 "tris": 1580,
 "slots": [
-"Car_Under",
 "Car_Paint",
+"Car_Atlas",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_tan",
-"Car_Mirror",
-"Car_Chrome"
+"Car_AtlasMetal"
 ],
 "size": [
 1.27,
 0.458,
 1.218
 ],
-"hash": "0293b24be76f6608a4f11b93ce624981"
+"hash": "286d7e861b346330ba49da87e404d26d"
 },
 "SM_Veh_MarlowePilgrim_Door_RL": {
 "tris": 816,
 "slots": [
-"Car_Under",
 "Car_Paint",
+"Car_Atlas",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_tan",
-"Car_Chrome"
+"Car_AtlasMetal"
 ],
 "size": [
 0.533,
 0.337,
 1.218
 ],
-"hash": "d043202781160f5ba591ea333747b368"
+"hash": "659db70d5693cc01267801557a58b59e"
 },
 "SM_Veh_MarlowePilgrim_Door_RR": {
 "tris": 816,
 "slots": [
-"Car_Under",
 "Car_Paint",
+"Car_Atlas",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_tan",
-"Car_Chrome"
+"Car_AtlasMetal"
 ],
 "size": [
 0.533,
 0.337,
 1.218
 ],
-"hash": "bf753bb650c12d94930a5637568207ee"
+"hash": "4b65b3745dabb0acc629bfcc834e08dc"
 },
 "SM_Veh_MarloweSovereign_Body": {
 "tris": 27332,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Paint",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_tan",
-"Car_DRL",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_Indicator",
+"Car_Lamps",
+"Car_AtlasMetal",
 "CarGrille_Egg",
-"Car_Chrome",
-"Badge_Marlowe",
-"Car_TailLight",
-"Car_Reverse",
-"Car_BrakeLight",
-"CarName_MarloweSovereign",
-"Plate_PortAlamar",
-"Car_Caliper_Silver",
-"Car_Int_black",
-"Car_Screen",
-"Car_Seat_tan"
+"CarDecal_MarloweSovereign",
+"Car_BrakeLight"
 ],
 "size": [
 5.519,
 2.09,
 1.739
 ],
-"hash": "a350da3f2e409187d09bdcdcd289064e"
+"hash": "c27db9e38224266538892de6ef8d6d54"
 },
 "SM_Veh_MarloweSovereign_Wheel": {
 "tris": 1182,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Chrome",
-"Car_Under",
-"Car_Chrome",
-"Badge_Marlowe",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_MarloweSovereign"
 ],
 "size": [
 0.788,
 0.275,
 0.8
 ],
-"hash": "e0b3fec7b745cffabaea3bb140b4969d"
+"hash": "de1cd5cc59fb4512a1442550c80b0553"
 },
 "SM_Veh_MarloweSovereign_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Marlowe"
+"Car_Atlas",
+"CarDecal_MarloweSovereign"
 ],
 "size": [
 0.059,
 0.412,
 0.412
 ],
-"hash": "d2c13d6d63e4d69d38a130b7c7846829"
+"hash": "430f71f6d1cfedba210887fb61fd4aea"
 },
 "SM_Veh_MarloweSovereign_Door_FL": {
 "tris": 2156,
 "slots": [
-"Car_Under",
 "Car_Paint",
+"Car_Atlas",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_tan",
-"Car_Mirror",
-"Car_Chrome"
+"Car_AtlasMetal"
 ],
 "size": [
 1.912,
 0.449,
 1.598
 ],
-"hash": "16efee9a4270d7123ca3ad2f2f15e69d"
+"hash": "d769f439719ffd46635b082734f3f9bc"
 },
 "SM_Veh_MarloweSovereign_Door_FR": {
 "tris": 2156,
 "slots": [
-"Car_Under",
 "Car_Paint",
+"Car_Atlas",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_tan",
-"Car_Mirror",
-"Car_Chrome"
+"Car_AtlasMetal"
 ],
 "size": [
 1.912,
 0.449,
 1.598
 ],
-"hash": "4012a9cb07547ec543dcc0f3e39520b5"
+"hash": "1b7fc45f42862a66065046732f1cd912"
 },
 "SM_Veh_MarloweSovereign_Door_RL": {
 "tris": 384,
 "slots": [
-"Car_Under",
 "Car_Paint",
+"Car_Atlas",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_tan",
-"Car_Chrome"
+"Car_AtlasMetal"
 ],
 "size": [
 0.223,
 0.328,
 1.598
 ],
-"hash": "d54f997f64fa92401652c5bcdbf9ea4a"
+"hash": "8f9774f92ceaa9d8470f1323c11f4ea9"
 },
 "SM_Veh_MarloweSovereign_Door_RR": {
 "tris": 384,
 "slots": [
-"Car_Under",
 "Car_Paint",
+"Car_Atlas",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_tan",
-"Car_Chrome"
+"Car_AtlasMetal"
 ],
 "size": [
 0.223,
 0.328,
 1.598
 ],
-"hash": "471bc61df53e82129a553a316433a227"
+"hash": "e81d29831626d4379954623e69336181"
 },
 "SM_Veh_HoshiroKiri_Body": {
 "tris": 19703,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Paint",
-"Car_Trim",
 "Car_Glass",
-"Car_Int_charcoal",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_DRL",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Honey",
-"Badge_Hoshiro",
-"Car_TailLight",
-"Car_BrakeLight",
-"CarName_HoshiroKiri",
-"Plate_PortAlamar",
-"Car_Chrome",
-"Car_Caliper_Silver",
-"Car_Int_black",
-"Car_Screen",
-"Car_Seat_charcoal"
+"CarDecal_HoshiroKiri",
+"Car_BrakeLight"
 ],
 "size": [
 4.751,
 1.8,
 1.29
 ],
-"hash": "d60ee964ecf82e6972f128edbc233be0"
+"hash": "c00617db28b2e837cefafd1cc1193ecf"
 },
 "SM_Veh_HoshiroKiri_Wheel": {
 "tris": 1122,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Silver",
-"Car_Under",
-"Car_Chrome",
-"Badge_Hoshiro",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_HoshiroKiri"
 ],
 "size": [
 0.62,
 0.215,
 0.63
 ],
-"hash": "c2493b2c5ae0e77154529f3455d5b976"
+"hash": "d43c18ec75603a6aa763affdfbdb0487"
 },
 "SM_Veh_HoshiroKiri_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Hoshiro"
+"Car_Atlas",
+"CarDecal_HoshiroKiri"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "00cbcc1274b783f1199271ee0fd8057c"
+"hash": "e4ef4ed0274f04aa68764e3a6028abf2"
 },
 "SM_Veh_HoshiroKiri_Door_FL": {
 "tris": 1626,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_charcoal",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.229,
 0.477,
 1.189
 ],
-"hash": "d433acff2542a77bce932d1c297434cb"
+"hash": "e4fb6c4182b08cd1adc66d4a0fdb218c"
 },
 "SM_Veh_HoshiroKiri_Door_FR": {
 "tris": 1626,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_charcoal",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.229,
 0.477,
 1.189
 ],
-"hash": "eec07441e5fb6ce5c891665eab6044c8"
+"hash": "d866a29962304a4f6f07bc6852afe180"
 },
 "SM_Veh_HoshiroKiri_Door_RL": {
 "tris": 720,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
-"Car_Glass",
-"Car_Int_charcoal"
+"Car_Atlas",
+"Car_Glass"
 ],
 "size": [
 0.464,
 0.357,
 1.189
 ],
-"hash": "b902ffaeb2819bcc73e8da7e7269715f"
+"hash": "7daa8d49dbe27cd6827d556f119d747d"
 },
 "SM_Veh_HoshiroKiri_Door_RR": {
 "tris": 720,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
-"Car_Glass",
-"Car_Int_charcoal"
+"Car_Atlas",
+"Car_Glass"
 ],
 "size": [
 0.464,
 0.357,
 1.189
 ],
-"hash": "96eb0ae67ddd8029827fd4deeada1e1d"
+"hash": "d3cd0756570753f4f6d95aaf6ea4577c"
 },
 "SM_Veh_RidgewayR150_Body": {
 "tris": 30764,
 "slots": [
-"Car_Under",
-"Car_Trim",
+"Car_Atlas",
 "Car_Paint",
 "Car_Glass",
-"Car_Int_grey",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_DRL",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Bars",
-"Car_Chrome",
-"Badge_Ridgeway",
-"Car_TailLight",
-"Car_BrakeLight",
-"Car_Reverse",
-"CarName_RidgewayR150",
-"Plate_PortAlamar",
-"Car_BedLiner",
-"Car_Caliper_Silver",
-"Car_Int_black",
-"Car_Screen",
-"Car_Seat_grey"
+"CarDecal_RidgewayR150",
+"Car_BrakeLight"
 ],
 "size": [
 6.144,
 2.591,
 1.7
 ],
-"hash": "943b46e1f6fe249cffe6b984065462a0"
+"hash": "8c9dfd7431def86437e8716bdf3e3500"
 },
 "SM_Veh_RidgewayR150_Wheel": {
 "tris": 1094,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Silver",
-"Car_Under",
-"Car_Chrome",
-"Badge_Ridgeway",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_RidgewayR150"
 ],
 "size": [
 0.798,
 0.265,
 0.81
 ],
-"hash": "6a6b1d2b3adbf2c2b7f37891efb37b56"
+"hash": "6bc4829795443ec82f5a03b8dbb918f7"
 },
 "SM_Veh_RidgewayR150_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Ridgeway"
+"Car_Atlas",
+"CarDecal_RidgewayR150"
 ],
 "size": [
 0.059,
 0.412,
 0.412
 ],
-"hash": "989dfde112b65e1a3c1d341d7a9a38ab"
+"hash": "ffcba1392b0fe6801d339a2c9368d7ec"
 },
 "SM_Veh_RidgewayR150_Door_FL": {
 "tris": 1386,
 "slots": [
-"Car_Under",
-"Car_Trim",
 "Car_Paint",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_grey",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 0.975,
 0.437,
 1.598
 ],
-"hash": "40c8b1aa98d302e2a82b7cd47a8c3ac0"
+"hash": "6d1b953aacc0dc7f889fb61398db6abe"
 },
 "SM_Veh_RidgewayR150_Door_FR": {
 "tris": 1386,
 "slots": [
-"Car_Under",
-"Car_Trim",
 "Car_Paint",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_grey",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 0.975,
 0.437,
 1.598
 ],
-"hash": "732998bf34213007fbd13d78b1271a9a"
+"hash": "a4164eb9a886a77e2e7ef8ca0f6f8140"
 },
 "SM_Veh_RidgewayR150_Door_RL": {
 "tris": 1010,
 "slots": [
-"Car_Under",
-"Car_Trim",
 "Car_Paint",
-"Car_Glass",
-"Car_Int_grey"
+"Car_Atlas",
+"Car_Glass"
 ],
 "size": [
 0.587,
 0.316,
 1.598
 ],
-"hash": "ffed4039f179cfbe6ac6d5ba9c317423"
+"hash": "38039875c1d34d98177fb842315f0bec"
 },
 "SM_Veh_RidgewayR150_Door_RR": {
 "tris": 1010,
 "slots": [
-"Car_Under",
-"Car_Trim",
 "Car_Paint",
-"Car_Glass",
-"Car_Int_grey"
+"Car_Atlas",
+"Car_Glass"
 ],
 "size": [
 0.587,
 0.316,
 1.598
 ],
-"hash": "3b3031ee44875c113a3369f2a6bf2c45"
+"hash": "3bd2c338e066ad7edb44ce9ea90628d6"
 },
 "SM_Veh_HoshiroTakumi_Body": {
 "tris": 33583,
 "slots": [
-"Car_Under",
-"Car_Trim",
+"Car_Atlas",
 "Car_Paint",
 "Car_Glass",
-"Car_Int_charcoal",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_DRL",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Honey",
-"Badge_Hoshiro",
-"Car_TailLight",
-"Car_BrakeLight",
-"Car_Reverse",
-"CarName_HoshiroTakumi",
-"Plate_PortAlamar",
-"Car_Chrome",
-"Car_BedLiner",
-"Car_Caliper_Silver",
-"Car_Int_black",
-"Car_Screen",
-"Car_Seat_charcoal"
+"CarDecal_HoshiroTakumi",
+"Car_BrakeLight"
 ],
 "size": [
 5.614,
 2.459,
 1.614
 ],
-"hash": "57339b2a668055ac8be9f202f63763b8"
+"hash": "f1c31dc37277433192da930ff30e17a0"
 },
 "SM_Veh_HoshiroTakumi_Wheel": {
 "tris": 1094,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Dark",
-"Car_Under",
-"Car_Chrome",
-"Badge_Hoshiro",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_HoshiroTakumi"
 ],
 "size": [
 0.758,
 0.255,
 0.77
 ],
-"hash": "642b66c890536657f89bda2c47ab980d"
+"hash": "90f48aac51f2f41354108cc9d5b885c4"
 },
 "SM_Veh_HoshiroTakumi_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Hoshiro"
+"Car_Atlas",
+"CarDecal_HoshiroTakumi"
 ],
 "size": [
 0.059,
 0.412,
 0.412
 ],
-"hash": "f909708c34bfd87fd84e2d7c97722db4"
+"hash": "5998c608c9d99f4484556e7cc36d8b2c"
 },
 "SM_Veh_HoshiroTakumi_Door_FL": {
 "tris": 1352,
 "slots": [
-"Car_Under",
-"Car_Trim",
+"Car_Atlas",
 "Car_Paint",
 "Car_Glass",
-"Car_Int_charcoal",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 0.93,
 0.439,
 1.468
 ],
-"hash": "0c60f5882592bc59b1075009a1b83b91"
+"hash": "2cb3b7d05ad4802dea8f83adbc91b9a1"
 },
 "SM_Veh_HoshiroTakumi_Door_FR": {
 "tris": 1352,
 "slots": [
-"Car_Under",
-"Car_Trim",
 "Car_Paint",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_charcoal",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 0.93,
 0.439,
 1.468
 ],
-"hash": "94f00a432b68f43db6461b0f1e4d021b"
+"hash": "20ccebc433d6b24faa20b9232bf3abf0"
 },
 "SM_Veh_HoshiroTakumi_Door_RL": {
 "tris": 1060,
 "slots": [
-"Car_Under",
-"Car_Trim",
+"Car_Atlas",
 "Car_Paint",
-"Car_Glass",
-"Car_Int_charcoal"
+"Car_Glass"
 ],
 "size": [
 0.533,
 0.319,
 1.468
 ],
-"hash": "cbf763c78d65d9beecbd8b6b010d3091"
+"hash": "7dfaa496a416c554bd49be2d3ddabeba"
 },
 "SM_Veh_HoshiroTakumi_Door_RR": {
 "tris": 1060,
 "slots": [
-"Car_Under",
-"Car_Trim",
 "Car_Paint",
-"Car_Glass",
-"Car_Int_charcoal"
+"Car_Atlas",
+"Car_Glass"
 ],
 "size": [
 0.533,
 0.319,
 1.468
 ],
-"hash": "d41def4814f0b314a9bb59cce42be13a"
+"hash": "7ec9ed35c2867256e895f9e71b3cf7d3"
 },
 "SM_Veh_RidgewayTrailmaster_Body": {
 "tris": 33562,
 "slots": [
-"Car_Under",
-"Car_Trim",
+"Car_Atlas",
 "Car_Paint",
 "Car_Glass",
-"Car_Int_black",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_Chrome",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Bars",
-"Badge_Ridgeway",
-"Car_TailLight",
-"Car_Reverse",
-"Car_BrakeLight",
-"CarName_RidgewayTrailmaster",
-"Plate_PortAlamar",
-"Car_Tyre",
-"Car_Rim_Dark",
-"Car_Caliper_Silver",
-"Car_Screen",
-"Car_Seat_black"
+"CarDecal_RidgewayTrailmaster",
+"Car_BrakeLight"
 ],
 "size": [
 5.014,
 2.013,
 1.724
 ],
-"hash": "80f3c30fc81e2b439e2e79d4a174b97b"
+"hash": "d03617f026ba845d63d40aa597fc7347"
 },
 "SM_Veh_RidgewayTrailmaster_Wheel": {
 "tris": 1438,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Dark",
-"Car_Under",
-"Car_Chrome",
-"Badge_Ridgeway",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_RidgewayTrailmaster"
 ],
 "size": [
 0.828,
 0.285,
 0.84
 ],
-"hash": "ee09ad34a5851b7ef433030ff223473b"
+"hash": "b5ea5acca737f31afb6f135e88e57204"
 },
 "SM_Veh_RidgewayTrailmaster_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Ridgeway"
+"Car_Atlas",
+"CarDecal_RidgewayTrailmaster"
 ],
 "size": [
 0.059,
 0.412,
 0.412
 ],
-"hash": "989dfde112b65e1a3c1d341d7a9a38ab"
+"hash": "e409214c272a40846384f4941d5aa8b2"
 },
 "SM_Veh_RidgewayTrailmaster_Door_FL": {
 "tris": 1828,
 "slots": [
-"Car_Under",
-"Car_Trim",
+"Car_Atlas",
 "Car_Paint",
 "Car_Glass",
-"Car_Int_black",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.548,
 0.31,
 1.581
 ],
-"hash": "864db369ed5863f41fa9d2e1a3d2bc03"
+"hash": "3bdf27b506f397006a2d59f5559b5956"
 },
 "SM_Veh_RidgewayTrailmaster_Door_FR": {
 "tris": 1828,
 "slots": [
-"Car_Under",
-"Car_Trim",
 "Car_Paint",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_black",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.548,
 0.31,
 1.581
 ],
-"hash": "07e5511e135c0a31dc939688c6404dab"
+"hash": "b6fd446209a5dfedb32756d4863e8200"
 },
 "SM_Veh_RidgewayTrailmaster_Door_RL": {
 "tris": 522,
 "slots": [
-"Car_Under",
-"Car_Trim",
+"Car_Atlas",
 "Car_Paint",
-"Car_Glass",
-"Car_Int_black"
+"Car_Glass"
 ],
 "size": [
 0.243,
 0.189,
 1.581
 ],
-"hash": "3c364ccc1fdbf9cd74976e94b3cef1e2"
+"hash": "22e06cb977f8c558e437e1c4722724d3"
 },
 "SM_Veh_RidgewayTrailmaster_Door_RR": {
 "tris": 522,
 "slots": [
-"Car_Under",
-"Car_Trim",
 "Car_Paint",
-"Car_Glass",
-"Car_Int_black"
+"Car_Atlas",
+"Car_Glass"
 ],
 "size": [
 0.243,
 0.189,
 1.581
 ],
-"hash": "6d3e98a9c8c8be7331ffbdc4899ecb03"
+"hash": "4e670d11227c48f3dfa4bcec11047d91"
 },
 "SM_Veh_AltenbergS9_Body": {
 "tris": 22820,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Paint",
-"Car_Chrome",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_cream",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_DRL",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Bars",
-"Badge_Altenberg",
-"Car_TailLight",
-"Car_BrakeLight",
-"CarName_AltenbergS9",
-"Plate_PortAlamar",
-"Car_Caliper_Silver",
-"Car_Int_black",
-"Car_Screen",
-"Car_Seat_cream"
+"CarDecal_AltenbergS9",
+"Car_BrakeLight"
 ],
 "size": [
 5.369,
 1.964,
 1.36
 ],
-"hash": "43fbcf13075f187ef8ff5202d735c13f"
+"hash": "c0ccb51eabe662578aa7c471e1a88e91"
 },
 "SM_Veh_AltenbergS9_Wheel": {
 "tris": 1182,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Chrome",
-"Car_Under",
-"Car_Chrome",
-"Badge_Altenberg",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_AltenbergS9"
 ],
 "size": [
 0.699,
 0.255,
 0.71
 ],
-"hash": "7cc98bb49fe2993ce953ba8825db563f"
+"hash": "5b93a7af31e049ff60f892f3ff92ab1a"
 },
 "SM_Veh_AltenbergS9_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Altenberg"
+"Car_Atlas",
+"CarDecal_AltenbergS9"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "1d872697228f8257cab219b9fe55fb34"
+"hash": "764a2c2257712f52d42f7d4815aaebef"
 },
 "SM_Veh_AltenbergS9_Door_FL": {
 "tris": 1718,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Chrome",
+"Car_AtlasMetal",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_cream",
-"Car_Mirror"
+"Car_Atlas"
 ],
 "size": [
 1.381,
 0.471,
 1.258
 ],
-"hash": "3b708d857944202f0c229872c05ae8e8"
+"hash": "94c6787b94137baad9e05975be0f0e0f"
 },
 "SM_Veh_AltenbergS9_Door_FR": {
 "tris": 1718,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Chrome",
+"Car_AtlasMetal",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_cream",
-"Car_Mirror"
+"Car_Atlas"
 ],
 "size": [
 1.381,
 0.471,
 1.258
 ],
-"hash": "9e77bc4488a57b4acc31a893fce843ba"
+"hash": "b10abaffae7087648d6a2de0126c5b0e"
 },
 "SM_Veh_AltenbergS9_Door_RL": {
 "tris": 860,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Chrome",
-"Car_Glass",
-"Car_Trim",
-"Car_Int_cream"
+"Car_AtlasMetal",
+"Car_Atlas",
+"Car_Glass"
 ],
 "size": [
 0.632,
 0.351,
 1.258
 ],
-"hash": "278c627f70e49590afda778e34b00bab"
+"hash": "71c58dc90c778a58bd016ece5c12d848"
 },
 "SM_Veh_AltenbergS9_Door_RR": {
 "tris": 860,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Chrome",
-"Car_Glass",
-"Car_Trim",
-"Car_Int_cream"
+"Car_Atlas",
+"Car_AtlasMetal",
+"Car_Glass"
 ],
 "size": [
 0.632,
 0.351,
 1.258
 ],
-"hash": "48d02209e492ccf92ad529ac0824a1a3"
+"hash": "a77b9b2b276b5254882be185e1288151"
 },
 "SM_Veh_ValerianRegent_Body": {
 "tris": 31512,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Paint",
-"Car_Chrome",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_tan",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Vanes",
-"Badge_Valerian",
-"Car_TailLight",
-"Car_BrakeLight",
-"CarName_ValerianRegent",
-"Plate_PortAlamar",
-"Car_Caliper_Silver",
-"Car_Int_black",
-"Car_Screen",
-"Car_Seat_tan"
+"CarDecal_ValerianRegent",
+"Car_BrakeLight"
 ],
 "size": [
 5.489,
 1.992,
 1.38
 ],
-"hash": "052ab6bff21499632db337071071d399"
+"hash": "2ca14d657eb4b8941ca5695996a85120"
 },
 "SM_Veh_ValerianRegent_Wheel": {
 "tris": 1146,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Silver",
-"Car_Under",
-"Car_Chrome",
-"Badge_Valerian",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_ValerianRegent"
 ],
 "size": [
 0.709,
 0.265,
 0.72
 ],
-"hash": "648538a803a20910c9908d0ab05bb216"
+"hash": "38f3c613807fe89a9e296375ad405be7"
 },
 "SM_Veh_ValerianRegent_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Valerian"
+"Car_Atlas",
+"CarDecal_ValerianRegent"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "4840a17637c02cc3593da0be80f57ab8"
+"hash": "33dd8e7cf35c93ad03095beaef43bad8"
 },
 "SM_Veh_ValerianRegent_Door_FL": {
 "tris": 1720,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Chrome",
+"Car_AtlasMetal",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_tan",
-"Car_Mirror"
+"Car_Atlas"
 ],
 "size": [
 1.337,
 0.464,
 1.278
 ],
-"hash": "2997b9b80086a84c5d3542c407a347fd"
+"hash": "0229ea87aec7915a647fded6a59e839e"
 },
 "SM_Veh_ValerianRegent_Door_FR": {
 "tris": 1720,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Chrome",
+"Car_AtlasMetal",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_tan",
-"Car_Mirror"
+"Car_Atlas"
 ],
 "size": [
 1.337,
 0.464,
 1.278
 ],
-"hash": "93686b3e12646bac0aeea59674345bcf"
+"hash": "2859a1ff306aff9ab3b054c0b403006d"
 },
 "SM_Veh_ValerianRegent_Door_RL": {
 "tris": 798,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Chrome",
-"Car_Glass",
-"Car_Trim",
-"Car_Int_tan"
+"Car_AtlasMetal",
+"Car_Atlas",
+"Car_Glass"
 ],
 "size": [
 0.57,
 0.343,
 1.278
 ],
-"hash": "1e6d0537851f5757b6737f3139463d06"
+"hash": "7163493394ff64b12cfb2358a609375b"
 },
 "SM_Veh_ValerianRegent_Door_RR": {
 "tris": 798,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Chrome",
-"Car_Glass",
-"Car_Trim",
-"Car_Int_tan"
+"Car_Atlas",
+"Car_AtlasMetal",
+"Car_Glass"
 ],
 "size": [
 0.57,
 0.343,
 1.278
 ],
-"hash": "68c889cea4759d0a8c78c199c45fdf6f"
+"hash": "b1485d20db653917da30e663e4cb8c1d"
 },
 "SM_Veh_SorrentoLusso_Body": {
 "tris": 23750,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Paint",
-"Car_Trim",
 "Car_Glass",
-"Car_Int_red",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_DRL",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Mesh",
-"Car_Chrome",
-"Badge_Sorrento",
-"Car_TailLight",
+"CarDecal_SorrentoLusso",
 "Car_BrakeLight",
-"CarName_SorrentoLusso",
-"Plate_PortAlamar",
-"CarGrille_Honey",
-"Car_Caliper_Silver",
-"Car_Int_black",
-"Car_Screen",
-"Car_Seat_red"
+"CarGrille_Honey"
 ],
 "size": [
 5.154,
 1.955,
 1.32
 ],
-"hash": "5d4fba6908c575d2b940bbfbc7adcb24"
+"hash": "93822c3e27dc06ce9dca6243c627c572"
 },
 "SM_Veh_SorrentoLusso_Wheel": {
 "tris": 1062,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Silver",
-"Car_Under",
-"Car_Chrome",
-"Badge_Sorrento",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_SorrentoLusso"
 ],
 "size": [
 0.689,
 0.255,
 0.7
 ],
-"hash": "2081115e1f5b19e6d327cd52cd89885f"
+"hash": "c34170720ee1c96472bf396ef7ea5919"
 },
 "SM_Veh_SorrentoLusso_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Sorrento"
+"Car_Atlas",
+"CarDecal_SorrentoLusso"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "d7b3bc3a15581ac6ed4fcafba908e978"
+"hash": "4ac7975172e79588c7fe956aeee1da6c"
 },
 "SM_Veh_SorrentoLusso_Door_FL": {
 "tris": 1588,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_red",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.184,
 0.491,
 1.218
 ],
-"hash": "2f0574b033d7edf416096cc84d1b1a0f"
+"hash": "701e840b9c1032d22b9dc785cda97e9f"
 },
 "SM_Veh_SorrentoLusso_Door_FR": {
 "tris": 1588,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_red",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.184,
 0.491,
 1.218
 ],
-"hash": "b1b59581726de7cf591b347e30b58fc5"
+"hash": "3934163380bb1df0d53351f0444632fc"
 },
 "SM_Veh_SorrentoLusso_Door_RL": {
 "tris": 912,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
-"Car_Glass",
-"Car_Int_red"
+"Car_Atlas",
+"Car_Glass"
 ],
 "size": [
 0.539,
 0.37,
 1.219
 ],
-"hash": "223b86472ee23c2de7e56af1a75d5826"
+"hash": "490beaa146d995cfc179fe14a6c320bd"
 },
 "SM_Veh_SorrentoLusso_Door_RR": {
 "tris": 912,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
-"Car_Glass",
-"Car_Int_red"
+"Car_Atlas",
+"Car_Glass"
 ],
 "size": [
 0.539,
 0.37,
 1.219
 ],
-"hash": "0a9fbc4e778d19544c9aaf409094a4a1"
+"hash": "15150b422636573846a1158eb8ee1d41"
 },
 "SM_Veh_AltenbergGX7_Body": {
 "tris": 24056,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Paint",
 "Car_Glass",
-"Car_Chrome",
-"Car_Trim",
-"Car_Int_cream",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_DRL",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Bars",
-"Badge_Altenberg",
-"Car_TailLight",
-"Car_BrakeLight",
-"CarName_AltenbergGX7",
-"Plate_PortAlamar",
-"Car_Caliper_Silver",
-"Car_Int_black",
-"Car_Screen",
-"Car_Seat_cream"
+"CarDecal_AltenbergGX7",
+"Car_BrakeLight"
 ],
 "size": [
 5.099,
 2.0,
 1.59
 ],
-"hash": "1721dd9cae820d7fec173844d8bc4cb4"
+"hash": "4916aba267798651f34ceaf3cbad47d2"
 },
 "SM_Veh_AltenbergGX7_Wheel": {
 "tris": 1122,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Silver",
-"Car_Under",
-"Car_Chrome",
-"Badge_Altenberg",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_AltenbergGX7"
 ],
 "size": [
 0.758,
 0.275,
 0.77
 ],
-"hash": "6606fb1879d5da241d25d271992e03ec"
+"hash": "9511c3ab9a1f54eed1ce130b28929da6"
 },
 "SM_Veh_AltenbergGX7_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Altenberg"
+"Car_Atlas",
+"CarDecal_AltenbergGX7"
 ],
 "size": [
 0.059,
 0.412,
 0.412
 ],
-"hash": "7c8473b1ebb261babe73ee2eea4b0fad"
+"hash": "4ff102e2c2d65e726db77829d748e36d"
 },
 "SM_Veh_AltenbergGX7_Door_FL": {
 "tris": 2098,
 "slots": [
-"Car_Under",
 "Car_Paint",
+"Car_AtlasMetal",
 "Car_Glass",
-"Car_Chrome",
-"Car_Trim",
-"Car_Int_cream",
-"Car_Mirror"
+"Car_Atlas"
 ],
 "size": [
 1.783,
 0.465,
 1.448
 ],
-"hash": "f3f8e8acf72227ca7cfb47439ed0aac1"
+"hash": "26542443ff8d297be164150a27582bca"
 },
 "SM_Veh_AltenbergGX7_Door_FR": {
 "tris": 2098,
 "slots": [
-"Car_Under",
 "Car_Paint",
+"Car_AtlasMetal",
 "Car_Glass",
-"Car_Chrome",
-"Car_Trim",
-"Car_Int_cream",
-"Car_Mirror"
+"Car_Atlas"
 ],
 "size": [
 1.783,
 0.465,
 1.448
 ],
-"hash": "58f0a83ad083aebea6535c7b8b59d13c"
+"hash": "d852f28d8e98bb51229bd9298669657f"
 },
 "SM_Veh_AltenbergGX7_Door_RL": {
 "tris": 430,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Glass",
-"Car_Chrome",
-"Car_Trim",
-"Car_Int_cream"
+"Car_AtlasMetal",
+"Car_Atlas",
+"Car_Glass"
 ],
 "size": [
 0.223,
 0.345,
 1.448
 ],
-"hash": "0ee555ee32b0f28b9f38f2864f35302b"
+"hash": "407d346293b3168fc1c8e2f0705e33dc"
 },
 "SM_Veh_AltenbergGX7_Door_RR": {
 "tris": 430,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Glass",
-"Car_Chrome",
-"Car_Trim",
-"Car_Int_cream"
+"Car_Atlas",
+"Car_AtlasMetal",
+"Car_Glass"
 ],
 "size": [
 0.223,
 0.345,
 1.448
 ],
-"hash": "4839cf7a3034116ca161e359f3d17240"
+"hash": "e6fc410f58c996e3f51cde01a7034f2d"
 },
 "SM_Veh_KessnerSprint9_Body": {
 "tris": 19464,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Paint",
-"Car_Trim",
 "Car_Glass",
-"Car_Int_black",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_DRL",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Honey",
-"Badge_Kessner",
-"Car_TailLight",
-"Car_BrakeLight",
-"CarName_KessnerSprint9",
-"Plate_PortAlamar",
-"Car_Chrome",
-"Car_Caliper_Red",
-"Car_Screen",
-"Car_Seat_black"
+"CarDecal_KessnerSprint9",
+"Car_BrakeLight"
 ],
 "size": [
 4.619,
 1.9,
 1.18
 ],
-"hash": "7345d755d119b9a03b16c10209c8145c"
+"hash": "68350f68c1ba3f3c856642a20fe6b48e"
 },
 "SM_Veh_KessnerSprint9_Wheel": {
 "tris": 1062,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Silver",
-"Car_Under",
-"Car_Chrome",
-"Badge_Kessner",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_KessnerSprint9"
 ],
 "size": [
 0.67,
 0.265,
 0.68
 ],
-"hash": "8f3c99ce18269b1b8c9e09465e46bb1f"
+"hash": "78143e82c4cc6e61390071a189897384"
 },
 "SM_Veh_KessnerSprint9_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Kessner"
+"Car_Atlas",
+"CarDecal_KessnerSprint9"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "37faa168c6207cd54f730e146370bdc3"
+"hash": "f1f1d85d50ba87972a8759cf05453b17"
 },
 "SM_Veh_KessnerSprint9_Door_FL": {
 "tris": 1580,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_black",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.08,
 0.539,
 1.08
 ],
-"hash": "667b488c404d02bc3559c6f2b03932ee"
+"hash": "ac4a077ddc150d4980cd8555376e44af"
 },
 "SM_Veh_KessnerSprint9_Door_FR": {
 "tris": 1580,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_black",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.08,
 0.539,
 1.08
 ],
-"hash": "99de0ab708085b43b875e6679961bbcb"
+"hash": "6892b7fad26799789ad92b0ab0992cee"
 },
 "SM_Veh_HoshiroRaiden_Body": {
 "tris": 21505,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Paint",
-"Car_Trim",
 "Car_Glass",
-"Car_Int_black",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_DRL",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Honey",
-"Badge_Hoshiro",
-"Car_TailLight",
-"Car_BrakeLight",
-"CarName_HoshiroRaiden",
-"Plate_PortAlamar",
-"Car_Chrome",
-"Car_Caliper_Red",
-"Car_Screen",
-"Car_Seat_black"
+"CarDecal_HoshiroRaiden",
+"Car_BrakeLight"
 ],
 "size": [
 4.495,
 1.9,
 1.16
 ],
-"hash": "ea12e4718c1dfe4ba2f86cbc4af88cd1"
+"hash": "8877e918b6d204add54d9be25883599e"
 },
 "SM_Veh_HoshiroRaiden_Wheel": {
 "tris": 1094,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Dark",
-"Car_Under",
-"Car_Chrome",
-"Badge_Hoshiro",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_HoshiroRaiden"
 ],
 "size": [
 0.66,
 0.255,
 0.67
 ],
-"hash": "142a878e191e6437e3ee40812fa879d9"
+"hash": "4ddb64113a16fdf74da8c16d36811c2e"
 },
 "SM_Veh_HoshiroRaiden_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Hoshiro"
+"Car_Atlas",
+"CarDecal_HoshiroRaiden"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "00cbcc1274b783f1199271ee0fd8057c"
+"hash": "a366e94d519fa669160096ae8df22bca"
 },
 "SM_Veh_HoshiroRaiden_Door_FL": {
 "tris": 1620,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_black",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.075,
 0.519,
 1.059
 ],
-"hash": "675ac9534602fd75778b3a190ed3c93c"
+"hash": "1c071ac41725bf205da4f11f5fc0e449"
 },
 "SM_Veh_HoshiroRaiden_Door_FR": {
 "tris": 1620,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_black",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.075,
 0.519,
 1.059
 ],
-"hash": "27b8eef9804c89fed8260985559cca3b"
+"hash": "28f30f8cabc99aaaaf35156bea99a621"
 },
 "SM_Veh_ValerianSpyder_Body": {
 "tris": 30678,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Paint",
-"Car_Int_tan",
-"Car_Glass",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_Chrome",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Mesh",
-"Badge_Valerian",
-"Car_TailLight",
+"CarDecal_ValerianSpyder",
 "Car_BrakeLight",
-"CarName_ValerianSpyder",
-"Plate_PortAlamar",
-"Car_Caliper_Silver",
-"Car_Int_black",
-"Car_Screen",
-"Car_Seat_tan"
+"Car_Glass"
 ],
 "size": [
 4.352,
 1.83,
 1.15
 ],
-"hash": "c5363b7545ddacedba69728643a30723"
+"hash": "137690d67ffdb7655eeb8870ddab3dae"
 },
 "SM_Veh_ValerianSpyder_Wheel": {
 "tris": 1434,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Chrome",
-"Car_Under",
-"Car_Chrome",
-"Badge_Valerian",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_ValerianSpyder"
 ],
 "size": [
 0.63,
 0.235,
 0.64
 ],
-"hash": "5b01826d811ae69c8715542b888840cd"
+"hash": "10cefd28c30826da53393b5bd44a7ccd"
 },
 "SM_Veh_ValerianSpyder_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Valerian"
+"Car_Atlas",
+"CarDecal_ValerianSpyder"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "4840a17637c02cc3593da0be80f57ab8"
+"hash": "60f8ddf9f509e67eb46cc8ac4be2217d"
 },
 "SM_Veh_ValerianSpyder_Door_FL": {
 "tris": 1048,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Int_tan",
-"Car_Glass",
-"Car_Mirror",
-"Car_Trim"
+"Car_Atlas",
+"Car_AtlasMetal"
 ],
 "size": [
 1.095,
 0.269,
 0.781
 ],
-"hash": "9e7501e6bcda3d80d3ec132bb80027d7"
+"hash": "31f289dba5d39dfe1d552d9ac0ffc60f"
 },
 "SM_Veh_ValerianSpyder_Door_FR": {
 "tris": 1048,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Int_tan",
-"Car_Glass",
-"Car_Mirror",
-"Car_Trim"
+"Car_Atlas",
+"Car_AtlasMetal"
 ],
 "size": [
 1.095,
 0.269,
 0.781
 ],
-"hash": "3c69b1ed07e85b85b7a74f1b8a5ccece"
+"hash": "80a6a7651e7f9fb262fcd0026e1f84d7"
 },
 "SM_Veh_AltenbergC4_Body": {
 "tris": 22592,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Paint",
-"Car_Trim",
 "Car_Glass",
 "Car_Carbon",
-"Car_Int_black",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_DRL",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Bars",
-"Car_Chrome",
-"Badge_Altenberg",
-"Car_TailLight",
+"CarDecal_AltenbergC4",
 "Car_BrakeLight",
-"CarName_AltenbergC4",
-"Plate_PortAlamar",
-"CarGrille_Honey",
-"Car_Caliper_Blue",
-"Car_Screen",
-"Car_Seat_black"
+"CarGrille_Honey"
 ],
 "size": [
 4.919,
 1.92,
 1.27
 ],
-"hash": "ddfb79fb7163a2b9c9d0291017f9507c"
+"hash": "8c60e627140644a634b97c6b01a95e0d"
 },
 "SM_Veh_AltenbergC4_Wheel": {
 "tris": 1094,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Dark",
-"Car_Under",
-"Car_Chrome",
-"Badge_Altenberg",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_AltenbergC4"
 ],
 "size": [
 0.68,
 0.275,
 0.69
 ],
-"hash": "9a9151a3e698f8c07eea9fd03650f52e"
+"hash": "5adf271e30091faa3f466e89fd5f9644"
 },
 "SM_Veh_AltenbergC4_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Altenberg"
+"Car_Atlas",
+"CarDecal_AltenbergC4"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "1d872697228f8257cab219b9fe55fb34"
+"hash": "637e2ca232c71a54e81ed82c24e8be6c"
 },
 "SM_Veh_AltenbergC4_Door_FL": {
 "tris": 1828,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
 "Car_Carbon",
-"Car_Int_black",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.419,
 0.505,
 1.169
 ],
-"hash": "997155cb216d24f5c0fc8d7a412c3bc4"
+"hash": "98a74ecc745ace5b9290582ef0774eb9"
 },
 "SM_Veh_AltenbergC4_Door_FR": {
 "tris": 1828,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
 "Car_Carbon",
-"Car_Int_black",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.419,
 0.505,
 1.169
 ],
-"hash": "ef36df6c58304c8871b922e7478bf896"
+"hash": "aa8f21e1be7d1902fb6f891abbf58686"
 },
 "SM_Veh_ValerianArdenne_Body": {
 "tris": 30840,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Paint",
-"Car_Chrome",
 "Car_Glass",
-"Car_Int_tan",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Vanes",
-"Badge_Valerian",
-"Car_TailLight",
+"CarDecal_ValerianArdenne",
 "Car_BrakeLight",
-"CarName_ValerianArdenne",
-"Plate_PortAlamar",
-"Car_Trim",
-"CarGrille_Honey",
-"Car_Caliper_Black",
-"Car_Int_black",
-"Car_Screen",
-"Car_Seat_tan"
+"CarGrille_Honey"
 ],
 "size": [
 4.939,
 2.0,
 1.2
 ],
-"hash": "6055b68853619d4c04a9b9a8b758dca3"
+"hash": "72e33f3de434354bada74e13f11bf38f"
 },
 "SM_Veh_ValerianArdenne_Wheel": {
 "tris": 1182,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Chrome",
-"Car_Under",
-"Car_Chrome",
-"Badge_Valerian",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_ValerianArdenne"
 ],
 "size": [
 0.689,
 0.265,
 0.7
 ],
-"hash": "c2391494085ce78a65df6102aac5db03"
+"hash": "8f06aaadd15ec84d021bbb285bb1106c"
 },
 "SM_Veh_ValerianArdenne_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Valerian"
+"Car_Atlas",
+"CarDecal_ValerianArdenne"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "4840a17637c02cc3593da0be80f57ab8"
+"hash": "99fd642e2d85cd1ffeb0938b9fc114e5"
 },
 "SM_Veh_ValerianArdenne_Door_FL": {
 "tris": 1646,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Chrome",
+"Car_AtlasMetal",
 "Car_Glass",
-"Car_Int_tan",
-"Car_Mirror",
-"Car_Trim"
+"Car_Atlas"
 ],
 "size": [
 1.149,
 0.53,
 1.099
 ],
-"hash": "16fa464e61815151c2a3b70cffbf0649"
+"hash": "6c52605e1679d42d001445129f3264fb"
 },
 "SM_Veh_ValerianArdenne_Door_FR": {
 "tris": 1646,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Chrome",
+"Car_AtlasMetal",
 "Car_Glass",
-"Car_Int_tan",
-"Car_Mirror",
-"Car_Trim"
+"Car_Atlas"
 ],
 "size": [
 1.149,
 0.53,
 1.099
 ],
-"hash": "36a007a973ebe6672514f079adbeb28b"
+"hash": "086156f89050b29e4e7386107cab55b9"
 },
 "SM_Veh_HaldenWarhawk_Body": {
 "tris": 30676,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Paint",
-"Car_Trim",
 "Car_Glass",
-"Car_Int_black",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_Chrome",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Mesh",
-"Badge_Halden",
-"Car_TailLight",
+"CarDecal_HaldenWarhawk",
 "Car_BrakeLight",
-"CarName_HaldenWarhawk",
-"Plate_PortAlamar",
-"Car_Stripe",
-"Car_Carbon",
-"Car_Caliper_Red",
-"Car_Screen",
-"Car_Seat_black"
+"Car_Carbon"
 ],
 "size": [
 5.136,
 1.92,
 1.322
 ],
-"hash": "3c0ddf8598b09b62384797c19afd587f"
+"hash": "dd64e33a01f2b2bb1b528378c7581f24"
 },
 "SM_Veh_HaldenWarhawk_Wheel": {
 "tris": 1062,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Silver",
-"Car_Under",
-"Car_Chrome",
-"Badge_Halden",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_HaldenWarhawk"
 ],
 "size": [
 0.699,
 0.275,
 0.71
 ],
-"hash": "901afd3cbd3b036299f6d3481203e12f"
+"hash": "0f0d4979f5d8965463e03644a0150352"
 },
 "SM_Veh_HaldenWarhawk_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Halden"
+"Car_Atlas",
+"CarDecal_HaldenWarhawk"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "92f1057ddf86c7f78f60425eb3ecccd9"
+"hash": "35c3d24da7ac5bd27238d1d0e6830dfe"
 },
 "SM_Veh_HaldenWarhawk_Door_FL": {
 "tris": 1788,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_black",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.346,
 0.386,
 1.251
 ],
-"hash": "cdd8a06d716955227f64ea92dd729108"
+"hash": "c3d0f1ec0121183402b2b269e0ded69e"
 },
 "SM_Veh_HaldenWarhawk_Door_FR": {
 "tris": 1788,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_black",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.346,
 0.386,
 1.251
 ],
-"hash": "1473d24040da3274811f09b1f2ebac95"
+"hash": "c8d776b10887fc603f2fc082bd43247a"
 },
 "SM_Veh_HaldenCometSS_Body": {
 "tris": 36538,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Paint",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_black",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_Chrome",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Egg",
-"Badge_Halden",
-"Car_TailLight",
-"Car_Reverse",
-"Car_BrakeLight",
-"CarName_HaldenCometSS",
-"Plate_PortAlamar",
-"Car_Stripe",
-"Car_Caliper_Silver",
-"Car_Screen",
-"Car_Seat_black"
+"CarDecal_HaldenCometSS",
+"Car_BrakeLight"
 ],
 "size": [
 4.958,
 1.86,
 1.178
 ],
-"hash": "aea8ebfbf841d635a72d01232719d649"
+"hash": "ce3a9643d621421bd9389fb96d59dab2"
 },
 "SM_Veh_HaldenCometSS_Wheel": {
 "tris": 1570,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Steel",
-"Car_Under",
-"Car_Chrome",
-"Badge_Halden",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_HaldenCometSS"
 ],
 "size": [
 0.67,
 0.235,
 0.68
 ],
-"hash": "7272381637456ae046576240abce2461"
+"hash": "212e5e6bda31697de7a93acc821b3619"
 },
 "SM_Veh_HaldenCometSS_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Halden"
+"Car_Atlas",
+"CarDecal_HaldenCometSS"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "92f1057ddf86c7f78f60425eb3ecccd9"
+"hash": "fe8ebbeb1ba3d3b2684b8eb2624baf08"
 },
 "SM_Veh_HaldenCometSS_Door_FL": {
 "tris": 1474,
 "slots": [
-"Car_Under",
 "Car_Paint",
+"Car_Atlas",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_black",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 0.978,
 0.4,
 1.101
 ],
-"hash": "fb7922e9916c44a334ed0f911658c252"
+"hash": "1a2af0eaae0321655b30d49a98afa149"
 },
 "SM_Veh_HaldenCometSS_Door_FR": {
 "tris": 1474,
 "slots": [
-"Car_Under",
 "Car_Paint",
+"Car_Atlas",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_black",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 0.978,
 0.4,
 1.101
 ],
-"hash": "da07f9a5b816cbafd5c35cafa8b90b66"
+"hash": "26d406d84f70d0e42e6595f6e828d7f4"
 },
 "SM_Veh_HaldenBandit_Body": {
 "tris": 21997,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Paint",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_black",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_DRL",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Honey",
-"Badge_Halden",
-"Car_TailLight",
+"CarDecal_HaldenBandit",
 "Car_BrakeLight",
-"CarName_HaldenBandit",
-"Plate_PortAlamar",
-"Car_Chrome",
-"Car_Carbon",
-"Car_Caliper_Silver",
-"Car_Screen",
-"Car_Seat_black"
+"Car_Carbon"
 ],
 "size": [
 4.888,
 1.9,
 1.23
 ],
-"hash": "9a8413075d96f5914cb20898576d05d5"
+"hash": "e426c87ace51652d286557e0f1d9ab51"
 },
 "SM_Veh_HaldenBandit_Wheel": {
 "tris": 1122,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Silver",
-"Car_Under",
-"Car_Chrome",
-"Badge_Halden",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_HaldenBandit"
 ],
 "size": [
 0.689,
 0.265,
 0.7
 ],
-"hash": "62d1ef490e157ad287d001108c3bb9d2"
+"hash": "46446acdf8fbc10997d9a757c58cba9f"
 },
 "SM_Veh_HaldenBandit_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Halden"
+"Car_Atlas",
+"CarDecal_HaldenBandit"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "92f1057ddf86c7f78f60425eb3ecccd9"
+"hash": "2fe554f7a4bcfcfc45ff3a8ae9082333"
 },
 "SM_Veh_HaldenBandit_Door_FL": {
 "tris": 1478,
 "slots": [
-"Car_Under",
 "Car_Paint",
+"Car_Atlas",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_black",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.055,
 0.505,
 1.129
 ],
-"hash": "c7c7cb2190702a0fe004a1f517784141"
+"hash": "ab97dbc658c88a15588faca7fb691449"
 },
 "SM_Veh_HaldenBandit_Door_FR": {
 "tris": 1478,
 "slots": [
-"Car_Under",
 "Car_Paint",
+"Car_Atlas",
 "Car_Glass",
-"Car_Trim",
-"Car_Int_black",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.055,
 0.505,
 1.129
 ],
-"hash": "cb03da0d7762b0d9e4217201273ed057"
+"hash": "c9d2ee7d97d56a693bdcd3b4344724b5"
 },
 "SM_Veh_VoltaireArc_Body": {
 "tris": 19164,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Paint",
-"Car_Trim",
 "Car_Glass",
-"Car_Int_white",
-"Car_DRL",
-"Car_LightHousing",
-"Car_HeadLamp",
+"Car_Lamps",
+"Car_AtlasMetal",
 "CarGrille_Honey",
-"Badge_Voltaire",
-"Car_TailLight",
-"Car_BrakeLight",
-"CarName_VoltaireArc",
-"Plate_PortAlamar",
-"Car_Caliper_Silver",
-"Car_Int_black",
-"Car_Screen",
-"Car_Seat_white",
-"Car_Chrome"
+"CarDecal_VoltaireArc",
+"Car_BrakeLight"
 ],
 "size": [
 4.736,
 1.88,
 1.29
 ],
-"hash": "00dd2b8d585a35600a6353df27b5c3ac"
+"hash": "673ccb5b65414b3cfa139260a2386559"
 },
 "SM_Veh_VoltaireArc_Wheel": {
 "tris": 1186,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Silver",
-"Car_Under",
-"Car_Rim_Dark",
-"Car_Chrome",
-"Badge_Voltaire",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_VoltaireArc"
 ],
 "size": [
 0.67,
 0.235,
 0.68
 ],
-"hash": "2c110519fb3fe11c35155e1669b5cf1e"
+"hash": "7c71f54a682211ca6cde9101a7445892"
 },
 "SM_Veh_VoltaireArc_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Voltaire"
+"Car_Atlas",
+"CarDecal_VoltaireArc"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "2343f64738b700e49d28a969c6ecb4f5"
+"hash": "0590427d7a45e976bcc0be7013f75458"
 },
 "SM_Veh_VoltaireArc_Door_FL": {
 "tris": 1626,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_white",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.253,
 0.503,
 1.189
 ],
-"hash": "efadea33fa866053ffd099ef8074347b"
+"hash": "489b9c4b4765c070728403ef5aa1e433"
 },
 "SM_Veh_VoltaireArc_Door_FR": {
 "tris": 1626,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_white",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.253,
 0.503,
 1.189
 ],
-"hash": "35320d96874fcd20b8375d013b9248ab"
+"hash": "57938c78f0e5397389a2aa2c89f3e370"
 },
 "SM_Veh_VoltaireArc_Door_RL": {
 "tris": 866,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
-"Car_Glass",
-"Car_Int_white"
+"Car_Atlas",
+"Car_Glass"
 ],
 "size": [
 0.501,
 0.375,
 1.187
 ],
-"hash": "c63a93f252967155e5b49cd6d494e4f3"
+"hash": "be071ce480681ddc1141165634afa3d1"
 },
 "SM_Veh_VoltaireArc_Door_RR": {
 "tris": 866,
 "slots": [
-"Car_Under",
 "Car_Paint",
-"Car_Trim",
-"Car_Glass",
-"Car_Int_white"
+"Car_Atlas",
+"Car_Glass"
 ],
 "size": [
 0.501,
 0.375,
 1.187
 ],
-"hash": "334e77f5f7993ef94ad98a6a10fe055d"
+"hash": "734cc808652803136c5c2da529cd6cfb"
 },
 "SM_Veh_VoltairePulse_Body": {
 "tris": 19150,
 "slots": [
-"Car_Under",
-"Car_Trim",
+"Car_Atlas",
 "Car_Paint",
 "Car_Glass",
-"Car_Int_white",
-"Car_DRL",
-"Car_LightHousing",
-"Car_HeadLamp",
+"Car_Lamps",
+"Car_AtlasMetal",
 "CarGrille_Honey",
-"Badge_Voltaire",
-"Car_TailLight",
-"Car_BrakeLight",
-"CarName_VoltairePulse",
-"Plate_PortAlamar",
-"Car_Caliper_Silver",
-"Car_Int_black",
-"Car_Screen",
-"Car_Seat_white",
-"Car_Chrome"
+"CarDecal_VoltairePulse",
+"Car_BrakeLight"
 ],
 "size": [
 4.432,
 1.88,
 1.45
 ],
-"hash": "98469dd0b7d98dcd5a5954e749419474"
+"hash": "bcea076dbfbd0fc5b987231806602b04"
 },
 "SM_Veh_VoltairePulse_Wheel": {
 "tris": 1186,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Silver",
-"Car_Under",
-"Car_Rim_Dark",
-"Car_Chrome",
-"Badge_Voltaire",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_VoltairePulse"
 ],
 "size": [
 0.699,
 0.235,
 0.71
 ],
-"hash": "09deae031d37ad80b7e8de0da659442e"
+"hash": "9c13257b079e3260a5a270a00b5c9d81"
 },
 "SM_Veh_VoltairePulse_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Voltaire"
+"Car_Atlas",
+"CarDecal_VoltairePulse"
 ],
 "size": [
 0.059,
 0.412,
 0.412
 ],
-"hash": "fdba9b2f405ee86f9da3d922371c27f1"
+"hash": "65ea93121e1ea3d8f5b81fe2e46df7df"
 },
 "SM_Veh_VoltairePulse_Door_FL": {
 "tris": 1794,
 "slots": [
-"Car_Under",
-"Car_Trim",
+"Car_Atlas",
 "Car_Paint",
 "Car_Glass",
-"Car_Int_white",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.605,
 0.475,
 1.349
 ],
-"hash": "6349e1c189e047e9914d045a8a49b031"
+"hash": "e9991c7c67b115ff0e85c9e480867ade"
 },
 "SM_Veh_VoltairePulse_Door_FR": {
 "tris": 1794,
 "slots": [
-"Car_Under",
-"Car_Trim",
 "Car_Paint",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_white",
-"Car_Mirror"
+"Car_AtlasMetal"
 ],
 "size": [
 1.605,
 0.475,
 1.349
 ],
-"hash": "8e1bf0de662ce4e8c44e372c4617f24a"
+"hash": "2759704952528928c1cc5f3e48ebd4f1"
 },
 "SM_Veh_VoltairePulse_Door_RL": {
 "tris": 614,
 "slots": [
-"Car_Under",
-"Car_Trim",
+"Car_Atlas",
 "Car_Paint",
-"Car_Glass",
-"Car_Int_white"
+"Car_Glass"
 ],
 "size": [
 0.324,
 0.346,
 1.349
 ],
-"hash": "4c0330bb0fb8873c03ff98b421cb7fbb"
+"hash": "39b577490f512d45b87e4aff9e22516a"
 },
 "SM_Veh_VoltairePulse_Door_RR": {
 "tris": 614,
 "slots": [
-"Car_Under",
-"Car_Trim",
 "Car_Paint",
-"Car_Glass",
-"Car_Int_white"
+"Car_Atlas",
+"Car_Glass"
 ],
 "size": [
 0.324,
 0.346,
 1.349
 ],
-"hash": "96d1934d46491250fcb4fdb8397e0703"
+"hash": "d67148a4f0c3a89d481e1e2f6cb7a39b"
 },
 "SM_Veh_BugarVesper_Body": {
 "tris": 22490,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Carbon",
 "Car_Paint",
-"Car_Trim",
 "Car_Glass",
-"Car_Int_black",
-"Car_LightHousing",
-"Car_DRL",
-"Car_HeadLamp",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Honey",
-"Badge_Bugar",
-"Car_Black",
-"Car_TailLight",
-"CarName_BugarVesper",
-"Plate_PortAlamar",
-"Car_Chrome",
-"Car_Caliper_Yellow",
-"Car_Screen",
-"Car_Seat_black"
+"CarDecal_BugarVesper"
 ],
 "size": [
 4.941,
 2.168,
 1.209
 ],
-"hash": "8f7ddca4dd48a6dcc263ea973a1652c4"
+"hash": "090a5d9d2e9d3df618eef5bd3c803161"
 },
 "SM_Veh_BugarVesper_Wheel": {
 "tris": 1122,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Silver",
-"Car_Under",
-"Car_Chrome",
-"Badge_Bugar",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_BugarVesper"
 ],
 "size": [
 0.68,
 0.305,
 0.69
 ],
-"hash": "d07723e1c7099c60625321e0b01eef11"
+"hash": "16de33c83458332b32d663bfc5b8504c"
 },
 "SM_Veh_BugarVesper_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Bugar"
+"Car_Atlas",
+"CarDecal_BugarVesper"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "be3f539de9cf2dfcc86167b8861c4b4d"
+"hash": "8e75874d11e0b9222364c7743eb0e75a"
 },
 "SM_Veh_BugarVesper_Door_FL": {
 "tris": 1360,
 "slots": [
-"Car_Under",
-"Car_Carbon",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_black",
-"Car_Mirror"
+"Car_Carbon",
+"Car_AtlasMetal"
 ],
 "size": [
 0.967,
 0.599,
 0.929
 ],
-"hash": "dfbabeb0316c2381cf883f673fb56865"
+"hash": "fadbfb8dec59e09f2d1073cad66aed8a"
 },
 "SM_Veh_BugarVesper_Door_FR": {
 "tris": 1360,
 "slots": [
-"Car_Under",
-"Car_Carbon",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_black",
-"Car_Mirror"
+"Car_Carbon",
+"Car_AtlasMetal"
 ],
 "size": [
 0.967,
 0.599,
 0.929
 ],
-"hash": "0849e300443c2b69c2262b504b65a1e5"
+"hash": "3c830c81d77f03150971681cfe613840"
 },
 "SM_Veh_SorrentoFiamma_Body": {
 "tris": 23594,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Carbon",
 "Car_Paint",
-"Car_Trim",
 "Car_Glass",
-"Car_Int_red",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_DRL",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Mesh",
-"Badge_Sorrento",
-"Car_TailLight",
+"CarDecal_SorrentoFiamma",
 "Car_BrakeLight",
-"CarName_SorrentoFiamma",
-"Plate_PortAlamar",
-"Car_Chrome",
-"CarGrille_Honey",
-"Car_Caliper_Yellow",
-"Car_Int_black",
-"Car_Screen",
-"Car_Seat_red"
+"CarGrille_Honey"
 ],
 "size": [
 4.761,
 2.45,
 1.248
 ],
-"hash": "1c8c1440612200c35b763ac2acc285a2"
+"hash": "305bb948d1fde0aa8c64099641f9c756"
 },
 "SM_Veh_SorrentoFiamma_Wheel": {
 "tris": 1062,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Silver",
-"Car_Under",
-"Car_Chrome",
-"Badge_Sorrento",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_SorrentoFiamma"
 ],
 "size": [
 0.67,
 0.295,
 0.68
 ],
-"hash": "c098bea165ee1c296fccbc38cec0f69d"
+"hash": "7af8832b5f8b5ebf05354570b5045a4c"
 },
 "SM_Veh_SorrentoFiamma_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Sorrento"
+"Car_Atlas",
+"CarDecal_SorrentoFiamma"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "d7b3bc3a15581ac6ed4fcafba908e978"
+"hash": "f9d83e195fa28f6abbe8f3ed6443e956"
 },
 "SM_Veh_SorrentoFiamma_Door_FL": {
 "tris": 1406,
 "slots": [
-"Car_Under",
-"Car_Carbon",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_red",
-"Car_Mirror"
+"Car_Carbon",
+"Car_AtlasMetal"
 ],
 "size": [
 1.023,
 0.593,
 0.98
 ],
-"hash": "29064d176a5a1e0cfcb34b7d3c539f10"
+"hash": "854beaa2776f416ce8812a62e9dafd9a"
 },
 "SM_Veh_SorrentoFiamma_Door_FR": {
 "tris": 1406,
 "slots": [
-"Car_Under",
-"Car_Carbon",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_red",
-"Car_Mirror"
+"Car_Carbon",
+"Car_AtlasMetal"
 ],
 "size": [
 1.023,
 0.593,
 0.98
 ],
-"hash": "98cf9120e347c64387e8b8d568219696"
+"hash": "ac5a6edac7043c8815bf203d1fbce7ba"
 },
 "SM_Veh_ArdentMirage_Body": {
 "tris": 21392,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Carbon",
 "Car_Paint",
-"Car_Trim",
 "Car_Glass",
-"Car_Int_black",
-"Car_Black",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_DRL",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Honey",
-"Badge_Ardent",
-"Car_TailLight",
-"Car_BrakeLight",
-"CarName_ArdentMirage",
-"Plate_PortAlamar",
-"Car_Chrome",
-"Car_Caliper_Yellow",
-"Car_Screen",
-"Car_Seat_black"
+"CarDecal_ArdentMirage",
+"Car_BrakeLight"
 ],
 "size": [
 4.681,
 1.99,
 1.09
 ],
-"hash": "91fc21de0787a69b70cbf8fb02efc07d"
+"hash": "4eed877e17433dda694a1355fdbae95d"
 },
 "SM_Veh_ArdentMirage_Wheel": {
 "tris": 1122,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Silver",
-"Car_Under",
-"Car_Chrome",
-"Badge_Ardent",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_ArdentMirage"
 ],
 "size": [
 0.67,
 0.295,
 0.68
 ],
-"hash": "7dfbdf92b4119b35fa1c2799764f367c"
+"hash": "3dd2fedce6ef37646d3992a047fdbaa9"
 },
 "SM_Veh_ArdentMirage_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Ardent"
+"Car_Atlas",
+"CarDecal_ArdentMirage"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "a449e29e877a3132e85340aab14972e3"
+"hash": "50307508576c4a9072d6b76671dc29d1"
 },
 "SM_Veh_ArdentMirage_Door_FL": {
 "tris": 1452,
 "slots": [
-"Car_Under",
-"Car_Carbon",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_black",
-"Car_Mirror"
+"Car_Carbon",
+"Car_AtlasMetal"
 ],
 "size": [
 1.075,
 0.608,
 0.99
 ],
-"hash": "46d2aa49feae52d50c4fdbff03c5090e"
+"hash": "0e01eaa9cf5dd6728f27e08de2d37ba0"
 },
 "SM_Veh_ArdentMirage_Door_FR": {
 "tris": 1452,
 "slots": [
-"Car_Under",
-"Car_Carbon",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_black",
-"Car_Mirror"
+"Car_Carbon",
+"Car_AtlasMetal"
 ],
 "size": [
 1.075,
 0.608,
 0.99
 ],
-"hash": "a496ee9d70d972ecabcada55353955ff"
+"hash": "da97627250069e61f3bbf121b84cef8b"
 },
 "SM_Veh_KessnerApexRS_Body": {
 "tris": 21466,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Carbon",
 "Car_Paint",
-"Car_Trim",
 "Car_Glass",
-"Car_Int_black",
-"Car_LightHousing",
-"Car_DRL",
-"Car_Indicator",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Honey",
-"Badge_Kessner",
-"Car_TailLight",
-"Car_BrakeLight",
-"CarName_KessnerApexRS",
-"Plate_PortAlamar",
-"Car_Chrome",
-"Car_Caliper_Yellow",
-"Car_Screen",
-"Car_Seat_black"
+"CarDecal_KessnerApexRS",
+"Car_BrakeLight"
 ],
 "size": [
 4.711,
 1.96,
 1.301
 ],
-"hash": "b11012adc3f99abfbee012340db7168b"
+"hash": "f261e27a2bef5d9ec86069a7c2ea3e96"
 },
 "SM_Veh_KessnerApexRS_Wheel": {
 "tris": 1042,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Gold",
-"Car_Under",
-"Car_Caliper_Red",
-"Badge_Kessner",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_KessnerApexRS"
 ],
 "size": [
 0.68,
 0.325,
 0.69
 ],
-"hash": "e0d78c6175cd0aada6fba4ad3e6fb732"
+"hash": "606c30f1b4cac32c653b64c4d5e656db"
 },
 "SM_Veh_KessnerApexRS_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Kessner"
+"Car_Atlas",
+"CarDecal_KessnerApexRS"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "37faa168c6207cd54f730e146370bdc3"
+"hash": "56ecab9e8f6fed962462ee746e9957bf"
 },
 "SM_Veh_KessnerApexRS_Door_FL": {
 "tris": 1580,
 "slots": [
-"Car_Under",
-"Car_Carbon",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_black",
-"Car_Mirror"
+"Car_Carbon",
+"Car_AtlasMetal"
 ],
 "size": [
 1.023,
 0.554,
 1.07
 ],
-"hash": "f5709bb350002a78e3ffec45a9ea7267"
+"hash": "2e96dc52caa7eb3f64d15d350cbc4ec3"
 },
 "SM_Veh_KessnerApexRS_Door_FR": {
 "tris": 1580,
 "slots": [
-"Car_Under",
-"Car_Carbon",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_black",
-"Car_Mirror"
+"Car_Carbon",
+"Car_AtlasMetal"
 ],
 "size": [
 1.023,
 0.554,
 1.07
 ],
-"hash": "3f5af0b4be830f61609233e4833f8ede"
+"hash": "6f261761d31cc07851b216a997aa2b8a"
 },
 "SM_Veh_BugarNoctis_Body": {
 "tris": 22774,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Carbon",
 "Car_Paint",
-"Car_Trim",
-"Car_Black",
 "Car_Glass",
-"Car_Int_tan",
-"Car_DRL",
-"Car_LightHousing",
-"Car_Indicator",
+"Car_Lamps",
+"Car_AtlasMetal",
 "CarGrille_Mesh",
-"Car_Chrome",
-"Badge_Bugar",
-"Car_TailLight",
-"Car_BrakeLight",
-"CarName_BugarNoctis",
-"Plate_PortAlamar",
-"Car_Caliper_Red",
-"Car_Int_black",
-"Car_Screen",
-"Car_Seat_tan"
+"CarDecal_BugarNoctis",
+"Car_BrakeLight"
 ],
 "size": [
 4.691,
 2.12,
 1.131
 ],
-"hash": "fa392b820face05cddb45cb732179bc3"
+"hash": "0f37231da289b32247d9dde77a02929f"
 },
 "SM_Veh_BugarNoctis_Wheel": {
 "tris": 1146,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Silver",
-"Car_Under",
-"Car_Chrome",
-"Badge_Bugar",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_BugarNoctis"
 ],
 "size": [
 0.689,
 0.325,
 0.7
 ],
-"hash": "175edc7a1bffc10e527047984b13bb91"
+"hash": "172ddb41bd9a1356f07a4416fb2ff32d"
 },
 "SM_Veh_BugarNoctis_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Bugar"
+"Car_Atlas",
+"CarDecal_BugarNoctis"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "be3f539de9cf2dfcc86167b8861c4b4d"
+"hash": "852dc486e86a11a11b33841c13172690"
 },
 "SM_Veh_BugarNoctis_Door_FL": {
 "tris": 1400,
 "slots": [
-"Car_Under",
-"Car_Carbon",
 "Car_Paint",
-"Car_Trim",
-"Car_Black",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_tan",
-"Car_Mirror"
+"Car_Carbon",
+"Car_AtlasMetal"
 ],
 "size": [
 1.064,
 0.603,
 0.989
 ],
-"hash": "cce298680011eeb61c25881ee9c6e3b9"
+"hash": "fcdea3db7c459bc24f85ba250626f702"
 },
 "SM_Veh_BugarNoctis_Door_FR": {
 "tris": 1400,
 "slots": [
-"Car_Under",
-"Car_Carbon",
 "Car_Paint",
-"Car_Trim",
-"Car_Black",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_tan",
-"Car_Mirror"
+"Car_Carbon",
+"Car_AtlasMetal"
 ],
 "size": [
 1.064,
 0.603,
 0.989
 ],
-"hash": "a8f058a7d257e18a88f88ce260d2c4ee"
+"hash": "a1b7c951473705fafb4f86880582dfe0"
 },
 "SM_Veh_VellmarAeon_Body": {
 "tris": 20541,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Carbon",
 "Car_Paint",
-"Car_Trim",
 "Car_Glass",
-"Car_Int_black",
-"Car_DRL",
-"Car_LightHousing",
-"Car_HeadLamp",
+"Car_Lamps",
+"Car_AtlasMetal",
 "CarGrille_Honey",
-"Badge_Vellmar",
-"Car_TailLight",
-"Car_Black",
-"CarName_VellmarAeon",
-"Plate_PortAlamar",
-"Car_Chrome",
-"Car_Caliper_Red",
-"Car_Screen",
-"Car_Seat_black"
+"CarDecal_VellmarAeon"
 ],
 "size": [
 4.751,
 2.13,
 1.329
 ],
-"hash": "b8a1ed7784fc1291b6992a28b904a80f"
+"hash": "7096b8a0abd48edcfd46d0dfb82df5cf"
 },
 "SM_Veh_VellmarAeon_Wheel": {
 "tris": 1186,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Carbon",
-"Car_Under",
-"Car_Chrome",
-"Badge_Vellmar",
-"Car_Disc"
+"Car_Atlas",
+"Car_Carbon",
+"Car_AtlasMetal",
+"CarDecal_VellmarAeon"
 ],
 "size": [
 0.68,
 0.325,
 0.69
 ],
-"hash": "e1e56440c5f7a70465a4027d1dcdc2b3"
+"hash": "b46725f0448465b9806ff3a2c087c6b4"
 },
 "SM_Veh_VellmarAeon_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Vellmar"
+"Car_Atlas",
+"CarDecal_VellmarAeon"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "c59943188909a264170b3607329b607e"
+"hash": "19d7e24e96cd5604139f3be57a55d001"
 },
 "SM_Veh_VellmarAeon_Door_FL": {
 "tris": 1370,
 "slots": [
-"Car_Under",
-"Car_Carbon",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_black",
-"Car_Mirror"
+"Car_Carbon",
+"Car_AtlasMetal"
 ],
 "size": [
 0.945,
 0.623,
 0.93
 ],
-"hash": "6f767a3ed596a1e72595c2deeff51c49"
+"hash": "3fccc9cfc3b61053e44636c9f455060a"
 },
 "SM_Veh_VellmarAeon_Door_FR": {
 "tris": 1370,
 "slots": [
-"Car_Under",
-"Car_Carbon",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_black",
-"Car_Mirror"
+"Car_Carbon",
+"Car_AtlasMetal"
 ],
 "size": [
 0.945,
 0.623,
 0.93
 ],
-"hash": "878f56a00b37d2c1318cad9a4a95e090"
+"hash": "6d396454f170eea212127df0a9ee714f"
 },
 "SM_Veh_ArdentZenith_Body": {
 "tris": 21939,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Carbon",
 "Car_Paint",
-"Car_Trim",
 "Car_Glass",
-"Car_Int_black",
-"Car_Black",
-"Car_LightHousing",
-"Car_HeadLamp",
-"Car_DRL",
+"Car_AtlasMetal",
+"Car_Lamps",
 "CarGrille_Honey",
-"Badge_Ardent",
-"Car_TailLight",
-"Car_BrakeLight",
-"CarName_ArdentZenith",
-"Plate_PortAlamar",
-"Car_Chrome",
-"Car_Caliper_Red",
-"Car_Screen",
-"Car_Seat_black"
+"CarDecal_ArdentZenith",
+"Car_BrakeLight"
 ],
 "size": [
 4.991,
 2.049,
 1.091
 ],
-"hash": "af09bdea0ffecc59fa389613b8d55a19"
+"hash": "e685229ab7bb22d65eb7547b3eecb082"
 },
 "SM_Veh_ArdentZenith_Wheel": {
 "tris": 1122,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Silver",
-"Car_Under",
-"Car_Chrome",
-"Badge_Ardent",
-"Car_Disc"
+"Car_Atlas",
+"Car_AtlasMetal",
+"CarDecal_ArdentZenith"
 ],
 "size": [
 0.68,
 0.315,
 0.69
 ],
-"hash": "35e1d4a17f899293f29ce1954cf11427"
+"hash": "37fdcd3f90f396c3c633ff5a337f579b"
 },
 "SM_Veh_ArdentZenith_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Ardent"
+"Car_Atlas",
+"CarDecal_ArdentZenith"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "a449e29e877a3132e85340aab14972e3"
+"hash": "3c54fefe3f120e1fd77eadbd85043baf"
 },
 "SM_Veh_ArdentZenith_Door_FL": {
 "tris": 1318,
 "slots": [
-"Car_Under",
-"Car_Carbon",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_black",
-"Car_Mirror"
+"Car_Carbon",
+"Car_AtlasMetal"
 ],
 "size": [
 0.94,
 0.596,
 0.95
 ],
-"hash": "3cd8a7d2eda579b05642505320918b4c"
+"hash": "d7172f58666fa35e7986a8815311a5ad"
 },
 "SM_Veh_ArdentZenith_Door_FR": {
 "tris": 1318,
 "slots": [
-"Car_Under",
-"Car_Carbon",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_black",
-"Car_Mirror"
+"Car_Carbon",
+"Car_AtlasMetal"
 ],
 "size": [
 0.94,
 0.596,
 0.95
 ],
-"hash": "b8bcfac9a202e8ae9fff77bd223bd618"
+"hash": "04ce667dbde396c1063be4395fbe70d4"
 },
 "SM_Veh_VoltaireHalo_Body": {
 "tris": 19421,
 "slots": [
-"Car_Under",
+"Car_Atlas",
 "Car_Carbon",
 "Car_Paint",
-"Car_Trim",
 "Car_Glass",
-"Car_Int_white",
-"Car_DRL",
-"Car_LightHousing",
-"Car_HeadLamp",
+"Car_Lamps",
+"Car_AtlasMetal",
 "CarGrille_Honey",
-"Badge_Voltaire",
-"Car_TailLight",
-"Car_BrakeLight",
-"CarName_VoltaireHalo",
-"Plate_PortAlamar",
-"Car_Caliper_Blue",
-"Car_Int_black",
-"Car_Screen",
-"Car_Seat_white",
-"Car_Chrome"
+"CarDecal_VoltaireHalo",
+"Car_BrakeLight"
 ],
 "size": [
 4.851,
 2.137,
 1.1
 ],
-"hash": "93d5bfa9c8869edfff1d603a053e18b6"
+"hash": "b6b2928128fea240ed42a44dc777ef1e"
 },
 "SM_Veh_VoltaireHalo_Wheel": {
 "tris": 1186,
 "slots": [
-"Car_Tyre",
-"Car_Rim_Carbon",
-"Car_Under",
-"Car_Chrome",
-"Badge_Voltaire",
-"Car_Disc"
+"Car_Atlas",
+"Car_Carbon",
+"Car_AtlasMetal",
+"CarDecal_VoltaireHalo"
 ],
 "size": [
 0.689,
 0.315,
 0.7
 ],
-"hash": "dd22ff9d3caf144b7b3770aba6af0cc4"
+"hash": "ddb253e283478ccb590a7fa3a35de2e0"
 },
 "SM_Veh_VoltaireHalo_Steer": {
 "tris": 546,
 "slots": [
-"Car_Int_black",
-"Badge_Voltaire"
+"Car_Atlas",
+"CarDecal_VoltaireHalo"
 ],
 "size": [
 0.059,
 0.392,
 0.392
 ],
-"hash": "2343f64738b700e49d28a969c6ecb4f5"
+"hash": "6b27bdc1e43a6fcdd348bc9299458f6a"
 },
 "SM_Veh_VoltaireHalo_Door_FL": {
 "tris": 1440,
 "slots": [
-"Car_Under",
-"Car_Carbon",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_white",
-"Car_Mirror"
+"Car_Carbon",
+"Car_AtlasMetal"
 ],
 "size": [
 1.04,
 0.611,
 1.0
 ],
-"hash": "88b5581c1447cbb934808a6c8ece6ddc"
+"hash": "2900dd3ead85555dc44bfbbd93619b9d"
 },
 "SM_Veh_VoltaireHalo_Door_FR": {
 "tris": 1440,
 "slots": [
-"Car_Under",
-"Car_Carbon",
 "Car_Paint",
-"Car_Trim",
+"Car_Atlas",
 "Car_Glass",
-"Car_Int_white",
-"Car_Mirror"
+"Car_Carbon",
+"Car_AtlasMetal"
 ],
 "size": [
 1.04,
 0.611,
 1.0
 ],
-"hash": "31c6f160c025b26f14601a35c270ea7d"
+"hash": "1f9bec8d5ce1769dfdfd03e32e7f8baa"
+},
+"SM_Veh_CorvanAvera_Parked": {
+"tris": 33123,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Bars",
+"CarDecal_CorvanAvera",
+"Car_BrakeLight"
+],
+"size": [
+4.995,
+2.13,
+1.44
+],
+"hash": "60d4f684796d4673fc1d0e520d106416"
+},
+"SM_Veh_CorvanDash_Parked": {
+"tris": 30676,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Honey",
+"CarDecal_CorvanDash",
+"Car_BrakeLight"
+],
+"size": [
+4.391,
+2.09,
+1.46
+],
+"hash": "5c20f64278f5bac24a09966462f3ca01"
+},
+"SM_Veh_CorvanTerra_Parked": {
+"tris": 33208,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Honey",
+"CarDecal_CorvanTerra",
+"Car_BrakeLight"
+],
+"size": [
+4.735,
+2.15,
+1.72
+],
+"hash": "bf8420a52a1b5289bab63dbe19c4aadd"
+},
+"SM_Veh_MarlowePilgrim_Parked": {
+"tris": 42326,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Egg",
+"CarDecal_MarlowePilgrim",
+"Car_BrakeLight"
+],
+"size": [
+5.378,
+2.19,
+1.48
+],
+"hash": "1db35aa81eb93ab909c2829a432f3d4f"
+},
+"SM_Veh_MarloweSovereign_Parked": {
+"tris": 37686,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_Lamps",
+"Car_AtlasMetal",
+"CarGrille_Egg",
+"CarDecal_MarloweSovereign",
+"Car_BrakeLight"
+],
+"size": [
+5.519,
+2.35,
+1.959
+],
+"hash": "0c5352872edf6342c2aae0460fa4005d"
+},
+"SM_Veh_HoshiroKiri_Parked": {
+"tris": 29429,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Honey",
+"CarDecal_HoshiroKiri",
+"Car_BrakeLight"
+],
+"size": [
+4.751,
+2.09,
+1.43
+],
+"hash": "1f4e7718c0b1173f3a2c98ddb6fdddf2"
+},
+"SM_Veh_RidgewayR150_Parked": {
+"tris": 40478,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Bars",
+"CarDecal_RidgewayR150",
+"Car_BrakeLight"
+],
+"size": [
+6.144,
+2.591,
+1.94
+],
+"hash": "b30bb6049c36fea6f9cd3ecade57cf5d"
+},
+"SM_Veh_HoshiroTakumi_Parked": {
+"tris": 43329,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Honey",
+"CarDecal_HoshiroTakumi",
+"Car_BrakeLight"
+],
+"size": [
+5.614,
+2.459,
+1.854
+],
+"hash": "0725991305e6bf862b024fdb03322b92"
+},
+"SM_Veh_RidgewayTrailmaster_Parked": {
+"tris": 44560,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Bars",
+"CarDecal_RidgewayTrailmaster",
+"Car_BrakeLight"
+],
+"size": [
+5.014,
+2.24,
+1.994
+],
+"hash": "9b8f47dfec6361c63dfd2b97329321b0"
+},
+"SM_Veh_AltenbergS9_Parked": {
+"tris": 33250,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Bars",
+"CarDecal_AltenbergS9",
+"Car_BrakeLight"
+],
+"size": [
+5.369,
+2.24,
+1.5
+],
+"hash": "fe05fe305fc8c54d41a198d8765ebc63"
+},
+"SM_Veh_ValerianRegent_Parked": {
+"tris": 41678,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Vanes",
+"CarDecal_ValerianRegent",
+"Car_BrakeLight"
+],
+"size": [
+5.489,
+2.27,
+1.53
+],
+"hash": "95ac6b92de10609c4254561c674da2b6"
+},
+"SM_Veh_SorrentoLusso_Parked": {
+"tris": 33544,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Mesh",
+"CarDecal_SorrentoLusso",
+"Car_BrakeLight",
+"CarGrille_Honey"
+],
+"size": [
+5.154,
+2.24,
+1.45
+],
+"hash": "4cf48cdf962e6c7aa6a9cbc9403fb513"
+},
+"SM_Veh_AltenbergGX7_Parked": {
+"tris": 34146,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Bars",
+"CarDecal_AltenbergGX7",
+"Car_BrakeLight"
+],
+"size": [
+5.099,
+2.29,
+1.8
+],
+"hash": "457c8d8c05f87dc2fc5349752f90db7a"
+},
+"SM_Veh_KessnerSprint9_Parked": {
+"tris": 27418,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Honey",
+"CarDecal_KessnerSprint9",
+"Car_BrakeLight"
+],
+"size": [
+4.619,
+2.094,
+1.29
+],
+"hash": "0044662fd6e837804edad648e4e604b9"
+},
+"SM_Veh_HoshiroRaiden_Parked": {
+"tris": 29667,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Honey",
+"CarDecal_HoshiroRaiden",
+"Car_BrakeLight"
+],
+"size": [
+4.495,
+2.111,
+1.28
+],
+"hash": "d34545b95af39050b788693ff020516c"
+},
+"SM_Veh_ValerianSpyder_Parked": {
+"tris": 39056,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Mesh",
+"CarDecal_ValerianSpyder",
+"Car_BrakeLight",
+"Car_Glass"
+],
+"size": [
+4.352,
+2.061,
+1.27
+],
+"hash": "169462fe04e37cb4d4a9184fe3e9be7e"
+},
+"SM_Veh_AltenbergC4_Parked": {
+"tris": 31170,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_Carbon",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Bars",
+"CarDecal_AltenbergC4",
+"Car_BrakeLight",
+"CarGrille_Honey"
+],
+"size": [
+4.919,
+2.151,
+1.39
+],
+"hash": "6d5c8c6049c5678f5d82c34521b1ea0e"
+},
+"SM_Veh_ValerianArdenne_Parked": {
+"tris": 39406,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Vanes",
+"CarDecal_ValerianArdenne",
+"Car_BrakeLight",
+"CarGrille_Honey"
+],
+"size": [
+4.939,
+2.191,
+1.32
+],
+"hash": "53199ec899e4ed22f3dedb88bd2f5876"
+},
+"SM_Veh_HaldenWarhawk_Parked": {
+"tris": 39046,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Mesh",
+"CarDecal_HaldenWarhawk",
+"Car_BrakeLight",
+"Car_Carbon"
+],
+"size": [
+5.136,
+2.21,
+1.452
+],
+"hash": "74a7a0f2e9d9dd0eaf091423c2a27ab9"
+},
+"SM_Veh_HaldenCometSS_Parked": {
+"tris": 46312,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Egg",
+"CarDecal_HaldenCometSS",
+"Car_BrakeLight"
+],
+"size": [
+4.958,
+2.15,
+1.318
+],
+"hash": "809aabb237001560ee0fd72f8487dbb1"
+},
+"SM_Veh_HaldenBandit_Parked": {
+"tris": 29987,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Honey",
+"CarDecal_HaldenBandit",
+"Car_BrakeLight",
+"Car_Carbon"
+],
+"size": [
+4.888,
+2.19,
+1.35
+],
+"hash": "22b066cf2497ffee990b0842a38ef241"
+},
+"SM_Veh_VoltaireArc_Parked": {
+"tris": 29438,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_Lamps",
+"Car_AtlasMetal",
+"CarGrille_Honey",
+"CarDecal_VoltaireArc",
+"Car_BrakeLight"
+],
+"size": [
+4.736,
+2.17,
+1.43
+],
+"hash": "0e86fd72f5f6dd854ae906f1aea1ea18"
+},
+"SM_Veh_VoltairePulse_Parked": {
+"tris": 29256,
+"slots": [
+"Car_Atlas",
+"Car_Paint",
+"Car_Glass",
+"Car_Lamps",
+"Car_AtlasMetal",
+"CarGrille_Honey",
+"CarDecal_VoltairePulse",
+"Car_BrakeLight"
+],
+"size": [
+4.432,
+2.17,
+1.62
+],
+"hash": "393295ba6e601145cefabd935367b8b8"
+},
+"SM_Veh_BugarVesper_Parked": {
+"tris": 30244,
+"slots": [
+"Car_Atlas",
+"Car_Carbon",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Honey",
+"CarDecal_BugarVesper"
+],
+"size": [
+4.941,
+2.265,
+1.309
+],
+"hash": "09a672191e8da7c15b7e85fc5e784020"
+},
+"SM_Veh_SorrentoFiamma_Parked": {
+"tris": 31200,
+"slots": [
+"Car_Atlas",
+"Car_Carbon",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Mesh",
+"CarDecal_SorrentoFiamma",
+"Car_BrakeLight",
+"CarGrille_Honey"
+],
+"size": [
+4.761,
+2.45,
+1.348
+],
+"hash": "09e87f1b3a5ee31d3f9e55eb2b389045"
+},
+"SM_Veh_ArdentMirage_Parked": {
+"tris": 29330,
+"slots": [
+"Car_Atlas",
+"Car_Carbon",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Honey",
+"CarDecal_ArdentMirage",
+"Car_BrakeLight"
+],
+"size": [
+4.681,
+2.173,
+1.19
+],
+"hash": "ad11ef92386c7f6d6644ccc306d47e33"
+},
+"SM_Veh_KessnerApexRS_Parked": {
+"tris": 29340,
+"slots": [
+"Car_Atlas",
+"Car_Carbon",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Honey",
+"CarDecal_KessnerApexRS",
+"Car_BrakeLight"
+],
+"size": [
+4.711,
+2.134,
+1.391
+],
+"hash": "c66ab85774a8c91d36407f660a2ffb48"
+},
+"SM_Veh_BugarNoctis_Parked": {
+"tris": 30704,
+"slots": [
+"Car_Atlas",
+"Car_Carbon",
+"Car_Paint",
+"Car_Glass",
+"Car_Lamps",
+"Car_AtlasMetal",
+"CarGrille_Mesh",
+"CarDecal_BugarNoctis",
+"Car_BrakeLight"
+],
+"size": [
+4.691,
+2.266,
+1.241
+],
+"hash": "15d39c5228ddcb4f6352431354d85a81"
+},
+"SM_Veh_VellmarAeon_Parked": {
+"tris": 28571,
+"slots": [
+"Car_Atlas",
+"Car_Carbon",
+"Car_Paint",
+"Car_Glass",
+"Car_Lamps",
+"Car_AtlasMetal",
+"CarGrille_Honey",
+"CarDecal_VellmarAeon"
+],
+"size": [
+4.751,
+2.277,
+1.429
+],
+"hash": "262d0ee61c0b70207535c352591929ca"
+},
+"SM_Veh_ArdentZenith_Parked": {
+"tris": 29609,
+"slots": [
+"Car_Atlas",
+"Car_Carbon",
+"Car_Paint",
+"Car_Glass",
+"Car_AtlasMetal",
+"Car_Lamps",
+"CarGrille_Honey",
+"CarDecal_ArdentZenith",
+"Car_BrakeLight"
+],
+"size": [
+4.991,
+2.185,
+1.181
+],
+"hash": "6f30d9ba8c04390e873faafe2f99e73a"
+},
+"SM_Veh_VoltaireHalo_Parked": {
+"tris": 27591,
+"slots": [
+"Car_Atlas",
+"Car_Carbon",
+"Car_Paint",
+"Car_Glass",
+"Car_Lamps",
+"Car_AtlasMetal",
+"CarGrille_Honey",
+"CarDecal_VoltaireHalo",
+"Car_BrakeLight"
+],
+"size": [
+4.851,
+2.232,
+1.2
+],
+"hash": "5b3691defa20dfb48389dd5d734c0be6"
 }
 },
 "vehicles": {

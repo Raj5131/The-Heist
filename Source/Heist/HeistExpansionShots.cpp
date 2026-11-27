@@ -11,6 +11,7 @@
 #include "HeistPlayerController.h"
 #include "HeistVehicles.h"
 #include "HeistCivilian.h"
+#include "HeistTraffic.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
 #include "EngineUtils.h"
@@ -246,6 +247,103 @@ void AHeistWorldGameMode::AddExpansionShots(TSharedRef<HeistDevShots::FSequence>
 		.WaitUntil([PC]() { const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr; return V && V->GetSpeedKmh() < 1.f; }, 12.f)
 		.Do([PC]() { if (PC()) { PC()->DevClearDriveInput(); PC()->ExitVehicle(); } })
 		.Wait(2.5f);
+	}
+
+	if (Wants(TEXT("traffic")) || Only.Contains(TEXT("steal")))
+	{
+		// Traffic around a signalled intersection (Calusa Blvd x Coral Way): cars spawn and follow lanes,
+		// stop on red and go on green, keep their distance; then a car is stolen out of traffic and another
+		// is bumped. Numbers are logged (red-light runs and overlaps must be zero).
+		auto Traffic = [this]() { return UHeistTrafficSubsystem::Get(this); };
+		TSharedRef<TWeakObjectPtr<ACameraActor>> Cam = MakeShared<TWeakObjectPtr<ACameraActor>>();
+		TSharedRef<TWeakObjectPtr<AHeistVehicle>> Car = MakeShared<TWeakObjectPtr<AHeistVehicle>>();
+		const double IX = -462.0, IY = 112.0;
+		Seq->Do([PC, Char, CityToWorld, IX, IY]()
+		{
+			if (PC()) { PC()->SetAdminMode(true); }
+			if (AHeistPlayerCharacter* C = Char()) { C->TeleportTo(CityToWorld(IX + 16.0, IY + 16.0, 15.0), FRotator::ZeroRotator); }
+		})
+		.Wait(0.5f).WaitUntil(Streamed, 30.f)
+		.Do([PC]() { if (PC()) { PC()->SetAdminMode(false); } })
+		.WaitUntil([Traffic]() { return Traffic() && Traffic()->NumCars() >= Traffic()->MaxCars() - 2; }, 40.f)
+		.Do([Traffic]()
+		{
+			UHeistTrafficSubsystem* T = Traffic();
+			UE_LOG(LogTemp, Display, TEXT("HeistShots: traffic network %d lanes/paths, %d intersections; cars %d of %d; working set %d models"),
+				T ? T->NumLanes() : 0, T ? T->NumNodes() : 0, T ? T->NumCars() : 0, T ? T->MaxCars() : 0, T ? T->GetWorkingSet().Num() : 0);
+		})
+		.Do([this, Cam, CityToWorld, IX, IY]()
+		{
+			ACameraActor* C = GetWorld()->SpawnActor<ACameraActor>(FVector::ZeroVector, FRotator::ZeroRotator);
+			if (C) { C->GetCameraComponent()->SetFieldOfView(70.f); C->GetCameraComponent()->bConstrainAspectRatio = false; }
+			*Cam = C;
+			if (C) { const FVector From = CityToWorld(IX + 30.0, IY - 30.0, 22.0); C->SetActorLocationAndRotation(From, (CityToWorld(IX, IY, 0.0) - From).Rotation()); }
+			if (APlayerController* P = UGameplayStatics::GetPlayerController(this, 0)) { P->SetViewTargetWithBlend(C, 0.f); }
+		});
+		const int32 Samples = Only.Contains(TEXT("steal")) ? 1 : 6;
+		for (int32 k = 0; k < Samples; ++k)
+		{
+			Seq->Wait(5.f).Do([Traffic, k]()
+			{
+				UHeistTrafficSubsystem* T = Traffic();
+				if (!T) { return; }
+				int32 Moving = 0, Stopped = 0;
+				for (const FHeistTrafficCar& C : T->GetCars()) { (C.Speed > 50.f ? Moving : Stopped)++; }
+				const int32 Node = T->FindNode(FVector(-46200.f, -11200.f, 0.f), 3000.f);
+				const TCHAR* Names[] = { TEXT("green"), TEXT("yellow"), TEXT("red"), TEXT("none") };
+				UE_LOG(LogTemp, Display, TEXT("HeistShots: traffic t=%ds cars %d (moving %d, stopped %d) Calusa/Coral: along X %s, along Y %s; red runs %d, overlaps %d, stops at red %d; tick %.3f ms"),
+					(k + 1) * 5, T->NumCars(), Moving, Stopped, Names[(int32)T->GetSignal(Node, true)], Names[(int32)T->GetSignal(Node, false)],
+					T->DevRedRuns, T->DevOverlaps, T->DevStopsAtRed, T->DevTickMsAvg);
+			})
+			.Shot(*FString::Printf(TEXT("HeistTraffic_%d"), k));
+		}
+		// Steal a car that is stopped in traffic.
+		Seq->Do([this, Cam, Traffic, Car, Char, PC]()
+		{
+			if (APlayerController* P = UGameplayStatics::GetPlayerController(this, 0)) { P->SetViewTargetWithBlend(P->GetPawn(), 0.f); }
+			UHeistTrafficSubsystem* T = Traffic();
+			AHeistPlayerCharacter* C = Char();
+			if (!T || !C) { return; }
+			// The nearest stopped traffic car to the player.
+			float Best = 1e9f;
+			for (const FHeistTrafficCar& TC : T->GetCars())
+			{
+				AHeistVehicle* V = TC.Actor.Get();
+				if (!V || TC.Speed > 20.f) { continue; }
+				const float D = FVector::Dist(V->GetActorLocation(), C->GetActorLocation());
+				if (D < Best) { Best = D; *Car = V; }
+			}
+			if (AHeistVehicle* V = Car->Get())
+			{
+				const FTransform Stand = V->GetDoorStandTransform();
+				C->TeleportTo(Stand.GetLocation() + Stand.GetRotation().GetForwardVector() * 60.f + FVector(0, 0, 95.f), FRotator(0.f, Stand.Rotator().Yaw + 180.f, 0.f));
+				if (PC()) { PC()->SetControlRotation(FRotator(-12.f, Stand.Rotator().Yaw + 145.f, 0.f)); }
+				UE_LOG(LogTemp, Display, TEXT("HeistShots: traffic stealing a stopped %s %.0f m away"), V->GetSpec() ? *V->GetSpec()->DisplayName() : TEXT("car"), Best / 100.f);
+			}
+		})
+		.Wait(0.6f)
+		.Do([PC]() { if (PC()) { PC()->DevInteract(); } })      // open the door: the car is held
+		.Wait(1.0f).Shot(TEXT("HeistTraffic_DoorOpen"))
+		.Do([PC]() { if (PC()) { PC()->DevInteract(); } })      // pull the driver out: released from traffic
+		.Wait(3.2f)
+		.Do([Traffic, Car]() { UE_LOG(LogTemp, Display, TEXT("HeistShots: traffic car still in traffic after the pull-out=%d"), Traffic() && Car->IsValid() && Traffic()->IsTrafficCar(Car->Get())); })
+		.Do([PC]() { if (PC()) { PC()->DevInteract(); } })      // get in
+		.WaitUntil([PC]() { return PC() && PC()->GetDrivenVehicle() != nullptr; }, 8.f)
+		.Wait(1.0f).Shot(TEXT("HeistTraffic_Stolen"))
+		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(0.7f, 0.f, false); } })
+		.Wait(4.0f)
+		.Do([PC, Traffic]()
+		{
+			const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr;
+			UE_LOG(LogTemp, Display, TEXT("HeistShots: traffic driving the stolen car at %.0f km/h; traffic cars %d; red runs %d, overlaps %d"), V ? V->GetSpeedKmh() : -1.f,
+				Traffic() ? Traffic()->NumCars() : 0, Traffic() ? Traffic()->DevRedRuns : -1, Traffic() ? Traffic()->DevOverlaps : -1);
+		})
+		.Shot(TEXT("HeistTraffic_Driving"))
+		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(-1.f, 0.f, false); } })
+		.Wait(3.0f)
+		.Do([PC]() { if (PC()) { PC()->DevClearDriveInput(); PC()->ExitVehicle(); } })
+		.Wait(2.5f)
+		.Do([Cam]() { if (Cam->IsValid()) { Cam->Get()->Destroy(); } });
 	}
 
 	if (Wants(TEXT("vehicles")))

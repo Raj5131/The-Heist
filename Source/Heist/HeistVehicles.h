@@ -60,7 +60,7 @@ namespace HeistVehicles
 	HEIST_API const TArray<FHeistVehicleSpec>& All();
 	HEIST_API const FHeistVehicleSpec* Find(FName Id);
 	/** The model's meshes (body, wheel, steering wheel, doors by name), loaded once and cached. */
-	struct FMeshes { UStaticMesh* Body = nullptr; UStaticMesh* Wheel = nullptr; UStaticMesh* Steer = nullptr; TMap<FName, UStaticMesh*> Doors; };
+	struct FMeshes { UStaticMesh* Body = nullptr; UStaticMesh* Wheel = nullptr; UStaticMesh* Steer = nullptr; UStaticMesh* Merged = nullptr; TMap<FName, UStaticMesh*> Doors; };
 	HEIST_API const FMeshes& Meshes(FName Id);
 
 	/** Seated hip (pelvis) position of the mannequin in component space, per pose (from the animation tool). */
@@ -70,6 +70,13 @@ namespace HeistVehicles
 	constexpr float ExitClipTurn = -82.f;     // degrees of yaw at the end of the get-out clip
 	constexpr float ExitSeconds = 1.6f;
 	HEIST_API UAnimSequence* Anim(const TCHAR* Name);
+
+	// Model streaming: traffic keeps a working set of models in memory and swaps them over time.
+	/** Starts loading a model's meshes in the background (no hitch); Meshes() is instant once loaded. */
+	HEIST_API void RequestModel(FName Id);
+	HEIST_API bool IsModelLoaded(FName Id);
+	/** Lets the model's meshes go (they stay while any car still uses them). */
+	HEIST_API void ReleaseModel(FName Id);
 }
 
 /** Who is in the driver's seat. */
@@ -148,6 +155,17 @@ public:
 	/** True when nothing moves and no one is at the wheel: physics and tick can go to sleep. */
 	bool IsAtRest() const;
 
+	// Traffic: moved kinematically by UHeistTrafficSubsystem (no tick, no physics) until released.
+	void SetInTraffic(bool bOn);
+	bool IsInTraffic() const { return bInTraffic; }
+	/** Places the car on its lane; bDetail also turns the wheels and the steering wheel. */
+	void SetTrafficPose(const FVector& BoxCentre, const FRotator& Rotation, float Speed, float SteerDeg, bool bBrake, bool bDetail, float Dt);
+	/** Far away: one merged mesh (8 draws) instead of body, doors, wheels and steering wheel (~38). */
+	void SetFarLOD(bool bFar);
+	/** Starts simulating (a bump from the player's car, or released on a slope). */
+	void WakePhysics() { StartSimulating(); UpdateTickNeed(); }
+	virtual void NotifyHit(UPrimitiveComponent* MyComp, AActor* Other, UPrimitiveComponent* OtherComp, bool bSelfMoved, FVector HitLocation, FVector HitNormal, FVector NormalImpulse, const FHitResult& Hit) override;
+
 	UPROPERTY(EditAnywhere, Category = "Heist") FName ModelId = TEXT("CorvanAvera");
 	UPROPERTY(EditAnywhere, Category = "Heist") int32 PaintIndex = -1;
 
@@ -160,6 +178,7 @@ public:
 	UPROPERTY(Transient) TArray<UStaticMeshComponent*> DoorMeshes;
 	UPROPERTY(Transient) UStaticMeshComponent* SteeringWheel = nullptr;
 	UPROPERTY(Transient) USkeletalMeshComponent* NpcDriverMesh = nullptr;
+	UPROPERTY(Transient) UStaticMeshComponent* FarProxy = nullptr;
 
 #if !UE_BUILD_SHIPPING
 	/** Dev checks: wheel contact count and the last frame's suspension compression (0..1). */
@@ -200,4 +219,7 @@ protected:
 	struct FWheelState { float Compression = 0.f; float LastCompression = 0.f; bool bGrounded = false; float Spin = 0.f; float VisualDrop = 0.f; };
 	TArray<FWheelState> WheelStates;
 	float SuspensionTravel = 18.f;
+	bool bInTraffic = false;
+	bool bFarLOD = false;
+	float TrafficSpeed = 0.f;
 };

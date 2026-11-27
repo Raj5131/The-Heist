@@ -801,7 +801,7 @@ def gas_station(name, W, D, sign="Sign_Gas"):
 
 
 # =========================================================================== Las Palmas houses
-HOUSE_VARIANTS = ["HouseTile", "HouseShingle", "HouseFlat", "HouseCracker", "HouseTwoStorey", "HouseDuplex"]
+HOUSE_VARIANTS = ["HouseTile", "HouseShingle", "HouseFlat", "HouseCracker", "HouseTwoStorey", "HouseDuplex", "HouseMed"]
 
 
 def house(variant, W=11.0, D=12.0):
@@ -852,6 +852,26 @@ def house(variant, W=11.0, D=12.0):
     # Roofs.
     if variant in ("HouseTile", "HouseDuplex"):
         a.hip_roof(x0, x1, y0, y1, h, 2.2, "Tile_Barrel", 0.6)
+    elif variant == "HouseMed":
+        # Mediterranean revival (1920s Florida boom): an arched loggia across the front under a
+        # low barrel-tile roof, a stucco chimney.
+        lx0, lx1, ly = x0 + 0.4, x1 - 0.4, -2.2
+        bays = 3
+        bw = (lx1 - lx0) / bays
+        spring, top = 2.2, h - 0.05
+        for k in range(bays + 1):
+            cx = lx0 + k * bw
+            a.box((0.42, 0.42, top), (cx, ly, top / 2), trim, bevel=0.02)
+        for k in range(bays):
+            ax0, ax1 = lx0 + k * bw + 0.21, lx0 + (k + 1) * bw - 0.21
+            rad = (ax1 - ax0) / 2
+            arc = [(ax0 + rad - math.cos(math.radians(t)) * rad, spring + math.sin(math.radians(t)) * rad * 0.8) for t in range(0, 181, 15)]
+            pts = [(ax1, top)] + list(reversed(arc))[::-1][::-1] if False else [(ax0, spring)] + arc[1:] + [(ax1, top), (ax0, top)]
+            a.prism(pts, 0.3, loc=(0, ly, 0), material=trim)
+        a.span(lx0 - 0.2, lx1 + 0.2, ly - 0.25, 0.0, 0.0, 0.35, "Pavers")
+        a.hip_roof(x0, x1, y0 - 2.4, y1, h, 1.7, "Tile_Barrel", 0.5)
+        a.span(x1 - 2.2, x1 - 1.4, D * 0.6, D * 0.6 + 0.8, h, h + 2.4, wall)
+        a.span(x1 - 2.3, x1 - 1.3, D * 0.6 - 0.1, D * 0.6 + 0.9, h + 2.4, h + 2.55, "Tile_Barrel")
     elif variant == "HouseShingle":
         a.hip_roof(x0, x1, y0, y1, h, 2.0, "Shingle_Grey", 0.6)
     elif variant == "HouseTwoStorey":
@@ -870,6 +890,8 @@ def house(variant, W=11.0, D=12.0):
         a.span(W - 3.7, W - 3.5, -2.7, -2.5, 0.4, 3.0, wall)
     # Porch slab, posts and a stoop; a carport on the tile house.
     porch = variant in ("HouseTile", "HouseCracker", "HouseFlat")
+    if variant == "HouseMed":
+        return a, []
     if porch:
         pd = 2.6
         a.span(3.6, W - 0.6, -pd, 0.0, 0.0, 0.35, "Concrete_Curb")
@@ -973,19 +995,28 @@ def car(variant):
     return a, []
 
 
-def traffic_signal():
-    """Mast-arm signal (Florida style): galvanised pole, a 9 m arm, two signal heads, a street sign."""
-    a = Asset("TrafficSignal")
-    a.cylinder(0.16, 6.8, loc=(0, 0, 3.4), material="Metal_Brushed", radius2=0.12, segments=14)
-    a.cylinder(0.3, 0.3, loc=(0, 0, 0.15), material="Concrete_Curb", segments=14)
-    a.box((9.0, 0.12, 0.14), (4.5, 0, 6.4), "Metal_Brushed")
-    a.box((3.0, 0.06, 0.06), (1.5, 0, 6.0), "Metal_Brushed", rot=(0, -16, 0))
-    for x in (4.2, 7.8):
-        a.box((0.36, 0.3, 1.05), (x, 0, 5.75), "Plastic_Black", bevel=0.03)
-        a.box((0.04, 0.5, 1.2), (x - 0.2, 0, 5.75), "Plastic_Black")
-        for k, mat in enumerate(("Signal_Red", "Signal_Off", "Signal_Off")):
-            a.cylinder(0.11, 0.04, loc=(x + 0.18, 0, 6.1 - k * 0.34), material=mat, rot=(0, 90, 0), segments=14)
-    a.box((0.3, 0.3, 0.45), (0.0, -0.18, 2.6), "Plastic_Black", bevel=0.02)                         # pedestrian head
+def traffic_signal(arm=6.0, heads=(2.4, 5.2)):
+    """Mast-arm signal for one approach (Florida style). Local frame: approaching traffic drives along
+    +X toward the pole, which stands at the far right corner; the arm reaches across the lanes along +Y
+    and the heads hang under it facing -X. Lamps are separate slots (Signal_Red / Yellow / Green) so
+    the game can switch them (AHeistTrafficSignal)."""
+    a = Asset("TrafficSignal" if arm < 8 else "TrafficSignal_Long")
+    a.cylinder(0.17, 7.0, loc=(0, 0, 3.5), material="Metal_Brushed", radius2=0.12, segments=14)
+    a.cylinder(0.32, 0.3, loc=(0, 0, 0.15), material="Concrete_Curb", segments=14)
+    a.box((0.14, arm, 0.16), (0, arm / 2, 6.5), "Metal_Brushed")
+    a.tube_path([(0, 0.1, 5.4), (0, 2.6, 6.42)], 0.04, "Metal_Brushed", segments=8)           # brace
+    for y in heads:
+        a.box((0.34, 0.36, 1.08), (0.0, y, 5.82), "Plastic_Black", bevel=0.03)                    # head
+        a.box((0.03, 0.56, 1.24), (0.17, y, 5.82), "Plastic_Black")                                # back plate
+        a.box((0.04, 0.04, 0.22), (0.0, y, 6.43), "Metal_Brushed")                                 # hanger
+        for k, mat in enumerate(("Signal_Red", "Signal_Yellow", "Signal_Green")):
+            z = 6.16 - k * 0.34
+            a.cylinder(0.115, 0.04, loc=(-0.185, y, z), material=mat, rot=(0, 90, 0), segments=16)
+            a.box((0.22, 0.28, 0.025), (-0.26, y, z + 0.15), "Plastic_Black", rot=(0, 18, 0))    # visor
+    # Pedestrian signal and push button on the pole, a street-name blade on the arm.
+    a.box((0.3, 0.3, 0.4), (-0.22, -0.05, 2.7), "Plastic_Black", bevel=0.02)
+    a.box((0.02, 0.22, 0.26), (-0.38, -0.05, 2.7), "Signal_Off")
+    a.box((0.08, 0.1, 0.14), (-0.18, 0.0, 1.1), "Plastic_Yellow" if False else "Metal_Brushed")
     return a, []
 
 
@@ -1158,4 +1189,136 @@ def bollard():
     a = Asset("Bollard")
     a.cylinder(0.12, 0.9, loc=(0, 0, 0.45), material="Metal_PaintedBlack", segments=12)
     a.sphere(0.12, loc=(0, 0, 0.9), material="Metal_PaintedBlack", segments=12, rings=6, scale=(1, 1, 0.5))
+    return a, []
+
+
+# =========================================================================== streetscape and yards (Stage 14)
+def wood_fence(length=10.0, h=1.8):
+    """Privacy fence of pressure-treated boards between posts (back and side yards)."""
+    a = Asset("WoodFence_%dm" % int(length))
+    a.span(0.0, length, -0.02, 0.02, 0.05, h, "Wood_Fence")
+    n = int(length / 2.4) + 1
+    for k in range(n):
+        x = min(length, k * length / (n - 1))
+        a.box((0.09, 0.09, h + 0.1), (x, 0.06, (h + 0.1) / 2), "Wood_Fence", bevel=0.01)
+    for z in (0.35, h - 0.3):
+        a.box((length, 0.04, 0.09), (length / 2, 0.06, z), "Wood_Fence")
+    a.box((length, 0.12, 0.03), (length / 2, 0.0, h + 0.01), "Wood_Fence")
+    return a, []
+
+
+def pool(L=8.0, W=4.0):
+    """Backyard pool: coping, a turquoise water surface below it, a deck around, a ladder."""
+    a = Asset("Pool_%dx%d" % (int(L), int(W)))
+    d = 1.4
+    a.span(-d, L + d, -d, W + d, 0.0, 0.06, "Pavers")
+    for (x0, x1, y0, y1) in ((-0.3, L + 0.3, -0.3, 0.0), (-0.3, L + 0.3, W, W + 0.3), (-0.3, 0.0, 0.0, W), (L, L + 0.3, 0.0, W)):
+        a.span(x0, x1, y0, y1, 0.0, 0.1, "Concrete_Curb", bevel=0.02)
+    a.span(0.0, L, 0.0, W, -0.12, -0.1, "Pool_Water")
+    for s in (0.25, 0.75):
+        a.tube_path([(L - 0.6, s * W - 0.25, 0.1), (L - 0.6, s * W - 0.25, 0.7), (L - 0.3, s * W - 0.25, 0.9)], 0.02, "Metal_Chrome", segments=8)
+    return a, []
+
+
+def shed():
+    a = Asset("Shed")
+    a.span(0, 3.0, 0, 2.4, 0.0, 2.1, "Wood_Siding")
+    a.prism([(-0.15, 2.1), (1.35, 2.75), (2.85, 2.1)], 3.3, loc=(1.5, 1.2, 0), material="Roof_Shingle", rot=(0, 0, 90))
+    a.span(1.0, 2.0, -0.02, 0.0, 0.0, 1.9, "Paint_Door")
+    return a, []
+
+
+def shade_tree(name="ShadeTree", height=7.0, seed=1):
+    """Broadleaf shade tree (live oak / sea grape / mango): a trunk with a lumpy crown of leaf masses."""
+    import random as _r
+    r = _r.Random(seed)
+    a = Asset(name)
+    a.tube_path([(0, 0, 0), (0.2, 0.1, height * 0.35), (0.1, 0.25, height * 0.55)], 0.18, "Bark", segments=10)
+    for k in range(3):
+        ang = math.radians(120 * k + r.uniform(-20, 20))
+        a.tube_path([(0.1, 0.2, height * 0.5), (math.cos(ang) * 1.6, math.sin(ang) * 1.6, height * 0.7)], 0.09, "Bark", segments=8)
+    for k in range(7):
+        ang = r.uniform(0, 2 * math.pi)
+        rad = r.uniform(0.4, 2.0) if k else 0.0
+        size = r.uniform(1.4, 2.1)
+        a.sphere(size, (math.cos(ang) * rad, math.sin(ang) * rad, height * r.uniform(0.66, 0.85)), "Foliage_Tree",
+                 scale=(1.0, 1.0, r.uniform(0.62, 0.8)), segments=10, rings=6)
+    return a, []
+
+
+def bougainvillea(seed=2):
+    import random as _r
+    r = _r.Random(seed)
+    a = Asset("Bougainvillea")
+    for k in range(6):
+        a.sphere(r.uniform(0.35, 0.6), (r.uniform(-0.6, 0.6), r.uniform(-0.3, 0.3), r.uniform(0.4, 1.2)),
+                 "Foliage_Bougainvillea" if k % 3 else "Foliage_Hedge", scale=(1, 1, 0.8), segments=8, rings=5)
+    return a, []
+
+
+def mailbox():
+    a = Asset("Mailbox")
+    a.box((0.08, 0.08, 1.05), (0, 0, 0.52), "Wood_Fence")
+    a.box((0.48, 0.22, 0.2), (0.0, 0.0, 1.12), "Metal_PaintedBlack", bevel=0.03)
+    a.box((0.02, 0.03, 0.14), (0.1, 0.12, 1.25), "Paint_Red")
+    return a, []
+
+
+def ac_condenser():
+    a = Asset("ACCondenser")
+    a.span(-0.4, 0.4, -0.4, 0.4, 0.0, 0.08, "Concrete_Curb")
+    a.box((0.7, 0.7, 0.75), (0, 0, 0.46), "Metal_PanelWhite", bevel=0.02)
+    a.cylinder(0.28, 0.02, loc=(0, 0, 0.84), material="Metal_PaintedBlack", segments=16)
+    return a, []
+
+
+def manhole():
+    a = Asset("Manhole")
+    a.cylinder(0.36, 0.02, loc=(0, 0, 0.01), material="Metal_Iron", segments=20)
+    return a, []
+
+
+def storm_drain():
+    """A curb inlet: a slot in the curb face and a grate in the gutter."""
+    a = Asset("StormDrain")
+    a.span(-0.45, 0.45, 0.0, 0.5, 0.005, 0.02, "Metal_Iron")
+    a.span(-0.55, 0.55, -0.02, 0.0, 0.03, 0.12, "Metal_PaintedBlack")
+    return a, []
+
+
+def planter():
+    a = Asset("Planter")
+    a.span(-0.75, 0.75, -0.75, 0.75, 0.0, 0.6, "Concrete_Raw", bevel=0.03)
+    a.span(-0.65, 0.65, -0.65, 0.65, 0.6, 0.62, "Mulch")
+    for k in range(4):
+        a.sphere(0.32, ((k % 2 - 0.5) * 0.6, (k // 2 - 0.5) * 0.6, 0.85), "Foliage_Hedge" if k % 2 else "Foliage_Croton", scale=(1, 1, 0.8), segments=8, rings=5)
+    return a, []
+
+
+def bike_rack():
+    a = Asset("BikeRack")
+    for k in range(3):
+        x = (k - 1) * 0.8
+        a.tube_path([(x, -0.3, 0), (x, -0.3, 0.7), (x, 0.3, 0.7), (x, 0.3, 0)], 0.025, "Metal_Brushed", segments=8)
+    return a, []
+
+
+def parking_meter():
+    a = Asset("ParkingMeter")
+    a.cylinder(0.035, 1.15, loc=(0, 0, 0.58), material="Metal_PaintedBlack", segments=10)
+    a.box((0.2, 0.16, 0.34), (0, 0, 1.3), "Metal_PaintedBlack", bevel=0.02)
+    a.box((0.12, 0.01, 0.1), (0, -0.085, 1.36), "Car_GlassScreen" if False else "Glass_Window")
+    return a, []
+
+
+def street_sign_corner():
+    """Corner pole with two street-name blades (slots overridden per corner with the street's sign)."""
+    a = Asset("StreetCornerSign")
+    a.cylinder(0.04, 3.3, loc=(0, 0, 1.65), material="Metal_Brushed", segments=12)
+    a.box((1.25, 0.02, 0.26), (0.6, 0, 3.05), "Metal_Brushed", bevel=0.004)
+    a.quad(1.22, 0.24, loc=(0.6, -0.011, 3.05), material="Sign_StreetBayshore")
+    a.quad(1.22, 0.24, loc=(0.6, 0.011, 3.05), rot=(0, 0, 180), material="Sign_StreetBayshore")
+    a.box((0.02, 1.25, 0.26), (0, 0.6, 3.33), "Metal_Brushed", bevel=0.004)
+    a.quad(1.22, 0.24, loc=(0.011, 0.6, 3.33), rot=(0, 0, 90), material="Sign_StreetCoral")
+    a.quad(1.22, 0.24, loc=(-0.011, 0.6, 3.33), rot=(0, 0, -90), material="Sign_StreetCoral")
     return a, []

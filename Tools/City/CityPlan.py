@@ -215,6 +215,18 @@ CITY_SIGNS = {
 CORNER_SIGNS = ["Sign_Laundry", "Sign_Cuban", "Sign_Liquor", "Sign_Dental", "Sign_Tienda", "Sign_Seguros",
                 "Sign_Ferreteria", "Sign_Pollo", "Sign_Lotto"]
 
+# Every other street gets its own green name blade too (Stage 14 corner signs).
+for _s in EW + NS:
+    _k = "Sign_Street" + "".join(c for c in _s.name.title() if c.isalnum())
+    if _k not in CITY_SIGNS:
+        CITY_SIGNS[_k] = ([_s.name.upper().replace(" ST", " ST").replace(" AVE", " AVE")], (20, 90, 60), (250, 250, 250), "street")
+
+
+def street_sign_key(s):
+    k = "Sign_Street" + "".join(c for c in s.name.title() if c.isalnum())
+    return {"Sign_StreetBayshoreDr": "Sign_StreetBayshore", "Sign_StreetCalusaBlvd": "Sign_StreetCalusa", "Sign_StreetCoralWay": "Sign_StreetCoral"}.get(k, k)
+
+
 STUCCO = ["Stucco_Cream", "Stucco_White", "Stucco_Coral", "Stucco_Pink", "Stucco_Mint", "Stucco_Peach", "Stucco_Sky",
           "Stucco_Lemon", "Stucco_Sand", "Stucco_Lavender"]
 TRIMS = ["Stucco_White", "Stucco_Teal", "Stucco_Coral", "Stucco_Cream"]

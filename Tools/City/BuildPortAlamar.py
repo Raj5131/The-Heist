@@ -161,6 +161,23 @@ fc = fog.component
 fc.set_editor_property("fog_density", 0.012)       # Gulf haze: distant towers soften into the sky
 fc.set_editor_property("fog_height_falloff", 0.18)
 fc.set_editor_property("start_distance", 6000.0)
+# Stage 14: the haze glows warm toward the low sun (directional inscattering, nearly free) and a
+# thin second layer hugs the water, so the skyline sits in Gulf air instead of a clear void.
+for _k, _v in (("directional_inscattering_exponent", 6.0), ("directional_inscattering_start_distance", 8000.0),
+               ("directional_inscattering_luminance", unreal.LinearColor(0.42, 0.32, 0.22, 1.0)),
+               ("fog_inscattering_luminance", unreal.LinearColor(0.50, 0.62, 0.78, 1.0))):
+    try:
+        fc.set_editor_property(_k, _v)
+    except Exception as _e:  # noqa: BLE001
+        log("fog property %s: %s" % (_k, _e))
+try:
+    _second = fc.get_editor_property("second_fog_data")
+    _second.set_editor_property("fog_density", 0.02)
+    _second.set_editor_property("fog_height_falloff", 0.6)
+    _second.set_editor_property("fog_height_offset", -200.0)
+    fc.set_editor_property("second_fog_data", _second)
+except Exception as _e:  # noqa: BLE001
+    log("second fog layer: %s" % _e)
 
 ppv = spawn(unreal.PostProcessVolume, unreal.Vector(0, 0, 0), label="GlobalPostProcess", folder="Environment")
 ppv.set_editor_property("unbound", True)
@@ -249,10 +266,45 @@ CITY_FOLDERS = {"SM_City_Ground": "City/Ground", "SM_City_Marks": "City/Ground",
                 "SM_ChainLink": "City/Edge", "SM_City_Riprap": "City/Coast", "SM_City_Island": "City/Coast", "SM_City_Causeway": "City/Coast",
                 "SM_City_ShoreLand": "City/Coast", "SM_RoadBarrier": "City/Edge", "SM_FenceSign": "City/Edge"}
 
+def vehicle_mesh(n):
+    for p in ("/Game/Art/Vehicles/Meshes/%s/StaticMeshes/%s" % (n, n), "/Game/Art/Vehicles/Meshes/%s" % n):
+        if eal.does_asset_exist(p):
+            return unreal.load_asset(p)
+    log("WARNING vehicle mesh missing %s (run Tools/Vehicles/ImportVehicles.py)" % n)
+    return None
+
+
 count = 0
+parked = 0
+signals = 0
 for inst in LAYOUT["instances"]:
+    if inst.get("vehicle"):
+        # A parked car of the collection: swaps for a full drivable car when the player is near.
+        vm = vehicle_mesh(inst["mesh"])
+        if not vm:
+            continue
+        loc = list(inst["loc"])
+        loc[2] += inst.get("lift", 0.8)
+        a = spawn(unreal.HeistParkedCar, P(loc), yaw(inst["yaw"]), folder="City/Cars")
+        a.set_actor_label("Parked_%s_%03d" % (inst["vehicle"], parked))
+        a.set_editor_property("model_id", inst["vehicle"])
+        a.set_editor_property("paint_index", int(inst.get("paint", 0)))
+        mc = a.get_editor_property("mesh")
+        mc.set_static_mesh(vm)
+        mc.set_editor_property("ld_max_draw_distance", float(inst.get("cull") or 120.0) * 100.0)
+        a.set_editor_property("enable_auto_lod_generation", False)
+        parked += 1
+        continue
     m = mesh(inst["mesh"])
     if not m:
+        continue
+    if inst.get("signal"):
+        # A working signal for one approach (the traffic system switches its lamps).
+        a = spawn(unreal.HeistTrafficSignal, P(inst["loc"]), yaw(inst["yaw"]), folder="City/Street")
+        a.set_actor_label("Signal_%03d" % signals)
+        a.get_editor_property("mesh").set_static_mesh(m)
+        a.set_editor_property("enable_auto_lod_generation", False)
+        signals += 1
         continue
     if inst.get("src") == "City":
         folder = next((f for k, f in CITY_FOLDERS.items() if inst["mesh"].startswith(k)), "City/Props")
@@ -292,7 +344,7 @@ for inst in LAYOUT["instances"]:
         c.set_mass_override_in_kg("", float(inst["physics"]), True)
         c.set_editor_property("generate_overlap_events", False)
     count += 1
-log("static meshes placed: %d" % count)
+log("static meshes placed: %d, parked cars %d, traffic signals %d" % (count, parked, signals))
 
 # ------------------------------------------------------------------ doors, usables, NPCs
 for i, d in enumerate(LAYOUT["doors"]):

@@ -68,7 +68,7 @@ for f in changed:
         log("missing texture " + name)
         continue
     t.set_editor_property("srgb", True)
-    t.set_editor_property("max_texture_size", 512 if name.startswith(("T_Badge_", "T_CarGrille_", "T_CarCarbon")) else 1024)
+    t.set_editor_property("max_texture_size", 512 if name.startswith(("T_Badge_", "T_CarGrille_", "T_CarCarbon", "T_CarDecal_")) else 1024)
     t.set_editor_property("lod_group", unreal.TextureGroup.TEXTUREGROUP_VEHICLE if hasattr(unreal.TextureGroup, "TEXTUREGROUP_VEHICLE") else unreal.TextureGroup.TEXTUREGROUP_WORLD)
     eal.save_loaded_asset(t)
     tcache[os.path.basename(f)] = int(os.path.getmtime(f))
@@ -157,8 +157,43 @@ def build_light():
     return mat
 
 
+def build_atlas():
+    """Flat-coloured car parts: colour from the vertex colour, roughness from its alpha."""
+    mat = new_material("M_HeistCarAtlas")
+    vc = mel.create_material_expression(mat, unreal.MaterialExpressionVertexColor, -700, -100)
+    mel.connect_material_property(vc, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(vc, "A", unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.connect_material_property(scalar(mat, "Metallic", 0.0, -500, 100), "", unreal.MaterialProperty.MP_METALLIC)
+    mel.connect_material_property(scalar(mat, "Specular", 0.5, -500, 180), "", unreal.MaterialProperty.MP_SPECULAR)
+    mel.recompile_material(mat)
+    eal.save_loaded_asset(mat)
+    return mat
+
+
+def build_lamps():
+    """Every lamp of a car in one material: colour from the vertex colour, glow from its alpha (x Intensity)."""
+    mat = new_material("M_HeistCarLamps")
+    vc = mel.create_material_expression(mat, unreal.MaterialExpressionVertexColor, -900, -100)
+    base = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -500, -200)
+    mel.connect_material_expressions(vc, "", base, "A")
+    mel.connect_material_expressions(scalar(mat, "LensAlbedo", 0.5, -900, 60), "", base, "B")
+    mel.connect_material_property(base, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    glow = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -650, 100)
+    mel.connect_material_expressions(vc, "A", glow, "A")
+    mel.connect_material_expressions(scalar(mat, "Intensity", 50.0, -900, 160), "", glow, "B")
+    em = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -450, 50)
+    mel.connect_material_expressions(vc, "", em, "A")
+    mel.connect_material_expressions(glow, "", em, "B")
+    mel.connect_material_property(em, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    mel.connect_material_property(scalar(mat, "Roughness", 0.08, -450, 220), "", unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.connect_material_property(scalar(mat, "Specular", 0.9, -450, 300), "", unreal.MaterialProperty.MP_SPECULAR)
+    mel.recompile_material(mat)
+    eal.save_loaded_asset(mat)
+    return mat
+
+
 MASTERS = {
-    "paint": build_paint(), "glass": build_glass(), "light": build_light(),
+    "paint": build_paint(), "glass": build_glass(), "light": build_light(), "atlas": build_atlas(), "lamps": build_lamps(),
     "surface": unreal.load_asset(CITY_MAT + "/M_HeistSurface"), "graphic": unreal.load_asset(CITY_MAT + "/M_HeistGraphic"),
     "masked": unreal.load_asset(CITY_MAT + "/M_HeistGraphicMasked"), "emissive": unreal.load_asset(CITY_MAT + "/M_HeistEmissive"),
 }
@@ -187,6 +222,9 @@ def graphic(image, rough=0.4, masked=False, glow=0.0, tint=(1, 1, 1)):
 
 
 MI = {
+    "Car_Atlas": dict(kind="atlas", Metallic=0.0, Specular=0.5),
+    "Car_AtlasMetal": dict(kind="atlas", Metallic=1.0, Specular=0.5),
+    "Car_Lamps": dict(kind="lamps", Intensity=50.0, LensAlbedo=0.5),
     "Car_Paint": paint((0.6, 0.6, 0.6)),
     "Car_Black": paint((0.012, 0.012, 0.014), metal=0.0, rough=0.25),
     "Car_Stripe": paint((0.85, 0.85, 0.85), metal=0.0, rough=0.3),
@@ -224,6 +262,7 @@ for make in VC.MAKERS:
     MI["Badge_" + make] = graphic("T_Badge_" + make, 0.2)
 for v in VC.VEHICLES:
     MI["CarName_" + v["id"]] = graphic("T_CarName_" + v["id"], 0.15, masked=True)
+    MI["CarDecal_" + v["id"]] = graphic("T_CarDecal_" + v["id"], 0.2, masked=True)
 for key, (seat, trim) in VC.INTERIORS.items():
     MI["Car_Seat_" + key] = surf(seat, "Fabric", 0.25, rough=(0.45, 0.7), var=0.15, nstr=0.5)
     MI["Car_Int_" + key] = surf(trim, "Fabric", 0.3, rough=(0.6, 0.85), var=0.1, nstr=0.3)
@@ -301,7 +340,7 @@ for n in names:
         sm_sub.set_lod_build_settings(mesh, 0, bs)
     except Exception as e:  # noqa: BLE001
         log("build settings %s: %s" % (n, e))
-    is_body = n.endswith("_Body")
+    is_body = n.endswith(("_Body", "_Parked"))
     opts = unreal.EditorScriptingMeshReductionOptions()
     opts.set_editor_property("auto_compute_lod_screen_size", False)
     if is_body:

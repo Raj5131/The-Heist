@@ -240,6 +240,20 @@ def carbon():
     return Image.fromarray(img, "RGB")
 
 
+def decal_sheet(v, badge_img, plate_img):
+    """One texture per car: badge (top left), plate (top right), nameplate (middle band), with alpha."""
+    S = 1024
+    img = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    b = badge_img.convert("RGBA").resize((512, 512))
+    m = Image.new("L", (512, 512), 0)
+    ImageDraw.Draw(m).ellipse((2, 2, 509, 509), fill=255)
+    b.putalpha(m)
+    img.paste(b, (0, 0))
+    img.paste(plate_img.convert("RGBA").resize((512, 256)), (512, 0))
+    img.paste(nameplate(v).resize((1024, 160)), (0, 512))
+    return img
+
+
 def main():
     makers = VC.MAKERS
     sheet = Image.new("RGB", (5 * 300, 3 * 340), (24, 24, 26))
@@ -250,9 +264,11 @@ def main():
         sheet.paste(im.resize((260, 260)), ((i % 5) * 300 + 20, (i // 5) * 340 + 20))
         sd.text(((i % 5) * 300 + 150, (i // 5) * 340 + 305), make, font=font(BOLD, 26), fill=(240, 240, 240), anchor="mm")
     sheet.save(os.path.join(OUT, "..", "T_CarLogoSheet.png"))
+    pl = plate()
+    pl.save(os.path.join(OUT, "T_Plate_PortAlamar.png"))
     for v in VC.VEHICLES:
         nameplate(v).save(os.path.join(OUT, "T_CarName_%s.png" % v["id"]))
-    plate().save(os.path.join(OUT, "T_Plate_PortAlamar.png"))
+        decal_sheet(v, badge(v["make"], makers[v["make"]]), pl).save(os.path.join(OUT, "T_CarDecal_%s.png" % v["id"]))
     for k in ("Honey", "Mesh", "Bars", "Egg", "Vanes"):
         tile_pattern(k).save(os.path.join(OUT, "T_CarGrille_%s.png" % k))
     carbon().save(os.path.join(OUT, "T_CarCarbon.png"))

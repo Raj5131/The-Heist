@@ -35,8 +35,8 @@ old backup, which would have lost newer progress).
 | 10 Admin mode | `stage-10-admin-mode` | **Done** (see below) |
 | 11 Vehicle collection (~30, Blender) | `stage-11-vehicles` | **Done** (31 cars; see below) |
 | 12 Vehicle doors, theft, driving | `stage-12-driving` | **Done** (see below) |
-| 13 Traffic, traffic lights | `stage-13-traffic` | Next |
-| 14 City polish | `stage-14-city-polish` | |
+| 13 Traffic, traffic lights | `stage-13-traffic` | **Done** (see below) |
+| 14 City polish | `stage-14-city-polish` | Generator changes written (yards, streetscape, pavers, house variant, asphalt, fog); not yet built |
 | 15 Interstate | `stage-15-interstate` | |
 | 16 Second island | `stage-16-island` | |
 | 17 Streaming and performance | `stage-17-performance` | |
@@ -88,6 +88,42 @@ old backup, which would have lost newer progress).
 - Checked in game (`quickshots.sh vehicles`): all 31 spawned on Bayshore Drive, photographed four at a time,
   doors opened on a sedan, the scissor and dihedral supercars, a pickup, the roadster and a hypercar; 58 fps with
   all 31 in view.
+
+### Stage 13: traffic, traffic lights, the new cars everywhere (2026-11-27)
+- **Road network** (`UHeistTrafficSubsystem`, built at start from `HeistTrafficNet.inl`, which
+  `Tools/City/MakeTrafficNet.py` writes from the city plan): 18 roads, 72 intersections, 988 lanes and paths.
+  Right-hand traffic, lanes exactly where the paint is (three each way on the median boulevards, one each way
+  on local streets, clear of the parking lanes), stop lines before the crosswalks, turn paths through each
+  intersection (right from the outer lane, left from the inner lane, straight on), curved quarter turns.
+- **Signals**: every intersection on a signalled street cycles green 13 s, yellow 3 s, all-red 1.5 s per
+  direction, offset along the grid (green waves). 116 working signal assemblies (new mast-arm mesh: one per
+  approach on the far right corner, heads over the lanes, separate red/amber/green lamps switched by the
+  game). Other intersections are all-way stops (stop, then go in arrival order when the box is clear).
+- **Drivers** (Intelligent Driver Model): a safe gap and time headway behind the car ahead, slow for turns,
+  stop at the line on red, stop on yellow if they can, wait at all-way stops, give way to oncoming traffic
+  before turning left, never enter a box whose exit is backed up, stop for Eli or his car (or any stolen or
+  wrecked car) in their lane. Brake lights come on when they brake. Turns are picked at random.
+- **Cars**: 26 at a time (`-HeistCars=N`), spawned out of sight 90-220 m away (anywhere at the start),
+  removed beyond 260 m when unseen. Every car is from the new collection with a seated driver in their own
+  colours. A rotating working set of 10 models is loaded in the background; every 75 s one model is swapped
+  for another, and a model is only unloaded once no car uses it (traffic changes over time, memory stays flat).
+- **Stealing from traffic**: a stopped car (a red light, a queue) can be opened; the car then stays put (cars
+  behind queue up); pulling the driver out takes it out of traffic for good. If you walk away the driver shuts
+  the door and drives on. Hitting a traffic car with your car knocks it out of traffic into a physics car.
+- **Parked cars**: all 833 old parked cars (streets, lots, driveways, garage decks) are now cars of the
+  collection (weighted to everyday models, a rare supercar), placed as `AHeistParkedCar`: one merged mesh and
+  its paint, a collision box, culled at 150 m. Within 25 m the full drivable car is swapped in (loaded in the
+  background); walk away without touching it and it swaps back.
+- **Performance**: no per-car tick or physics (one subsystem tick moves every car kinematically: 0.45-0.6 ms
+  for 26 cars); cars past 120 m update every third frame; past 90 m a car is drawn as its merged mesh (8 draw
+  calls instead of ~38); seated drivers, turning wheels and the steering wheel only within 60 m. The car
+  materials were consolidated too: flat-coloured parts share two vertex-colour materials, all lamps one
+  emissive vertex-colour material, badge, nameplate and plate one texture per car (body 8 sections, was ~20).
+- Checked in game (`quickshots.sh traffic`): 26 cars over 30 s at Calusa Blvd x Coral Way, signals cycling,
+  **0 red-light runs, 0 overlapping cars**, 0.5 ms traffic tick, 59.5 fps; a stopped car opened, its driver
+  pulled out (it leaves traffic), the stolen car driven away at 46 km/h.
+- Known: no lane changes or overtaking yet; traffic cars don't react to being honked at or chased (no police,
+  as asked); cars you leave are not saved.
 
 ### Stage 12: doors, car theft, driving (2026-11-27)
 - **On foot** every car is usable through the existing interaction system (E, now also F): the prompt follows

@@ -386,7 +386,7 @@ def lights_and_face(a, P, v, shape):
     badge_r = 0.055 if v["cls"] not in TALL else 0.07
     bz = gz1 - 0.06 if grille not in ("none", "none_intakes") else top_z - 0.02
     a.decal(P, "front", ellipse(0, bz, badge_r, badge_r, 20), "Badge_" + make, offset=0.016, res=0.01,
-            uv=lambda uu, vv: ((uu / badge_r + 1) / 2, 1 - ((vv - bz) / badge_r + 1) / 2))
+            uv=lambda uu, vv: ((uu / badge_r + 1) / 2, ((vv - bz) / badge_r + 1) / 2))
 
     # --------------------------------------------------------------- rear
     tz = zr - 0.04
@@ -435,15 +435,15 @@ def lights_and_face(a, P, v, shape):
     # rear badge, model name, plate
     rbz = tz - 0.1
     a.decal(P, "rear", ellipse(0, rbz, 0.045, 0.045, 18), "Badge_" + make, offset=0.012, res=0.008,
-            uv=lambda uu, vv: ((uu / 0.045 + 1) / 2, 1 - ((vv - rbz) / 0.045 + 1) / 2))
+            uv=lambda uu, vv: ((-uu / 0.045 + 1) / 2, ((vv - rbz) / 0.045 + 1) / 2))
     nz = rbz - 0.075
     a.decal(P, "rear", rounded_rect(wr * 0.3, nz - 0.02, wr * 0.3 + 0.26, nz + 0.02, 0.001), "CarName_" + v["id"], offset=0.008, res=0.012,
-            uv=lambda uu, vv: ((uu - wr * 0.3) / 0.26, 1 - (vv - nz + 0.02) / 0.04))
+            uv=lambda uu, vv: (1 - (uu - wr * 0.3) / 0.26, (vv - nz + 0.02) / 0.04))
     pz = shape.bottom_center(L - 0.05) + 0.2
     if "bed" in v:
         pz = v["ride"] + 0.55
     a.decal(P, "rear", rounded_rect(-0.153, pz, 0.153, pz + 0.153, 0.008), "Plate_PortAlamar", offset=0.006, res=0.02,
-            uv=lambda uu, vv: ((uu + 0.153) / 0.306, 1 - (vv - pz) / 0.153))
+            uv=lambda uu, vv: (1 - (uu + 0.153) / 0.306, (vv - pz) / 0.153))
     # exhausts
     ez = shape.bottom_center(L - 0.05) + 0.07
     tips = []
@@ -807,6 +807,76 @@ def wheel_asset(v):
     return a
 
 
+# ============================================================================ draw-call budget
+# Flat-coloured parts share two vertex-colour materials (colour in RGB, roughness in A), the lamps share
+# one emissive vertex-colour material, and the badge, nameplate and plate of a car share one decal
+# texture. A car then draws with ~7 body sections instead of ~20.
+ATLAS = {
+    "Car_Trim": ((0.028, 0.028, 0.03), 0.6), "Car_Under": ((0.018, 0.018, 0.02), 0.9), "Car_Tyre": ((0.03, 0.03, 0.032), 0.85),
+    "Car_BedLiner": ((0.03, 0.03, 0.032), 0.95), "Car_Black": ((0.012, 0.012, 0.014), 0.2), "Car_Stripe": ((0.85, 0.85, 0.85), 0.3),
+    "Car_Caliper_Red": ((0.55, 0.02, 0.02), 0.35), "Car_Caliper_Yellow": ((0.85, 0.6, 0.02), 0.35), "Car_Caliper_Black": ((0.02, 0.02, 0.02), 0.35),
+    "Car_Caliper_Silver": ((0.5, 0.5, 0.52), 0.35), "Car_Caliper_Blue": ((0.03, 0.12, 0.55), 0.35),
+}
+for _k, (_seat, _trim) in VC.INTERIORS.items():
+    ATLAS["Car_Seat_" + _k] = (_seat, 0.6)
+    ATLAS["Car_Int_" + _k] = (_trim, 0.78)
+ATLAS_METAL = {
+    "Car_Chrome": ((0.92, 0.92, 0.95), 0.05), "Car_Mirror": ((0.9, 0.92, 0.95), 0.02), "Car_LightHousing": ((0.03, 0.03, 0.035), 0.1),
+    "Car_Rim_Silver": ((0.64, 0.65, 0.67), 0.27), "Car_Rim_Chrome": ((0.92, 0.92, 0.94), 0.05), "Car_Rim_Dark": ((0.06, 0.06, 0.065), 0.33),
+    "Car_Rim_Gold": ((0.78, 0.56, 0.2), 0.27), "Car_Rim_Steel": ((0.36, 0.37, 0.38), 0.47), "Car_Disc": ((0.32, 0.32, 0.33), 0.5),
+}
+LAMPS = {   # colour, emissive share (x50 in the material)
+    "Car_HeadLamp": ((1.0, 0.97, 0.92), 0.08), "Car_DRL": ((0.92, 0.96, 1.0), 0.6), "Car_TailLight": ((0.75, 0.015, 0.015), 0.06),
+    "Car_Reverse": ((1.0, 1.0, 1.0), 0.005), "Car_Indicator": ((1.0, 0.42, 0.02), 0.02), "Car_Screen": ((0.06, 0.22, 0.32), 0.05),
+}
+# Decal texture layout (1024 px, origin top left): badge, plate, nameplate.
+DECAL_REGIONS = {"Badge_": (0, 0, 512, 512), "Plate_": (512, 0, 1024, 256), "CarName_": (0, 512, 1024, 672)}
+blender_kit.GRAPHIC_PREFIXES.append("CarDecal_")
+
+
+def atlasify(asset, vid):
+    """Reassign a CarAsset's faces to the shared slots, writing vertex colours and decal-atlas UVs."""
+    bm = asset.bm
+    col = bm.loops.layers.float_color.get("Col") or bm.loops.layers.float_color.new("Col")
+    uvl = asset.uv
+    old = list(asset.slots)
+    new_slots = []
+
+    def ns(name):
+        if name not in new_slots:
+            new_slots.append(name)
+        return new_slots.index(name)
+    for f in bm.faces:
+        name = old[f.material_index]
+        c = (1.0, 1.0, 1.0, 1.0)
+        target = name
+        region = None
+        if name in ATLAS:
+            rgb, a = ATLAS[name]
+            target, c = "Car_Atlas", (*rgb, a)
+        elif name in ATLAS_METAL:
+            rgb, a = ATLAS_METAL[name]
+            target, c = "Car_AtlasMetal", (*rgb, a)
+        elif name in LAMPS:
+            rgb, a = LAMPS[name]
+            target, c = "Car_Lamps", (*rgb, a)
+        elif name == "Car_Rim_Carbon":
+            target = "Car_Carbon"
+        else:
+            for pre, reg in DECAL_REGIONS.items():
+                if name.startswith(pre):
+                    target, region = "CarDecal_" + vid, reg
+        f.material_index = ns(target)
+        for loop in f.loops:
+            loop[col] = c
+            if region:
+                s_, t_ = loop[uvl].uv
+                s_, t_ = min(max(s_, 0.0), 1.0), min(max(t_, 0.0), 1.0)
+                x0, y0, x1, y1 = region
+                loop[uvl].uv = ((x0 + s_ * (x1 - x0)) / 1024.0, 1.0 - (y0 + (1.0 - t_) * (y1 - y0)) / 1024.0)
+    asset.slots = new_slots
+
+
 # ============================================================================ assemble one car
 def build_car(v, coll):
     shape = VK.Shape(v)
@@ -932,9 +1002,54 @@ def export(obj):
     bpy.ops.object.select_all(action="DESELECT")
     obj.select_set(True)
     bpy.context.view_layer.objects.active = obj
-    bpy.ops.export_scene.gltf(filepath=os.path.join(MESH_DIR, obj.name + ".glb"), export_format="GLB", use_selection=True, export_apply=True,
-                              export_yup=True, export_materials="EXPORT", export_normals=True, export_texcoords=True,
-                              export_tangents=False, export_animations=False, export_cameras=False, export_lights=False)
+    me = obj.data
+    if "Col" in me.color_attributes:
+        me.color_attributes.active_color = me.color_attributes["Col"]
+    kw = dict(filepath=os.path.join(MESH_DIR, obj.name + ".glb"), export_format="GLB", use_selection=True, export_apply=True,
+              export_yup=True, export_materials="EXPORT", export_normals=True, export_texcoords=True,
+              export_tangents=False, export_animations=False, export_cameras=False, export_lights=False)
+    try:
+        bpy.ops.export_scene.gltf(export_vertex_color="ACTIVE", **kw)
+    except TypeError:
+        bpy.ops.export_scene.gltf(export_colors=True, **kw)
+
+
+def parked_mesh(v, body, door_objs, wheel, steer, built):
+    """Join copies of every part, placed as on a parked car, into SM_Veh_<Id>_Parked."""
+    shape = built["shape"]
+    parts = []
+
+    def dup(src, matrix):
+        o = bpy.data.objects.new(src.name + "_p", src.data.copy())
+        o.matrix_world = matrix
+        bpy.context.scene.collection.objects.link(o)
+        parts.append(o)
+        return o
+    base = dup(body, Matrix.Identity(4))
+    for dinfo, o in door_objs:
+        dup(o, Matrix.Translation(Vector(dinfo["hinge"])))
+    for ax in shape.axles:
+        for side in (1, -1):
+            m = Matrix.Translation(Vector((shape.L / 2 - ax, side * (shape.hw - v["tw"] / 2 - 0.01), v["r"])))
+            if side < 0:
+                m = m @ Matrix.Diagonal((1, -1, 1, 1))
+            dup(wheel, m)
+    dup(steer, Matrix.Translation(Vector(built["steer_loc"])) @ Matrix.Rotation(math.radians(-25), 4, "Y"))
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in parts:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = base
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+    # Mirrored wheels: flip their normals back after applying the negative scale.
+    bpy.ops.object.join()
+    base.name = "SM_Veh_%s_Parked" % v["id"]
+    base.data.name = base.name
+    bpy.ops.object.mode_set(mode="EDIT")
+    bpy.ops.mesh.select_all(action="SELECT")
+    bpy.ops.mesh.normals_make_consistent(inside=False)
+    bpy.ops.object.mode_set(mode="OBJECT")
+    base.hide_render = True
+    return base
 
 
 def clear_scene():
@@ -1029,6 +1144,8 @@ def main():
         clear_scene()
         coll = bpy.data.collections.get("Vehicles") or coll
         built = build_car(v, coll)
+        for a_ in [built["body"], built["wheel"], built["steer"]] + [d["asset"] for d in built["doors"]]:
+            atlasify(a_, v["id"])
         objs = []
         body = built["body"].finish(bpy.context.scene.collection)
         objs.append(body)
@@ -1045,8 +1162,10 @@ def main():
         for ax in shape.axles:
             for s in (1, -1):
                 wheel_pos.append([round(shape.L / 2 - ax, 4), round(s * (shape.hw - v["tw"] / 2 - 0.01), 4), round(v["r"], 4)])
+        # Parked stand-in: body, closed doors, wheels and steering wheel in one mesh (one actor, few draws).
+        parked = parked_mesh(v, body, door_objs, wheel, steer, built)
         if EXPORT:
-            for o in [body, wheel, steer] + [o for _d, o in door_objs]:
+            for o in [body, wheel, steer, parked] + [o for _d, o in door_objs]:
                 loc = o.location.copy()
                 o.location = (0, 0, 0)
                 export(o)

@@ -11,6 +11,7 @@ Run BuildPawnShop.py and BuildLasPalmas.py first (props and the strip it joins).
 """
 import json
 import math
+import random
 import os
 import sys
 
@@ -70,6 +71,15 @@ for v in ("Sedan", "SUV", "Compact", "Pickup", "Taxi"):
     shared("SM_Car_" + v, lambda v=v: CK.car(v))
 for v in CK.HOUSE_VARIANTS:
     shared("SM_" + v, lambda v=v: CK.house(v))
+shared("SM_TrafficSignal_Long", lambda: CK.traffic_signal(10.5, (2.6, 6.0, 9.2)))
+# Stage 14: yards and streetscape.
+for _nm, _fn in (("SM_WoodFence_10m", lambda: CK.wood_fence(10.0)), ("SM_WoodFence_5m", lambda: CK.wood_fence(5.0)), ("SM_Pool_8x4", lambda: CK.pool(8.0, 4.0)),
+                 ("SM_Pool_6x3", lambda: CK.pool(6.0, 3.0)), ("SM_Shed", CK.shed), ("SM_ShadeTree", lambda: CK.shade_tree("ShadeTree", 7.0, 1)),
+                 ("SM_ShadeTree_B", lambda: CK.shade_tree("ShadeTree_B", 8.5, 7)), ("SM_SeaGrape", lambda: CK.shade_tree("SeaGrape", 4.0, 3)),
+                 ("SM_Bougainvillea", CK.bougainvillea), ("SM_Mailbox", CK.mailbox), ("SM_ACCondenser", CK.ac_condenser), ("SM_Manhole", CK.manhole),
+                 ("SM_StormDrain", CK.storm_drain), ("SM_Planter", CK.planter), ("SM_BikeRack", CK.bike_rack), ("SM_ParkingMeter", CK.parking_meter),
+                 ("SM_StreetCornerSign", CK.street_sign_corner)):
+    shared(_nm, _fn)
 for nm, fn in (("SM_TrafficSignal", CK.traffic_signal), ("SM_RoyalPalm", CK.royal_palm), ("SM_CoconutPalm", CK.coconut_palm),
                ("SM_Bench", CK.bench), ("SM_Lounger", CK.lounger), ("SM_Umbrella", CK.umbrella), ("SM_PromenadeLamp", CK.promenade_lamp),
                ("SM_Boat", CK.boat), ("SM_Playground", CK.playground), ("SM_BasketballCourt", CK.basketball_court),
@@ -234,6 +244,7 @@ for b in BLOCKS:
     sw = b.sidewalk
     x0, x1, y0, y1 = b.x0, b.x1, b.y0, b.y1
     has = {k: st[k] is not None for k in "WESN"}
+    walk = "Pavers" if b.district == "Bayfront" else "Concrete_Sidewalk"
     if has["S"]:
         g_rect(x0, x1, y0, y0 + cw, 0.0, "Concrete_Curb", ASPH_T, 0.02)
     if has["N"]:
@@ -243,13 +254,13 @@ for b in BLOCKS:
     if has["E"]:
         g_rect(x1 - cw, x1, y0 + (cw if has["S"] else 0), y1 - (cw if has["N"] else 0), 0.0, "Concrete_Curb", ASPH_T, 0.02)
     if has["S"]:
-        g_rect(x0 + (cw if has["W"] else 0), x1 - (cw if has["E"] else 0), y0 + cw, y0 + sw["S"], 0.0, "Concrete_Sidewalk")
+        g_rect(x0 + (cw if has["W"] else 0), x1 - (cw if has["E"] else 0), y0 + cw, y0 + sw["S"], 0.0, walk)
     if has["N"]:
-        g_rect(x0 + (cw if has["W"] else 0), x1 - (cw if has["E"] else 0), y1 - sw["N"], y1 - cw, 0.0, "Concrete_Sidewalk")
+        g_rect(x0 + (cw if has["W"] else 0), x1 - (cw if has["E"] else 0), y1 - sw["N"], y1 - cw, 0.0, walk)
     if has["W"]:
-        g_rect(x0 + cw, x0 + sw["W"], y0 + sw["S"], y1 - sw["N"], 0.0, "Concrete_Sidewalk")
+        g_rect(x0 + cw, x0 + sw["W"], y0 + sw["S"], y1 - sw["N"], 0.0, walk)
     if has["E"]:
-        g_rect(x1 - sw["E"], x1 - cw, y0 + sw["S"], y1 - sw["N"], 0.0, "Concrete_Sidewalk")
+        g_rect(x1 - sw["E"], x1 - cw, y0 + sw["S"], y1 - sw["N"], 0.0, walk)
     INTERIOR[(b.i, b.j)] = "Grass" if b.district == "LasPalmas" else "Concrete_Sidewalk"
 
 # ===================================================================== markings
@@ -691,6 +702,97 @@ def lasp_block(b, rec):
             if r.random() < 0.35:
                 fx, fy = to_world(origin, yaw, 0.2, 0.3)
                 place("SM_ChainLink_10m", fx, fy, 0.0, yaw, shadow=False, cull=90)
+            yard(r, origin, yaw, W, D, hx, hw, hd, setback)
+
+
+def yard(r, origin, yaw, W, D, hx, hw, hd, setback):
+    """Stage 14: a lived-in lot. A mailbox at the curb, flowering shrubs, an AC condenser by the wall,
+    and behind the house a fenced back yard with a shade tree, often a pool, sometimes a shed."""
+    def at(lx, ly):
+        return to_world(origin, yaw, lx, ly)
+    mx, my = at(hx + hw * 0.5 + r.uniform(-3, 3), 0.6)
+    place("SM_Mailbox", mx, my, 0.0, yaw, cull=60, shadow=False)
+    if r.random() < 0.45:
+        bx, by = at(r.choice([hx - 0.8, hx + hw + 0.8]), setback + r.uniform(0.5, hd * 0.6))
+        place("SM_Bougainvillea", bx, by, 0.0, r.uniform(0, 360), cull=90)
+    if r.random() < 0.55:
+        cx, cy = at(hx + hw + 0.7, setback + hd * 0.7)
+        place("SM_ACCondenser", cx, cy, 0.0, yaw, cull=50)
+    back0 = setback + hd + 0.5
+    depth = D - back0 - 0.4
+    if depth < 3.0:
+        return
+    # Privacy fence around the back yard (back line and both sides).
+    for lx in (0.2,) if W < 10.5 else (0.2, W / 2):
+        fx, fy = at(lx, D - 0.3)
+        place("SM_WoodFence_10m" if W >= 10.5 else "SM_WoodFence_5m", fx, fy, 0.0, yaw, shadow=False, cull=90)
+    for side_x in (0.2, W - 0.2):
+        n = max(1, int(depth / 5.0))
+        for k in range(n):
+            fx, fy = at(side_x, back0 + k * 5.0)
+            place("SM_WoodFence_5m", fx, fy, 0.0, yaw + 90, shadow=False, cull=90)
+    if r.random() < 0.7:
+        tx, ty = at(r.uniform(2.0, W - 2.0), back0 + depth * r.uniform(0.55, 0.9))
+        place(r.choice(["SM_ShadeTree", "SM_ShadeTree_B", "SM_SeaGrape"]), tx, ty, 0.0, r.uniform(0, 360), cull=400, hlod=False)
+    if depth > 9.0 and r.random() < 0.35:
+        pl = "SM_Pool_8x4" if W > 13 else "SM_Pool_6x3"
+        px, py = at(W / 2 - (4.0 if pl == "SM_Pool_8x4" else 3.0), back0 + 2.2)
+        place(pl, px, py, 0.02, yaw, cull=160, collision="complex")
+    elif r.random() < 0.3:
+        sx, sy = at(W - 4.0, D - 3.2)
+        place("SM_Shed", sx, sy, 0.0, yaw, cull=120)
+
+
+def streetscape():
+    """Stage 14: corner name signs at every intersection, manholes in the lanes, storm drains at the
+    curbs, and downtown planters, bike racks and parking meters on the streets with parking."""
+    r = CP.rng_for("streetscape", "all")
+    for e, n, x, y in CP.intersections():
+        if not (CP.PLAY[0] - 2 < x < CP.PLAY[1] + 2 and CP.PLAY[2] - 2 < y < CP.PLAY[3] + 2):
+            continue
+        if in_lp(x, y, 2.0):
+            continue
+        # North-west corner, set back along the sidewalk so it never meets a signal pole.
+        sx, sy = n.a0 - 1.2, e.a1 + 3.2
+        place("SM_StreetCornerSign", sx, sy, 0.0, 0.0, cull=120, shadow=False,
+              overrides={"Sign_StreetBayshore": CP.street_sign_key(e), "Sign_StreetCoral": CP.street_sign_key(n)})
+        for (dx, dy) in ((1, 1), (-1, -1)):
+            place("SM_StormDrain", x + dx * (n.width / 2 + 6.0), y + dy * (e.width / 2 - 0.05), 0.0, 0.0 if dy > 0 else 180.0, cull=60, shadow=False, collision="none")
+    for s in CP.STREETS:
+        for lo, hi in SEGS.get(s.name, []):
+            t = lo + 14.0
+            while t < hi - 14.0:
+                o = s.c + (r.uniform(-1.5, 1.5) if s.median == 0 else s.c * 0 + (s.median / 2 + 2.0) * r.choice([-1, 1]))
+                x, y = (t, o) if s.axis == "x" else (o, t)
+                if CP.PLAY[0] < x < CP.PLAY[1] and CP.PLAY[2] < y < CP.PLAY[3] and not in_lp(x, y, 1.0):
+                    place("SM_Manhole", x, y, 0.0, r.uniform(0, 360), cull=70, shadow=False, collision="none")
+                t += r.uniform(38.0, 60.0)
+            if s.parking and s.kind != "collector":
+                t = lo + 10.0
+                while t < hi - 10.0:
+                    for side in (-1, 1):
+                        o = s.c + side * (s.width / 2 + 0.55)
+                        x, y = (t, o) if s.axis == "x" else (o, t)
+                        if CP.PLAY[0] < x < CP.PLAY[1] and CP.PLAY[2] < y < CP.PLAY[3] and not in_lp(x, y, 2.0) and x < -20:
+                            place("SM_ParkingMeter", x, y, 0.0, 0.0, cull=60, shadow=False)
+                    t += 14.0
+    # Downtown sidewalks: planters and bike racks at mid-block.
+    for b in BLOCKS:
+        if not b.playable or b.district != "Bayfront" or b.overlaps_lp():
+            continue
+        for face, st in b.streets.items():
+            if st is None:
+                continue
+            if face in "SN":
+                y = b.y0 + b.sidewalk["S"] * 0.55 if face == "S" else b.y1 - b.sidewalk["N"] * 0.55
+                xs = [b.x0 + (b.x1 - b.x0) * f for f in (0.33, 0.66)]
+                for k, x in enumerate(xs):
+                    place("SM_Planter" if k == 0 else "SM_BikeRack", x, y, 0.0, 90.0, cull=80)
+            else:
+                x = b.x0 + b.sidewalk["W"] * 0.55 if face == "W" else b.x1 - b.sidewalk["E"] * 0.55
+                ys = [b.y0 + (b.y1 - b.y0) * f for f in (0.33, 0.66)]
+                for k, y in enumerate(ys):
+                    place("SM_Planter" if k == 0 else "SM_BikeRack", x, y, 0.0, 0.0, cull=80)
 
 
 def backdrop_block(b):
@@ -809,12 +911,26 @@ def furniture():
             x += 6.4
     # Signals and stop signs.
     for e, n, x, y in CP.intersections():
-        if in_lp(x, y, 2.0) or not (CP.PLAY[0] < x < CP.PLAY[1] + 2 and CP.PLAY[2] - 2 < y < CP.PLAY[3] + 2):
+        if not (CP.PLAY[0] - 2 < x < CP.PLAY[1] + 2 and CP.PLAY[2] - 2 < y < CP.PLAY[3] + 2):
+            continue
+        if in_lp(x, y, 2.0) and not (e.signal or n.signal):
             continue
         if e.signal or n.signal:
-            for (cx, cy, dx, dy) in ((n.a1 + 0.9, e.a1 + 0.9, 0, -1), (n.a0 - 0.9, e.a0 - 0.9, 0, 1),
-                                     (n.a0 - 0.9, e.a1 + 0.9, 1, 0), (n.a1 + 0.9, e.a0 - 0.9, -1, 0)):
-                place("SM_TrafficSignal", cx, cy, 0.0, math.degrees(math.atan2(dy, dx)), cull=0)
+            # One signal per approach, on the far right corner, its arm across that approach's lanes
+            # (the traffic system switches the lamps). Approaches exist where the street continues.
+            for (dx, dy) in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                along, cross = (e, n) if dx else (n, e)
+                came_from = (x - dx * 5.0, y - dy * 5.0)
+                if dx and not (CP.street("Bayshore Dr").c + 1 < came_from[0] < CP.street("12th St").c - 1):
+                    continue
+                if dy and not (CP.street("Pelican St").c + 1 < came_from[1] < CP.street("Royal Palm Ave").c - 1):
+                    continue
+                rx, ry = dy, -dx                                    # right of the travel direction
+                px = x + dx * (cross.width / 2 + 1.0) + rx * (along.width / 2 + 0.9)
+                py = y + dy * (cross.width / 2 + 1.0) + ry * (along.width / 2 + 0.9)
+                mesh = "SM_TrafficSignal_Long" if along.median > 0 else "SM_TrafficSignal"
+                place(mesh, px, py, 0.0, math.degrees(math.atan2(dy, dx)), cull=0)
+                instances[-1]["signal"] = True
         else:
             place("SM_StopSign", n.a0 - 0.8, e.a1 + 1.2, 0.0, 180)
             place("SM_StopSign", n.a1 + 0.8, e.a0 - 1.2, 0.0, 0)
@@ -833,6 +949,7 @@ def furniture():
 
 
 furniture()
+streetscape()
 
 # ===================================================================== playable edge
 P0, P1, Q0, Q1 = CP.PLAY
@@ -1084,11 +1201,48 @@ for name, obj in objects.items():
                           hash=blender_kit.mesh_hash(obj))
 missing = set()
 for inst in instances:
+    if inst["mesh"].startswith("SM_Veh_"):
+        continue      # vehicle meshes come from the vehicle pipeline (ImportVehicles.py)
     if inst["mesh"] not in mesh_info:
         if inst["mesh"] in known:
             mesh_info[inst["mesh"]] = known[inst["mesh"]]
         else:
             missing.add(inst["mesh"])
+# Parked cars (streets, lots, garage decks) become cars of the vehicle collection: one
+# AHeistParkedCar each (a merged mesh that swaps for a full drivable car when Eli is near).
+sys.path.insert(0, os.path.join(ROOT, "Tools", "Vehicles"))
+import VehicleCatalog as VC  # noqa: E402
+_vl = os.path.join(ROOT, "ArtSource", "Vehicles", "VehicleLayout.json")
+VEH = json.load(open(_vl))["vehicles"] if os.path.exists(_vl) else {}
+
+
+def _parked_weight(v):
+    c = v["cls"]
+    if c in ("Supercar", "Hypercar", "Track supercar", "Electric hypercar"):
+        return 0.4
+    if c in ("SUV", "Crossover", "Luxury SUV", "Off-road", "Electric crossover", "Pickup"):
+        return 7.0
+    if c in ("Sedan", "Hatchback", "Compact"):
+        return 10.0
+    return 3.5
+
+
+_pool = [(v["id"], _parked_weight(v)) for v in VC.VEHICLES if v["id"] in VEH]
+_rp = random.Random(4517)
+converted = 0
+for inst in instances:
+    if not inst["mesh"].startswith("SM_Car_") or not _pool:
+        continue
+    vid = _rp.choices([p[0] for p in _pool], weights=[p[1] for p in _pool])[0]
+    spec = VEH[vid]
+    inst["mesh"] = "SM_Veh_%s_Parked" % vid
+    inst["vehicle"] = vid
+    inst["paint"] = _rp.randrange(len(spec["paints"]))
+    # The actor origin is the centre of its collision box (as for AHeistVehicle).
+    inst["lift"] = round(spec["ride"] + 0.04 + (spec["H"] - spec["ride"] - 0.04) / 2, 3)
+    inst["overrides"] = {}
+    converted += 1
+print("parked cars converted to the collection:", converted)
 coll.hide_viewport = True
 layout = dict(units="metres; city frame x east, y north, z up; yaw degrees counter-clockwise from +x", origin=[0.0, 0.0, 0.0],
               meshes=mesh_info, instances=instances, doors=[], usables=[], npcs=npcs, areas=areas, blockers=blockers, lights=[], cameras=cameras,
