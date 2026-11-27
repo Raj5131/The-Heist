@@ -99,6 +99,19 @@ void AHeistWorldGameMode::RunWorldShots()
 	};
 
 	TSharedRef<HeistDevShots::FSequence> Seq = HeistDevShots::FSequence::Create(this);
+	// -HeistOnly=a,b: only the named expansion sections (quick checks while building a feature).
+	FString OnlyList;
+	if (FParse::Value(FCommandLine::Get(), TEXT("HeistOnly="), OnlyList))
+	{
+		TArray<FString> Only;
+		OnlyList.ParseIntoArray(Only, TEXT(","));
+		Seq->WaitUntil([PC]() { return PC() && PC()->IsWorldReady(); }, 90.f).Wait(1.0f).Shot(TEXT("HeistSpawn"));
+		AddExpansionShots(Seq, Only);
+		Seq->Do([PC]() { UE_LOG(LogTemp, Display, TEXT("HeistShots: average fps %.1f"), PC() ? PC()->GetFps() : 0.f); })
+		.Do([]() { FPlatformMisc::RequestExit(false); });
+		Seq->Start();
+		return;
+	}
 	Seq->Wait(0.4f).Shot(TEXT("HeistWorldLoading"))
 	.WaitUntil([PC]() { return PC() && PC()->IsWorldReady(); }, 60.f)
 	.Wait(1.5f)
@@ -674,6 +687,7 @@ void AHeistWorldGameMode::RunWorldShots()
 		.Wait(1.0f).Shot(TEXT("HeistMinimap"))
 		.Do([PC]() { if (PC()) { PC()->ClearWaypoint(); } });
 	}
+	AddExpansionShots(Seq, TArray<FString>());
 	Seq->Wait(0.2f)
 	.Do([Story]() { Story()->SetPlayMode(EHeistPlayMode::FreeRoam); UE_LOG(LogTemp, Display, TEXT("HeistShots: free roam=%d"), Story()->GetPlayMode() == EHeistPlayMode::FreeRoam); })
 	.Wait(1.0f).Shot(TEXT("HeistFreeRoam"))

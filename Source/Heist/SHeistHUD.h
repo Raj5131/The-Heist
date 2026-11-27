@@ -41,6 +41,7 @@ private:
 	TSharedRef<SWidget> MakeToast();
 	TSharedRef<SWidget> MakeMissionPassed();
 	TSharedRef<SWidget> MakeSubtitle();
+	TSharedRef<SWidget> MakeAdminBar();
 
 	FText ObjectiveHeader() const;
 	FText ObjectiveTitle() const;

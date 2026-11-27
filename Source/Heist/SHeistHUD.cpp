@@ -56,6 +56,9 @@ const TArray<TPair<FText, FText>>& SHeistHUD::ControlList()
 		{ LOCTEXT("KHelp", "H"), LOCTEXT("Help", "Hide these controls") },
 		{ LOCTEXT("KSave", "F5"), LOCTEXT("QuickSave", "Quick save") },
 		{ LOCTEXT("KPause", "Esc"), LOCTEXT("Pause", "Pause") },
+#if !UE_BUILD_SHIPPING
+		{ LOCTEXT("KAdmin", "N"), LOCTEXT("Admin", "Admin fly (dev)") },
+#endif
 	};
 	return List;
 }
@@ -128,6 +131,7 @@ void SHeistHUD::Construct(const FArguments& InArgs)
 		+ SOverlay::Slot().HAlign(HAlign_Fill).VAlign(VAlign_Center).Padding(0.f, 0.f, 0.f, 160.f)[MakeMissionPassed()]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0.f, 0.f, 0.f, 200.f)[MakePrompt()]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0.f, 0.f, 0.f, 64.f)[MakeDialogue()]
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0.f, 0.f, 0.f, 34.f)[MakeAdminBar()]
 		+ SOverlay::Slot()
 		[
 			SAssignNew(LoadingCover, SHeistLoadingScreen)
@@ -352,6 +356,49 @@ TSharedRef<SWidget> SHeistHUD::MakeSubtitle()
 			.ShadowOffset(FVector2D(1.5f, 1.5f)).ShadowColorAndOpacity(TextShadow)
 			.ColorAndOpacity_Lambda([this]() { return FLinearColor(1.f, 1.f, 1.f, FMath::Clamp(SubtitleTime / 0.3f, 0.f, 1.f) * FMath::Clamp((7.f - SubtitleTime) / 0.6f, 0.f, 1.f)); })
 			.Text_Lambda([this]() { return SubtitleText; })
+		];
+}
+
+// ---------------------------------------------------------------- admin mode
+
+TSharedRef<SWidget> SHeistHUD::MakeAdminBar()
+{
+	auto Hint = [](const FText& Key, const FText& What)
+	{
+		return SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[KeyChip(Key, 10)]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(6.f, 0.f, 16.f, 0.f)
+			[
+				SNew(STextBlock).Text(What).Font(HeistStyle::Font("Regular", 12)).ColorAndOpacity(HeistStyle::White)
+			];
+	};
+	return SNew(SBorder)
+		.BorderImage(PanelBrush())
+		.Padding(FMargin(0.f, 0.f, 6.f, 0.f))
+		.Visibility_Lambda([this]() { return InGame() && Owner->IsAdminMode() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+		[
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth()
+			[
+				SNew(SBorder).BorderImage(HeistStyle::Solid()).BorderBackgroundColor(HeistStyle::DeepRed).Padding(FMargin(12.f, 8.f)).VAlign(VAlign_Center)
+				[
+					SNew(STextBlock).Text(LOCTEXT("AdminTag", "ADMIN")).Font(HeistStyle::Font("Black", 12, 160)).ColorAndOpacity(HeistStyle::White)
+				]
+			]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(14.f, 0.f, 18.f, 0.f)
+			[
+				SNew(STextBlock).Font(HeistStyle::Font("Mono", 13)).ColorAndOpacity(HeistStyle::Turquoise)
+				.Text_Lambda([this]()
+				{
+					const float Ms = Owner.IsValid() ? Owner->GetAdminSpeed() / 100.f : 0.f;
+					return FText::FromString(FString::Printf(TEXT("%.0f m/s  ·  %.0f km/h"), Ms, Ms * 3.6f));
+				})
+			]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Hint(LOCTEXT("AWheel", "Wheel"), LOCTEXT("ASpeed", "Speed"))]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Hint(LOCTEXT("AShift", "Shift"), LOCTEXT("AFast", "x4"))]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Hint(LOCTEXT("AUp", "Space / E"), LOCTEXT("AUpT", "Up"))]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Hint(LOCTEXT("ADown", "Ctrl / Q"), LOCTEXT("ADownT", "Down"))]
+			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[Hint(LOCTEXT("ALand", "N"), LOCTEXT("ALandT", "Land"))]
 		];
 }
 

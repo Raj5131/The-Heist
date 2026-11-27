@@ -16,6 +16,48 @@ Last updated: 2026-11-27. Keep this file current: completed features, work in pr
 | 7 | Initial playable experience (spawn, objective box, controls, Rosa, interactions, pause menu) | **Done** |
 | 8 | Two gameplay modes + storyline | **Started**: Free Roam / Storyline switch, NEXT MISSION, Mission 1 playable; missions 2-15 outlined |
 
+## Expansion 2 status and handoff
+
+The owner's second brief is in `Docs/EXPANSION_BRIEF.md` (admin mode, ~30 original vehicles, car theft and
+driving, city polish, an interstate, traffic with lights, a second island, performance, UI). The owner thought
+the project was on "Stage 2"; it was past the whole 9-stage overhaul (merged into `main` on 2026-11-27), so
+this brief continues the numbering as stages 10-19, one branch each, each cut from the previous one. `main`
+only with the owner's yes.
+
+Quick checks: `Saved/Agent/quickshots.sh admin[,section...]` starts straight in the city (no save slot, so
+saves are untouched), runs only those sections of the automated check (`AddExpansionShots` in
+`Source/Heist/HeistExpansionShots.cpp`) and prints the results. The full `rebuild.sh` run includes them too.
+`rebuild.sh` now snapshots the owner's saves before the run and restores exactly those (it used to restore an
+old backup, which would have lost newer progress).
+
+| Stage | Branch | Status |
+|---|---|---|
+| 10 Admin mode | `stage-10-admin-mode` | **Done** (see below) |
+| 11 Vehicle collection (~30, Blender) | `stage-11-vehicles` | Next |
+| 12 Vehicle doors, theft, driving | `stage-12-driving` | |
+| 13 Traffic, traffic lights | `stage-13-traffic` | |
+| 14 City polish | `stage-14-city-polish` | |
+| 15 Interstate | `stage-15-interstate` | |
+| 16 Second island | `stage-16-island` | |
+| 17 Streaming and performance | `stage-17-performance` | |
+| 18 UI polish | `stage-18-ui` | |
+| 19 Integration, QA, handoff summary | `stage-19-qa` | |
+
+### Stage 10: admin mode (2026-11-27)
+- **N** toggles it (development builds only: the key, the HUD bar and the code paths are compiled out of
+  shipping builds; `AHeistPlayerController::AdminModeAvailable()`).
+- Flying: no collision (through walls, roofs and the swim limit), W/S fly where the camera looks, A/D strafe,
+  Space or E up, Ctrl or Q down, mouse wheel or +/- change speed (5-300 m/s, starts at 25), Shift x4. The body
+  is hidden and the camera sits close behind the view point; it starts and stops in about a fifth of a second.
+- Landing (N again): straight down onto the first floor or roof below, nudged to the nearest spot where Eli
+  fits; over the bay he lands in the water and swims. If nothing below has streamed in yet it says so and keeps
+  flying. Crouch, vault, interaction prompts and area triggers are off while flying.
+- Saving while flying (F5, pause menu, save and quit) stores the landing point, never a point in mid-air.
+- HUD: a small bar at the bottom (red ADMIN tag, speed in m/s and km/h, the keys). Controls panel lists N.
+- Checked in game (`quickshots.sh admin`): take off inside the pawn shop through the roof, climb to 61 m,
+  cruise at 95 m/s over downtown, land on Avenida Flores (walking, collision back, body visible), land over the
+  bay (in water, swimming), 60 fps.
+
 ## Overhaul status and handoff
 
 The owner's full request is in `Docs/OVERHAUL_BRIEF.md` (stages 1-9). Each stage has its own branch

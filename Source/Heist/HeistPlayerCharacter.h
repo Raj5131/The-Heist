@@ -42,6 +42,21 @@ public:
 	/** Turns the camera to look at a point (used to frame conversations). */
 	void FaceTowards(const FVector& Point);
 
+	// Admin mode (development only; compiled out of shipping builds): fly anywhere, no collision.
+	/** Turns flying on or off. Landing needs ground (or water) below; returns false and stays airborne if there is none. */
+	bool SetAdminFlying(bool bOn);
+	bool IsAdminFlying() const { return bAdminFlying; }
+	/** Steps the fly speed up (+) or down (-) along a doubling-ish scale. */
+	void AdjustAdminSpeed(float Steps);
+	float GetAdminSpeed() const { return AdminSpeed; }
+	/** -1 down .. +1 up, held this frame. */
+	void SetAdminVertical(float Axis) { AdminVertical = FMath::Clamp(Axis, -1.f, 1.f); }
+	/** Where Eli would be put if he landed now (ground or water surface under him, or where he took off). */
+	FVector GetAdminLandingPoint(bool* bOutFound = nullptr) const;
+	static constexpr float AdminMinSpeed = 500.f;     // 5 m/s
+	static constexpr float AdminMaxSpeed = 30000.f;   // 300 m/s
+	static constexpr float AdminDefaultSpeed = 2500.f;
+
 	UCameraComponent* GetCamera() const { return Camera; }
 	/** Dev check only: hold a movement direction (world space) as if the stick were held. */
 	void SetDevMoveInput(const FVector& Dir) { DevMoveInput = Dir; }
@@ -64,6 +79,13 @@ private:
 
 	enum class EBodyAnim : uint8 { None, CrouchIdle, CrouchWalk, SwimTread, SwimForward };
 	void PlayBodyAnim(EBodyAnim Anim);
+	void UpdateAdminFlight(float DeltaSeconds);
+	bool FindLandingSpot(FVector& OutLocation, bool& bOutWater) const;
+
+	bool bAdminFlying = false;
+	float AdminSpeed = AdminDefaultSpeed;
+	float AdminVertical = 0.f;
+	FVector AdminTakeOff = FVector::ZeroVector;
 
 	UPROPERTY(VisibleAnywhere) USpringArmComponent* CameraBoom;
 	UPROPERTY(VisibleAnywhere) UCameraComponent* Camera;

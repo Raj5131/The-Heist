@@ -121,6 +121,7 @@ void AHeistPlayerCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	UCharacterMovementComponent* Move = GetCharacterMovement();
+	if (bAdminFlying) { UpdateAdminFlight(DeltaSeconds); return; }
 	const float Target = bIsCrouched ? CrouchSpeed : (bWantsSprint ? SprintSpeed : JogSpeed);
 	// Ease between gaits instead of snapping the speed cap.
 	Move->MaxWalkSpeed = FMath::FInterpTo(Move->MaxWalkSpeed, Target, DeltaSeconds, 6.f);
@@ -136,6 +137,117 @@ void AHeistPlayerCharacter::Tick(float DeltaSeconds)
 	CameraBoom->TargetOffset.Z = FMath::FInterpTo(CameraBoom->TargetOffset.Z - CameraCrouchOffset, SwimLift, DeltaSeconds, 4.f) + CameraCrouchOffset;
 	CameraBoom->TargetArmLength = FMath::FInterpTo(CameraBoom->TargetArmLength, bIsCrouched ? DefaultArmLength * 0.8f : DefaultArmLength, DeltaSeconds, 5.f);
 	UpdateBodyAnimation();
+}
+
+// ------------------------------------------------------------------ admin mode
+
+bool AHeistPlayerCharacter::SetAdminFlying(bool bOn)
+{
+	if (bOn == bAdminFlying) { return true; }
+	UCharacterMovementComponent* Move = GetCharacterMovement();
+	if (bOn)
+	{
+		if (bClimbing) { return false; }
+		if (bIsCrouched) { UnCrouch(); }
+		AdminTakeOff = GetActorLocation();
+		bAdminFlying = true;
+		bInWater = false;
+		GetCapsuleComponent()->SetPhysicsVolume(GetWorld()->GetDefaultPhysicsVolume(), true);
+		PlayBodyAnim(EBodyAnim::None);
+		// No collision at all: through walls, floors and the swim limit.
+		SetActorEnableCollision(false);
+		Move->bCheatFlying = true;
+		Move->SetMovementMode(MOVE_Flying);
+		Move->Velocity = FVector::ZeroVector;
+		CameraBoom->bDoCollisionTest = false;
+		CameraBoom->bEnableCameraLag = false;
+		// A free camera: the body would only float in a running pose.
+		GetMesh()->SetVisibility(false, true);
+		return true;
+	}
+
+	FVector Land; bool bWater = false;
+	if (!FindLandingSpot(Land, bWater)) { return false; }
+	bAdminFlying = false;
+	AdminVertical = 0.f;
+	SetActorEnableCollision(true);
+	Move->bCheatFlying = false;
+	Move->Velocity = FVector::ZeroVector;
+	Move->MaxFlySpeed = 600.f;
+	Move->MaxAcceleration = 1500.f;
+	Move->BrakingDecelerationFlying = 0.f;
+	SetActorLocation(Land, false, nullptr, ETeleportType::TeleportPhysics);
+	Move->SetMovementMode(MOVE_Falling);   // settles onto the floor (or into the water) next frame
+	CameraBoom->bDoCollisionTest = true;
+	CameraBoom->bEnableCameraLag = true;
+	GetMesh()->SetVisibility(true, true);
+	if (AController* C = GetController())
+	{
+		FRotator View = C->GetControlRotation();
+		View.Pitch = FMath::Clamp(FRotator::NormalizeAxis(View.Pitch), -30.f, 10.f);
+		C->SetControlRotation(View);
+	}
+	SetActorRotation(FRotator(0.f, GetActorRotation().Yaw, 0.f));
+	return true;
+}
+
+void AHeistPlayerCharacter::AdjustAdminSpeed(float Steps)
+{
+	AdminSpeed = FMath::Clamp(AdminSpeed * FMath::Pow(1.25f, Steps), AdminMinSpeed, AdminMaxSpeed);
+}
+
+void AHeistPlayerCharacter::UpdateAdminFlight(float DeltaSeconds)
+{
+	UCharacterMovementComponent* Move = GetCharacterMovement();
+	const float Speed = AdminSpeed * (bWantsSprint ? 4.f : 1.f);
+	Move->MaxFlySpeed = Speed;
+	// Starts and stops quickly at any speed (about a fifth of a second to full speed).
+	Move->MaxAcceleration = Speed * 5.f;
+	Move->BrakingDecelerationFlying = Speed * 6.f;
+	if (!FMath::IsNearlyZero(AdminVertical)) { AddMovementInput(FVector::UpVector, AdminVertical); }
+	if (!DevMoveInput.IsNearlyZero()) { AddMovementInput(DevMoveInput); }
+	AdminVertical = 0.f;
+	CameraCrouchOffset = 0.f;
+	CameraBoom->TargetOffset.Z = FMath::FInterpTo(CameraBoom->TargetOffset.Z, 0.f, DeltaSeconds, 6.f);
+	CameraBoom->TargetArmLength = FMath::FInterpTo(CameraBoom->TargetArmLength, 120.f, DeltaSeconds, 5.f);
+	// Face where the camera looks, so the view never swings around the hidden body.
+	if (const AController* C = GetController()) { SetActorRotation(FRotator(0.f, C->GetControlRotation().Yaw, 0.f)); }
+}
+
+bool AHeistPlayerCharacter::FindLandingSpot(FVector& OutLocation, bool& bOutWater) const
+{
+	// Straight down from here: the first floor below (roofs count), or the water surface if the bay
+	// comes first. A spot where the standing capsule does not fit is moved to the nearest free one.
+	const UCapsuleComponent* Cap = GetCapsuleComponent();
+	const float HH = Cap->GetUnscaledCapsuleHalfHeight();
+	const FVector From = GetActorLocation();
+	FCollisionQueryParams Q(TEXT("HeistAdminLand"), false, this);
+	FHitResult Hit;
+	const bool bGround = GetWorld()->LineTraceSingleByChannel(Hit, From, From - FVector(0.f, 0.f, 300000.f), ECC_Visibility, Q);
+	float Surface = 0.f;
+	// Without ground (open bay whose floor has not streamed) probe just under the bay surface (-1.2 m).
+	const FVector Probe = bGround ? Hit.ImpactPoint + FVector(0.f, 0.f, HH) : FVector(From.X, From.Y, -200.f);
+	if (AHeistWaterBody::FindWaterAt(GetWorld(), Probe, Surface) && Surface > (bGround ? Hit.ImpactPoint.Z : -BIG_NUMBER) && Surface < From.Z + HH)
+	{
+		OutLocation = FVector(From.X, From.Y, Surface - 40.f);
+		bOutWater = true;
+		return true;
+	}
+	if (!bGround) { return false; }
+	FVector Spot = Hit.ImpactPoint + FVector(0.f, 0.f, HH + 4.f);
+	FRotator Rot = GetActorRotation();
+	if (!GetWorld()->FindTeleportSpot(this, Spot, Rot)) { return false; }
+	OutLocation = Spot;
+	bOutWater = false;
+	return true;
+}
+
+FVector AHeistPlayerCharacter::GetAdminLandingPoint(bool* bOutFound) const
+{
+	FVector Land; bool bWater = false;
+	const bool bFound = FindLandingSpot(Land, bWater);
+	if (bOutFound) { *bOutFound = bFound; }
+	return bFound ? Land : AdminTakeOff;
 }
 
 void AHeistPlayerCharacter::OnStartCrouch(float HalfHeightAdjust, float ScaledHalfHeightAdjust)
@@ -156,7 +268,7 @@ void AHeistPlayerCharacter::OnEndCrouch(float HalfHeightAdjust, float ScaledHalf
 
 void AHeistPlayerCharacter::Jump()
 {
-	if (bMovementLocked || bClimbing) { return; }
+	if (bMovementLocked || bClimbing || bAdminFlying) { return; }
 	if (!bInWater && !GetCharacterMovement()->IsFalling() && TryStartVault()) { return; }
 	Super::Jump();
 }
@@ -398,6 +510,7 @@ void AHeistPlayerCharacter::ToggleCrouch()
 {
 	// UnCrouch only stands up when there is head room (the movement component checks the full
 	// capsule); otherwise Eli stays down and stands as soon as he is clear.
+	if (bAdminFlying) { return; }
 	if (bIsCrouched) { UnCrouch(); }
 	else if (!GetCharacterMovement()->IsFalling() && !bInWater) { Crouch(); }
 }
@@ -418,7 +531,7 @@ void AHeistPlayerCharacter::SetMovementLocked(bool bLocked)
 	}
 	else if (Move->MovementMode == MOVE_None)
 	{
-		Move->SetMovementMode(MOVE_Walking);
+		Move->SetMovementMode(bAdminFlying ? MOVE_Flying : MOVE_Walking);
 	}
 }
 

@@ -16,6 +16,7 @@ Progress, known bugs and next steps live in `DEVELOPMENT_PROGRESS.md`.
 
 Controls: WASD move, mouse look, Shift run, Space jump (or vault a railing), C crouch, E talk / use,
 1-5 reply, **M map**, J journal, **F5 quick save**, H controls panel, Esc pause.
+Development builds only: **N admin mode** (fly anywhere: wheel or +/- speed, Shift x4, Space/E up, Ctrl/Q down, N lands).
 
 Empty slot = new game (written to the slot at once). Used slot = continue where you saved. Every save
 (pause menu, F5, autosave at each mission and chapter end) goes to the slot you picked.

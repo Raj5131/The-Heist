@@ -4,6 +4,8 @@
 #include "GameFramework/GameModeBase.h"
 #include "HeistWorldGameMode.generated.h"
 
+namespace HeistDevShots { class FSequence; }
+
 /**
  * Game mode of the open world (Port Alamar). Spawns Eli where the active save slot
  * left him, or at the "NewGame" player start inside Quintero Pawn & Loan for a new game.
@@ -22,5 +24,8 @@ public:
 private:
 #if !UE_BUILD_SHIPPING
 	void RunWorldShots();
+	/** Checks for the expansion-2 features (admin mode, vehicles, traffic, ...). Sections are named;
+	 *  -HeistOnly=admin,vehicles runs just those (with -HeistSkipFront, no save slot is touched). */
+	void AddExpansionShots(TSharedRef<class HeistDevShots::FSequence> Seq, const TArray<FString>& Only);
 #endif
 };

@@ -136,6 +136,18 @@ void AHeistPlayerController::SetupInputComponent()
 	});
 	Input->BindAction(JournalAction, ETriggerEvent::Started, this, &AHeistPlayerController::OnJournal);
 	Input->BindAction(ControlsAction, ETriggerEvent::Started, this, &AHeistPlayerController::ToggleControlsPanel);
+	if (AdminModeAvailable())
+	{
+		Input->BindAction(AdminToggleAction, ETriggerEvent::Started, this, &AHeistPlayerController::OnAdminToggle);
+		Input->BindActionValueLambda(AdminVerticalAction, ETriggerEvent::Triggered, [this](const FInputActionValue& V)
+		{
+			if (AHeistPlayerCharacter* C = GetHeistCharacter(); C && C->IsAdminFlying() && !IsMenuOpen()) { C->SetAdminVertical(V.Get<float>()); }
+		});
+		Input->BindActionValueLambda(AdminSpeedAction, ETriggerEvent::Triggered, [this](const FInputActionValue& V)
+		{
+			if (AHeistPlayerCharacter* C = GetHeistCharacter(); C && C->IsAdminFlying() && !IsMenuOpen()) { C->AdjustAdminSpeed(FMath::Sign(V.Get<float>())); }
+		});
+	}
 	for (int32 i = 0; i < ChoiceActions.Num(); ++i)
 	{
 		Input->BindActionValueLambda(ChoiceActions[i], ETriggerEvent::Started, [this, i](const FInputActionValue&) { OnChoice(i); });
@@ -203,6 +215,24 @@ void AHeistPlayerController::BuildInput()
 	// Space and Enter also advance conversations (handled in OnJumpStarted / here).
 	Mapping->MapKey(InteractAction, EKeys::Enter);
 
+	// Admin mode (development only).
+	AdminToggleAction = MakeAction(TEXT("IA_AdminToggle"), EInputActionValueType::Boolean);
+	AdminVerticalAction = MakeAction(TEXT("IA_AdminVertical"), EInputActionValueType::Axis1D);
+	AdminSpeedAction = MakeAction(TEXT("IA_AdminSpeed"), EInputActionValueType::Axis1D);
+	if (AdminModeAvailable())
+	{
+		Mapping->MapKey(AdminToggleAction, EKeys::N);
+		Mapping->MapKey(AdminVerticalAction, EKeys::SpaceBar);
+		Mapping->MapKey(AdminVerticalAction, EKeys::E);
+		Mapping->MapKey(AdminVerticalAction, EKeys::LeftControl).Modifiers.Add(Negate());
+		Mapping->MapKey(AdminVerticalAction, EKeys::Q).Modifiers.Add(Negate());
+		Mapping->MapKey(AdminSpeedAction, EKeys::MouseWheelAxis);
+		Mapping->MapKey(AdminSpeedAction, EKeys::Equals);
+		Mapping->MapKey(AdminSpeedAction, EKeys::Add);
+		Mapping->MapKey(AdminSpeedAction, EKeys::Hyphen).Modifiers.Add(Negate());
+		Mapping->MapKey(AdminSpeedAction, EKeys::Subtract).Modifiers.Add(Negate());
+	}
+
 	if (ULocalPlayer* LP = GetLocalPlayer())
 	{
 		if (UEnhancedInputLocalPlayerSubsystem* Sub = LP->GetSubsystem<UEnhancedInputLocalPlayerSubsystem>())
@@ -218,6 +248,14 @@ void AHeistPlayerController::OnMove(const FInputActionValue& Value)
 	AHeistPlayerCharacter* C = GetHeistCharacter();
 	if (!C || C->IsMovementLocked() || DialogueView.bActive) { return; }
 	const FVector2D Axis = Value.Get<FVector2D>();
+	if (C->IsAdminFlying())
+	{
+		// Fly where the camera looks (pitch included); strafe level.
+		const FRotator View = GetControlRotation();
+		C->AddMovementInput(View.Vector(), Axis.Y);
+		C->AddMovementInput(FRotationMatrix(FRotator(0.f, View.Yaw, 0.f)).GetUnitAxis(EAxis::Y), Axis.X);
+		return;
+	}
 	const FRotator Yaw(0.f, GetControlRotation().Yaw, 0.f);
 	C->AddMovementInput(FRotationMatrix(Yaw).GetUnitAxis(EAxis::X), Axis.Y);
 	C->AddMovementInput(FRotationMatrix(Yaw).GetUnitAxis(EAxis::Y), Axis.X);
@@ -253,7 +291,7 @@ void AHeistPlayerController::OnJumpStarted()
 {
 	if (DialogueView.bActive) { OnInteract(); return; }
 	AHeistPlayerCharacter* C = GetHeistCharacter();
-	if (C && !C->IsMovementLocked())
+	if (C && !C->IsMovementLocked() && !C->IsAdminFlying())
 	{
 		if (C->bIsCrouched) { C->UnCrouch(); }
 		else { C->Jump(); }
@@ -295,6 +333,40 @@ void AHeistPlayerController::OnJournal()
 {
 	if (Journal.IsValid()) { CloseJournal(); return; }
 	if (!PauseMenu.IsValid() && bWorldReady && !DialogueView.bActive) { OpenJournal(); }
+}
+
+void AHeistPlayerController::OnAdminToggle()
+{
+	if (!bWorldReady || IsMenuOpen() || DialogueView.bActive) { return; }
+	SetAdminMode(!IsAdminMode());
+}
+
+bool AHeistPlayerController::IsAdminMode() const
+{
+	const AHeistPlayerCharacter* C = GetHeistCharacter();
+	return C && C->IsAdminFlying();
+}
+
+float AHeistPlayerController::GetAdminSpeed() const
+{
+	const AHeistPlayerCharacter* C = GetHeistCharacter();
+	return C ? C->GetAdminSpeed() : 0.f;
+}
+
+bool AHeistPlayerController::SetAdminMode(bool bOn)
+{
+	AHeistPlayerCharacter* C = GetHeistCharacter();
+	if (!AdminModeAvailable() || !C || C->IsMovementLocked()) { return IsAdminMode(); }
+	if (C->IsAdminFlying() == bOn) { return bOn; }
+	if (!C->SetAdminFlying(bOn))
+	{
+		HandleToast(LOCTEXT("AdminNoLand", "Can't land here"), bOn ? LOCTEXT("AdminBusy", "Try again in a second.")
+			: LOCTEXT("AdminNoLandBody", "Nothing below has loaded yet. Fly lower or somewhere else."));
+		return IsAdminMode();
+	}
+	UE_LOG(LogTemp, Display, TEXT("Heist: admin mode %s at %s"), bOn ? TEXT("on") : TEXT("off"), *C->GetActorLocation().ToString());
+	if (!bOn) { HandleToast(LOCTEXT("AdminOff", "Admin mode off"), LOCTEXT("AdminOffBody", "Back on your feet.")); }
+	return bOn;
 }
 
 void AHeistPlayerController::OnChoice(int32 Index)
@@ -383,7 +455,7 @@ void AHeistPlayerController::UpdateFocus()
 	Focused = nullptr;
 	FocusedActor = nullptr;
 	const APawn* P = GetPawn();
-	if (!P || DialogueView.bActive || IsMenuOpen()) { return; }
+	if (!P || DialogueView.bActive || IsMenuOpen() || IsAdminMode()) { return; }
 
 	FVector ViewLoc; FRotator ViewRot;
 	GetPlayerViewPoint(ViewLoc, ViewRot);
@@ -621,7 +693,13 @@ bool AHeistPlayerController::SaveGame()
 	UHeistCampaignSubsystem* Campaign = GI ? GI->GetSubsystem<UHeistCampaignSubsystem>() : nullptr;
 	UHeistStorySubsystem* Story = GetStory();
 	if (!Campaign || !Story) { return false; }
-	if (const APawn* P = GetPawn()) { Story->CapturePlayerTransform(P->GetActorLocation(), P->GetActorRotation(), CurrentAreaName()); }
+	if (const APawn* P = GetPawn())
+	{
+		// While flying in admin mode the save records where Eli would land, never a point in mid-air.
+		const AHeistPlayerCharacter* C = GetHeistCharacter();
+		const FVector Where = C && C->IsAdminFlying() ? C->GetAdminLandingPoint() : P->GetActorLocation();
+		Story->CapturePlayerTransform(Where, FRotator(0.f, P->GetActorRotation().Yaw, 0.f), CurrentAreaName());
+	}
 	const bool bOk = Campaign->SaveActiveSlot();
 	HandleToast(bOk ? LOCTEXT("Saved", "Game saved") : LOCTEXT("SaveFailed", "Save failed"),
 		bOk ? FText::Format(LOCTEXT("SavedBody", "Slot {0}"), FText::FromString(UHeistCampaignSubsystem::SlotLetter(Campaign->GetActiveSlot())))

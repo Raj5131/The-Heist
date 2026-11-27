@@ -76,6 +76,14 @@ public:
 	const FHeistSettings& GetSettings() const { return Settings; }
 	void ApplySettings(const FHeistSettings& NewSettings);
 
+	// Admin mode (development only)
+	bool IsAdminMode() const;
+	float GetAdminSpeed() const;
+	/** False in shipping builds: the feature is compiled out. */
+	static constexpr bool AdminModeAvailable() { return !UE_BUILD_SHIPPING; }
+	/** Dev check and the N key. Returns the new state. */
+	bool SetAdminMode(bool bOn);
+
 	// HUD data
 	IHeistInteractable* GetFocusedInteractable() const;
 	bool IsWorldReady() const { return bWorldReady; }
@@ -103,6 +111,8 @@ private:
 	void OnPause();
 	void OnJournal();
 	void OnChoice(int32 Index);
+	/** Admin mode (dev builds only): N toggles flying; Space / Ctrl or Q up and down; wheel or +/- speed. */
+	void OnAdminToggle();
 
 	void UpdateFocus();
 	void UpdateWorldLoading(float DeltaTime);
@@ -131,6 +141,9 @@ private:
 	UPROPERTY() UInputAction* MapAction;
 	UPROPERTY() UInputAction* ControlsAction;
 	UPROPERTY() TArray<UInputAction*> ChoiceActions;
+	UPROPERTY() UInputAction* AdminToggleAction;
+	UPROPERTY() UInputAction* AdminVerticalAction;
+	UPROPERTY() UInputAction* AdminSpeedAction;
 
 	TSharedPtr<SHeistHUD> Hud;
 	TSharedPtr<SWidget> HudHost;
