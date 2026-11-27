@@ -23,7 +23,6 @@ public:
 	void SetTint(const FLinearColor& Tint);
 	void BeginExitVehicle(AHeistVehicle* Vehicle, AActor* Threat);
 	bool IsFleeing() const { return State == EState::Fleeing; }
-	bool IsExiting() const { return State == EState::Exiting; }
 
 private:
 	enum class EState : uint8 { Idle, Exiting, Fleeing, Calm };

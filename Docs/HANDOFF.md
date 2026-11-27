@@ -8,8 +8,9 @@ Start here. Details are in `DEVELOPMENT_PROGRESS.md` (by stage) and `Docs/STORY.
 |---|---|
 | `main` | The 9-stage overhaul (merged 2026-11-27 with the owner's yes). Nothing after that. |
 | `stage-10-admin-mode` ... `stage-15-interstate` | Expansion 2, stages 10-15, all done and pushed. Each branch is cut from the one before. |
-| `chapter-2-phase-two` | Cut from `stage-15-interstate`. **Contains everything**: stages 10-15 plus Chapters 2 and 3. Pushed. |
-| Merge into `main` | **Not done.** Waiting for the owner's yes. Merging `chapter-2-phase-two` alone brings in all of the above. |
+| `chapter-2-phase-two` | Cut from `stage-15-interstate`. Stages 10-15 plus Chapters 2 and 3. Pushed. |
+| `cleanup-audit` | Cut from `chapter-2-phase-two`. **Contains everything**, plus the cleanup below. Pushed. |
+| Merge into `main` | **Not done.** Waiting for the owner's yes. Merging `cleanup-audit` alone brings in all of the above. |
 | Chapter 4 (*The Meridian Job*, the heist) | **Not started.** The owner asked to stop before it and be asked. |
 | Stage 16 (second island) | Parked by the owner. Code is committed but not hooked in: `Tools/City/Island.py`, `island_kit.py`. |
 | Stages 17-19 (performance, UI polish, final QA) | Paused by the owner (chapters first). |
@@ -40,48 +41,48 @@ Tools/Test/rebuild.sh shotsonly          # everything (~15 min); screenshots in 
 Both snapshot and restore the save slots. In the game, a new game starts at Chapter 1. To try Chapters 2-3
 quickly, play Chapter 1 or ask for a dev shortcut (`UHeistStorySubsystem::DevJumpToChapter`, not bound to a key yet).
 
-## Code audit (2026-11-27): what exists but isn't used
+## Code audit and cleanup (2026-11-27)
 
 Most of the ~100k+ lines added in the last day are generated data, not code: city layout JSON (~240k lines)
-and Unreal asset pointer files (~174k). Hand-written code is ~13k lines of Python and ~15k of C++. All of it
-is hooked in except the items below. **Nothing was deleted; each needs the owner's OK.**
+and Unreal asset pointer files (~174k). Hand-written code is ~13k lines of Python and ~15k of C++.
 
-1. **The heist planning model has no screen** (most important; it's what Chapter 4 should use).
-   - `UHeistCampaignSubsystem` still computes crew trust, rapport and secrets, the six planning decisions, plan
-     quality, `ComputeSuccessChance`, `AdvanceDay` and `ResolveHeist`.
-   - The game only uses it to recruit crew from the story.
-   - `SHeistMainPanel` (328 lines, from the original prototype) is the only screen that showed it, and nothing
-     opens it.
-   - The Chapter 2-3 decisions (split, ledger, buyer, guard, Alex, Mara) are recorded in the story, not fed into
-     this model yet.
-2. **`AHeistMuseumSceneActor`** (140 lines, from the original prototype): never placed in any map.
-3. **About 20 small unused functions**: wrappers and getters such as `SaveCampaign`/`LoadCampaign`/`HasSave`
-   (slot-0 shortcuts from before slot saves), `GetSaveSlotSummary`, `IsMissionGiver`, `IsObjectiveTarget`,
-   `HeistTraffic::SetCarCap`/`DevSpawnAt`, `AHeistVehicle::SetModel`, `SHeistHUD::ObjectiveHeader`,
-   `SHeistMapView::DevToggleWaypoint`. Harmless; can be removed in one cleanup.
-4. **Stale city meshes** (still imported on every rebuild, never placed):
-   - `SM_City_FarLand`, `SM_City_Water` and seven `SM_City_Mass_*` sizes: old exports the current
-     `BuildCity.py` no longer makes.
-   - The five placeholder cars `SM_Car_Sedan/SUV/Compact/Pickup/Taxi`: still built as stand-ins, but every one is
-     swapped for a car from the collection.
-   - `SM_Bollard`: built but never placed.
-   - `SM_Pool_6x3`: only used for small yards; none at the moment.
-5. **Scripts outside the pipelines**:
-   - `Tools/Anims/ExportMannequin.py` was replaced by `DumpSkeleton.py` and can go.
-   - `Tools/BuildVaultMaterials.py`, `Tools/City/MakeCityMap.py` and `Tools/Anims/DumpSkeleton.py` are one-off
-     generators (run by hand, outputs in use). Fine to keep.
-6. **Leftovers from the old overnight setup**: `Saved/Agent/` (heartbeat file, copies of the test scripts). The
-   test scripts still write the heartbeat file. Harmless; can go in the cleanup.
+**Cleaned up with the owner's OK** (branch `cleanup-audit`, cut from `chapter-2-phase-two`):
+- `AHeistMuseumSceneActor` (140 lines from the original prototype, never placed): removed.
+- 20 unused functions: removed.
+  - Old slot-0 save shortcuts: `SaveCampaign`, `LoadCampaign`, `HasSave`, `GetSaveSlotSummary`.
+  - `IsMissionGiver`, `IsObjectiveTarget`, `GetEli`, `IsMapOpen`.
+  - Traffic and vehicle dev helpers.
+  - `ObjectiveHeader`, `DevToggleWaypoint`, and a few component getters.
+- 16 unused city meshes removed from the project and from `ArtSource`, using `Tools/City/PruneCityMeshes.py`
+  (run by hand; it deletes only meshes no layout lists and nothing references; `-HeistDryRun` lists them first):
+  - the five stand-in cars;
+  - `SM_Bollard`, `SM_City_FarLand`, `SM_City_Water`, seven old `SM_City_Mass_*` sizes, `SM_Pool_6x3`.
+- `BuildCity.py` no longer builds the stand-in cars. Parked cars are swapped for the collection before export,
+  and only meshes that are actually placed are exported. The level itself is unchanged: same 6,975 meshes,
+  1,000 parked cars, 126 signals.
+- `Tools/Anims/ExportMannequin.py` (replaced by `DumpSkeleton.py`): removed.
+- Overnight leftovers: the test scripts no longer write `Saved/Agent/heartbeat`.
+  - The save snapshot used during tests is now `Saved/TestSaveSnapshot`.
+  - `Saved/Agent/` is gone. Its two old save copies were moved, not deleted, to
+    `Saved/SaveGames/Backup_2026-11-27_agent/`.
+
+**Kept on purpose:**
+- **The heist planning model** (`UHeistCampaignSubsystem`: trust, rapport, secrets, the six planning decisions,
+  plan quality, `ComputeSuccessChance`, `AdvanceDay`, `ResolveHeist`). The game only uses it to recruit crew,
+  and its old screen (`SHeistMainPanel`, 328 lines) is never opened. It's the base for Chapter 4, which should
+  give it a new screen and feed it the Chapter 2-3 decisions.
+- One-off generator scripts that are run by hand and whose outputs are in use: `Tools/BuildVaultMaterials.py`,
+  `Tools/City/MakeCityMap.py`, `Tools/Anims/DumpSkeleton.py`.
+- The parked island code (`Island.py`, `island_kit.py`), on hold by the owner.
 
 ## Plan for the next session
 
 **First, the owner's call:**
-1. Merge `chapter-2-phase-two` into `main`? (Never without a yes.)
+1. Merge `cleanup-audit` (everything) into `main`? (Never without a yes.)
 2. Go ahead with Chapter 4?
-3. Do the cleanup from the audit (items 2-6)?
 
-**Chapter 4, *The Meridian Job*** (branch `chapter-4-meridian-job`, from `chapter-2-phase-two`), if approved:
-- **Hook up the planning model** (audit item 1):
+**Chapter 4, *The Meridian Job*** (branch `chapter-4-meridian-job`, from `cleanup-audit`), if approved:
+- **Hook up the planning model** (see "Kept on purpose" above):
   - Feed the Chapter 2-3 decisions and crew into plan quality and success chance.
   - Give the planning a screen in the current UI style (black, white, turquoise, deep red), replacing
     `SHeistMainPanel`.

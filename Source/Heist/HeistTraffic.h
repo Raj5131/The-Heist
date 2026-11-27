@@ -127,11 +127,7 @@ public:
 	int32 NumNodes() const { return Nodes.Num(); }
 	int32 MaxCars() const { return CarCap; }
 	const TArray<FHeistTrafficCar>& GetCars() const { return Cars; }
-	const TArray<FHeistTrafficNode>& GetNodes() const { return Nodes; }
 	const TArray<FHeistTrafficLane>& GetLanes() const { return Lanes; }
-	/** Dev checks: put a car on a lane point (returns it). */
-	AHeistVehicle* DevSpawnAt(int32 Lane, float S, FName Model = NAME_None);
-	void SetCarCap(int32 Cap) { CarCap = Cap; }
 	// Dev measurements (logged by the automated check).
 	int32 DevRedRuns = 0;          // cars that entered a box on red
 	int32 DevOverlaps = 0;         // frames where two cars on one lane overlapped

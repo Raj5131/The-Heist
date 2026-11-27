@@ -112,8 +112,6 @@ public:
 	virtual void Interact(AHeistPlayerController* PC) override;
 	virtual FVector GetInteractLocation() const override;
 
-	/** Builds the car for a model (and paint index; -1 picks one from the model's palette). */
-	void SetModel(FName InModelId, int32 InPaint = -1);
 	const FHeistVehicleSpec* GetSpec() const { return Spec; }
 	FName GetModelId() const { return ModelId; }
 
@@ -149,9 +147,6 @@ public:
 	void SetDriveInput(float InThrottle, float InSteer, bool bInHandbrake);
 	float GetSpeedKmh() const;
 	float GetForwardSpeed() const;          // cm/s, signed
-	bool IsBeingDriven() const { return Seat == EHeistSeat::Player; }
-	/** Shows the player's view behind the car (arm length fits the model). */
-	USpringArmComponent* GetCameraBoom() const { return CameraBoom; }
 	/** True when nothing moves and no one is at the wheel: physics and tick can go to sleep. */
 	bool IsAtRest() const;
 

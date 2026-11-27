@@ -81,8 +81,6 @@ public:
 	// Mission givers (one at a time)
 	/** The NPC who offers the next mission right now, or None (a mission is active, or none is ready). */
 	FName GetAvailableGiver() const;
-	/** True when NpcId gives a main mission (now or later). */
-	bool IsMissionGiver(FName NpcId) const;
 	/** "Meet June Lindquist at Café Marisol." for the objective box when no mission is active. */
 	FText GetNextStepText() const;
 
@@ -105,8 +103,6 @@ public:
 	bool StartNextMission();
 	float GetStoryProgress() const;
 	FString GetProgressTitle() const;
-	/** True when Id is what the current objective points at (used for markers). */
-	bool IsObjectiveTarget(FName Id) const;
 
 	// Mode
 	EHeistPlayMode GetPlayMode() const { return State.PlayMode; }

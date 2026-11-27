@@ -399,12 +399,6 @@ AHeistVehicle* AHeistPlayerController::GetDrivenVehicle() const
 	return Cast<AHeistVehicle>(GetPawn());
 }
 
-AHeistPlayerCharacter* AHeistPlayerController::GetEli() const
-{
-	if (AHeistPlayerCharacter* C = GetHeistCharacter()) { return C; }
-	return EliRef.Get();
-}
-
 void AHeistPlayerController::BeginEnterVehicle(AHeistVehicle* Vehicle)
 {
 	AHeistPlayerCharacter* C = GetHeistCharacter();

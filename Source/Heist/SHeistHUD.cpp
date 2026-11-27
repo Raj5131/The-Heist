@@ -302,18 +302,6 @@ void SHeistHUD::ShowChapterComplete(const FHeistChapterDef& Chapter)
 
 // ---------------------------------------------------------------- objective box
 
-FText SHeistHUD::ObjectiveHeader() const
-{
-	const UHeistStorySubsystem* Story = Owner.IsValid() ? Owner->GetStory() : nullptr;
-	if (!Story) { return FText::GetEmpty(); }
-	if (Story->GetPlayMode() == EHeistPlayMode::FreeRoam) { return LOCTEXT("FreeRoamHdr", "FREE ROAM"); }
-	if (const FHeistMissionDef* M = Story->GetActiveMission())
-	{
-		return FText::Format(LOCTEXT("StoryHdr", "STORYLINE  ·  {0}"), M->Act).ToUpper();
-	}
-	return LOCTEXT("StoryIdle", "STORYLINE");
-}
-
 FText SHeistHUD::ObjectiveTitle() const
 {
 	const UHeistStorySubsystem* Story = Owner.IsValid() ? Owner->GetStory() : nullptr;

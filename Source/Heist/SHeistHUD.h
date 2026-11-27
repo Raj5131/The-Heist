@@ -48,7 +48,6 @@ private:
 	TSharedRef<SWidget> MakeAdminBar();
 	TSharedRef<SWidget> MakeSpeedometer();
 
-	FText ObjectiveHeader() const;
 	FText ObjectiveTitle() const;
 	FText ObjectiveLine() const;
 	FText ObjectiveHelp() const;

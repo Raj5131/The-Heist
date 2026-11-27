@@ -67,10 +67,8 @@ public:
 	bool CanExitVehicle() const;
 	bool IsInVehicle() const { return VehicleMove != EVehicleMove::None; }
 	bool IsInVehicleMove() const { return VehicleMove == EVehicleMove::Approach || VehicleMove == EVehicleMove::Entering || VehicleMove == EVehicleMove::Exiting; }
-	bool IsSeated() const { return VehicleMove == EVehicleMove::Seated; }
 	AHeistVehicle* GetVehicle() const { return Vehicle.Get(); }
 
-	UCameraComponent* GetCamera() const { return Camera; }
 	/** Dev check only: hold a movement direction (world space) as if the stick were held. */
 	void SetDevMoveInput(const FVector& Dir) { DevMoveInput = Dir; }
 

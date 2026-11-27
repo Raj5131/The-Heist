@@ -205,7 +205,14 @@ void AHeistWorldGameMode::AddChapterShots(TSharedRef<HeistDevShots::FSequence> S
 	// ---- A new game, Chapter 1 done the way most people play it, money for the paid choices.
 	// (Whatever story the run had is put back at the end.)
 	// On foot first: earlier sections can leave Eli at the wheel or flying.
-	Seq->Do([PC]() { if (PC() && PC()->GetDrivenVehicle()) { PC()->DevClearDriveInput(); PC()->ExitVehicle(); } })
+	// Brake to a stop, get out; if the door is blocked, put the car on an open street and try again.
+	Seq->Do([PC]() { if (PC() && PC()->GetDrivenVehicle()) { PC()->DevSetDriveInput(0.f, 0.f, true); } })
+	.WaitUntil([PC]() { const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr; return !V || V->GetSpeedKmh() < 1.f; }, 10.f)
+	.Do([PC]() { if (PC() && PC()->GetDrivenVehicle()) { PC()->DevClearDriveInput(); PC()->ExitVehicle(); } })
+	.Wait(1.5f)
+	.Do([PC, Place, City]() { if (PC() && PC()->GetDrivenVehicle()) { Place(City(186.0, 4.0, 0.0) + FVector(0, 0, 90.f), 0.f); } })
+	.Wait(0.5f).WaitUntil(Streamed, 30.f).Wait(1.0f)
+	.Do([PC]() { if (PC() && PC()->GetDrivenVehicle()) { PC()->ExitVehicle(); } })
 	.Wait(1.5f)
 	.Do([PC]() { if (PC() && !PC()->GetDrivenVehicle()) { PC()->SetAdminMode(false); } })
 	.Wait(0.5f)

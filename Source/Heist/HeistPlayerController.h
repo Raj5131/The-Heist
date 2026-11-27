@@ -63,7 +63,6 @@ public:
 	// Map and waypoint
 	void OpenMap();
 	void CloseMap();
-	bool IsMapOpen() const { return MapScreen.IsValid(); }
 	bool HasWaypoint() const { return bHasWaypoint; }
 	FVector2D GetWaypoint() const { return Waypoint; }
 	void SetWaypoint(const FVector2D& World);
@@ -84,8 +83,6 @@ public:
 	/** Gets out if the car is slow enough and there is room by the door. */
 	bool ExitVehicle();
 	AHeistVehicle* GetDrivenVehicle() const;
-	/** Eli, whether on foot or at the wheel (GetPawn() is the car while driving). */
-	AHeistPlayerCharacter* GetEli() const;
 	/** A line someone says out loud (subtitle at the bottom). */
 	void ShowSpeech(const FText& Speaker, const FText& Line);
 #if !UE_BUILD_SHIPPING

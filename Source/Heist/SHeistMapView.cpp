@@ -270,14 +270,6 @@ int32 SHeistMapView::OnPaint(const FPaintArgs& Args, const FGeometry& G, const F
 	return LayerId + 10;
 }
 
-void SHeistMapView::DevToggleWaypoint(const FVector2D& World)
-{
-	AHeistPlayerController* PC = Owner.Get();
-	if (!PC) { return; }
-	if (PC->HasWaypoint() && FVector2D::Distance(PC->GetWaypoint(), World) < 2500.f) { PC->ClearWaypoint(); }
-	else { PC->SetWaypoint(World); }
-}
-
 FReply SHeistMapView::OnMouseButtonDown(const FGeometry& MyGeometry, const FPointerEvent& MouseEvent)
 {
 	if (bMinimap) { return FReply::Unhandled(); }

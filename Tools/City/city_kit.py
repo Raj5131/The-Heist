@@ -946,55 +946,6 @@ def backdrop_mass(name, W, D, h, mat="Punched_Grey", roof="Roof_Membrane"):
 
 
 # =========================================================================== vehicles and street props
-def car(variant):
-    """Parked cars (static). Body slot Car_White is recoloured per placement."""
-    a = Asset("Car_" + variant)
-    L, Wd = {"Sedan": (4.8, 1.84), "SUV": (4.9, 1.95), "Compact": (4.2, 1.76), "Pickup": (5.6, 2.0), "Taxi": (4.8, 1.84)}[variant]
-    body = "Car_Taxi" if variant == "Taxi" else "Car_White"
-    hw = Wd / 2
-    if variant == "Pickup":
-        side = [(-L / 2, 0.38), (L / 2, 0.38), (L / 2, 0.95), (L / 2 - 0.1, 1.05), (-L / 2 + 0.1, 1.08), (-L / 2, 0.95)]
-    elif variant == "SUV":
-        side = [(-L / 2, 0.42), (L / 2, 0.42), (L / 2, 1.0), (L / 2 - 0.3, 1.12), (-L / 2 + 0.25, 1.14), (-L / 2, 1.05)]
-    else:
-        side = [(-L / 2, 0.32), (L / 2, 0.32), (L / 2, 0.75), (L / 2 - 0.35, 0.9), (-L / 2 + 0.3, 0.92), (-L / 2, 0.8)]
-    a.prism(side, Wd, material=body, bevel=0.06)
-    a.box((0.1, Wd - 0.06, 0.22), (L / 2 + 0.02, 0, 0.5), "Plastic_Black", bevel=0.03)         # bumpers
-    a.box((0.1, Wd - 0.06, 0.22), (-L / 2 - 0.02, 0, 0.5), "Plastic_Black", bevel=0.03)
-    # Cabin (greenhouse): windows dark glass with body-coloured pillars.
-    if variant == "Pickup":
-        c0, c1, zt = L / 2 - 2.4, L / 2 - 0.9, 1.82
-        a.span(-L / 2 + 0.05, c0 - 0.05, -hw + 0.02, -hw + 0.1, 1.08, 1.45, body)
-        a.span(-L / 2 + 0.05, c0 - 0.05, hw - 0.1, hw - 0.02, 1.08, 1.45, body)
-        a.span(-L / 2 + 0.02, -L / 2 + 0.12, -hw + 0.1, hw - 0.1, 1.08, 1.45, body)
-        a.span(-L / 2 + 0.15, c0 - 0.1, -hw + 0.12, hw - 0.12, 1.0, 1.06, "Plastic_Black")
-    elif variant == "SUV":
-        c0, c1, zt = -L / 2 + 0.4, L / 2 - 1.2, 1.78
-    else:
-        c0, c1, zt = -L / 2 + 0.9, L / 2 - 1.4, 1.45
-    zb = side[3][1] - 0.02 if variant != "Pickup" else 1.07
-    gw = hw - 0.08
-    rake = 0.55 if variant != "SUV" else 0.3
-    a.prism([(c0, zb), (c1 + 0.55, zb), (c1, zt), (c0 + rake * (0.5 if variant == "SUV" else 1.0), zt)], 2 * gw, material="Car_Glass")
-    a.prism([(c0 + 0.05 + rake * (0.5 if variant == "SUV" else 1.0), zt - 0.01), (c1 - 0.02, zt - 0.01), (c1 - 0.02, zt + 0.04), (c0 + 0.05 + rake * (0.5 if variant == "SUV" else 1.0), zt + 0.04)], 2 * gw + 0.02, material=body)
-    for x in ((c0 + c1) / 2 + 0.2,):
-        a.box((0.12, 2 * gw + 0.03, zt - zb), (x, 0, (zb + zt) / 2), body)                        # B-pillar
-    # Wheels, arches, lights, mirrors, plates.
-    for x in (L / 2 - 0.85, -L / 2 + 0.85):
-        for s in (-1, 1):
-            a.cylinder(0.34, 0.24, loc=(x, s * (hw - 0.1), 0.34), material="Rubber_Black", rot=(90, 0, 0), segments=18)
-            a.cylinder(0.22, 0.02, loc=(x, s * (hw + 0.025), 0.34), material="Metal_Chrome", rot=(90, 0, 0), segments=14)
-            a.box((0.9, 0.03, 0.1), (x, s * (hw + 0.005), 0.72), "Plastic_Black")
-    for s in (-1, 1):
-        a.box((0.06, 0.4, 0.14), (L / 2 + 0.01, s * (hw - 0.3), side[2][1] - 0.15), "Car_LightFront")
-        a.box((0.06, 0.4, 0.14), (-L / 2 - 0.01, s * (hw - 0.3), side[-1][1] - 0.15), "Car_LightRear")
-        a.box((0.18, 0.12, 0.1), (c1 - 0.05, s * (hw + 0.08), zb + 0.12), body, bevel=0.02)
-    a.box((0.02, 0.52, 0.12), (-L / 2 - 0.06, 0, 0.52), "Plastic_White")
-    if variant == "Taxi":
-        a.box((0.5, 0.25, 0.16), (0, 0, zt + 0.12), "Plastic_White", bevel=0.03)
-    return a, []
-
-
 def traffic_signal(arm=6.0, heads=(2.4, 5.2)):
     """Mast-arm signal for one approach (Florida style). Local frame: approaching traffic drives along
     +X toward the pole, which stands at the far right corner; the arm reaches across the lanes along +Y
@@ -1182,13 +1133,6 @@ def memorial():
     for k in range(5):
         ang = k * 1.256 + 0.3
         a.cylinder(0.05, 0.25, loc=(1.5 * math.cos(ang), 1.5 * math.sin(ang), 0.42), material="Light_Warm", segments=8)
-    return a, []
-
-
-def bollard():
-    a = Asset("Bollard")
-    a.cylinder(0.12, 0.9, loc=(0, 0, 0.45), material="Metal_PaintedBlack", segments=12)
-    a.sphere(0.12, loc=(0, 0, 0.9), material="Metal_PaintedBlack", segments=12, rings=6, scale=(1, 1, 0.5))
     return a, []
 
 

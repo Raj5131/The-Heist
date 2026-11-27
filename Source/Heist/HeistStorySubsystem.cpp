@@ -398,11 +398,6 @@ FName UHeistStorySubsystem::GetAvailableGiver() const
 	return Next ? EffectiveGiver(*Next) : NAME_None;
 }
 
-bool UHeistStorySubsystem::IsMissionGiver(FName NpcId) const
-{
-	return !NpcId.IsNone() && Missions.ContainsByPredicate([NpcId](const FHeistMissionDef& M) { return M.GiverId == NpcId || M.FallbackGiverId == NpcId; });
-}
-
 FText UHeistStorySubsystem::GetNextStepText() const
 {
 	FText Why;
@@ -471,12 +466,6 @@ void UHeistStorySubsystem::AdvanceSideStep()
 		++State.SideQuestStep;
 	}
 	OnObjectiveChanged.Broadcast();
-}
-
-bool UHeistStorySubsystem::IsObjectiveTarget(FName Id) const
-{
-	const FHeistObjectiveStep* S = GetActiveStep();
-	return S && S->TargetId == Id;
 }
 
 void UHeistStorySubsystem::SetPlayMode(EHeistPlayMode Mode)

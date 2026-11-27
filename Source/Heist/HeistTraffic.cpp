@@ -446,13 +446,6 @@ AHeistVehicle* UHeistTrafficSubsystem::SpawnCar(int32 LaneId, float S, FName Mod
 	return V;
 }
 
-AHeistVehicle* UHeistTrafficSubsystem::DevSpawnAt(int32 Lane, float S, FName Model)
-{
-	if (Model.IsNone()) { Model = WorkingSet.Num() ? WorkingSet[0] : FName(TEXT("CorvanAvera")); }
-	HeistVehicles::Meshes(Model);     // the dev check does not wait for background loading
-	return SpawnCar(Lane, S, Model);
-}
-
 void UHeistTrafficSubsystem::Despawn(int32 Index)
 {
 	if (AHeistVehicle* V = Cars[Index].Actor.Get()) { V->Destroy(); }

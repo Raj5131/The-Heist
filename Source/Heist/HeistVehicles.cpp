@@ -231,13 +231,6 @@ void AHeistVehicle::EndPlay(const EEndPlayReason::Type Reason)
 	Super::EndPlay(Reason);
 }
 
-void AHeistVehicle::SetModel(FName InModelId, int32 InPaint)
-{
-	ModelId = InModelId;
-	PaintIndex = InPaint;
-	Build();
-}
-
 void AHeistVehicle::Build()
 {
 	Spec = HeistVehicles::Find(ModelId);

@@ -27,7 +27,7 @@ the project was on "Stage 2"; it was past the whole 9-stage overhaul (merged int
 this brief continues the numbering as stages 10-19, one branch each, each cut from the previous one. `main`
 only with the owner's yes.
 
-Quick checks: `Tools/Test/quickshots.sh admin[,section...]` (also reachable as `Saved/Agent/quickshots.sh`) starts straight in the city (no save slot, so
+Quick checks: `Tools/Test/quickshots.sh admin[,section...]` starts straight in the city (no save slot, so
 saves are untouched), runs only those sections of the automated check (`AddExpansionShots` in
 `Source/Heist/HeistExpansionShots.cpp`) and prints the results. The full `rebuild.sh` run includes them too.
 `rebuild.sh` now snapshots the owner's saves before the run and restores exactly those (it used to restore an
@@ -42,6 +42,7 @@ old backup, which would have lost newer progress).
 | 14 City polish | `stage-14-city-polish` | **Done** (see below) |
 | 15 Interstate | `stage-15-interstate` | **Done** (see below) |
 | Chapters 2-3 | `chapter-2-phase-two` | **Done** (see below). Contains stages 10-15 too. Not merged into `main` |
+| Code cleanup | `cleanup-audit` | **Done**: unused code, meshes and overnight leftovers removed (`Docs/HANDOFF.md`). Contains everything |
 | 16 Second island | - | **Parked by the owner** (2026-11-27). Layout and Blender code written but not hooked in: `Tools/City/Island.py`, `island_kit.py` |
 | 17 Streaming and performance | - | Paused (owner: chapters first). Known: street-level downtown views ~30 fps (GPU) |
 | 18 UI polish | - | Paused |
@@ -228,8 +229,7 @@ Chapter 4 (the heist) is not started: waiting for the owner.
 
 The owner's full request is in `Docs/OVERHAUL_BRIEF.md` (stages 1-9). Each stage has its own branch
 (`stage-1-world`, `stage-2-graphics`, ...; each starts from the previous one). Nothing is merged to `main` without
-the owner. An hourly scheduled task resumes the work if a session stops (it checks `Saved/Agent/heartbeat`;
-create `Saved/Agent/STOP` to stop it). `Saved/Agent/rebuild.sh [noimport|noshots|shotsonly]` runs the incremental
+the owner. (The hourly overnight-resume task used then was deleted on 2026-11-27.) `Tools/Test/rebuild.sh [noimport|noshots|shotsonly]` runs the incremental
 import, map build, HLOD build and the `-HeistShots` check in one go.
 
 | Stage | Status |
@@ -421,8 +421,7 @@ HIGH, so part of the drop is likely thermal throttling; re-measure on a cool mac
 
 ## What's next (for the owner)
 See `Docs/HANDOFF.md` → "Plan for the next session". In short:
-1. Your call: merge `chapter-2-phase-two` (stages 10-15 + Chapters 2-3) into `main`; start Chapter 4; the cleanup
-   from the code audit.
+1. Your call: merge `cleanup-audit` (stages 10-15, Chapters 2-3, the cleanup) into `main`; start Chapter 4.
 2. Chapter 4, *The Meridian Job*: give the heist planning model a screen and feed it the Chapter 2-3 decisions,
    gala night in the storm with the 9:40 power cut, the Pavilion interior and vault, getaway by boat or by road.
 3. Paused: island (16), performance (17), UI polish (18), final QA (19).

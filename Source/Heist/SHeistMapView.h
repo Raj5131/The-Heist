@@ -61,8 +61,6 @@ public:
 	void FocusOn(const FVector2D& World) { Center = World; }
 	/** Full map zoom, screen pixels per metre. */
 	void Zoom(float Factor) { PxPerMeter = FMath::Clamp(PxPerMeter * Factor, 0.12f, 4.f); }
-	/** Dev check: right-click equivalent at a world point. */
-	void DevToggleWaypoint(const FVector2D& World);
 
 private:
 	FVector2D WorldToLocal(const FGeometry& G, const FVector2D& World) const;

@@ -59,14 +59,10 @@ public:
 	/** 0 = cautious / lower heat, 1 = fast / higher reward. */
 	UFUNCTION(BlueprintCallable, Category = "Heist") bool ChooseExecutionApproach(int32 ChoiceIndex);
 
-	UFUNCTION(BlueprintCallable, Category = "Heist") bool SaveCampaign();
-	UFUNCTION(BlueprintCallable, Category = "Heist") bool LoadCampaign();
-	UFUNCTION(BlueprintPure, Category = "Heist") bool HasSave() const;
 	/** Two persistent title-screen saves: 0 = Slot A, 1 = Slot B. */
 	UFUNCTION(BlueprintCallable, Category = "Heist") bool SaveCampaignToSlot(int32 SlotIndex);
 	UFUNCTION(BlueprintCallable, Category = "Heist") bool LoadCampaignFromSlot(int32 SlotIndex);
 	UFUNCTION(BlueprintPure, Category = "Heist") bool HasSaveSlot(int32 SlotIndex) const;
-	FString GetSaveSlotSummary(int32 SlotIndex) const;
 	FHeistSlotInfo GetSlotInfo(int32 SlotIndex) const;
 
 	/**

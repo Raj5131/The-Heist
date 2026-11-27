@@ -69,8 +69,8 @@ def shared(name, builder):
     return SHARED[name]
 
 
-for v in ("Sedan", "SUV", "Compact", "Pickup", "Taxi"):
-    shared("SM_Car_" + v, lambda v=v: CK.car(v))
+# Parked cars: place_car() puts down stand-in names (SM_Car_<type>); every one is swapped for a car
+# of the vehicle collection before export (see "Parked cars" near the end), so no stand-in mesh is built.
 for v in CK.HOUSE_VARIANTS:
     shared("SM_" + v, lambda v=v: CK.house(v))
 shared("SM_TrafficSignal_Long", lambda: CK.traffic_signal(10.5, (2.6, 6.0, 9.2)))
@@ -85,7 +85,7 @@ for _nm, _fn in (("SM_WoodFence_10m", lambda: CK.wood_fence(10.0)), ("SM_WoodFen
 for nm, fn in (("SM_TrafficSignal", CK.traffic_signal), ("SM_RoyalPalm", CK.royal_palm), ("SM_CoconutPalm", CK.coconut_palm),
                ("SM_Bench", CK.bench), ("SM_Lounger", CK.lounger), ("SM_Umbrella", CK.umbrella), ("SM_PromenadeLamp", CK.promenade_lamp),
                ("SM_Boat", CK.boat), ("SM_Playground", CK.playground), ("SM_BasketballCourt", CK.basketball_court),
-               ("SM_DelphineMemorial", CK.memorial), ("SM_Bollard", CK.bollard)):
+               ("SM_DelphineMemorial", CK.memorial)):
     shared(nm, fn)
 shared("SM_Seawall_40m", lambda: CK.seawall("Seawall_40m", 40.0))
 shared("SM_Dock", lambda: CK.dock("Dock", 60.0))
@@ -1226,23 +1226,6 @@ def export(obj):
                               export_tangents=False, export_animations=False, export_cameras=False, export_lights=False)
 
 
-known = {}
-known.update(SHOP_LAYOUT["meshes"])
-known.update(LP_LAYOUT["meshes"])
-mesh_info = {}
-for name, obj in objects.items():
-    export(obj)
-    mesh_info[name] = dict(tris=blender_kit.tri_count(obj), slots=[m.name for m in obj.data.materials], size=[round(v, 3) for v in obj.dimensions],
-                          hash=blender_kit.mesh_hash(obj))
-missing = set()
-for inst in instances:
-    if inst["mesh"].startswith("SM_Veh_"):
-        continue      # vehicle meshes come from the vehicle pipeline (ImportVehicles.py)
-    if inst["mesh"] not in mesh_info:
-        if inst["mesh"] in known:
-            mesh_info[inst["mesh"]] = known[inst["mesh"]]
-        else:
-            missing.add(inst["mesh"])
 # Parked cars (streets, lots, garage decks) become cars of the vehicle collection: one
 # AHeistParkedCar each (a merged mesh that swaps for a full drivable car when Eli is near).
 sys.path.insert(0, os.path.join(ROOT, "Tools", "Vehicles"))
@@ -1278,6 +1261,30 @@ for inst in instances:
     inst["overrides"] = {}
     converted += 1
 print("parked cars converted to the collection:", converted)
+# Export only what is placed (the stand-in cars above are all swapped for the collection;
+# props that no block uses this time are skipped instead of imported for nothing).
+_placed = {i["mesh"] for i in instances} | {u["body"] for u in usables} | {u["lid"] for u in usables if u.get("lid")}
+_unused = sorted(n for n in objects if n not in _placed)
+print("built but not placed, not exported:", _unused)
+for _n in _unused:
+    del objects[_n]
+known = {}
+known.update(SHOP_LAYOUT["meshes"])
+known.update(LP_LAYOUT["meshes"])
+mesh_info = {}
+for name, obj in objects.items():
+    export(obj)
+    mesh_info[name] = dict(tris=blender_kit.tri_count(obj), slots=[m.name for m in obj.data.materials], size=[round(v, 3) for v in obj.dimensions],
+                          hash=blender_kit.mesh_hash(obj))
+missing = set()
+for inst in instances:
+    if inst["mesh"].startswith("SM_Veh_"):
+        continue      # vehicle meshes come from the vehicle pipeline (ImportVehicles.py)
+    if inst["mesh"] not in mesh_info:
+        if inst["mesh"] in known:
+            mesh_info[inst["mesh"]] = known[inst["mesh"]]
+        else:
+            missing.add(inst["mesh"])
 coll.hide_viewport = True
 layout = dict(units="metres; city frame x east, y north, z up; yaw degrees counter-clockwise from +x", origin=[0.0, 0.0, 0.0],
               meshes=mesh_info, instances=instances, doors=[], usables=usables, npcs=npcs, areas=areas, blockers=blockers, lights=[], cameras=cameras,

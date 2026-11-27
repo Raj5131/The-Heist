@@ -534,16 +534,6 @@ void UHeistCampaignSubsystem::AddLog(const FString& Line)
 	while (EventLog.Num() > 60) { EventLog.RemoveAt(0); }
 }
 
-bool UHeistCampaignSubsystem::HasSave() const
-{
-	return HasSaveSlot(0);
-}
-
-bool UHeistCampaignSubsystem::SaveCampaign()
-{
-	return SaveCampaignToSlot(0);
-}
-
 bool UHeistCampaignSubsystem::SaveCampaignToSlot(int32 SlotIndex)
 {
 	if (SlotIndex < 0 || SlotIndex > 1) { return false; }
@@ -583,11 +573,6 @@ bool UHeistCampaignSubsystem::SaveCampaignToSlot(int32 SlotIndex)
 	return bOk;
 }
 
-bool UHeistCampaignSubsystem::LoadCampaign()
-{
-	return LoadCampaignFromSlot(0);
-}
-
 bool UHeistCampaignSubsystem::HasSaveSlot(int32 SlotIndex) const
 {
 	return SlotIndex >= 0 && SlotIndex <= 1 && UGameplayStatics::DoesSaveGameExist(GetSaveSlotName(SlotIndex), 0);
@@ -596,15 +581,6 @@ bool UHeistCampaignSubsystem::HasSaveSlot(int32 SlotIndex) const
 FString UHeistCampaignSubsystem::GetSaveSlotName(int32 SlotIndex)
 {
 	return FString::Printf(TEXT("HeistCampaignSlot%d"), SlotIndex);
-}
-
-FString UHeistCampaignSubsystem::GetSaveSlotSummary(int32 SlotIndex) const
-{
-	if (!HasSaveSlot(SlotIndex)) { return TEXT("EMPTY SLOT — Start a new operation"); }
-	const UHeistSaveGame* Save = Cast<UHeistSaveGame>(UGameplayStatics::LoadGameFromSlot(GetSaveSlotName(SlotIndex), 0));
-	if (!Save) { return TEXT("SAVE UNAVAILABLE"); }
-	return FString::Printf(TEXT("Day %d  •  $%d  •  %s"), Save->Day, Save->Money,
-		Save->SavedAt.IsEmpty() ? TEXT("Previous build save") : *Save->SavedAt);
 }
 
 bool UHeistCampaignSubsystem::LoadCampaignFromSlot(int32 SlotIndex)

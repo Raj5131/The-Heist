@@ -61,7 +61,7 @@ All scripted and repeatable; details in `Docs/TECHNICAL_DESIGN.md`. Close the ed
 `python3 Tools/City/MakeGameMap.py` redraws the in-game map image (`ArtSource/UI/T_HeistMap.png`; run the
 import afterwards). Crouch and swim animations are authored in Unreal by
 `UnrealEditor-Cmd ... -script="$PWD/Tools/Anims/BuildMannequinAnims.py"` (same command style as step 3).
-`Saved/Agent/rebuild.sh [noimport|noshots|shotsonly]` chains import (incremental), map build, HLOD build and
+`Tools/Test/rebuild.sh [noimport|noshots|shotsonly]` chains import (incremental), map build, HLOD build and
 the automated `-HeistShots` check, and restores your saves afterwards.
 
 `python3 Tools/City/MakeCityMap.py` redraws the planning map in `Docs/`; `python3 Tools/City/CityPlan.py` prints every block and what stands on it.
