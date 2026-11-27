@@ -21,6 +21,11 @@ struct FHeistDialogueChoice
 	bool bEndsConversation = false;
 	/** Set when the choice is picked (e.g. "Rosa_AskedAboutDad"). */
 	FName Flag;
+	/** An important choice: records Decisions[DecisionId] = DecisionValue and applies its consequences. */
+	FName DecisionId;
+	FName DecisionValue;
+	/** Hidden unless the player has at least this much cash (e.g. "Pay him $150"). */
+	int32 CostsCash = 0;
 };
 
 /** What an NPC says right now: opening lines, then optional topics. */
@@ -35,11 +40,15 @@ struct FHeistConversation
 DECLARE_MULTICAST_DELEGATE(FHeistObjectiveChanged);
 DECLARE_MULTICAST_DELEGATE_OneParam(FHeistMissionCompleted, const FHeistMissionDef& /*Mission*/);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FHeistToast, const FText& /*Title*/, const FText& /*Body*/);
+DECLARE_MULTICAST_DELEGATE_OneParam(FHeistChapterCompleted, const FHeistChapterDef& /*Chapter*/);
 
 /**
- * Open-world progression for the active save slot: Storyline / Free Roam mode,
- * missions and their steps, discoveries, flags and NPC conversations.
- * Missions never start on their own: after one ends the player picks NEXT MISSION.
+ * Open-world progression for the active save slot: chapters and their missions, decisions and
+ * the crew they shape, Storyline / Free Roam mode, discoveries, flags and NPC conversations.
+ *
+ * Missions never start on their own and never out of order: each has a giver NPC, and only the
+ * giver of the next mission offers it (the others just talk). Finishing the last mission of a
+ * chapter completes the chapter and opens the next.
  */
 UCLASS()
 class HEIST_API UHeistStorySubsystem : public UGameInstanceSubsystem
@@ -55,14 +64,44 @@ public:
 	void AddPlayTime(float Seconds) { State.PlayTimeSeconds += Seconds; }
 	void CapturePlayerTransform(const FVector& Location, const FRotator& Rotation, const FString& AreaName);
 
+	// Chapters
+	const TArray<FHeistChapterDef>& GetChapters() const { return Chapters; }
+	const FHeistChapterDef* GetChapter(int32 Number) const { return Chapters.IsValidIndex(Number - 1) ? &Chapters[Number - 1] : nullptr; }
+	const FHeistChapterDef* GetCurrentChapter() const { return GetChapter(State.Chapter); }
+	/** Indices into GetMissions() of the missions in a chapter, in order. */
+	TArray<int32> GetChapterMissionIndices(int32 Number) const;
+
+	// Crew and decisions
+	const TArray<FHeistCrewDef>& GetCrewDefs() const { return CrewDefs; }
+	EHeistCrewStatus GetCrewStatus(FName Id) const { const EHeistCrewStatus* S = State.Crew.Find(Id); return S ? *S : EHeistCrewStatus::Unmet; }
+	FName GetDecision(FName DecisionId) const { const FName* V = State.Decisions.Find(DecisionId); return V ? *V : NAME_None; }
+	/** Applies a picked dialogue choice: its flag, and its decision with consequences. */
+	void ApplyChoice(const FHeistDialogueChoice& Choice);
+
+	// Mission givers (one at a time)
+	/** The NPC who offers the next mission right now, or None (a mission is active, or none is ready). */
+	FName GetAvailableGiver() const;
+	/** True when NpcId gives a main mission (now or later). */
+	bool IsMissionGiver(FName NpcId) const;
+	/** "Meet June Lindquist at Café Marisol." for the objective box when no mission is active. */
+	FText GetNextStepText() const;
+
+	// Side jobs (any number of givers at once; one job running alongside the main mission)
+	const TArray<FHeistMissionDef>& GetSideQuests() const { return SideQuests; }
+	const FHeistMissionDef* GetActiveSideQuest() const;
+	const FHeistObjectiveStep* GetActiveSideStep() const;
+	bool IsSideQuestAvailable(FName QuestId) const;
+
 	// Missions
 	const TArray<FHeistMissionDef>& GetMissions() const { return Missions; }
 	/** The mission being played, only in Storyline mode. */
 	const FHeistMissionDef* GetActiveMission() const;
 	const FHeistObjectiveStep* GetActiveStep() const;
-	/** The mission NEXT MISSION would start, if any. */
+	/** The mission whose giver is waiting, if any. */
 	const FHeistMissionDef* GetNextMission() const;
+	/** True when the next mission exists and is built (its giver can start it). */
 	bool CanStartNextMission(FText* OutReason = nullptr) const;
+	/** Starts the next mission (called when its giver's conversation ends). */
 	bool StartNextMission();
 	float GetStoryProgress() const;
 	FString GetProgressTitle() const;
@@ -88,14 +127,31 @@ public:
 
 	FHeistObjectiveChanged OnObjectiveChanged;
 	FHeistMissionCompleted OnMissionCompleted;
+	FHeistChapterCompleted OnChapterCompleted;
 	FHeistToast OnToast;
 
 private:
 	void BuildMissions();
+	void ApplyDecision(FName DecisionId, FName Value);
+	void SetCrewStatus(FName Id, EHeistCrewStatus Status, bool bToast = true);
+	FHeistConversation RosaConversation() const;
+	FHeistConversation JuneConversation() const;
+	FHeistConversation SalesRepConversation() const;
+	FHeistConversation KenjiConversation() const;
+	FHeistConversation DominicConversation() const;
+	FHeistConversation BennyConversation() const;
+	FHeistConversation OrtegaConversation() const;
+	bool SideStepMatches(EHeistObjectiveType Type, FName Id) const;
+	void AdvanceSideStep();
+	/** True when the active step is "talk to NpcId". */
+	bool IsTalkStep(FName NpcId) const;
 	bool StepMatches(EHeistObjectiveType Type, FName Id) const;
 	void AdvanceStep();
 	void CompleteActiveMission();
 
 	TArray<FHeistMissionDef> Missions;
+	TArray<FHeistMissionDef> SideQuests;
+	TArray<FHeistChapterDef> Chapters;
+	TArray<FHeistCrewDef> CrewDefs;
 	FHeistWorldState State;
 };

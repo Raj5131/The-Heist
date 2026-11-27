@@ -1,0 +1,3888 @@
+{
+"frame": "city metres, x east, y north",
+"shore_x": -610.0,
+"play": [
+-610.0,
+569.5,
+-241.4,
+339.4
+],
+"lp_extent": [
+20.0,
+340.0,
+-42.0,
+46.0
+],
+"streets": [
+{
+"name": "Pelican St",
+"axis": "x",
+"c": -232.0,
+"width": 12.0,
+"lo": -581.0,
+"hi": 760.0,
+"kind": "local",
+"median": 0.0
+},
+{
+"name": "Gulf St",
+"axis": "x",
+"c": -116.0,
+"width": 12.0,
+"lo": -581.0,
+"hi": 760.0,
+"kind": "local",
+"median": 0.0
+},
+{
+"name": "Avenida Flores",
+"axis": "x",
+"c": 0.345,
+"width": 11.99,
+"lo": -581.0,
+"hi": 760.0,
+"kind": "arterial",
+"median": 0.0
+},
+{
+"name": "Coral Way",
+"axis": "x",
+"c": 112.0,
+"width": 14.0,
+"lo": -581.0,
+"hi": 760.0,
+"kind": "collector",
+"median": 0.0
+},
+{
+"name": "Hibiscus St",
+"axis": "x",
+"c": 222.0,
+"width": 12.0,
+"lo": -581.0,
+"hi": 760.0,
+"kind": "local",
+"median": 0.0
+},
+{
+"name": "Royal Palm Ave",
+"axis": "x",
+"c": 330.0,
+"width": 12.0,
+"lo": -581.0,
+"hi": 760.0,
+"kind": "local",
+"median": 0.0
+},
+{
+"name": "Meridian Blvd",
+"axis": "x",
+"c": 432.0,
+"width": 22.0,
+"lo": -581.0,
+"hi": 760.0,
+"kind": "arterial",
+"median": 4.0
+},
+{
+"name": "Bayshore Dr",
+"axis": "y",
+"c": -570.0,
+"width": 22.0,
+"lo": -420.0,
+"hi": 560.0,
+"kind": "arterial",
+"median": 4.0
+},
+{
+"name": "Calusa Blvd",
+"axis": "y",
+"c": -462.0,
+"width": 24.0,
+"lo": -420.0,
+"hi": 560.0,
+"kind": "arterial",
+"median": 5.0
+},
+{
+"name": "Tarpon Ave",
+"axis": "y",
+"c": -355.0,
+"width": 12.0,
+"lo": -420.0,
+"hi": 560.0,
+"kind": "local",
+"median": 0.0
+},
+{
+"name": "Mangrove Ave",
+"axis": "y",
+"c": -250.0,
+"width": 12.0,
+"lo": -420.0,
+"hi": 560.0,
+"kind": "local",
+"median": 0.0
+},
+{
+"name": "Heron Ave",
+"axis": "y",
+"c": -150.0,
+"width": 12.0,
+"lo": -420.0,
+"hi": 560.0,
+"kind": "local",
+"median": 0.0
+},
+{
+"name": "Coquina Ave",
+"axis": "y",
+"c": -66.0,
+"width": 12.0,
+"lo": -420.0,
+"hi": 560.0,
+"kind": "local",
+"median": 0.0
+},
+{
+"name": "7th St",
+"axis": "y",
+"c": 12.0,
+"width": 12.0,
+"lo": -420.0,
+"hi": 560.0,
+"kind": "local",
+"median": 0.0
+},
+{
+"name": "8th St",
+"axis": "y",
+"c": 158.0,
+"width": 12.0,
+"lo": -420.0,
+"hi": 560.0,
+"kind": "local",
+"median": 0.0
+},
+{
+"name": "9th St",
+"axis": "y",
+"c": 250.0,
+"width": 12.0,
+"lo": -420.0,
+"hi": 560.0,
+"kind": "local",
+"median": 0.0
+},
+{
+"name": "10th St",
+"axis": "y",
+"c": 349.66,
+"width": 12.0,
+"lo": -420.0,
+"hi": 560.0,
+"kind": "local",
+"median": 0.0
+},
+{
+"name": "11th St",
+"axis": "y",
+"c": 442.0,
+"width": 12.0,
+"lo": -420.0,
+"hi": 560.0,
+"kind": "local",
+"median": 0.0
+},
+{
+"name": "12th St",
+"axis": "y",
+"c": 560.0,
+"width": 12.0,
+"lo": -420.0,
+"hi": 560.0,
+"kind": "local",
+"median": 0.0
+},
+{
+"name": "Route 19",
+"axis": "y",
+"c": 680.0,
+"width": 30.0,
+"lo": -420.0,
+"hi": 560.0,
+"kind": "arterial",
+"median": 6.0
+}
+],
+"blocks": [
+{
+"i": -1,
+"j": -1,
+"rect": [
+-610.0,
+-581.0,
+-420.0,
+-232.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 0,
+"j": -1,
+"rect": [
+-559.0,
+-474.0,
+-420.0,
+-238.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 1,
+"j": -1,
+"rect": [
+-450.0,
+-361.0,
+-420.0,
+-238.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 2,
+"j": -1,
+"rect": [
+-349.0,
+-256.0,
+-420.0,
+-238.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 3,
+"j": -1,
+"rect": [
+-244.0,
+-156.0,
+-420.0,
+-238.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 4,
+"j": -1,
+"rect": [
+-144.0,
+-72.0,
+-420.0,
+-238.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 5,
+"j": -1,
+"rect": [
+-60.0,
+6.0,
+-420.0,
+-238.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 6,
+"j": -1,
+"rect": [
+18.0,
+152.0,
+-420.0,
+-238.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 7,
+"j": -1,
+"rect": [
+164.0,
+244.0,
+-420.0,
+-238.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 8,
+"j": -1,
+"rect": [
+256.0,
+343.66,
+-420.0,
+-238.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 9,
+"j": -1,
+"rect": [
+355.66,
+436.0,
+-420.0,
+-238.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 10,
+"j": -1,
+"rect": [
+448.0,
+554.0,
+-420.0,
+-238.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 11,
+"j": -1,
+"rect": [
+566.0,
+665.0,
+-420.0,
+-238.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 12,
+"j": -1,
+"rect": [
+695.0,
+760.0,
+-420.0,
+-238.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": -1,
+"j": 0,
+"rect": [
+-610.0,
+-581.0,
+-232.0,
+-116.0
+],
+"recipe": "waterfront_promenade",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 0,
+"j": 0,
+"rect": [
+-559.0,
+-474.0,
+-226.0,
+-122.0
+],
+"recipe": "condo_and_garage",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 1,
+"j": 0,
+"rect": [
+-450.0,
+-361.0,
+-226.0,
+-122.0
+],
+"recipe": "offices_pair",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 2,
+"j": 0,
+"rect": [
+-349.0,
+-256.0,
+-226.0,
+-122.0
+],
+"recipe": "condo_and_garage",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 3,
+"j": 0,
+"rect": [
+-244.0,
+-156.0,
+-226.0,
+-122.0
+],
+"recipe": "offices_pair",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 4,
+"j": 0,
+"rect": [
+-144.0,
+-72.0,
+-226.0,
+-122.0
+],
+"recipe": "offices_pair",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 5,
+"j": 0,
+"rect": [
+-60.0,
+6.0,
+-226.0,
+-122.0
+],
+"recipe": "garage_and_lowrise",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 6,
+"j": 0,
+"rect": [
+18.0,
+152.0,
+-226.0,
+-122.0
+],
+"recipe": "houses",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 7,
+"j": 0,
+"rect": [
+164.0,
+244.0,
+-226.0,
+-122.0
+],
+"recipe": "houses",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 8,
+"j": 0,
+"rect": [
+256.0,
+343.66,
+-226.0,
+-122.0
+],
+"recipe": "houses_and_apartments",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 9,
+"j": 0,
+"rect": [
+355.66,
+436.0,
+-226.0,
+-122.0
+],
+"recipe": "houses_and_apartments",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 10,
+"j": 0,
+"rect": [
+448.0,
+554.0,
+-226.0,
+-122.0
+],
+"recipe": "houses",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 11,
+"j": 0,
+"rect": [
+566.0,
+665.0,
+-226.0,
+-122.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 12,
+"j": 0,
+"rect": [
+695.0,
+760.0,
+-226.0,
+-122.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": -1,
+"j": 1,
+"rect": [
+-610.0,
+-581.0,
+-116.0,
+0.345
+],
+"recipe": "waterfront_marina",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 0,
+"j": 1,
+"rect": [
+-559.0,
+-474.0,
+-110.0,
+-5.65
+],
+"recipe": "calusa_trust",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 1,
+"j": 1,
+"rect": [
+-450.0,
+-361.0,
+-110.0,
+-5.65
+],
+"recipe": "office_and_garage",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 2,
+"j": 1,
+"rect": [
+-349.0,
+-256.0,
+-110.0,
+-5.65
+],
+"recipe": "condo_and_garage",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 3,
+"j": 1,
+"rect": [
+-244.0,
+-156.0,
+-110.0,
+-5.65
+],
+"recipe": "offices_pair",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 4,
+"j": 1,
+"rect": [
+-144.0,
+-72.0,
+-110.0,
+-5.65
+],
+"recipe": "offices_pair",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 5,
+"j": 1,
+"rect": [
+-60.0,
+6.0,
+-110.0,
+-5.65
+],
+"recipe": "deco_corner",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 6,
+"j": 1,
+"rect": [
+18.0,
+152.0,
+-110.0,
+-5.65
+],
+"recipe": "houses",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 7,
+"j": 1,
+"rect": [
+164.0,
+244.0,
+-110.0,
+-5.65
+],
+"recipe": "houses_and_apartments",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 8,
+"j": 1,
+"rect": [
+256.0,
+343.66,
+-110.0,
+-5.65
+],
+"recipe": "houses",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 9,
+"j": 1,
+"rect": [
+355.66,
+436.0,
+-110.0,
+-5.65
+],
+"recipe": "houses",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 10,
+"j": 1,
+"rect": [
+448.0,
+554.0,
+-110.0,
+-5.65
+],
+"recipe": "houses",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 11,
+"j": 1,
+"rect": [
+566.0,
+665.0,
+-110.0,
+-5.65
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 12,
+"j": 1,
+"rect": [
+695.0,
+760.0,
+-110.0,
+-5.65
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": -1,
+"j": 2,
+"rect": [
+-610.0,
+-581.0,
+0.345,
+112.0
+],
+"recipe": "waterfront_promenade",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 0,
+"j": 2,
+"rect": [
+-559.0,
+-474.0,
+6.34,
+105.0
+],
+"recipe": "one_bayshore",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 1,
+"j": 2,
+"rect": [
+-450.0,
+-361.0,
+6.34,
+105.0
+],
+"recipe": "city_hall",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 2,
+"j": 2,
+"rect": [
+-349.0,
+-256.0,
+6.34,
+105.0
+],
+"recipe": "sandpiper_hotel",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 3,
+"j": 2,
+"rect": [
+-244.0,
+-156.0,
+6.34,
+105.0
+],
+"recipe": "deco_row",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 4,
+"j": 2,
+"rect": [
+-144.0,
+-72.0,
+6.34,
+105.0
+],
+"recipe": "condo_and_garage",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 5,
+"j": 2,
+"rect": [
+-60.0,
+6.0,
+6.34,
+105.0
+],
+"recipe": "supermarket",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 6,
+"j": 2,
+"rect": [
+18.0,
+152.0,
+6.34,
+105.0
+],
+"recipe": "houses_and_apartments",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 7,
+"j": 2,
+"rect": [
+164.0,
+244.0,
+6.34,
+105.0
+],
+"recipe": "houses",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 8,
+"j": 2,
+"rect": [
+256.0,
+343.66,
+6.34,
+105.0
+],
+"recipe": "houses",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 9,
+"j": 2,
+"rect": [
+355.66,
+436.0,
+6.34,
+105.0
+],
+"recipe": "gas_station",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 10,
+"j": 2,
+"rect": [
+448.0,
+554.0,
+6.34,
+105.0
+],
+"recipe": "houses_and_apartments",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 11,
+"j": 2,
+"rect": [
+566.0,
+665.0,
+6.34,
+105.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 12,
+"j": 2,
+"rect": [
+695.0,
+760.0,
+6.34,
+105.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": -1,
+"j": 3,
+"rect": [
+-610.0,
+-581.0,
+112.0,
+222.0
+],
+"recipe": "meridian_pavilion",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 0,
+"j": 3,
+"rect": [
+-559.0,
+-474.0,
+119.0,
+216.0
+],
+"recipe": "pavilion_plaza",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 1,
+"j": 3,
+"rect": [
+-450.0,
+-361.0,
+119.0,
+216.0
+],
+"recipe": "varga_tower",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 2,
+"j": 3,
+"rect": [
+-349.0,
+-256.0,
+119.0,
+216.0
+],
+"recipe": "office_grid_block",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 3,
+"j": 3,
+"rect": [
+-244.0,
+-156.0,
+119.0,
+216.0
+],
+"recipe": "offices_pair",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 4,
+"j": 3,
+"rect": [
+-144.0,
+-72.0,
+119.0,
+216.0
+],
+"recipe": "offices_pair",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 5,
+"j": 3,
+"rect": [
+-60.0,
+6.0,
+119.0,
+216.0
+],
+"recipe": "surface_lot_and_office",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 6,
+"j": 3,
+"rect": [
+18.0,
+152.0,
+119.0,
+216.0
+],
+"recipe": "houses",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 7,
+"j": 3,
+"rect": [
+164.0,
+244.0,
+119.0,
+216.0
+],
+"recipe": "church_and_houses",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 8,
+"j": 3,
+"rect": [
+256.0,
+343.66,
+119.0,
+216.0
+],
+"recipe": "parque_delphine",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 9,
+"j": 3,
+"rect": [
+355.66,
+436.0,
+119.0,
+216.0
+],
+"recipe": "houses",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 10,
+"j": 3,
+"rect": [
+448.0,
+554.0,
+119.0,
+216.0
+],
+"recipe": "houses",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 11,
+"j": 3,
+"rect": [
+566.0,
+665.0,
+119.0,
+216.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 12,
+"j": 3,
+"rect": [
+695.0,
+760.0,
+119.0,
+216.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": -1,
+"j": 4,
+"rect": [
+-610.0,
+-581.0,
+222.0,
+330.0
+],
+"recipe": "bayfront_park",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 0,
+"j": 4,
+"rect": [
+-559.0,
+-474.0,
+228.0,
+324.0
+],
+"recipe": "alcazar_hotel",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 1,
+"j": 4,
+"rect": [
+-450.0,
+-361.0,
+228.0,
+324.0
+],
+"recipe": "condo_pair",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 2,
+"j": 4,
+"rect": [
+-349.0,
+-256.0,
+228.0,
+324.0
+],
+"recipe": "tower_on_podium",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 3,
+"j": 4,
+"rect": [
+-244.0,
+-156.0,
+228.0,
+324.0
+],
+"recipe": "condo_and_garage",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 4,
+"j": 4,
+"rect": [
+-144.0,
+-72.0,
+228.0,
+324.0
+],
+"recipe": "garage_and_lowrise",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 5,
+"j": 4,
+"rect": [
+-60.0,
+6.0,
+228.0,
+324.0
+],
+"recipe": "deco_corner",
+"district": "Bayfront",
+"playable": true
+},
+{
+"i": 6,
+"j": 4,
+"rect": [
+18.0,
+152.0,
+228.0,
+324.0
+],
+"recipe": "houses",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 7,
+"j": 4,
+"rect": [
+164.0,
+244.0,
+228.0,
+324.0
+],
+"recipe": "houses",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 8,
+"j": 4,
+"rect": [
+256.0,
+343.66,
+228.0,
+324.0
+],
+"recipe": "houses_and_apartments",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 9,
+"j": 4,
+"rect": [
+355.66,
+436.0,
+228.0,
+324.0
+],
+"recipe": "houses",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 10,
+"j": 4,
+"rect": [
+448.0,
+554.0,
+228.0,
+324.0
+],
+"recipe": "houses_and_apartments",
+"district": "LasPalmas",
+"playable": true
+},
+{
+"i": 11,
+"j": 4,
+"rect": [
+566.0,
+665.0,
+228.0,
+324.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 12,
+"j": 4,
+"rect": [
+695.0,
+760.0,
+228.0,
+324.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": -1,
+"j": 5,
+"rect": [
+-610.0,
+-581.0,
+330.0,
+432.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 0,
+"j": 5,
+"rect": [
+-559.0,
+-474.0,
+336.0,
+421.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 1,
+"j": 5,
+"rect": [
+-450.0,
+-361.0,
+336.0,
+421.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 2,
+"j": 5,
+"rect": [
+-349.0,
+-256.0,
+336.0,
+421.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 3,
+"j": 5,
+"rect": [
+-244.0,
+-156.0,
+336.0,
+421.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 4,
+"j": 5,
+"rect": [
+-144.0,
+-72.0,
+336.0,
+421.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 5,
+"j": 5,
+"rect": [
+-60.0,
+6.0,
+336.0,
+421.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 6,
+"j": 5,
+"rect": [
+18.0,
+152.0,
+336.0,
+421.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 7,
+"j": 5,
+"rect": [
+164.0,
+244.0,
+336.0,
+421.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 8,
+"j": 5,
+"rect": [
+256.0,
+343.66,
+336.0,
+421.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 9,
+"j": 5,
+"rect": [
+355.66,
+436.0,
+336.0,
+421.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 10,
+"j": 5,
+"rect": [
+448.0,
+554.0,
+336.0,
+421.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 11,
+"j": 5,
+"rect": [
+566.0,
+665.0,
+336.0,
+421.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 12,
+"j": 5,
+"rect": [
+695.0,
+760.0,
+336.0,
+421.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": -1,
+"j": 6,
+"rect": [
+-610.0,
+-581.0,
+432.0,
+560.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 0,
+"j": 6,
+"rect": [
+-559.0,
+-474.0,
+443.0,
+560.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 1,
+"j": 6,
+"rect": [
+-450.0,
+-361.0,
+443.0,
+560.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 2,
+"j": 6,
+"rect": [
+-349.0,
+-256.0,
+443.0,
+560.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 3,
+"j": 6,
+"rect": [
+-244.0,
+-156.0,
+443.0,
+560.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 4,
+"j": 6,
+"rect": [
+-144.0,
+-72.0,
+443.0,
+560.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 5,
+"j": 6,
+"rect": [
+-60.0,
+6.0,
+443.0,
+560.0
+],
+"recipe": "backdrop",
+"district": "Bayfront",
+"playable": false
+},
+{
+"i": 6,
+"j": 6,
+"rect": [
+18.0,
+152.0,
+443.0,
+560.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 7,
+"j": 6,
+"rect": [
+164.0,
+244.0,
+443.0,
+560.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 8,
+"j": 6,
+"rect": [
+256.0,
+343.66,
+443.0,
+560.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 9,
+"j": 6,
+"rect": [
+355.66,
+436.0,
+443.0,
+560.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 10,
+"j": 6,
+"rect": [
+448.0,
+554.0,
+443.0,
+560.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 11,
+"j": 6,
+"rect": [
+566.0,
+665.0,
+443.0,
+560.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+},
+{
+"i": 12,
+"j": 6,
+"rect": [
+695.0,
+760.0,
+443.0,
+560.0
+],
+"recipe": "backdrop",
+"district": "LasPalmas",
+"playable": false
+}
+],
+"footprints": [
+{
+"name": "condo",
+"rect": [
+-553.84,
+-479.16,
+-221.5,
+-167.4
+],
+"kind": "condo"
+},
+{
+"name": "garage",
+"rect": [
+-553.84,
+-479.16,
+-165.4,
+-126.5
+],
+"kind": "garage"
+},
+{
+"name": "office",
+"rect": [
+-444.84,
+-365.66,
+-221.5,
+-175.5
+],
+"kind": "office"
+},
+{
+"name": "office",
+"rect": [
+-444.84,
+-365.66,
+-172.5,
+-126.5
+],
+"kind": "office"
+},
+{
+"name": "condo",
+"rect": [
+-344.34,
+-260.66,
+-221.5,
+-167.4
+],
+"kind": "condo"
+},
+{
+"name": "garage",
+"rect": [
+-344.34,
+-260.66,
+-165.4,
+-126.5
+],
+"kind": "garage"
+},
+{
+"name": "office",
+"rect": [
+-239.34,
+-160.66,
+-221.5,
+-175.5
+],
+"kind": "office"
+},
+{
+"name": "office",
+"rect": [
+-239.34,
+-160.66,
+-172.5,
+-126.5
+],
+"kind": "office"
+},
+{
+"name": "office",
+"rect": [
+-139.34,
+-76.5,
+-221.5,
+-175.5
+],
+"kind": "office"
+},
+{
+"name": "office",
+"rect": [
+-139.34,
+-76.5,
+-172.5,
+-126.5
+],
+"kind": "office"
+},
+{
+"name": "garage",
+"rect": [
+-55.5,
+1.5,
+-221.5,
+-179.75
+],
+"kind": "garage"
+},
+{
+"name": "House",
+"rect": [
+23.5,
+34.5,
+-215.7,
+-203.7
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+39.1,
+50.1,
+-216.5,
+-204.5
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+56.6,
+67.6,
+-216.4,
+-204.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+70.7,
+81.7,
+-215.4,
+-203.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+88.3,
+99.3,
+-214.6,
+-202.6
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+103.9,
+114.9,
+-215.4,
+-203.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+118.8,
+129.8,
+-216.1,
+-204.1
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+136.0,
+147.0,
+-215.8,
+-203.8
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+23.9,
+34.9,
+-144.1,
+-132.1
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+40.4,
+51.4,
+-144.9,
+-132.9
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+55.0,
+66.0,
+-144.4,
+-132.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+70.7,
+81.7,
+-143.5,
+-131.5
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+86.9,
+97.9,
+-144.0,
+-132.0
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+104.2,
+115.2,
+-143.4,
+-131.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+118.3,
+129.3,
+-143.4,
+-131.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+134.8,
+145.8,
+-143.2,
+-131.2
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+170.9,
+181.9,
+-216.2,
+-204.2
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+188.8,
+199.8,
+-216.6,
+-204.6
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+207.0,
+218.0,
+-215.2,
+-203.2
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+225.0,
+236.0,
+-215.0,
+-203.0
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+171.9,
+182.9,
+-145.5,
+-133.5
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+189.1,
+200.1,
+-144.7,
+-132.7
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+208.6,
+219.6,
+-145.5,
+-133.5
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+226.5,
+237.5,
+-144.1,
+-132.1
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+262.4,
+273.4,
+-143.1,
+-131.1
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+278.4,
+289.4,
+-144.4,
+-132.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+294.3,
+305.3,
+-143.7,
+-131.7
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+309.8,
+320.8,
+-144.4,
+-132.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+326.6,
+337.6,
+-145.0,
+-133.0
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+362.9,
+373.9,
+-144.3,
+-132.3
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+382.0,
+393.0,
+-145.0,
+-133.0
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+398.6,
+409.6,
+-143.4,
+-131.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+417.1,
+428.1,
+-143.2,
+-131.2
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+453.3,
+464.3,
+-215.9,
+-203.9
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+470.6,
+481.6,
+-215.2,
+-203.2
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+486.4,
+497.4,
+-215.3,
+-203.3
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+503.4,
+514.4,
+-216.0,
+-204.0
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+519.4,
+530.4,
+-216.9,
+-204.9
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+537.6,
+548.6,
+-214.7,
+-202.7
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+454.8,
+465.8,
+-143.6,
+-131.6
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+469.8,
+480.8,
+-144.5,
+-132.5
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+486.6,
+497.6,
+-144.2,
+-132.2
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+503.7,
+514.7,
+-145.4,
+-133.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+520.2,
+531.2,
+-143.7,
+-131.7
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+536.0,
+547.0,
+-143.5,
+-131.5
+],
+"kind": "house"
+},
+{
+"name": "Calusa Trust Tower",
+"rect": [
+-553.84,
+-479.16,
+-105.5,
+-10.31
+],
+"kind": "calusa_trust"
+},
+{
+"name": "office",
+"rect": [
+-444.84,
+-365.66,
+-105.5,
+-54.15
+],
+"kind": "office"
+},
+{
+"name": "garage",
+"rect": [
+-444.84,
+-365.66,
+-52.15,
+-10.31
+],
+"kind": "garage"
+},
+{
+"name": "condo",
+"rect": [
+-344.34,
+-260.66,
+-105.5,
+-51.29
+],
+"kind": "condo"
+},
+{
+"name": "garage",
+"rect": [
+-344.34,
+-260.66,
+-49.29,
+-10.31
+],
+"kind": "garage"
+},
+{
+"name": "office",
+"rect": [
+-239.34,
+-160.66,
+-105.5,
+-59.41
+],
+"kind": "office"
+},
+{
+"name": "office",
+"rect": [
+-239.34,
+-160.66,
+-56.41,
+-10.31
+],
+"kind": "office"
+},
+{
+"name": "office",
+"rect": [
+-139.34,
+-76.5,
+-105.5,
+-59.41
+],
+"kind": "office"
+},
+{
+"name": "office",
+"rect": [
+-139.34,
+-76.5,
+-56.41,
+-10.31
+],
+"kind": "office"
+},
+{
+"name": "hotel",
+"rect": [
+-55.5,
+-28.0,
+-105.5,
+-81.5
+],
+"kind": "hotel"
+},
+{
+"name": "hotel",
+"rect": [
+-27.0,
+0.5,
+-105.5,
+-81.5
+],
+"kind": "hotel"
+},
+{
+"name": "hotel",
+"rect": [
+-55.5,
+-28.0,
+-34.31,
+-10.31
+],
+"kind": "hotel"
+},
+{
+"name": "hotel",
+"rect": [
+-27.0,
+0.5,
+-34.31,
+-10.31
+],
+"kind": "hotel"
+},
+{
+"name": "Parking",
+"rect": [
+-53.5,
+-0.5,
+-78.5,
+-37.31
+],
+"kind": "parking"
+},
+{
+"name": "House",
+"rect": [
+24.9,
+35.9,
+-99.2,
+-87.2
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+40.0,
+51.0,
+-99.8,
+-87.8
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+55.8,
+66.8,
+-100.3,
+-88.3
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+71.7,
+82.7,
+-99.0,
+-87.0
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+87.1,
+98.1,
+-100.9,
+-88.9
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+102.7,
+113.7,
+-99.9,
+-87.9
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+119.6,
+130.6,
+-99.0,
+-87.0
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+136.0,
+147.0,
+-99.5,
+-87.5
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+262.6,
+273.6,
+-98.5,
+-86.5
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+278.7,
+289.7,
+-100.4,
+-88.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+294.7,
+305.7,
+-98.7,
+-86.7
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+311.4,
+322.4,
+-99.2,
+-87.2
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+326.0,
+337.0,
+-98.6,
+-86.6
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+360.4,
+371.4,
+-99.2,
+-87.2
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+375.3,
+386.3,
+-98.8,
+-86.8
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+390.1,
+401.1,
+-100.7,
+-88.7
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+404.3,
+415.3,
+-98.5,
+-86.5
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+419.8,
+430.8,
+-99.6,
+-87.6
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+361.9,
+372.9,
+-28.0,
+-16.0
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+376.4,
+387.4,
+-28.0,
+-16.0
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+389.6,
+400.6,
+-28.8,
+-16.8
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+404.4,
+415.4,
+-27.8,
+-15.8
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+420.1,
+431.1,
+-29.3,
+-17.3
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+454.7,
+465.7,
+-99.5,
+-87.5
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+470.5,
+481.5,
+-100.7,
+-88.7
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+487.6,
+498.6,
+-99.5,
+-87.5
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+503.8,
+514.8,
+-100.4,
+-88.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+520.6,
+531.6,
+-100.3,
+-88.3
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+537.1,
+548.1,
+-100.5,
+-88.5
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+453.5,
+464.5,
+-28.5,
+-16.5
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+471.0,
+482.0,
+-28.0,
+-16.0
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+487.8,
+498.8,
+-28.3,
+-16.3
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+503.8,
+514.8,
+-27.3,
+-15.3
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+519.6,
+530.6,
+-27.1,
+-15.1
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+536.8,
+547.8,
+-28.6,
+-16.6
+],
+"kind": "house"
+},
+{
+"name": "One Bayshore",
+"rect": [
+-553.84,
+-479.16,
+11.0,
+100.34
+],
+"kind": "one_bayshore"
+},
+{
+"name": "City Hall",
+"rect": [
+-444.84,
+-365.66,
+11.0,
+100.34
+],
+"kind": "city_hall"
+},
+{
+"name": "The Sandpiper",
+"rect": [
+-344.34,
+-260.66,
+11.0,
+63.6
+],
+"kind": "sandpiper"
+},
+{
+"name": "garage",
+"rect": [
+-344.34,
+-260.66,
+65.6,
+100.34
+],
+"kind": "garage"
+},
+{
+"name": "hotel",
+"rect": [
+-239.34,
+-214.11,
+11.0,
+35.0
+],
+"kind": "hotel"
+},
+{
+"name": "hotel",
+"rect": [
+-213.11,
+-187.89,
+11.0,
+35.0
+],
+"kind": "hotel"
+},
+{
+"name": "hotel",
+"rect": [
+-186.89,
+-161.66,
+11.0,
+35.0
+],
+"kind": "hotel"
+},
+{
+"name": "hotel",
+"rect": [
+-239.34,
+-214.11,
+76.34,
+100.34
+],
+"kind": "hotel"
+},
+{
+"name": "hotel",
+"rect": [
+-213.11,
+-187.89,
+76.34,
+100.34
+],
+"kind": "hotel"
+},
+{
+"name": "hotel",
+"rect": [
+-186.89,
+-161.66,
+76.34,
+100.34
+],
+"kind": "hotel"
+},
+{
+"name": "Parking",
+"rect": [
+-237.34,
+-162.66,
+38.0,
+73.34
+],
+"kind": "parking"
+},
+{
+"name": "condo",
+"rect": [
+-139.34,
+-76.5,
+11.0,
+61.82
+],
+"kind": "condo"
+},
+{
+"name": "garage",
+"rect": [
+-139.34,
+-76.5,
+63.82,
+100.34
+],
+"kind": "garage"
+},
+{
+"name": "Parking",
+"rect": [
+-55.5,
+1.5,
+11.0,
+46.736000000000004
+],
+"kind": "parking"
+},
+{
+"name": "Sunfresh Market",
+"rect": [
+-55.5,
+1.5,
+46.74,
+100.34
+],
+"kind": "supermarket"
+},
+{
+"name": "Calusa Gas",
+"rect": [
+359.16,
+403.16,
+10.0,
+52.67
+],
+"kind": "gas"
+},
+{
+"name": "Meridian Pavilion",
+"rect": [
+-610.0,
+-585.16,
+114.0,
+220.0
+],
+"kind": "pavilion"
+},
+{
+"name": "pavilion_annex",
+"rect": [
+-505.16,
+-479.16,
+143.66,
+191.5
+],
+"kind": "pavilion_annex"
+},
+{
+"name": "Meridian Tower (Varga)",
+"rect": [
+-444.84,
+-365.66,
+123.66,
+211.5
+],
+"kind": "varga_tower"
+},
+{
+"name": "office",
+"rect": [
+-344.34,
+-304.0,
+123.66,
+211.5
+],
+"kind": "office"
+},
+{
+"name": "office",
+"rect": [
+-301.0,
+-260.66,
+123.66,
+211.5
+],
+"kind": "office"
+},
+{
+"name": "office",
+"rect": [
+-239.34,
+-160.66,
+123.66,
+166.08
+],
+"kind": "office"
+},
+{
+"name": "office",
+"rect": [
+-239.34,
+-160.66,
+169.08,
+211.5
+],
+"kind": "office"
+},
+{
+"name": "office",
+"rect": [
+-139.34,
+-76.5,
+123.66,
+166.08
+],
+"kind": "office"
+},
+{
+"name": "office",
+"rect": [
+-139.34,
+-76.5,
+169.08,
+211.5
+],
+"kind": "office"
+},
+{
+"name": "office",
+"rect": [
+-55.5,
+1.5,
+123.66,
+162.19
+],
+"kind": "office"
+},
+{
+"name": "Parking",
+"rect": [
+-55.5,
+1.5,
+164.188,
+211.5
+],
+"kind": "parking"
+},
+{
+"name": "House",
+"rect": [
+22.6,
+33.6,
+193.3,
+205.3
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+36.4,
+47.4,
+194.4,
+206.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+51.4,
+62.4,
+193.7,
+205.7
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+65.4,
+76.4,
+193.1,
+205.1
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+78.9,
+89.9,
+192.6,
+204.6
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+93.0,
+104.0,
+194.0,
+206.0
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+108.5,
+119.5,
+193.1,
+205.1
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+122.7,
+133.7,
+194.4,
+206.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+135.8,
+146.8,
+193.9,
+205.9
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+170.7,
+181.7,
+194.7,
+206.7
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+190.1,
+201.1,
+194.2,
+206.2
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+207.3,
+218.3,
+194.6,
+206.6
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+225.0,
+236.0,
+193.9,
+205.9
+],
+"kind": "house"
+},
+{
+"name": "Parque Delphine",
+"rect": [
+259.5,
+340.16,
+122.66,
+212.5
+],
+"kind": "park"
+},
+{
+"name": "House",
+"rect": [
+363.0,
+374.0,
+194.8,
+206.8
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+381.4,
+392.4,
+193.1,
+205.1
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+398.5,
+409.5,
+192.6,
+204.6
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+418.5,
+429.5,
+193.9,
+205.9
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+453.5,
+464.5,
+194.5,
+206.5
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+471.7,
+482.7,
+192.6,
+204.6
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+486.9,
+497.9,
+193.6,
+205.6
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+504.0,
+515.0,
+193.2,
+205.2
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+519.5,
+530.5,
+194.2,
+206.2
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+537.0,
+548.0,
+192.7,
+204.7
+],
+"kind": "house"
+},
+{
+"name": "Hotel Alcazar",
+"rect": [
+-553.84,
+-479.16,
+232.5,
+319.5
+],
+"kind": "alcazar"
+},
+{
+"name": "condo",
+"rect": [
+-444.84,
+-365.66,
+232.5,
+275.0
+],
+"kind": "condo"
+},
+{
+"name": "condo",
+"rect": [
+-444.84,
+-365.66,
+277.0,
+319.5
+],
+"kind": "condo"
+},
+{
+"name": "tower",
+"rect": [
+-344.34,
+-260.66,
+232.5,
+319.5
+],
+"kind": "tower"
+},
+{
+"name": "condo",
+"rect": [
+-239.34,
+-160.66,
+232.5,
+281.96
+],
+"kind": "condo"
+},
+{
+"name": "garage",
+"rect": [
+-239.34,
+-160.66,
+283.96,
+319.5
+],
+"kind": "garage"
+},
+{
+"name": "garage",
+"rect": [
+-139.34,
+-76.5,
+232.5,
+270.65
+],
+"kind": "garage"
+},
+{
+"name": "hotel",
+"rect": [
+-55.5,
+-28.0,
+232.5,
+256.5
+],
+"kind": "hotel"
+},
+{
+"name": "hotel",
+"rect": [
+-27.0,
+0.5,
+232.5,
+256.5
+],
+"kind": "hotel"
+},
+{
+"name": "hotel",
+"rect": [
+-55.5,
+-28.0,
+295.5,
+319.5
+],
+"kind": "hotel"
+},
+{
+"name": "hotel",
+"rect": [
+-27.0,
+0.5,
+295.5,
+319.5
+],
+"kind": "hotel"
+},
+{
+"name": "Parking",
+"rect": [
+-53.5,
+-0.5,
+259.5,
+292.5
+],
+"kind": "parking"
+},
+{
+"name": "House",
+"rect": [
+23.5,
+34.5,
+238.1,
+250.1
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+39.4,
+50.4,
+239.5,
+251.5
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+56.3,
+67.3,
+237.3,
+249.3
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+71.5,
+82.5,
+237.1,
+249.1
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+87.2,
+98.2,
+238.9,
+250.9
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+102.8,
+113.8,
+238.2,
+250.2
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+118.6,
+129.6,
+238.0,
+250.0
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+135.2,
+146.2,
+237.9,
+249.9
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+23.3,
+34.3,
+300.9,
+312.9
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+39.1,
+50.1,
+302.5,
+314.5
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+55.1,
+66.1,
+301.2,
+313.2
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+71.0,
+82.0,
+301.9,
+313.9
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+86.6,
+97.6,
+301.1,
+313.1
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+102.8,
+113.8,
+302.4,
+314.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+118.3,
+129.3,
+301.1,
+313.1
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+135.6,
+146.6,
+302.9,
+314.9
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+171.9,
+182.9,
+238.1,
+250.1
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+188.5,
+199.5,
+239.2,
+251.2
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+207.1,
+218.1,
+239.4,
+251.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+225.1,
+236.1,
+238.0,
+250.0
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+172.1,
+183.1,
+301.1,
+313.1
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+190.3,
+201.3,
+300.9,
+312.9
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+207.5,
+218.5,
+302.0,
+314.0
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+226.3,
+237.3,
+301.4,
+313.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+261.8,
+272.8,
+302.6,
+314.6
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+277.4,
+288.4,
+301.9,
+313.9
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+294.0,
+305.0,
+302.5,
+314.5
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+310.2,
+321.2,
+300.8,
+312.8
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+327.3,
+338.3,
+301.3,
+313.3
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+361.8,
+372.8,
+237.4,
+249.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+375.4,
+386.4,
+239.1,
+251.1
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+389.6,
+400.6,
+238.4,
+250.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+404.6,
+415.6,
+238.5,
+250.5
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+420.1,
+431.1,
+237.0,
+249.0
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+361.9,
+372.9,
+302.3,
+314.3
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+376.3,
+387.3,
+301.7,
+313.7
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+390.1,
+401.1,
+301.7,
+313.7
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+405.8,
+416.8,
+302.5,
+314.5
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+420.1,
+431.1,
+301.6,
+313.6
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+453.4,
+464.4,
+302.6,
+314.6
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+470.0,
+481.0,
+301.4,
+313.4
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+486.3,
+497.3,
+301.5,
+313.5
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+504.4,
+515.4,
+302.9,
+314.9
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+520.0,
+531.0,
+302.2,
+314.2
+],
+"kind": "house"
+},
+{
+"name": "House",
+"rect": [
+536.9,
+547.9,
+301.3,
+313.3
+],
+"kind": "house"
+},
+{
+"name": "construction",
+"rect": [
+-548.84,
+-508.34,
+345.5,
+375.5
+],
+"kind": "construction"
+},
+{
+"name": "construction",
+"rect": [
+-439.84,
+-399.34,
+345.5,
+375.5
+],
+"kind": "construction"
+},
+{
+"name": "construction",
+"rect": [
+-339.34,
+-298.84,
+345.5,
+375.5
+],
+"kind": "construction"
+},
+{
+"name": "construction",
+"rect": [
+-134.34,
+-99.84,
+345.5,
+375.5
+],
+"kind": "construction"
+},
+{
+"name": "construction",
+"rect": [
+-50.5,
+-22.0,
+345.5,
+375.5
+],
+"kind": "construction"
+},
+{
+"name": "construction",
+"rect": [
+-548.84,
+-508.34,
+452.66,
+482.66
+],
+"kind": "construction"
+},
+{
+"name": "construction",
+"rect": [
+-339.34,
+-298.84,
+452.66,
+482.66
+],
+"kind": "construction"
+},
+{
+"name": "construction",
+"rect": [
+-134.34,
+-99.84,
+452.66,
+482.66
+],
+"kind": "construction"
+}
+]
+}

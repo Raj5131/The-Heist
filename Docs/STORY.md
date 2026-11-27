@@ -7,26 +7,47 @@ two years after **Hurricane Delphine**. Everything here is original: names, plac
 
 ## 1. Premise (the one-paragraph pitch)
 
-Delphine drowned half of Port Alamar. What the water didn't take, the recovery did. **Celeste Varga**,
-the developer who led the rebuild, bought the flooded blocks of Las Palmas and the harbor for pennies
-through her **Meridian Foundation** relief fund, and she built a glass museum on the bay to celebrate
-the city's "rebirth." At its centre is the **Meridian Crown**, a 1715 Spanish treasure crown pulled from the
-wreck of the *Santa Lucía*. The man who actually found that wreck was **Tomás Navarro**, a salvage diver
-whose claim Varga's lawyers erased with a forged survey. His son **Eli** went to prison trying to prove it.
-Eli is out now. The crown is behind glass. And somewhere in Varga's building is the **black ledger** that
-records every family she bought out and every inspector she paid. The game is about deciding what you
-are really stealing, and who you are stealing it for.
+Delphine drowned half of Port Alamar. What the water didn't take, the recovery did. **Celeste Varga**, the
+developer who led the rebuild, sold six hundred people condos at **Meridian Shores** before the storm. After it,
+the sales company folded, the deposits went into her **Meridian Foundation**, and the foundation throws a gala
+every year in the glass **Meridian Pavilion** on the bay. **Eli Navarro** was one of the six hundred. He put
+everything into Unit 14C: his savings and his father's life insurance. Now he works the counter at a pawn shop,
+he's behind on rent, and he wants out: out of Port Alamar, out of the country, somewhere warm where nobody has
+heard of Meridian Shores, with enough money never to worry again. Once a year, on gala night, everything the
+foundation has taken in sits in one vault under the Pavilion. That vault is his way out.
+
+(Revised 2026-11-27 for the chapter campaign. Earlier drafts had Eli fresh out of prison over his father's
+salvage claim; the father, the crown and the black ledger remain as background and later-chapter material.)
 
 ## 2. Protagonist: Elias "Eli" Navarro (34)
 
-- Grew up on salvage boats in the Harbor District. Calm under water, impatient on land.
-- Four years ago he broke into the Meridian site office to recover his father's survey logs. He was caught,
-  the logs vanished from evidence, and he served four years at Calusa County Correctional.
-- His father drowned during Delphine trying to save the boat. Eli was inside and missed the funeral.
-- **What he says he wants:** to get his father's name back.
-- **What he actually needs:** to decide whether he is his father's son (a finder, not a taker) or the
-  thief Varga's lawyers said he was. The endings answer that question.
-- Skills the player grows into: diving, driving the harbor and the Glades, reading people.
+- Grew up around the Harbor District salvage boats. Calm under water, impatient on land.
+- Lost $38,000, his savings and his late father's insurance money, on a Meridian Shores deposit. The letter
+  says the deposit is "non-refundable under Section 14(c)".
+- Works the counter at Rosa Quintero's pawn shop on Avenida Flores. Behind on rent. Sleeps badly.
+- **What he says he wants:** his money back.
+- **What he actually wants:** to leave, for good, and live well somewhere far away. The heist is the way.
+- **What the endings ask:** what he's willing to become to get there, and who he leaves behind.
+- The motivation comes out in play: the eviction notice in his mail, the letter, what he tells Rosa when she
+  asks how business is, a postcard he keeps, what he says to June. Never a text dump.
+
+## Chapters (the campaign structure)
+
+| # | Chapter | Missions | Status |
+|---|---|---|---|
+| 1 | **Underwater** | Overdue (Rosa), Ventanita (June), Unlocked (Kenji), Old Debts (Dominic, Benny) | Playable |
+| 2 | **Phase Two** | Gala Season (Mara), Open House, Sentinel | Outlined |
+| 3 | **Storm Season** | Saltgrass (Alex), Fault Lines, Dry Run | Outlined |
+| 4 | **The Meridian Job** | The heist on gala night during Tropical Storm Ines | Outlined |
+| 5 | **Open Water** | The escape and the endings | Outlined |
+
+Missions start with the person who gives them (one giver at a time, in order). Choices that matter are
+recorded as decisions and change the crew:
+- **June** (planner) joins if you tell her you're in; otherwise she stays a contact.
+- **Kenji** (hacker) joins if you pay him; a promise keeps him open; brushing him off loses him.
+- **Dominic** (safecracker) joins if you pay toward his debt; giving him up to **Benny** loses Dominic and
+  gains Benny (fixer) and $200; lying to Benny keeps both at arm's length.
+- Later chapters add Mara (inside woman) and Alex (boat), with their own conditions.
 
 ## 3. Supporting cast
 

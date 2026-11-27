@@ -63,8 +63,11 @@ def leaf_yaw(dx, dy):
     return math.degrees(math.atan2(dy, dx)) + 90.0
 
 
-def door(leaf, frame, x, y, dx, dy, width, name, locked=False, z=0.0):
-    doors.append(dict(leaf=leaf, frame=frame, loc=[x, y, z], yaw=leaf_yaw(dx, dy), width=width, name=name, locked=locked))
+def door(leaf, frame, x, y, dx, dy, width, name, opens_into, locked=False, z=0.0):
+    """opens_into: a point in the space the door swings into. Room doors swing into their room;
+    doors to the outside (entrances, the back exit) swing out, away from the building."""
+    doors.append(dict(leaf=leaf, frame=frame, loc=[x, y, z], yaw=leaf_yaw(dx, dy), width=width, name=name, locked=locked,
+                      opens_into=list(opens_into)))
 
 
 def light(kind, x, y, z, lumens, kelvin=4000, radius=8.0, shadows=False, direction=(0, 0, -1), size=(0.5, 1.1), cone=(30, 55)):
@@ -85,13 +88,13 @@ place("SM_Lot_Ground", 0, 0)
 place("SM_RoadMarkings", 0, 0, shadow=False, collision="none")
 
 # Storefront double door (hinges at the jambs) and the interior doors.
-door("SM_Door_GlassLeaf", None, 7.1, 0.12, 1, 0, 0.9, "front door")
-door("SM_Door_GlassLeaf", None, 8.9, 0.12, -1, 0, 0.9, "front door")
-door("SM_Door_InteriorLeaf", "SM_DoorFrame_Interior", 12.3, 13.075, 1, 0, 0.9, "back room door")
-door("SM_Door_InteriorLeaf", "SM_DoorFrame_Interior", 11.675, 14.4, 0, 1, 0.9, "office door")
-door("SM_Door_InteriorLeaf", "SM_DoorFrame_Interior", 11.675, 20.5, 0, -1, 0.9, "storage room door")
-door("SM_Door_InteriorLeaf", "SM_DoorFrame_Narrow", 13.825, 14.3, 0, 1, 0.8, "restroom door")
-door("SM_Door_MetalLeaf", None, 12.25, 21.9, 1, 0, 1.0, "back door")
+door("SM_Door_GlassLeaf", None, 7.1, 0.12, 1, 0, 0.9, "front door", opens_into=(8.0, -2.5))          # out to the street
+door("SM_Door_GlassLeaf", None, 8.9, 0.12, -1, 0, 0.9, "front door", opens_into=(8.0, -2.5))
+door("SM_Door_InteriorLeaf", "SM_DoorFrame_Interior", 12.3, 13.075, 1, 0, 0.9, "back room door", opens_into=(12.7, 15.5))   # into the back hall
+door("SM_Door_InteriorLeaf", "SM_DoorFrame_Interior", 11.675, 14.4, 0, 1, 0.9, "office door", opens_into=(9.5, 15.5))
+door("SM_Door_InteriorLeaf", "SM_DoorFrame_Interior", 11.675, 20.5, 0, -1, 0.9, "storage room door", opens_into=(9.0, 21.0))
+door("SM_Door_InteriorLeaf", "SM_DoorFrame_Narrow", 13.825, 14.3, 0, 1, 0.8, "restroom door", opens_into=(15.0, 15.2))
+door("SM_Door_MetalLeaf", None, 12.25, 21.9, 1, 0, 1.0, "back door", opens_into=(12.7, 24.0))           # out to the alley
 
 # Facade details.
 for x in (5.2, 8.0, 10.8):
@@ -309,7 +312,7 @@ mesh_info = {}
 for name in sorted(used):
     obj = objects[name]
     export(obj)
-    mesh_info[name] = dict(tris=blender_kit.tri_count(obj), slots=[m.name for m in obj.data.materials],
+    mesh_info[name] = dict(tris=blender_kit.tri_count(obj), hash=blender_kit.mesh_hash(obj), slots=[m.name for m in obj.data.materials],
                            size=[round(v, 3) for v in obj.dimensions])
 
 # Assemble the block in the .blend (linked duplicates share mesh data).

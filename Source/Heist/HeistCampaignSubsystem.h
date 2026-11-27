@@ -46,6 +46,8 @@ public:
 	void LoadRosterFromTable(UDataTable* InRoster);
 
 	UFUNCTION(BlueprintCallable, Category = "Heist") bool RecruitMember(FName MemberId);
+	/** Recruited through the story (a choice, not a purchase). Ignores ids the planning model doesn't know. */
+	void RecruitFromStory(FName MemberId);
 	/** Reveals the member's secret motive and whether they are compromised. */
 	UFUNCTION(BlueprintCallable, Category = "Heist") bool InvestigateMember(FName MemberId);
 	UFUNCTION(BlueprintCallable, Category = "Heist") bool ScoutLocation(FName LocationId);

@@ -53,9 +53,20 @@ public:
 	// Menus
 	void OpenPauseMenu();
 	void ClosePauseMenu();
+	/** Dev check only: pause and show the Settings page or the HIGH confirmation. */
+	void DevOpenSettings(bool bConfirmHigh);
 	void OpenJournal();
 	void CloseJournal();
-	bool IsMenuOpen() const { return PauseMenu.IsValid() || Journal.IsValid(); }
+	bool IsMenuOpen() const { return PauseMenu.IsValid() || Journal.IsValid() || MapScreen.IsValid(); }
+
+	// Map and waypoint
+	void OpenMap();
+	void CloseMap();
+	bool IsMapOpen() const { return MapScreen.IsValid(); }
+	bool HasWaypoint() const { return bHasWaypoint; }
+	FVector2D GetWaypoint() const { return Waypoint; }
+	void SetWaypoint(const FVector2D& World);
+	void ClearWaypoint();
 	/** Saves to the active slot and reports the result on screen. */
 	bool SaveGame();
 	void ReturnToMainMenu(bool bSaveFirst);
@@ -115,7 +126,9 @@ private:
 	UPROPERTY() UInputAction* CrouchAction;
 	UPROPERTY() UInputAction* InteractAction;
 	UPROPERTY() UInputAction* PauseAction;
+	UPROPERTY() UInputAction* QuickSaveAction;
 	UPROPERTY() UInputAction* JournalAction;
+	UPROPERTY() UInputAction* MapAction;
 	UPROPERTY() UInputAction* ControlsAction;
 	UPROPERTY() TArray<UInputAction*> ChoiceActions;
 
@@ -123,6 +136,9 @@ private:
 	TSharedPtr<SWidget> HudHost;
 	TSharedPtr<SWidget> PauseMenu;
 	TSharedPtr<SWidget> Journal;
+	TSharedPtr<SWidget> MapScreen;
+	bool bHasWaypoint = false;
+	FVector2D Waypoint = FVector2D::ZeroVector;
 
 	TWeakInterfacePtr<IHeistInteractable> Focused;
 	TWeakObjectPtr<AActor> FocusedActor;

@@ -13,7 +13,7 @@ class HEIST_API UHeistSaveGame : public USaveGame
 
 public:
 	/** 0 = planning-only saves from the strategy prototype; 2 = open-world saves. */
-	static constexpr int32 CurrentVersion = 2;
+	static constexpr int32 CurrentVersion = 3;   // 3: chapters, decisions, crew
 	UPROPERTY(VisibleAnywhere) int32 SaveVersion = 0;
 	/** Which of the two title-screen slots owns this save. */
 	UPROPERTY(VisibleAnywhere) int32 SlotIndex = 0;

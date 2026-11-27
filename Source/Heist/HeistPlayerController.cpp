@@ -1,5 +1,7 @@
 #include "HeistPlayerController.h"
 
+#include "SHeistMapScreen.h"
+
 #include "Engine/Engine.h"
 #include "Engine/GameViewportClient.h"
 #include "Engine/LocalPlayer.h"
@@ -61,11 +63,17 @@ void AHeistPlayerController::BeginPlay()
 
 	Settings = FHeistSettings::Load();
 	Settings.ApplyGraphics();
+	Settings.ApplyToWorld(GetWorld());
 	LoadingProgress = SHeistStartScreen::HandOffProgress;
 
 	if (UHeistStorySubsystem* Story = GetStory())
 	{
 		Story->OnMissionCompleted.AddUObject(this, &AHeistPlayerController::HandleMissionCompleted);
+		Story->OnChapterCompleted.AddLambda([this](const FHeistChapterDef& Chapter)
+		{
+			if (Hud.IsValid()) { Hud->ShowChapterComplete(Chapter); }
+			SaveGame();
+		});
 		Story->OnToast.AddUObject(this, &AHeistPlayerController::HandleToast);
 	}
 
@@ -116,6 +124,16 @@ void AHeistPlayerController::SetupInputComponent()
 	Input->BindAction(CrouchAction, ETriggerEvent::Started, this, &AHeistPlayerController::OnCrouch);
 	Input->BindAction(InteractAction, ETriggerEvent::Started, this, &AHeistPlayerController::OnInteract);
 	Input->BindAction(PauseAction, ETriggerEvent::Started, this, &AHeistPlayerController::OnPause);
+	Input->BindActionValueLambda(MapAction, ETriggerEvent::Started, [this](const FInputActionValue&)
+	{
+		if (MapScreen.IsValid()) { CloseMap(); }
+		else if (bWorldReady && !PauseMenu.IsValid() && !Journal.IsValid() && !DialogueView.bActive) { OpenMap(); }
+	});
+	// F5: save to your slot any time you're free to move (not mid-conversation, not in a menu).
+	Input->BindActionValueLambda(QuickSaveAction, ETriggerEvent::Started, [this](const FInputActionValue&)
+	{
+		if (bWorldReady && !IsMenuOpen() && !DialogueView.bActive) { SaveGame(); }
+	});
 	Input->BindAction(JournalAction, ETriggerEvent::Started, this, &AHeistPlayerController::OnJournal);
 	Input->BindAction(ControlsAction, ETriggerEvent::Started, this, &AHeistPlayerController::ToggleControlsPanel);
 	for (int32 i = 0; i < ChoiceActions.Num(); ++i)
@@ -143,6 +161,8 @@ void AHeistPlayerController::BuildInput()
 	CrouchAction = MakeAction(TEXT("IA_Crouch"), EInputActionValueType::Boolean);
 	InteractAction = MakeAction(TEXT("IA_Interact"), EInputActionValueType::Boolean);
 	PauseAction = MakeAction(TEXT("IA_Pause"), EInputActionValueType::Boolean, true);
+	QuickSaveAction = MakeAction(TEXT("IA_QuickSave"), EInputActionValueType::Boolean);
+	MapAction = MakeAction(TEXT("IA_Map"), EInputActionValueType::Boolean, true);
 	JournalAction = MakeAction(TEXT("IA_Journal"), EInputActionValueType::Boolean, true);
 	ControlsAction = MakeAction(TEXT("IA_Controls"), EInputActionValueType::Boolean, true);
 
@@ -164,6 +184,9 @@ void AHeistPlayerController::BuildInput()
 	Mapping->MapKey(CrouchAction, EKeys::Gamepad_RightThumbstick);
 	Mapping->MapKey(InteractAction, EKeys::E);
 	Mapping->MapKey(InteractAction, EKeys::Gamepad_FaceButton_Left);
+	Mapping->MapKey(QuickSaveAction, EKeys::F5);
+	Mapping->MapKey(MapAction, EKeys::M);
+	Mapping->MapKey(MapAction, EKeys::Gamepad_Special_Left);
 	Mapping->MapKey(PauseAction, EKeys::Escape);
 	Mapping->MapKey(PauseAction, EKeys::P);
 	Mapping->MapKey(PauseAction, EKeys::Gamepad_Special_Right);
@@ -300,6 +323,12 @@ void AHeistPlayerController::PlayerTick(float DeltaTime)
 		if (!IsPaused()) { Story->AddPlayTime(DeltaTime); }
 	}
 	UpdateFocus();
+	// Arriving at a waypoint clears it.
+	if (bHasWaypoint && GetPawn() && FVector2D::Distance(FVector2D(GetPawn()->GetActorLocation()), Waypoint) < 1500.f)
+	{
+		ClearWaypoint();
+		HandleToast(LOCTEXT("Arrived", "Waypoint"), LOCTEXT("ArrivedBody", "You're here."));
+	}
 }
 
 void AHeistPlayerController::UpdateWorldLoading(float DeltaTime)
@@ -446,6 +475,7 @@ void AHeistPlayerController::ShowLine()
 	{
 		const FHeistDialogueChoice& Choice = Conversation.Choices[i];
 		if (!Choice.bEndsConversation && !Choice.Flag.IsNone() && Story && Story->HasFlag(Choice.Flag)) { continue; }
+		if (Choice.CostsCash > 0 && GetCash() < Choice.CostsCash) { continue; }   // can't offer money you don't have
 		DialogueView.Choices.Add(Choice.Label);
 		VisibleChoices.Add(i);
 	}
@@ -457,7 +487,7 @@ void AHeistPlayerController::PickDialogueChoice(int32 Index)
 {
 	if (!bChoicesShowing || !VisibleChoices.IsValidIndex(Index)) { return; }
 	const FHeistDialogueChoice& Choice = Conversation.Choices[VisibleChoices[Index]];
-	if (UHeistStorySubsystem* Story = GetStory()) { Story->SetFlag(Choice.Flag); }
+	if (UHeistStorySubsystem* Story = GetStory()) { Story->ApplyChoice(Choice); }
 	Queue = Choice.Response;
 	Queue.Insert(FHeistDialogueLine{ LOCTEXT("Eli", "Eli"), Choice.Label }, 0);
 	bEndAfterQueue = Choice.bEndsConversation;
@@ -504,11 +534,44 @@ void AHeistPlayerController::OpenPauseMenu()
 	RefreshInputMode();
 }
 
+void AHeistPlayerController::DevOpenSettings(bool bConfirmHigh)
+{
+	OpenPauseMenu();
+	if (PauseMenu.IsValid()) { StaticCastSharedPtr<SHeistPauseMenu>(PauseMenu)->DevShowSettings(bConfirmHigh); }
+}
+
 void AHeistPlayerController::ClosePauseMenu()
 {
 	RemoveMenuWidget(PauseMenu);
 	SetPause(false);
 	RefreshInputMode();
+}
+
+void AHeistPlayerController::OpenMap()
+{
+	if (MapScreen.IsValid()) { return; }
+	MapScreen = SNew(SHeistMapScreen).Owner(this);
+	ShowMenuWidget(MapScreen.ToSharedRef(), 45);
+	SetPause(true);
+	RefreshInputMode();
+}
+
+void AHeistPlayerController::CloseMap()
+{
+	RemoveMenuWidget(MapScreen);
+	SetPause(false);
+	RefreshInputMode();
+}
+
+void AHeistPlayerController::SetWaypoint(const FVector2D& World)
+{
+	bHasWaypoint = true;
+	Waypoint = World;
+}
+
+void AHeistPlayerController::ClearWaypoint()
+{
+	bHasWaypoint = false;
 }
 
 void AHeistPlayerController::OpenJournal()
@@ -529,7 +592,7 @@ void AHeistPlayerController::CloseJournal()
 
 void AHeistPlayerController::RefreshInputMode()
 {
-	TSharedPtr<SWidget> Menu = PauseMenu.IsValid() ? PauseMenu : Journal;
+	TSharedPtr<SWidget> Menu = PauseMenu.IsValid() ? PauseMenu : (Journal.IsValid() ? Journal : MapScreen);
 	if (Menu.IsValid())
 	{
 		FInputModeGameAndUI Mode;
@@ -579,6 +642,7 @@ void AHeistPlayerController::ApplySettings(const FHeistSettings& NewSettings)
 	Settings = NewSettings;
 	Settings.Save();
 	Settings.ApplyGraphics();
+	Settings.ApplyToWorld(GetWorld());
 	if (AHeistPlayerCharacter* C = GetHeistCharacter()) { C->SetFieldOfView(Settings.FieldOfView); }
 }
 

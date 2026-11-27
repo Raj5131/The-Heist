@@ -20,31 +20,31 @@ void SHeistLoadingScreen::Construct(const FArguments& InArgs)
 	ChildSlot
 	[
 		SNew(SBorder)
-		.BorderImage(HeistStyle::White())
-		.BorderBackgroundColor_Lambda([this]() { return FLinearColor(0.004f, 0.005f, 0.007f, Opacity.Get()); })
+		.BorderImage(HeistStyle::Solid())
+		.BorderBackgroundColor_Lambda([this]() { return HeistStyle::Black.CopyWithNewOpacity(Opacity.Get()); })
 		.Padding(0.f)
 		[
 			SNew(SVerticalBox)
 			+ SVerticalBox::Slot().FillHeight(1.f)
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
 			[
-				SNew(STextBlock).Text(InArgs._Heading).Font(HeistStyle::Font("BlackItalic", 44, 320)).ColorAndOpacity(Faded(HeistStyle::Bone))
+				SNew(STextBlock).Text(InArgs._Heading).Font(HeistStyle::Font("BlackItalic", 46, 60)).ColorAndOpacity(Faded(HeistStyle::White))
 			]
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 6.f, 0.f, 34.f)
 			[
-				SNew(STextBlock).Text(InArgs._Subheading).Font(HeistStyle::Font("Regular", 14, 160)).ColorAndOpacity(Faded(HeistStyle::Mist))
+				SNew(STextBlock).Text(InArgs._Subheading).Font(HeistStyle::Font("Bold", 13, 80)).ColorAndOpacity(Faded(HeistStyle::Turquoise))
 			]
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
 			[
 				SNew(SBox).WidthOverride(BarWidth).HeightOverride(4.f)
 				[
 					SNew(SOverlay)
-					+ SOverlay::Slot()[SNew(SBorder).BorderImage(HeistStyle::White()).BorderBackgroundColor_Lambda([this]() { return HeistStyle::Bone.CopyWithNewOpacity(0.12f * Opacity.Get()); })]
+					+ SOverlay::Slot()[SNew(SBorder).BorderImage(HeistStyle::Solid()).BorderBackgroundColor_Lambda([this]() { return HeistStyle::White.CopyWithNewOpacity(0.12f * Opacity.Get()); })]
 					+ SOverlay::Slot().HAlign(HAlign_Left)
 					[
 						SNew(SBox).WidthOverride_Lambda([this]() { return FOptionalSize(BarWidth * Shown); })
 						[
-							SNew(SBorder).BorderImage(HeistStyle::White()).BorderBackgroundColor_Lambda([this]() { return HeistStyle::Bone.CopyWithNewOpacity(0.9f * Opacity.Get()); })
+							SNew(SBorder).BorderImage(HeistStyle::Solid()).BorderBackgroundColor_Lambda([this]() { return HeistStyle::Turquoise.CopyWithNewOpacity(Opacity.Get()); })
 						]
 					]
 				]
@@ -56,7 +56,7 @@ void SHeistLoadingScreen::Construct(const FArguments& InArgs)
 					SNew(SHorizontalBox)
 					+ SHorizontalBox::Slot().FillWidth(1.f)
 					[
-						SNew(STextBlock).Text(LOCTEXT("Loading", "LOADING")).Font(HeistStyle::Font("Bold", 11, 300)).ColorAndOpacity(Faded(HeistStyle::Dim))
+						SNew(STextBlock).Text(LOCTEXT("Loading", "LOADING")).Font(HeistStyle::Font("Bold", 11, 120)).ColorAndOpacity(Faded(HeistStyle::Grey))
 					]
 					+ SHorizontalBox::Slot().AutoWidth()
 					[

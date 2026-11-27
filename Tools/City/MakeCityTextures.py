@@ -620,7 +620,139 @@ def guitar_finish():
     save_rgb(col, "T_Sunburst")
 
 
+# ---------------------------------------------------------------- Port Alamar beyond Las Palmas
+def pavers():
+    """Plaza and promenade pavers: 20 x 10 cm clay bricks in a herringbone-free running bond."""
+    rows, cols = 10, 5                       # 1 m texture: 10 courses of 0.1 m, 5 bricks of 0.2 m
+    ch, cw = S // rows, S // cols
+    ys, xs = np.mgrid[0:S, 0:S]
+    off = (ys // ch) % 2 * (cw // 2)
+    bx = (xs + off) // cw
+    by = ys // ch
+    rid = (bx * 73 + by * 151) % 97 / 97.0
+    tone = np.array([0.55, 0.36, 0.26])
+    col = tone[None, None, :] * (0.78 + 0.35 * rid[..., None])
+    jx = np.minimum((xs + off) % cw, cw - (xs + off) % cw)
+    jy = np.minimum(ys % ch, ch - ys % ch)
+    joint = np.clip(1.0 - np.minimum(jx, jy) / 3.0, 0, 1)
+    col = col * (1 - 0.55 * joint[..., None]) + 0.25 * joint[..., None]
+    wear = norm01(fbm(220, 4))
+    h = (1 - joint) * 0.8 + noise(1.0) * 0.2
+    save_set("Pavers", col, norm01(rid * 0.5 + wear * 0.5), norm01(0.6 + wear * 0.3 + joint * 0.4), np.maximum(joint, wear ** 3), h, 3.0)
+
+
+def water():
+    """Soft rolling ripples for the bay (normal + masks); the material pans two copies."""
+    h = fbm(70, 4, aniso=1.6) * 0.7 + fbm(18, 3) * 0.3
+    save_set("Water", None, norm01(h), np.full((S, S), 0.1), np.zeros((S, S)), h, 6.0)
+
+
+def city_signs():
+    """Signs for downtown and the Las Palmas back streets (see CityPlan.CITY_SIGNS)."""
+    import sys
+    sys.path.insert(0, HERE)
+    from CityPlan import CITY_SIGNS
+    for i, (name, (lines, bg, fg, style)) in enumerate(CITY_SIGNS.items()):
+        w, h = 1024, 256
+        if style in ("crown", "deco", "script"):
+            img = canvas(w, h, bg + (255,))
+            d = ImageDraw.Draw(img)
+            face = {"crown": "Futura.ttc", "deco": "Futura.ttc", "script": "SnellRoundhand.ttc"}[style]
+            size = 190 if style != "script" else 210
+            fnt = font(face, size)
+            while d.textbbox((0, 0), lines[0], font=fnt)[2] > w - 60 and size > 30:
+                size -= 6
+                fnt = font(face, size)
+            if style == "deco":  # neon tube glow: a soft halo under the letters
+                glow = canvas(w, h, (0, 0, 0, 0))
+                gd = ImageDraw.Draw(glow)
+                text_center(gd, (0, 0, w, h), lines[0], fnt, fg + (255,))
+                glow = glow.filter(ImageFilter.GaussianBlur(12))
+                img.alpha_composite(glow)
+            text_center(d, (0, 0, w, h), lines[0], fnt, fg + (255,))
+            img.convert("RGB").save(os.path.join(OUT, "T_%s.png" % name))
+            continue
+        if style == "street":
+            img = canvas(w, h, bg + (255,))
+            d = ImageDraw.Draw(img)
+            d.rectangle((10, 10, w - 11, h - 11), outline=fg + (255,), width=8)
+            text_center(d, (0, 0, w, h), lines[0], font("Arial Bold.ttf", 150), fg + (255,))
+            img.convert("RGB").save(os.path.join(OUT, "T_%s.png" % name))
+            continue
+        img = canvas(w, h, bg + (255,))
+        d = ImageDraw.Draw(img)
+        if style == "plaque":
+            d.rectangle((6, 6, w - 7, h - 7), outline=fg + (255,), width=4)
+            n = len(lines)
+            for k, line in enumerate(lines):
+                size = 92 if n == 1 else (70 if k == n - 1 else 46)
+                fnt = font("Baskerville.ttc", size)
+                while d.textbbox((0, 0), line, font=fnt)[2] > w - 80:
+                    size -= 4
+                    fnt = font("Baskerville.ttc", size)
+                y0 = k * h / n
+                text_center(d, (0, y0, w, y0 + h / n), line, fnt, fg + (255,))
+            img.convert("RGB").save(os.path.join(OUT, "T_%s.png" % name))
+            continue
+        d.rectangle((8, 8, w - 9, h - 9), outline=fg + (255,), width=6)
+        heads = ("Arial Black.ttf", "DIN Condensed Bold.ttf", "Arial Rounded Bold.ttf", "Copperplate.ttc")
+        head = heads[i % len(heads)]
+        main_h = h * (0.62 if len(lines) > 1 else 0.9)
+        size = int(main_h * 0.75)
+        fnt = font(head, size)
+        while d.textbbox((0, 0), lines[0], font=fnt)[2] > w - 70 and size > 20:
+            size -= 4
+            fnt = font(head, size)
+        text_center(d, (0, 10, w, 10 + main_h), lines[0], fnt, fg + (255,))
+        if len(lines) > 1:
+            sub = font("Arial Bold.ttf", int(h * 0.15))
+            while d.textbbox((0, 0), lines[1], font=sub)[2] > w - 70:
+                sub = font("Arial Bold.ttf", sub.size - 2)
+            text_center(d, (0, main_h, w, h - 14), lines[1], sub, fg + (255,))
+        weathered(img, 0.18, 300 + i).convert("RGB").save(os.path.join(OUT, "T_%s.png" % name))
+    print("city signs", len(CITY_SIGNS))
+
+
+def screens_and_plaque():
+    """Masked screens (MiMo cheese-hole wall, breeze block) and the Delphine memorial plaque."""
+    w = h = 512
+    img = canvas(w, h, (236, 234, 226, 255))
+    d = ImageDraw.Draw(img)
+    for j in range(4):
+        for i in range(4):
+            cx, cy = (i + 0.5 + 0.5 * (j % 2)) * w / 4, (j + 0.5) * h / 4
+            r = 38 + 14 * ((i + j) % 2)
+            d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(0, 0, 0, 0))
+    img.save(os.path.join(OUT, "T_Screen_CheeseHole.png"))
+    img = canvas(w, h, (226, 222, 210, 255))
+    d = ImageDraw.Draw(img)
+    for j in range(4):
+        for i in range(4):
+            x0, y0 = i * w / 4, j * h / 4
+            q = w / 4
+            d.ellipse((x0 + q * 0.18, y0 + q * 0.18, x0 + q * 0.82, y0 + q * 0.82), fill=(0, 0, 0, 0))
+            d.ellipse((x0 + q * 0.36, y0 + q * 0.36, x0 + q * 0.64, y0 + q * 0.64), fill=(226, 222, 210, 255))
+    img.save(os.path.join(OUT, "T_Screen_BreezeBlock.png"))
+    w, h = 1024, 716
+    img = canvas(w, h, (64, 56, 46, 255))
+    d = ImageDraw.Draw(img)
+    d.rectangle((12, 12, w - 13, h - 13), outline=(206, 180, 120, 255), width=6)
+    gold = (220, 196, 140, 255)
+    text_center(d, (0, 30, w, 130), "HURACÁN DELPHINE", font("Baskerville.ttc", 76), gold)
+    text_center(d, (0, 120, w, 180), "In memory of the neighbours we lost", font("Baskerville.ttc", 38), gold)
+    names = ["A. Barrios", "M. Castillo", "R. Delgado", "J. Esposito", "L. Fuentes", "C. Guerra", "T. Hall", "D. Ibarra",
+             "S. Jiménez", "P. Lindqvist", "E. Morales", "N. Ortega", "G. Peña", "H. Quiroga", "V. Rojas", "K. Sato"]
+    f = font("Baskerville.ttc", 34)
+    for k, nm in enumerate(names):
+        cx = (k % 4 + 0.5) * w / 4
+        cy = 230 + (k // 4) * 62
+        text_center(d, (cx - 120, cy, cx + 120, cy + 50), nm, f, gold)
+    text_center(d, (0, h - 140, w, h - 60), "Las Palmas se levanta", font("Baskerville.ttc", 44), gold)
+    weathered(img, 0.15, 77).convert("RGB").save(os.path.join(OUT, "T_Plaque_Delphine.png"))
+
+
 if __name__ == "__main__":
     stucco(); interior_paint(); concrete(); asphalt(); vinyl_tile(); ceiling_tile(); wood(); fabric(); slatwall(); ground(); grass()
     sign_quintero(); window_vinyl(); neon_open(); posters(); screens(); mural(); street_signs(); sign_meridian(); las_palmas_signs(); detail_graphics(); vignette(); exit_sign(); corkboard(); palm_frond(); guitar_finish()
+    pavers(); city_signs(); screens_and_plaque(); water()
     print("textures written to", OUT)

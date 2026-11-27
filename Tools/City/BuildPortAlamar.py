@@ -16,16 +16,35 @@ import unreal
 
 ROOT = unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_dir())
 _SRC = os.path.join(ROOT, "ArtSource", "City")
-# The pawn shop block and the Las Palmas street share one frame; merge them into one layout.
-_LAYOUTS = [json.load(open(os.path.join(_SRC, f))) for f in ("PawnShopLayout.json", "LasPalmasLayout.json") if os.path.exists(os.path.join(_SRC, f))]
-LAYOUT = dict(_LAYOUTS[0])
+# The pawn shop block and the Las Palmas street use the shop frame (shop_origin); the rest of the
+# city (CityLayout.json) uses the city frame. Everything is moved into the city frame here.
+_FILES = ("PawnShopLayout.json", "LasPalmasLayout.json", "CityLayout.json")
+_LAYOUTS = [(f, json.load(open(os.path.join(_SRC, f)))) for f in _FILES if os.path.exists(os.path.join(_SRC, f))]
+LAYOUT = dict(_LAYOUTS[0][1])
 LAYOUT["meshes"] = {}
-for _key in ("instances", "doors", "usables", "npcs", "areas", "blockers", "lights", "cameras"):
+_KEYS = ("instances", "doors", "usables", "npcs", "areas", "blockers", "lights", "cameras", "water")
+for _key in _KEYS:
     LAYOUT[_key] = []
-for _l in _LAYOUTS:
+
+
+def _shift(v, o):
+    return [v[0] + o[0], v[1] + o[1], v[2] + o[2]]
+
+
+for _f, _l in _LAYOUTS:
+    _o = _l.get("origin", _l.get("shop_origin", [0.0, 0.0, 0.0]))
+    _src = "City" if _f.startswith("City") else "LasPalmas"
     LAYOUT["meshes"].update(_l["meshes"])
-    for _key in ("instances", "doors", "usables", "npcs", "areas", "blockers", "lights", "cameras"):
-        LAYOUT[_key] += _l.get(_key, [])
+    for _key in _KEYS:
+        for _item in _l.get(_key, []):
+            _item = dict(_item, src=_src)
+            for _field in ("loc", "target", "min", "max"):
+                if _field in _item:
+                    _item[_field] = _shift(_item[_field], _o)
+            LAYOUT[_key].append(_item)
+    if "player_start" in _l:
+        LAYOUT["player_start"] = dict(_l["player_start"], loc=_shift(_l["player_start"]["loc"], _o))
+LAYOUT["shop_origin"] = [0.0, 0.0, 0.0]   # everything above is already in the city frame
 MESH_DST = "/Game/Art/City/Meshes"
 MAT_DST = "/Game/Art/City/Materials"
 MAP_MENU = "/Game/Maps/MainMenu"
@@ -95,10 +114,13 @@ def new_map(path, partitioned):
     return unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
 
 
-world = new_map(MAP_MENU, False)
-world.get_world_settings().set_editor_property("default_game_mode", unreal.HeistGameMode.static_class())
-levels.save_current_level()
-log("MainMenu saved")
+if not eal.does_asset_exist(MAP_MENU):  # the front-end map is built once and then kept
+    world = new_map(MAP_MENU, False)
+    world.get_world_settings().set_editor_property("default_game_mode", unreal.HeistGameMode.static_class())
+    unreal.EditorLoadingAndSavingUtils.save_map(world, MAP_MENU)
+    log("MainMenu created")
+else:
+    log("MainMenu kept")
 
 # ------------------------------------------------------------------ Port Alamar (World Partition)
 world = new_map(MAP_WORLD, True)
@@ -118,9 +140,13 @@ sc.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
 sc.set_editor_property("intensity", LAYOUT["sun"]["lux"])
 sc.set_editor_property("atmosphere_sun_light", True)
 sc.set_editor_property("light_source_angle", 0.53)
-sc.set_editor_property("dynamic_shadow_distance_movable_light", 9000.0)
+# Cascaded shadow maps near the player (detail), distance-field shadows beyond them so towers
+# throw long shadows across the city at almost no cost (mesh distance fields already exist).
+sc.set_editor_property("dynamic_shadow_distance_movable_light", 12000.0)
 sc.set_editor_property("dynamic_shadow_cascades", 3)
-sc.set_editor_property("cascade_distribution_exponent", 2.2)
+sc.set_editor_property("cascade_distribution_exponent", 2.4)
+sc.set_editor_property("use_ray_traced_distance_field_shadows", True)
+sc.set_editor_property("distance_field_shadow_distance", 60000.0)
 spawn(unreal.SkyAtmosphere, unreal.Vector(0, 0, 0), label="SkyAtmosphere", folder="Environment")
 sky = spawn(unreal.SkyLight, unreal.Vector(0, 0, 500), label="SkyLight", folder="Environment")
 skc = sky.light_component
@@ -132,9 +158,9 @@ skc.set_editor_property("lower_hemisphere_is_black", True)
 skc.set_editor_property("occlusion_max_distance", 3000.0)
 fog = spawn(unreal.ExponentialHeightFog, unreal.Vector(0, 0, -100), label="HeightFog", folder="Environment")
 fc = fog.component
-fc.set_editor_property("fog_density", 0.008)
-fc.set_editor_property("fog_height_falloff", 0.25)
-fc.set_editor_property("start_distance", 2500.0)
+fc.set_editor_property("fog_density", 0.012)       # Gulf haze: distant towers soften into the sky
+fc.set_editor_property("fog_height_falloff", 0.18)
+fc.set_editor_property("start_distance", 6000.0)
 
 ppv = spawn(unreal.PostProcessVolume, unreal.Vector(0, 0, 0), label="GlobalPostProcess", folder="Environment")
 ppv.set_editor_property("unbound", True)
@@ -167,10 +193,12 @@ ppv.set_editor_property("settings", s)
 
 # Inside the shop: the open sky is not visible, so cut sky (indirect) light that the coarse
 # distance fields let through, and grade toward the warm-white of the fluorescent troffers.
-inside = spawn(unreal.HeistInteriorVolume, P((8.0, 11.0, 1.7)), label="Interior_QuinteroPawn", folder="Environment")
+inside = spawn(unreal.HeistInteriorVolume, P((188.0, 21.0, 1.7)), label="Interior_QuinteroPawn", folder="Environment")
 inside.get_editor_property("box").set_box_extent(unreal.Vector(770.0, 1070.0, 170.0))
 
-for name, loc, radius in (("Showroom", (8.0, 7.0, 1.7), 1100), ("BackRooms", (9.0, 17.5, 1.7), 900), ("Street", (8.0, -8.0, 2.0), 3000)):
+for name, loc, radius in (("Showroom", (188.0, 17.0, 1.7), 1100), ("BackRooms", (189.0, 27.5, 1.7), 900), ("Street", (188.0, 2.0, 2.0), 3000),
+                          ("Bayshore", (-570.0, 50.0, 12.0), 15000), ("Calusa", (-462.0, 150.0, 12.0), 15000), ("Downtown", (-300.0, 0.0, 12.0), 15000),
+                          ("DowntownEast", (-120.0, 100.0, 12.0), 12000), ("CoralWay", (250.0, 112.0, 6.0), 12000), ("Bay", (-700.0, 150.0, 4.0), 20000)):
     cap = spawn(unreal.SphereReflectionCapture, P(loc), label="Reflection_" + name, folder="Environment")
     cap.capture_component.set_editor_property("influence_radius", float(radius))
 
@@ -193,12 +221,43 @@ FOLDERS = {"SM_LP_Ground": "LasPalmas/Ground", "SM_LP_Markings": "LasPalmas/Grou
            "SM_Lot_Ground": "Street", "SM_RoadMarkings": "Street", "SM_Street": "Street", "SM_Palm": "Street", "SM_Tree": "Street",
            "SM_Bus": "Street", "SM_Fire": "Street", "SM_Trash": "Street", "SM_Dumpster": "Street", "SM_DevBill": "Street", "SM_Wheel": "Street"}
 
+# HLOD: buildings and ground tiles are instanced into HLOD actors that stand in for them beyond
+# the streaming range (their lowest LOD at that distance); props are left out (culled by distance).
+hlod_layer = None
+try:
+    for cand in ("/Game/Maps/PortAlamar_HLODLayer_Instanced", "/Game/Maps/HLOD_CityInstanced"):
+        if eal.does_asset_exist(cand):
+            hlod_layer = unreal.load_asset(cand)
+            break
+    if hlod_layer is None:
+        hlod_layer = unreal.AssetToolsHelpers.get_asset_tools().create_asset("HLOD_CityInstanced", "/Game/Maps", unreal.HLODLayer, None)
+    hlod_layer.set_editor_property("layer_type", unreal.HLODLayerType.INSTANCING)
+    hlod_layer.set_editor_property("is_spatially_loaded", True)
+    hlod_layer.set_editor_property("cell_size", 51200)
+    hlod_layer.set_editor_property("loading_range", 400000.0)
+    hlod_layer.set_editor_property("parent_layer", None)
+    eal.save_loaded_asset(hlod_layer)
+    log("HLOD layer %s ready" % hlod_layer.get_path_name())
+except Exception as e:  # noqa: BLE001
+    log("WARNING HLOD layer setup failed: %s" % e)
+    hlod_layer = None
+
+CITY_FOLDERS = {"SM_City_Ground": "City/Ground", "SM_City_Marks": "City/Ground", "SM_City_Water": "City/Environment", "SM_City_FarLand": "City/Environment",
+                "SM_City_Mass": "City/Backdrop", "SM_City_Construction": "City/Backdrop", "SM_City_": "City/Buildings", "SM_House": "City/Houses",
+                "SM_Car_": "City/Cars", "SM_StreetLight": "City/Street", "SM_TrafficSignal": "City/Street", "SM_StopSign": "City/Street",
+                "SM_Palm": "City/Trees", "SM_RoyalPalm": "City/Trees", "SM_CoconutPalm": "City/Trees", "SM_TreeGrate": "City/Trees",
+                "SM_ChainLink": "City/Edge", "SM_City_Riprap": "City/Coast", "SM_City_Island": "City/Coast", "SM_City_Causeway": "City/Coast",
+                "SM_City_ShoreLand": "City/Coast", "SM_RoadBarrier": "City/Edge", "SM_FenceSign": "City/Edge"}
+
 count = 0
 for inst in LAYOUT["instances"]:
     m = mesh(inst["mesh"])
     if not m:
         continue
-    folder = next((f for k, f in FOLDERS.items() if inst["mesh"].startswith(k)), "QuinteroPawn/Props")
+    if inst.get("src") == "City":
+        folder = next((f for k, f in CITY_FOLDERS.items() if inst["mesh"].startswith(k)), "City/Props")
+    else:
+        folder = next((f for k, f in FOLDERS.items() if inst["mesh"].startswith(k)), "QuinteroPawn/Props")
     a = spawn(unreal.StaticMeshActor, P(inst["loc"]), yaw(inst["yaw"]), folder=folder)
     a.set_actor_label("%s_%03d" % (inst["mesh"][3:], count))
     c = a.static_mesh_component
@@ -217,7 +276,15 @@ for inst in LAYOUT["instances"]:
     if not inst["shadow"] or biggest < 0.12:
         c.set_editor_property("cast_shadow", False)
     if inst["collision"] == "none":
-        c.set_collision_enabled(unreal.CollisionEnabled.NO_COLLISION)
+        # A named profile: plain set_collision_enabled is overwritten by the default BlockAll
+        # profile when the level loads (water and markings were walkable because of that).
+        c.set_collision_profile_name("NoCollision")
+    if inst.get("always_loaded"):
+        a.set_editor_property("is_spatially_loaded", False)
+    if inst.get("hlod") and hlod_layer:
+        a.set_editor_property("hlod_layer", hlod_layer)
+    else:
+        a.set_editor_property("enable_auto_lod_generation", False)   # not part of any HLOD
     if inst.get("physics"):
         c.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
         c.set_collision_profile_name("PhysicsActor")
@@ -240,6 +307,11 @@ for i, d in enumerate(LAYOUT["doors"]):
     a.set_editor_property("leaf_width", d["width"] * 100.0)
     a.set_editor_property("door_name", d["name"])
     a.set_editor_property("locked", d["locked"])
+    if "opens_into" in d:
+        # Which side of the door plane the leaf swings into (+1 = the actor's local +X side).
+        ang = math.radians(d["yaw"])
+        side = (d["opens_into"][0] - d["loc"][0]) * math.cos(ang) + (d["opens_into"][1] - d["loc"][1]) * math.sin(ang)
+        a.set_editor_property("open_toward_x", 1.0 if side > 0 else -1.0)
 
 for u in LAYOUT["usables"]:
     a = spawn(unreal.HeistUsableActor, P(u["loc"]), yaw(u["yaw"]), "Usable_" + u["id"], "QuinteroPawn/Gameplay")
@@ -263,7 +335,8 @@ for n in LAYOUT["npcs"]:
     a = spawn(unreal.HeistNPC, loc, yaw(n["yaw"]), "NPC_" + n["id"], "QuinteroPawn/Gameplay")
     a.set_editor_property("npc_id", n["id"])
     a.set_editor_property("display_name", n["name"])
-    a.set_editor_property("body_tint", unreal.LinearColor(0.36, 0.12, 0.10, 1.0))
+    t = n.get("tint", [0.36, 0.12, 0.10])
+    a.set_editor_property("body_tint", unreal.LinearColor(t[0], t[1], t[2], 1.0))
 
 ps = LAYOUT["player_start"]
 loc = P(ps["loc"])
@@ -293,6 +366,65 @@ for i, b in enumerate(LAYOUT["blockers"]):
     a.static_mesh_component.set_editor_property("cast_shadow", False)
     a.static_mesh_component.set_collision_profile_name("BlockAll")
 
+# Swimmable water: AHeistWaterBody boxes (the top is the surface), always loaded.
+for i, w in enumerate(LAYOUT["water"]):
+    lo, hi = P(w["min"]), P(w["max"])
+    mn = unreal.Vector(min(lo.x, hi.x), min(lo.y, hi.y), min(lo.z, hi.z))
+    mx = unreal.Vector(max(lo.x, hi.x), max(lo.y, hi.y), max(lo.z, hi.z))
+    a = spawn(unreal.HeistWaterBody, unreal.Vector((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, (mn.z + mx.z) / 2), label="Water_%d" % i, folder="City/Environment")
+    a.get_editor_property("bounds").set_box_extent(unreal.Vector((mx.x - mn.x) / 2, (mx.y - mn.y) / 2, (mx.z - mn.z) / 2))
+    a.set_editor_property("is_spatially_loaded", False)
+log("water bodies: %d" % len(LAYOUT["water"]))
+
+# Map data for the minimap and the pause map: every NPC, area and usable object, and the street grid
+# for routes. Always loaded, so markers work for parts of the city that have not streamed in.
+import sys as _sys
+_sys.path.insert(0, os.path.join(ROOT, "Tools", "City"))
+import CityPlan as _CP  # noqa: E402
+_kind = unreal.HeistMapPointKind
+_K_NPC = getattr(_kind, "NPC", None) or getattr(_kind, "Npc")
+_K_AREA = getattr(_kind, "AREA", None) or getattr(_kind, "Area")
+_K_OBJ = getattr(_kind, "OBJECT", None) or getattr(_kind, "Object")
+
+
+def _point(pid, name, loc, kind):
+    p = unreal.HeistMapPoint()
+    p.set_editor_property("id", pid)
+    p.set_editor_property("name", name)
+    p.set_editor_property("location", loc)
+    p.set_editor_property("kind", kind)
+    return p
+
+
+_points = []
+for n in LAYOUT["npcs"]:
+    _points.append(_point(n["id"], n["name"], P(n["loc"]), _K_NPC))
+for ar in LAYOUT["areas"]:
+    c = [(ar["min"][i] + ar["max"][i]) / 2 for i in range(3)]
+    _points.append(_point(ar["id"], ar["name"], P(c), _K_AREA))
+for u in LAYOUT["usables"]:
+    _points.append(_point(u["id"], u.get("prompt", u["id"]), P(u["loc"]), _K_OBJ))
+_streets = []
+for st in _CP.STREETS:
+    m = unreal.HeistMapStreet()
+    if st.axis == "x":
+        m.set_editor_property("along_x", True)
+        m.set_editor_property("c", -st.c * 100.0)
+        m.set_editor_property("lo", st.lo * 100.0)
+        m.set_editor_property("hi", st.hi * 100.0)
+    else:
+        m.set_editor_property("along_x", False)
+        m.set_editor_property("c", st.c * 100.0)
+        m.set_editor_property("lo", -st.hi * 100.0)
+        m.set_editor_property("hi", -st.lo * 100.0)
+    _streets.append(m)
+md = spawn(unreal.HeistMapData, unreal.Vector(0, 0, 0), label="MapData", folder="Gameplay")
+md.set_editor_property("points", _points)
+md.set_editor_property("streets", _streets)
+md.set_editor_property("world_rect", unreal.Box2D(unreal.Vector2D(-120000.0, -135000.0), unreal.Vector2D(130000.0, 115000.0)))
+md.set_editor_property("is_spatially_loaded", False)
+log("map data: %d points, %d streets" % (len(_points), len(_streets)))
+
 # ------------------------------------------------------------------ lights
 for i, l in enumerate(LAYOUT["lights"]):
     cls = {"rect": unreal.RectLight, "spot": unreal.SpotLight, "point": unreal.PointLight}[l["type"]]
@@ -307,7 +439,8 @@ for i, l in enumerate(LAYOUT["lights"]):
     c.set_editor_property("temperature", float(l["kelvin"]))
     c.set_editor_property("cast_shadows", bool(l["shadows"]))
     # Interior lights switch off when the player is far away (outdoor ones reach further).
-    outdoor = l["loc"][1] < 0.3 or l["loc"][1] > 21.7 or l["loc"][2] > 4.0
+    ly = l["loc"][1] - 10.0  # shop frame y (the shop lights are authored in that frame)
+    outdoor = l.get("src") == "City" or ly < 0.3 or ly > 21.7 or l["loc"][2] > 4.0
     c.set_editor_property("max_draw_distance", 9000.0 if outdoor else 4500.0)
     c.set_editor_property("max_distance_fade_range", 1000.0)
     if l["type"] == "rect":

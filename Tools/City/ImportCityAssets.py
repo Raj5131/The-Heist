@@ -32,7 +32,7 @@ mel = unreal.MaterialEditingLibrary
 eal = unreal.EditorAssetLibrary
 tools = unreal.AssetToolsHelpers.get_asset_tools()
 # Every layout's meshes are imported (the pawn shop block and the Las Palmas street).
-LAYOUTS = [json.load(open(os.path.join(SRC, f))) for f in ("PawnShopLayout.json", "LasPalmasLayout.json") if os.path.exists(os.path.join(SRC, f))]
+LAYOUTS = [json.load(open(os.path.join(SRC, f))) for f in ("PawnShopLayout.json", "LasPalmasLayout.json", "CityLayout.json") if os.path.exists(os.path.join(SRC, f))]
 layout = dict(meshes={}, instances=[])
 for _l in LAYOUTS:
     layout["meshes"].update(_l["meshes"])
@@ -104,6 +104,19 @@ if os.path.exists(vig):
     log("vignette imported")
 
 
+# The in-game map (minimap and pause map): a UI texture with mips so the minimap stays clean when scaled.
+_map = os.path.join(ROOT, "ArtSource", "UI", "T_HeistMap.png")
+if os.path.exists(_map):
+    import_files([_map], "/Game/Art/UI")
+    m = unreal.load_asset("/Game/Art/UI/T_HeistMap")
+    m.set_editor_property("lod_group", unreal.TextureGroup.TEXTUREGROUP_UI)
+    m.set_editor_property("mip_gen_settings", unreal.TextureMipGenSettings.TMGS_SIMPLE_AVERAGE)
+    m.set_editor_property("never_stream", True)
+    m.set_editor_property("srgb", True)
+    eal.save_loaded_asset(m)
+    log("game map imported")
+
+
 def tex(name):
     path = name if name.startswith("/") else "%s/%s" % (TEX_DST, name)
     t = unreal.load_asset(path)
@@ -117,7 +130,18 @@ def new_material(name):
     path = "%s/%s" % (MAT_DST, name)
     if eal.does_asset_exist(path):
         eal.delete_asset(path)
-    return tools.create_asset(name, MAT_DST, unreal.Material, unreal.MaterialFactoryNew())
+    mat = tools.create_asset(name, MAT_DST, unreal.Material, unreal.MaterialFactoryNew())
+    # HLOD stand-ins draw buildings as instanced meshes: without this flag a packaged game would show
+    # the default material on every distant building.
+    for flag in ("used_with_instanced_static_meshes",):
+        try:
+            mat.set_editor_property(flag, True)
+        except Exception as e:  # noqa: BLE001
+            log("usage flag %s: %s" % (flag, e))
+    return mat
+
+
+NODE_INPUTS = {}
 
 
 def custom(mat, code, out_type, names, x, y, desc):
@@ -131,6 +155,7 @@ def custom(mat, code, out_type, names, x, y, desc):
         ci.set_editor_property("input_name", n)
         ins.append(ci)
     e.set_editor_property("inputs", ins)
+    NODE_INPUTS[e.get_name()] = list(names)
     return e
 
 
@@ -267,7 +292,196 @@ def build_emissive():
     return mat
 
 
-MASTERS = {"surface": build_surface(), "graphic": build_graphic(False), "masked": build_graphic(True), "glass": build_glass(), "emissive": build_emissive()}
+def build_curtain():
+    """Procedural facade: curtain wall (Mode 0) or punched windows in a wall (Mode 1), from metre UVs.
+
+    Per pane: a hashed tint, roughness and tiny normal tilt (so reflections break up like real
+    glazing), blinds lowered to a random height, and a few lit interiors (seen at dusk)."""
+    mat = new_material("M_HeistCurtainWall")
+    uv = mel.create_material_expression(mat, unreal.MaterialExpressionTextureCoordinate, -1500, 0)
+    names = [("PanelW", 1.5), ("FloorH", 3.6), ("SpandrelH", 0.9), ("MullionW", 0.08), ("Mode", 0.0), ("WinW", 0.45), ("WinZ0", 0.28),
+             ("WinZ1", 0.8), ("Seed", 0.0), ("Blinds", 0.45), ("LitChance", 0.12), ("GlassRough", 0.06), ("FrameRough", 0.4),
+             ("FrameMetal", 0.8), ("GlassMetal", 1.0), ("TiltAmount", 0.035), ("LitIntensity", 6.0)]
+    p = {n: scalar(mat, n, v, -1300, -800 + i * 60) for i, (n, v) in enumerate(names)}
+    tint = vector(mat, "GlassTint", (0.20, 0.30, 0.38, 1), -1300, 300)
+    frame = vector(mat, "FrameColor", (0.5, 0.5, 0.52, 1), -1300, 400)
+    common = """
+float2 g = float2(UV.x / PanelW, UV.y / FloorH);
+float2 cell = floor(g);
+float2 f = frac(g);
+float h1 = frac(sin(dot(cell + Seed, float2(12.9898, 78.233))) * 43758.5453);
+float h2 = frac(sin(dot(cell + Seed * 1.7, float2(39.346, 11.135))) * 24634.6345);
+float h3 = frac(sin(dot(cell + Seed * 2.3, float2(73.156, 52.235))) * 13758.937);
+float2 aa = max(fwidth(g) * 1.2, 1e-4);
+float gx, gz;
+if (Mode < 0.5) {
+    float mx = 0.5 * MullionW / PanelW;
+    float sp = SpandrelH / FloorH;
+    gx = smoothstep(mx - aa.x, mx + aa.x, f.x) * (1 - smoothstep(1 - mx - aa.x, 1 - mx + aa.x, f.x));
+    gz = smoothstep(sp - aa.y, sp + aa.y, f.y) * (1 - smoothstep(0.985 - aa.y, 0.985 + aa.y, f.y));
+} else {
+    float wx = 0.5 * (1 - WinW);
+    gx = smoothstep(wx - aa.x, wx + aa.x, f.x) * (1 - smoothstep(1 - wx - aa.x, 1 - wx + aa.x, f.x));
+    gz = smoothstep(WinZ0 - aa.y, WinZ0 + aa.y, f.y) * (1 - smoothstep(WinZ1 - aa.y, WinZ1 + aa.y, f.y));
+}
+float glass = gx * gz;
+float top = (Mode < 0.5) ? 0.985 : WinZ1;
+float bot = (Mode < 0.5) ? SpandrelH / FloorH : WinZ0;
+float blindLine = lerp(top, bot + 0.15 * (top - bot), h2);
+float blind = (h3 < Blinds) ? smoothstep(blindLine - aa.y, blindLine + aa.y, f.y) * glass : 0.0;
+"""
+    a_node = custom(mat, common + """
+float3 gcol = GlassTint.rgb * (0.82 + 0.36 * h1);
+float3 bcol = float3(0.42, 0.41, 0.38) * (0.85 + 0.3 * h2);
+float3 col = lerp(FrameColor.rgb, lerp(gcol, bcol, blind * 0.8), glass);
+float rough = lerp(FrameRough, lerp(GlassRough * (0.6 + 0.8 * h1), 0.45, blind * 0.7), glass);
+return float4(col, rough);
+""", unreal.CustomMaterialOutputType.CMOT_FLOAT4, ["UV", "PanelW", "FloorH", "SpandrelH", "MullionW", "Mode", "WinW", "WinZ0", "WinZ1", "Seed", "Blinds",
+                                                   "GlassTint", "FrameColor", "GlassRough", "FrameRough"], -700, -300, "Facade colour")
+    b_node = custom(mat, common + """
+float lit = (h1 * 0.7 + h3 * 0.3 < LitChance) ? 1.0 : 0.0;
+float metal = lerp(FrameMetal, GlassMetal * (1 - 0.6 * blind), glass);
+float e = lit * glass * (1 - blind) * LitIntensity;
+return float4(metal, e, 0, 0);
+""", unreal.CustomMaterialOutputType.CMOT_FLOAT4, ["UV", "PanelW", "FloorH", "SpandrelH", "MullionW", "Mode", "WinW", "WinZ0", "WinZ1", "Seed", "Blinds",
+                                                   "LitChance", "FrameMetal", "GlassMetal", "LitIntensity"], -700, 100, "Facade metal and glow")
+    n_node = custom(mat, common + """
+float2 t = (float2(h1, h3) - 0.5) * 2.0 * TiltAmount * glass;
+return normalize(float3(t, 1.0));
+""", unreal.CustomMaterialOutputType.CMOT_FLOAT3, ["UV", "PanelW", "FloorH", "SpandrelH", "MullionW", "Mode", "WinW", "WinZ0", "WinZ1", "Seed", "Blinds", "TiltAmount"],
+        -700, 400, "Pane tilt")
+    for node in (a_node, b_node, n_node):
+        mel.connect_material_expressions(uv, "", node, "UV")
+        for nm in NODE_INPUTS[node.get_name()]:
+            if nm in p:
+                mel.connect_material_expressions(p[nm], "", node, nm)
+    mel.connect_material_expressions(tint, "", a_node, "GlassTint")
+    mel.connect_material_expressions(frame, "", a_node, "FrameColor")
+    mel.connect_material_property(mask(mat, a_node, "rgb", -300, -350), "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(mask(mat, a_node, "a", -300, -250), "", unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.connect_material_property(mask(mat, b_node, "r", -300, 50), "", unreal.MaterialProperty.MP_METALLIC)
+    glow = mel.create_material_expression(mat, unreal.MaterialExpressionMultiply, -300, 150)
+    mel.connect_material_expressions(mask(mat, b_node, "g", -500, 150), "", glow, "A")
+    mel.connect_material_expressions(vector(mat, "LitColor", (1.0, 0.78, 0.52, 1), -500, 220), "", glow, "B")
+    mel.connect_material_property(glow, "", unreal.MaterialProperty.MP_EMISSIVE_COLOR)
+    mel.connect_material_property(n_node, "", unreal.MaterialProperty.MP_NORMAL)
+    mel.recompile_material(mat)
+    eal.save_loaded_asset(mat)
+    return mat
+
+
+def build_water():
+    """Calusa Bay. Opaque and glossy (cheap), with:
+      * three travelling waves moving the vertices of the shore tiles (World Position Offset),
+      * normals from the same waves plus two panning ripple maps,
+      * a foam line where the water meets seawalls, pilings and hulls (global distance field),
+      * darker green-teal looking down, lighter and bluer at grazing angles."""
+    mat = new_material("M_HeistWater")
+    S = unreal.MaterialSamplerType
+    ntex = tex_object(mat, "RippleTex", tex("T_Water_N"), -1600, 300, S.SAMPLERTYPE_NORMAL)
+    noise = tex_object(mat, "FoamTex", tex("T_Concrete_M"), -1600, 400, S.SAMPLERTYPE_MASKS)
+    wp = mel.create_material_expression(mat, unreal.MaterialExpressionWorldPosition, -1600, 0)
+    tm = mel.create_material_expression(mat, unreal.MaterialExpressionTime, -1600, 100)
+    dist = mel.create_material_expression(mat, unreal.MaterialExpressionDistanceToNearestSurface, -1600, 200)
+    names = [("ScaleA", 900.0), ("ScaleB", 2300.0), ("SpeedA", 0.012), ("SpeedB", 0.007), ("NormalStrength", 0.55), ("Roughness", 0.05),
+             ("WaveHeight", 1.0), ("FoamWidth", 90.0)]
+    p = {n: scalar(mat, n, v, -1300, -500 + i * 60) for i, (n, v) in enumerate(names)}
+    deep = vector(mat, "DeepColor", (0.008, 0.035, 0.040, 1), -1300, -700)
+    graze = vector(mat, "GrazeColor", (0.045, 0.115, 0.125, 1), -1300, -620)
+    waves = """
+// Three travelling sine waves (direction xy, wavelength cm, amplitude cm, speed cm/s); returns
+// height and slope at a world position, shared by the vertex offset and the normal.
+float2 D[3] = { normalize(float2(0.8, 0.6)), normalize(float2(-0.3, 1.0)), normalize(float2(1.0, -0.45)) };
+float L[3] = { 1400.0, 730.0, 370.0 };
+float A[3] = { 11.0, 6.0, 3.0 };
+float h = 0; float2 g = 0;
+for (int i = 0; i < 3; i++) {
+    float k = 6.2831853 / L[i];
+    float c = sqrt(980.0 / k);
+    float ph = k * (dot(D[i], WP.xy) - c * Time * 0.35);
+    h += A[i] * Height * sin(ph);
+    g += A[i] * Height * k * cos(ph) * D[i];
+}
+"""
+    wpo = custom(mat, waves + "return float3(0, 0, h);", unreal.CustomMaterialOutputType.CMOT_FLOAT3, ["WP", "Time", "Height"], -700, 500, "Waves")
+    nrm = custom(mat, waves + """
+float2 uva = WP.xy / ScaleA + float2(Time * SpeedA, Time * SpeedA * 0.6);
+float2 uvb = WP.xy / ScaleB + float2(-Time * SpeedB * 0.7, Time * SpeedB);
+float3 a = Texture2DSample(RippleTex, RippleTexSampler, uva).rgb * 2 - 1;
+float3 b = Texture2DSample(RippleTex, RippleTexSampler, uvb).rgb * 2 - 1;
+float2 xy = (a.xy + b.xy) * Strength - g;
+return normalize(float3(xy, 1.0));
+""", unreal.CustomMaterialOutputType.CMOT_FLOAT3, ["RippleTex", "WP", "Time", "Height", "ScaleA", "ScaleB", "SpeedA", "SpeedB", "Strength"], -700, 200, "Wave normal")
+    foam = custom(mat, """
+float n = Texture2DSample(FoamTex, FoamTexSampler, WP.xy / 300.0 + float2(Time * 0.01, 0)).r;
+float edge = saturate(1.0 - Dist / max(Width, 1.0));
+return saturate(edge * edge * 1.6 - (1.0 - n) * 0.6);
+""", unreal.CustomMaterialOutputType.CMOT_FLOAT1, ["FoamTex", "WP", "Time", "Dist", "Width"], -700, -100, "Shore foam")
+    for node, conns in ((wpo, (("WP", wp), ("Time", tm), ("Height", p["WaveHeight"]))),
+                        (nrm, (("RippleTex", ntex), ("WP", wp), ("Time", tm), ("Height", p["WaveHeight"]), ("ScaleA", p["ScaleA"]), ("ScaleB", p["ScaleB"]),
+                               ("SpeedA", p["SpeedA"]), ("SpeedB", p["SpeedB"]), ("Strength", p["NormalStrength"]))),
+                        (foam, (("FoamTex", noise), ("WP", wp), ("Time", tm), ("Dist", dist), ("Width", p["FoamWidth"])))):
+        for n, src in conns:
+            mel.connect_material_expressions(src, "", node, n)
+    fres = mel.create_material_expression(mat, unreal.MaterialExpressionFresnel, -700, -300)
+    col = mel.create_material_expression(mat, unreal.MaterialExpressionLinearInterpolate, -450, -450)
+    mel.connect_material_expressions(deep, "", col, "A")
+    mel.connect_material_expressions(graze, "", col, "B")
+    mel.connect_material_expressions(fres, "", col, "Alpha")
+    white = vector(mat, "FoamColor", (0.75, 0.78, 0.78, 1), -700, -500)
+    col2 = mel.create_material_expression(mat, unreal.MaterialExpressionLinearInterpolate, -250, -400)
+    mel.connect_material_expressions(col, "", col2, "A")
+    mel.connect_material_expressions(white, "", col2, "B")
+    mel.connect_material_expressions(foam, "", col2, "Alpha")
+    rough = mel.create_material_expression(mat, unreal.MaterialExpressionLinearInterpolate, -250, -200)
+    mel.connect_material_expressions(p["Roughness"], "", rough, "A")
+    one = mel.create_material_expression(mat, unreal.MaterialExpressionConstant, -450, -150)
+    one.set_editor_property("r", 0.7)
+    mel.connect_material_expressions(one, "", rough, "B")
+    mel.connect_material_expressions(foam, "", rough, "Alpha")
+    mel.connect_material_property(col2, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(rough, "", unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.connect_material_property(scalar(mat, "Specular", 0.8, -250, 0), "", unreal.MaterialProperty.MP_SPECULAR)
+    mel.connect_material_property(nrm, "", unreal.MaterialProperty.MP_NORMAL)
+    mel.connect_material_property(wpo, "", unreal.MaterialProperty.MP_WORLD_POSITION_OFFSET)
+    mel.recompile_material(mat)
+    eal.save_loaded_asset(mat)
+    return mat
+
+
+def build_water_far():
+    """The bay beyond the shore tiles (always loaded, horizon-wide): colour, fresnel and two panning ripple
+    maps only. No vertex waves and no distance-field foam: the plane fills much of the screen, so its
+    pixel cost must stay tiny, and nothing out there is close enough to show either."""
+    mat = new_material("M_HeistWaterFar")
+    S = unreal.MaterialSamplerType
+    ntex = tex_object(mat, "RippleTex", tex("T_Water_N"), -1200, 200, S.SAMPLERTYPE_NORMAL)
+    wp = mel.create_material_expression(mat, unreal.MaterialExpressionWorldPosition, -1200, 0)
+    tm = mel.create_material_expression(mat, unreal.MaterialExpressionTime, -1200, 100)
+    nrm = custom(mat, """
+float2 uva = WP.xy / 1800.0 + float2(Time * 0.008, Time * 0.005);
+float2 uvb = WP.xy / 4200.0 + float2(-Time * 0.004, Time * 0.006);
+float3 a = Texture2DSample(RippleTex, RippleTexSampler, uva).rgb * 2 - 1;
+float3 b = Texture2DSample(RippleTex, RippleTexSampler, uvb).rgb * 2 - 1;
+return normalize(float3((a.xy + b.xy) * 0.45, 1.0));
+""", unreal.CustomMaterialOutputType.CMOT_FLOAT3, ["RippleTex", "WP", "Time"], -700, 200, "Ripples")
+    for n, src in (("RippleTex", ntex), ("WP", wp), ("Time", tm)):
+        mel.connect_material_expressions(src, "", nrm, n)
+    fres = mel.create_material_expression(mat, unreal.MaterialExpressionFresnel, -700, -200)
+    col = mel.create_material_expression(mat, unreal.MaterialExpressionLinearInterpolate, -400, -300)
+    mel.connect_material_expressions(vector(mat, "DeepColor", (0.008, 0.035, 0.040, 1), -700, -400), "", col, "A")
+    mel.connect_material_expressions(vector(mat, "GrazeColor", (0.045, 0.115, 0.125, 1), -700, -320), "", col, "B")
+    mel.connect_material_expressions(fres, "", col, "Alpha")
+    mel.connect_material_property(col, "", unreal.MaterialProperty.MP_BASE_COLOR)
+    mel.connect_material_property(scalar(mat, "Roughness", 0.06, -400, 0), "", unreal.MaterialProperty.MP_ROUGHNESS)
+    mel.connect_material_property(scalar(mat, "Specular", 0.8, -400, 60), "", unreal.MaterialProperty.MP_SPECULAR)
+    mel.connect_material_property(nrm, "", unreal.MaterialProperty.MP_NORMAL)
+    mel.recompile_material(mat)
+    eal.save_loaded_asset(mat)
+    return mat
+
+
+MASTERS = {"curtain": build_curtain(), "water": build_water(), "waterfar": build_water_far(), "surface": build_surface(), "graphic": build_graphic(False), "masked": build_graphic(True), "glass": build_glass(), "emissive": build_emissive()}
 log("masters built")
 
 # ------------------------------------------------------------------ material instances
@@ -291,6 +505,20 @@ def glass(opacity, tint=(0.85, 0.92, 0.92), rough=0.04):
 
 def light_mat(color, intensity):
     return dict(kind="emissive", Color=color, Intensity=intensity)
+
+
+def curtain(tint, frame=(0.5, 0.5, 0.52), floor_h=3.6, spandrel=0.9, panel=1.5, seed=0.0, rough=0.06, blinds=0.45, metal=1.0):
+    return dict(kind="curtain", GlassTint=tint, FrameColor=frame, FloorH=floor_h, SpandrelH=spandrel, PanelW=panel, Seed=seed,
+                GlassRough=rough, Blinds=blinds, GlassMetal=metal, Mode=0.0)
+
+
+def punched(wall, seed=0.0, panel=3.0, floor_h=3.2, win_w=0.45, z0=0.28, z1=0.8):
+    return dict(kind="curtain", GlassTint=(0.10, 0.13, 0.15), FrameColor=wall, FloorH=floor_h, PanelW=panel, Seed=seed, Mode=1.0,
+                WinW=win_w, WinZ0=z0, WinZ1=z1, FrameRough=0.88, FrameMetal=0.0, GlassMetal=0.55, GlassRough=0.08, Blinds=0.55, TiltAmount=0.02)
+
+
+def car_paint(color, metal=0.0, rough=0.16):
+    return surf(color, "WallPaint", 1.0, (rough, rough + 0.08), 0.02, 0.05, 0.03, metal=metal, nstr=0.05)
 
 
 # Linear albedos chosen from measured real-world values (stucco ~0.6, asphalt ~0.1, etc.).
@@ -412,6 +640,53 @@ MI = {
     "ExitSign": graphic("T_ExitSign", 220.0, 0.3),
     "CorkBoard": graphic("T_CorkBoard", 0.0, 0.85),
     "PalmFrond": graphic("T_PalmFrond", 0.0, 0.65, masked=True, tint=(0.85, 0.9, 0.8)),
+    # Port Alamar beyond Las Palmas (BuildCity.py)
+    "Curtain_Blue": curtain((0.20, 0.30, 0.38), seed=1.0),
+    "Curtain_Green": curtain((0.22, 0.34, 0.30), seed=2.0),
+    "Curtain_Silver": curtain((0.44, 0.46, 0.48), (0.62, 0.62, 0.64), seed=3.0, rough=0.08),
+    "Curtain_Bronze": curtain((0.30, 0.23, 0.16), (0.12, 0.10, 0.09), seed=4.0),
+    "Curtain_Teal": curtain((0.15, 0.32, 0.34), (0.78, 0.78, 0.76), seed=5.0),
+    "Curtain_Condo": curtain((0.24, 0.33, 0.36), (0.80, 0.80, 0.78), floor_h=3.2, spandrel=0.3, seed=6.0, blinds=0.6, metal=0.9),
+    "Punched_Cream": punched((0.74, 0.65, 0.50), 7.0),
+    "Punched_White": punched((0.80, 0.80, 0.77), 8.0, panel=2.5, win_w=0.5),
+    "Punched_Grey": punched((0.48, 0.48, 0.47), 9.0, panel=1.8, floor_h=3.6, win_w=0.6, z0=0.3, z1=0.85),
+    "Punched_Pink": punched((0.76, 0.52, 0.50), 10.0),
+    "Punched_Sand": punched((0.70, 0.60, 0.46), 11.0),
+    "Concrete_White": surf((0.62, 0.61, 0.58), "Concrete", 3.0, (0.6, 0.85), 0.15, 0.35, 0.3, nstr=0.4),
+    "Concrete_Raw": surf((0.45, 0.44, 0.42), "Concrete", 2.0, (0.75, 0.95), 0.3, 0.6, 0.5),
+    "Metal_Fin": surf((0.62, 0.63, 0.64), "BrushedSteel", 1.0, (0.25, 0.4), 0.1, 0.2, 0.2, metal=1.0, nstr=0.3, vault=True),
+    "Metal_PanelWhite": surf((0.75, 0.75, 0.74), "PowderCoat", 1.0, (0.3, 0.45), 0.1, 0.2, 0.2, nstr=0.3, vault=True),
+    "Rail_Glass": surf((0.10, 0.16, 0.17), "WallPaint", 1.0, (0.03, 0.08), 0.0, 0.0, 0.0, spec=1.0, nstr=0.1),
+    "Pool_Water": surf((0.04, 0.32, 0.40), "WallPaint", 1.0, (0.02, 0.05), 0.0, 0.0, 0.0, spec=1.0, nstr=0.2),
+    "Pavers": surf((1, 1, 1), "Pavers", 1.0, (0.6, 0.9), 0.3, 0.5, 0.4, color=True, nstr=1.0),
+    "Stucco_Lemon": surf((0.80, 0.72, 0.42), "Stucco", 2.0, (0.75, 0.95), 0.25, 0.5, 0.5, nstr=1.4),
+    "Stucco_Sand": surf((0.70, 0.60, 0.46), "Stucco", 2.0, (0.75, 0.95), 0.25, 0.5, 0.5, nstr=1.4),
+    "Stucco_Lavender": surf((0.62, 0.55, 0.70), "Stucco", 2.0, (0.75, 0.95), 0.25, 0.5, 0.5, nstr=1.4),
+    "Shingle_Grey": surf((0.22, 0.22, 0.23), "Asphalt", 0.8, (0.75, 0.95), 0.4, 0.6, 0.5, nstr=1.5),
+    "Metal_Roof": surf((0.55, 0.56, 0.57), "Slatwall", 0.6, (0.35, 0.55), 0.2, 0.5, 0.4, metal=0.8, nstr=1.0),
+    "Wood_Siding": surf((0.80, 0.78, 0.72), "Slatwall", 0.3, (0.5, 0.7), 0.2, 0.5, 0.4, nstr=1.2),
+    "Court_Green": surf((0.08, 0.25, 0.15), "Asphalt", 3.0, (0.6, 0.8), 0.2, 0.3, 0.3),
+    "Canvas_White": surf((0.82, 0.80, 0.76), "Fabric", 0.5, (0.8, 0.95), 0.1, 0.3),
+    "Car_White": car_paint((0.78, 0.78, 0.77)),
+    "Car_Silver": car_paint((0.55, 0.56, 0.57), metal=0.7, rough=0.22),
+    "Car_Black": car_paint((0.015, 0.015, 0.017), rough=0.1),
+    "Car_Red": car_paint((0.45, 0.03, 0.03)),
+    "Car_Blue": car_paint((0.03, 0.08, 0.28)),
+    "Car_Grey": car_paint((0.18, 0.18, 0.19), metal=0.5, rough=0.22),
+    "Car_Sand": car_paint((0.55, 0.48, 0.36)),
+    "Car_Teal": car_paint((0.04, 0.24, 0.25)),
+    "Car_Taxi": car_paint((0.70, 0.50, 0.03)),
+    "Car_Glass": surf((0.01, 0.012, 0.014), "WallPaint", 1.0, (0.03, 0.06), 0.0, 0.0, 0.0, spec=1.0, nstr=0.05),
+    "Car_LightFront": surf((0.80, 0.80, 0.78), "WallPaint", 1.0, (0.05, 0.1), 0.0, 0.0, 0.0, spec=1.0),
+    "Car_LightRear": surf((0.50, 0.02, 0.02), "WallPaint", 1.0, (0.05, 0.1), 0.0, 0.0, 0.0, spec=1.0),
+    "Signal_Red": light_mat((1.0, 0.08, 0.04), 400.0),
+    "Signal_Off": surf((0.02, 0.02, 0.02), "WallPaint", 1.0, (0.1, 0.2), 0.0, 0.0, 0.0),
+    "Light_Crown": light_mat((0.75, 0.88, 1.0), 80.0),
+    "Water_Bay": dict(kind="water"),
+    "Water_Far": dict(kind="waterfar"),
+    "Plaque_Delphine": graphic("T_Plaque_Delphine", 0.0, 0.4),
+    "Screen_CheeseHole": graphic("T_Screen_CheeseHole", 0.0, 0.85, masked=True),
+    "Screen_BreezeBlock": graphic("T_Screen_BreezeBlock", 0.0, 0.9, masked=True),
 }
 
 
@@ -423,6 +698,9 @@ try:
     for _name in _SIGNS:
         if _name != "StopSign":
             MI[_name] = graphic("T_" + _name, 0.0, 0.55)
+    from CityPlan import CITY_SIGNS as _CS
+    for _name, (_l, _bg, _fg, _style) in _CS.items():
+        MI[_name] = graphic("T_" + _name, {"deco": 40.0, "script": 40.0, "crown": 6.0}.get(_style, 0.0), 0.5)
 except ImportError as _e:
     log("Las Palmas sign data missing: %s" % _e)
 
@@ -462,8 +740,29 @@ if brass:
 
 # ------------------------------------------------------------------ meshes
 mesh_dir = os.path.join(SRC, "Meshes")
-names = sorted(layout["meshes"].keys())
-tasks = import_files([os.path.join(mesh_dir, n + ".glb") for n in names], MESH_DST)
+all_names = sorted(layout["meshes"].keys())
+# Incremental import: a mesh is re-imported only when its geometry hash (written by the Blender
+# scripts) or, for meshes without one, its .glb modification time changed since the last import,
+# or when the asset is missing. Pass -HeistFullImport to re-import everything.
+CACHE = os.path.join(ROOT, "Saved", "ImportCache.json")
+cache = json.load(open(CACHE)) if os.path.exists(CACHE) and "-HeistFullImport" not in unreal.SystemLibrary.get_command_line() else {}
+
+
+def mesh_key(n):
+    info = layout["meshes"][n]
+    if info.get("hash"):
+        return info["hash"]
+    f = os.path.join(mesh_dir, n + ".glb")
+    return "mtime:%d" % int(os.path.getmtime(f)) if os.path.exists(f) else "missing"
+
+
+def asset_exists(n):
+    return eal.does_asset_exist("%s/%s/StaticMeshes/%s" % (MESH_DST, n, n)) or eal.does_asset_exist("%s/%s" % (MESH_DST, n))
+
+
+names = [n for n in all_names if cache.get(n) != mesh_key(n) or not asset_exists(n)]
+log("meshes to import: %d of %d (unchanged skipped)" % (len(names), len(all_names)))
+tasks = import_files([os.path.join(mesh_dir, n + ".glb") for n in names], MESH_DST) if names else []
 
 physics_meshes = {i["mesh"] for i in layout["instances"] if i.get("physics")}
 # The subsystem is not available in every commandlet; the older library has the same calls.
@@ -491,7 +790,7 @@ for n in names:
             missing_slots.add(sname)
     # Collision: boxes for physics props, the render mesh itself for static geometry.
     body = mesh.get_editor_property("body_setup")
-    if n in physics_meshes:
+    if n in physics_meshes or n.startswith("SM_Car_"):
         sm_sub.remove_collisions(mesh)
         sm_sub.add_simple_collisions(mesh, unreal.ScriptingCollisionShapeType.BOX)
         if body:
@@ -501,12 +800,13 @@ for n in names:
     # Distance fields: sharper for the big architectural pieces (sky occlusion indoors).
     try:
         bs = sm_sub.get_lod_build_settings(mesh, 0)
-        bs.set_editor_property("distance_field_resolution_scale", 3.0 if n in ("SM_PawnShop_Shell", "SM_Lot_Ground", "SM_PawnShop_Ceiling") else 1.0)
+        flat = n.startswith(("SM_City_Marks", "SM_City_Water", "SM_City_FarLand", "SM_Car_", "SM_City_Island", "SM_City_Causeway"))
+        bs.set_editor_property("distance_field_resolution_scale", 3.0 if n in ("SM_PawnShop_Shell", "SM_Lot_Ground", "SM_PawnShop_Ceiling") else (0.0 if flat else 1.0))
         sm_sub.set_lod_build_settings(mesh, 0, bs)
     except Exception as e:  # noqa: BLE001
         log("build settings %s: %s" % (n, e))
     # LODs for anything detailed enough to benefit.
-    if layout["meshes"][n]["tris"] > 1500 and n not in ("SM_PawnShop_Shell", "SM_Lot_Ground"):
+    if layout["meshes"][n]["tris"] > 1500 and n not in ("SM_PawnShop_Shell", "SM_Lot_Ground") and not n.startswith(("SM_City_Ground", "SM_City_Marks", "SM_LP_Ground")):
         opts = unreal.EditorScriptingMeshReductionOptions()
         opts.set_editor_property("auto_compute_lod_screen_size", False)
         opts.set_editor_property("reduction_settings", [
@@ -527,6 +827,11 @@ for n in names:
         eal.delete_directory(folder)
         removed += 1
 log("meshes %d imported, %d temp material folders removed, missing slots: %s" % (len(names), removed, sorted(missing_slots)))
+for n in names:
+    if asset_exists(n):
+        cache[n] = mesh_key(n)
+os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+json.dump(cache, open(CACHE, "w"), indent=0)
 
 # Axis probe: tells BuildPortAlamar.py how glTF import mapped Blender axes.
 shell = unreal.load_asset("%s/SM_PawnShop_Shell/StaticMeshes/SM_PawnShop_Shell" % MESH_DST) or unreal.load_asset("%s/SM_PawnShop_Shell" % MESH_DST)

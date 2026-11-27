@@ -1,6 +1,6 @@
 # Development Progress
 
-Last updated: 2026-11-26. Keep this file current: completed features, work in progress, known bugs, next steps.
+Last updated: 2026-11-27. Keep this file current: completed features, work in progress, known bugs, next steps.
 
 ## Roadmap status
 
@@ -15,6 +15,213 @@ Last updated: 2026-11-26. Keep this file current: completed features, work in pr
 | 6 | Import to Unreal, streaming and optimisation | **Done for the first block** (World Partition map, LODs, culling) |
 | 7 | Initial playable experience (spawn, objective box, controls, Rosa, interactions, pause menu) | **Done** |
 | 8 | Two gameplay modes + storyline | **Started**: Free Roam / Storyline switch, NEXT MISSION, Mission 1 playable; missions 2-15 outlined |
+
+## Overhaul status and handoff
+
+The owner's full request is in `Docs/OVERHAUL_BRIEF.md` (stages 1-9). Each stage has its own branch
+(`stage-1-world`, `stage-2-graphics`, ...; each starts from the previous one). Nothing is merged to `main` without
+the owner. An hourly scheduled task resumes the work if a session stops (it checks `Saved/Agent/heartbeat`;
+create `Saved/Agent/STOP` to stop it). `Saved/Agent/rebuild.sh [noimport|noshots|shotsonly]` runs the incremental
+import, map build, HLOD build and the `-HeistShots` check in one go.
+
+| Stage | Status |
+|---|---|
+| 1 World expansion | **Done (first pass)**: downtown Bayfront + Las Palmas back streets, streaming, HLOD, lighting. See below. |
+| 2 Graphics settings | **Done**: LOW / HIGH presets with a HIGH warning, applied and saved. See below. |
+| 3 Water, boundaries, physics, crouch | **Done**: bay all around, waves and foam, swimming, vaulting, climb-out, push fix, real crouch. See below. |
+| 4 Doors | **Done**: room doors swing into their rooms, entrances swing outward (data-driven). See below. |
+| 5 UI redesign | **Done (first pass)**: new palette and components on every screen. See below. |
+| 6 Chapter campaign | **Done (system + Chapter 1)**: chapters, givers, decisions, crew. See below. |
+| 7 Save slots and start | **Done**: start screen on Play, slot-bound saves with chapter state, F5. See below. |
+| 8 Map and navigation | **Done**: minimap, full map, waypoints with street routes, NPC markers, side jobs. See below. |
+| 9 Integration and QA | **Done (first pass)**: everything tested together, fixes below. |
+
+Owner's saves: backed up to `Saved/SaveGames/Backup_2026-11-27_before_stage1_test/` before the automated
+checks (which play Mission 1 in Slot A). Restore them from there if needed.
+
+### Stage 1: world expansion (2026-11-27)
+- **Size**: playable area 1.18 x 0.58 km (was 0.32 x 0.09 km), inside a 1.37 x 0.98 km built backdrop and the bay.
+  60 playable blocks, 20 streets, 91 intersections. Target 2.4 x 2 km when Route 19, Seabreeze, Harbor,
+  Meridian Shores and Gulf Strand are built (their land is backdrop massing now).
+- **Content**: 481 new meshes and ~4,200 placements from `CityPlan.py` + `city_kit.py` + `lowrise_kit.py` via
+  `BuildCity.py`: 12 downtown landmarks (Calusa Trust Tower, Varga's Meridian Tower, One Bayshore, Hotel Alcazar,
+  City Hall, The Sandpiper, deco row, Sunfresh Market, Meridian Pavilion, marina, promenade, Bayfront Park),
+  generated towers / condos / offices / garages / low-rise shops, ~340 Las Palmas houses in six types, garden
+  apartments, Coral Way shops, a school, Calusa Gas, Parque Delphine with the hurricane memorial; streetlights,
+  palms (three species), signals, stop signs, ~830 parked cars, hydrants, bins, bus stops.
+- **Streaming and performance**: World Partition (128 m cells, 256 m range), ground in 128 m tiles, an instanced
+  HLOD layer for buildings and ground (100 HLOD actors), LODs on everything over 1,500 triangles, distance culling
+  on props, cars and houses; Nanite stays off (see TECHNICAL_DESIGN). Measured in the automated run: ~60 fps
+  (the cap) at every review view on LOW, 56 fps in the shop.
+- **Lighting**: cascaded shadows to 120 m plus distance-field shadows to 600 m for the towers, Gulf haze, nine
+  reflection captures, the curtain-wall material (per-pane reflections, blinds, mullions).
+- **Edge**: seawall (invisible wall until swimming exists), closed streets with ROAD CLOSED barriers and fences,
+  backdrop buildings and Meridian Shores cranes beyond; the bay is a first-pass water plane (Stage 3 replaces it).
+- **Pipeline**: incremental import (geometry hashes; 14-mesh change imports in ~1 min instead of ~50), the map
+  build keeps MainMenu (it used to fail trying to recreate it), the camera tour waits for streaming.
+
+### Stage 2: graphics presets (2026-11-27)
+- Settings > Graphics: **LOW** (Optimized, default) or **HIGH** (Enhanced). HIGH asks first: "Switch to High?"
+  with what it costs and whether Lumen / ray tracing will be used on this machine. Applied immediately, saved in
+  GameUserSettings.ini, re-applied at launch (title screen and world). Old 0-3 quality values migrate.
+- LOW: High scalability with lighter effects/foliage/GI groups, CSM 2048 x 3 cascades to 120 m, DF shadows to
+  600 m, SSR quality 2, screen-space GI off.
+- HIGH: Epic scalability (Lumen GI at its standard tier), Lumen global illumination and reflections (software
+  tracing through distance fields), CSM 4096 x 4 cascades to 200 m, DF shadows to 1 km, contact shadows, SSR 4,
+  1.6x view distance, 16x anisotropic filtering. Hardware ray tracing is used only if the project is built with it
+  and the GPU supports it (`IsRayTracingEnabled()`); it is not, so it stays off.
+- Measured (frame cap off, 1600x900, M4): LOW 60 fps outdoors / 56 in the shop; HIGH 38-43 fps outdoors / 27 in
+  the shop. The automated check captures `HeistLow_*` / `HeistHigh_*` pairs and the Settings and warning pages.
+- Known: Lumen runs without mesh cards (`r.MeshCardRepresentation=0` keeps LOW lean), so its far-field bounce
+  is approximate; turning cards on is an option if HIGH should look richer at a memory cost.
+
+### Stage 3: water, boundary, swimming, physics, crouch (2026-11-27)
+- **Water all around**: Port Alamar is now a peninsula in Calusa Bay (`CityPlan.LAND`). A 24 km bay plane runs
+  to the horizon (no visible edge; the haze blends it into the sky), 85 wave tiles (200 m, 3,200 triangles)
+  cover every shore. `M_HeistWater`: three travelling waves move the tile vertices, matching normals plus two
+  panning ripple maps, a foam line wherever water meets a seawall, piling or hull (global distance field),
+  deeper green-teal looking down and sky-blue at grazing angles. New coasts get seawalls and riprap, a shore
+  strip of low houses and palms; Gulf Strand (a barrier island of beach hotels) and the causeway sit on the
+  western horizon.
+- **Boundary**: the seawall is open (you can vault the railing and swim); invisible walls 260 m offshore are the
+  swim limit. On land the edge from Stage 1 stays (closed streets, fences).
+- **Swimming** (`AHeistPlayerCharacter`, `AHeistWaterBody`): water is found from four always-loaded water boxes
+  (no brush volumes); in deep water the character switches to swimming and is held with head and shoulders out
+  (no sinking, no walking on the bottom), 2.6 m/s (3.8 sprinting), tread-water and front-crawl animations,
+  the camera rises above the surface. Swimming into a seawall, dock or deck whose top is within 1.9 m of the
+  water climbs out (lifting over a railing if there is one).
+- **Vaulting**: Jump in front of a waist-high railing, fence or low wall hops over it (also how you get from
+  the promenade into the bay).
+- **Physics fix**: the engine push (force factor 60,000 "scaled to mass" = ~60 g on any prop) is off. Props are
+  now pushed by a person's strength (350 N, never faster than Eli walks), at the prop's centre of mass so it
+  slides rather than flips; project-wide `MaxDepenetrationVelocity=150` stops overlap pops. Measured: a 3 kg
+  box tops out at 3.3 m/s, a 60 kg crate at 0.5 m/s.
+- **Crouching**: the capsule really shrinks (1.8 m -> 1.2 m), crouch idle and crouch walk animations play
+  (150 cm/s), the camera eases down instead of snapping, he cannot stand under a low ceiling and stands up on
+  his own once clear (C again while blocked does nothing harmful).
+- **Animations**: the free mannequin pack has no crouch or swim clips, so `Tools/Anims/BuildMannequinAnims.py`
+  authors them on the real skeleton (two-bone IK legs, aimed spine/arms/feet, 30 fps) into
+  `/Game/Characters/Mannequins/Anims/Heist/`. They play through the existing animation blueprint's DefaultSlot
+  (no Blueprint changes). They read as stylised mocap stand-ins; replace with Mixamo/MetaHuman clips later.
+- **Fixed on the way**: props and planes marked "no collision" in the layouts kept the BlockAll profile when the
+  map loaded (you could walk on the water and on road markings); the map build now uses the NoCollision profile.
+- Automated check: crouch idle/walk, the low-ceiling test, pushing a light and a heavy box (max speeds logged),
+  vault -> swim -> tread -> climb out, all passing. 74 screenshots.
+
+### Stage 4: doors (2026-11-27)
+- Every door in the layouts names a point it opens into (`opens_into`): room doors their room, entrances and the
+  back exit the street/alley. The map build turns that into `AHeistDoor::OpenTowardX`; the door swings only
+  that way, whoever opens it, and still stops against a player standing in its path. Doors without data keep
+  the old away-from-you swing.
+- Pawn shop: front double doors and the back door swing outward; the back-room, office, storage and restroom
+  doors swing into their rooms. Automated check opens every door and verifies the side: 7/7.
+
+### Stage 5: UI redesign (2026-11-27)
+- **Palette** (`HeistStyle.h`): black glass, white type, turquoise (#19C7B5) for anything selected, yours or in
+  progress, deep red (#A3121F) for warnings. Square boxes, no outlines. Old colour names map onto it.
+- **Selection**: menu rows (pause menu, Journal), buttons (title, slots, dialogs, steppers) and slot cards turn
+  white with black type when selected (mouse or keyboard), a turquoise edge slides in, and they grow a little
+  with a short eased overshoot (a "pop"), 0.16 s in / 0.12 s out.
+- **HUD**: a compact objective box (turquoise mission name, one white line); quotes that used to sit in the box
+  are subtitles at the bottom that fade; money top right with separators ($6,400); the area name shows bottom
+  right when you enter it and fades; conversations are subtitles (speaker in turquoise) with reply rows above;
+  key prompts are white keycaps; MISSION PASSED sits on a black band.
+- **Journal**: the act / "storyline" lines above the mission title and between mission groups are gone; each
+  mission is one row with its status; mode descriptions removed.
+- **Text**: shorter, in-world lines ("Start the next job from your Journal.", "No job today. Go wherever you
+  like.", "Walk around and see what's changed.").
+- Still to do with Stage 6: the slot-card blurb and the Journal's mission panel change with the chapter system;
+  the "opens in a future build" line goes away when chapters exist.
+
+### Stage 6: chapter campaign (2026-11-27)
+- **Story** (`Docs/STORY.md`, revised): Eli lost $38,000, his savings and his father's insurance, on a Meridian
+  Shores condo deposit; the sales company folded after Delphine and the money went into Varga's foundation.
+  He's broke, behind on rent and wants to leave the country for good. Once a year, on gala night, the
+  foundation's money sits in one vault under the Pavilion. Revealed through mail, dialogue and choices.
+- **Chapters**: 1 Underwater (playable), 2 Phase Two, 3 Storm Season, 4 The Meridian Job, 5 Open Water
+  (outlined; their missions exist as unbuilt entries and the game says honestly that the chapter isn't out).
+- **Mission givers**: every mission has a giver NPC; talking to the giver of the next mission starts it. Only
+  that one giver offers a mission; talking to a later giver first just gets a line ("Shop's busy"). J no
+  longer starts missions; the Journal says who to find and where.
+- **Chapter 1**: Overdue (Rosa, the shop: the mail, the letter), Ventanita (June at Café Marisol; the sales
+  rep at Varga's Meridian Tower; June's offer), Unlocked (Kenji at the Fix-It Cell; a coffee run to the
+  bodega; Kenji's price), Old Debts (Dominic at Taller Ruiz; Benny Salas outside the bodega; back to Dominic).
+  Five new NPCs placed in the city with their own colours.
+- **Decisions and crew**: choices are recorded (`Decisions`), and change who joins: June (in / contact),
+  Kenji (pay $150 / promise / refuse), Dominic and Benny (pay $300 toward Dominic's debt / give Dominic up to
+  Benny for $200 / lie). Money choices only appear when you can afford them. Recruits also join the existing
+  heist-planning model. The Journal lists the crew as IN / MAYBE / OUT with what each one wants.
+- **Chapter completion**: a CHAPTER COMPLETE band after the last mission, an autosave, the next chapter opens.
+- Automated check: plays Chapter 1 end to end, including trying a later giver first (nothing starts).
+
+### Stage 7: start flow and save slots (2026-11-27)
+- **Play goes through the start screen**: the editor opens on MainMenu, and the city map sends you to the start
+  screen if no save slot has been chosen (press Play on PortAlamar and you still get title -> slot -> loading).
+  `-HeistSkipFront` bypasses it for quick tests (saving is off then).
+- **Slots**: the existing two-slot screen and loading flow are reused. Each slot now also stores the chapter,
+  completed chapters, decisions and crew (save version 3; older saves load and get the chapter from the mission
+  they reached). Slot cards show the chapter and mission ("Chapter 1 · Ventanita") and the crew size.
+- **Saving**: pause menu Save Game, F5 quick save anywhere you're free to move, autosave at every mission and
+  chapter end; always to the slot chosen at the start.
+- Automated check: saves, wipes, reloads and compares chapter, missions, step, decisions, crew and cash
+  (identical), and checks the other slot's file did not change.
+
+### Stage 8: map, navigation, side jobs (2026-11-27)
+- **Map image**: `Tools/City/MakeGameMap.py` draws Port Alamar from the city data (streets with brighter
+  arterials, building footprints, parks, shore, bay, the island and causeway) into a 4096 px UI texture.
+- **Map data**: `AHeistMapData` (always loaded, placed by the map build) holds every NPC, area and usable
+  object position and the street grid, so markers and routes work for parts of the city that haven't streamed.
+- **Minimap** (bottom left): centred on Eli, turns with the camera, player arrow, markers, the waypoint and its
+  route; objective and waypoint markers stay pinned to the edge when off the minimap.
+- **Full map** (M): a frosted-glass panel in the middle of the screen (the game shows around it), real cursor,
+  drag to pan, wheel or IN/OUT to zoom around the cursor, right-click to set or remove a waypoint, hover for
+  names (markers, else the nearest named place), FIND ME, a legend that jumps to each marker, M/Esc to close.
+- **Waypoints**: a route along the street grid (Dijkstra over the intersections) drawn in deep red on both maps,
+  cleared on arrival.
+- **Markers**: the one available main-mission giver (turquoise), mission objectives (turquoise), givers with
+  missions later (hollow grey "not yet"), side-job givers (white), the waypoint (deep red).
+- **Side jobs**: a separate list that runs alongside the story (one at a time, any number of givers); the
+  objective box shows a SIDE JOB line. First one: Mrs. Ortega's Letter (Parque Delphine -> the Iglesia -> back,
+  $60). New side jobs are data plus a conversation, no map changes needed.
+- Automated check: map data loaded (27 points, 20 streets), markers (1 available giver, 2 locked, 1 side job),
+  a 634 m street route to City Hall, map/minimap screenshots, the side job end to end.
+
+### Stage 9: integration and QA (2026-11-27)
+One automated run (`-game -HeistShots`, 83 screenshots) now covers, in order: title, PLAY hover, CONFIRM gating,
+slot select, vault and loading, world streaming, Mission 1 (talk, lockbox, briefing, avenue), the pause menu,
+settings and the HIGH warning, the Journal, the review-camera tour (46 views with fps), LOW/HIGH preset pairs,
+crouch (idle, walk, low ceiling, stand up), pushing a light and a heavy box, vault -> swim -> tread -> climb out,
+all seven doors, Chapter 1 end to end (including a later giver first), the chapter banner, a save/load round
+trip, the side job, the map (markers, waypoint route) and the minimap, free roam and a final save.
+Also run: a **new game** in an empty slot (passes end to end, starting broke at $85) and **launching the city
+map directly** (redirects to the start screen).
+
+Fixed in this pass:
+- HLOD stand-ins would have used the default material in a packaged game (master materials lacked the
+  instanced-static-mesh usage flag; the editor was silently patching it every launch).
+- HIGH turned on film grain with no grain texture (warning every frame batch).
+- The always-loaded bay plane used the full wave/foam water material; it now has a cheap far-water material
+  (the shore tiles keep the full one).
+- Map markers didn't draw (circle brush radius larger than the markers); "Mrs." prompts; clipped buttons.
+- Earlier in the night (see the stage notes): props marked no-collision kept collision; areas didn't fire when
+  they streamed in around the player; NPCs placed inside palms, piers and benches.
+
+Measured on this machine (MacBook Air M4, fanless, 16 GB, 1600x900) at the end of ~9 hours of continuous
+builds: LOW mean 51 fps over 46 views (60 in most outdoor views, 36-42 inside the pawn shop and two LP views);
+HIGH 27-30 outdoors, 18 in the shop. Earlier in the night the same views measured 56-60 on LOW and 38-43 on
+HIGH, so part of the drop is likely thermal throttling; re-measure on a cool machine before optimising.
+
+## What's next (for the owner)
+- Merge the stage branches into `main` when you're happy (each branch builds on the previous one; `stage-9-qa`
+  contains everything).
+- Chapter 2 (*Phase Two*): Mara, the gala, scouting the Pavilion. The system is ready: add missions with
+  givers and steps in `HeistStorySubsystem::BuildMissions`, conversations, NPC placements in `BuildCity.py`.
+- More side jobs (data + a conversation + an NPC placement; the map picks them up automatically).
+- Characters: replace the mannequin stand-ins and the procedural crouch/swim clips (MetaHuman / Mixamo).
+- Traffic and pedestrians; more enterable interiors (with data layers); Route 19, Seabreeze, Harbor districts.
+
+Performance note: a late run measured the pawn shop interior at 37-49 fps on LOW (56 earlier in the night) while
+the city views held ~60; worth re-measuring on a cool machine before optimising.
 
 ## Completed
 
@@ -176,6 +383,18 @@ Rosa's prompt, conversation, reply list and objective advance (step 0 -> 1); pau
 succeeded; Journal opens; 9 review camera views captured; average 28.8 fps from a background shell.
 
 ## Known issues / limitations
+
+Added 2026-11-27:
+- Chapters 2-5 are outlined, not built; after Chapter 1 the game says the next chapter isn't out yet.
+- Crouch and swim animations are procedural stand-ins on the mannequin skeleton; climbing out and vaulting
+  move the character without a dedicated animation.
+- The water is opaque (no underwater view, no diving); swimming keeps you at the surface by design.
+- Cars are parked props; there is no traffic or pedestrians yet. Only the pawn shop is enterable.
+- HIGH uses Lumen without mesh cards (lean on memory, approximate far bounce).
+- HLOD stand-ins are instanced copies at their lowest LOD (merged/simplified HLOD layers need material
+  baking, which this Mac can't do headless).
+
+Older notes:
 
 Still open after the fifth-pass bug hunt:
 - In editor (-game) runs, a character can briefly render in the default white material until its

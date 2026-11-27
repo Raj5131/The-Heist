@@ -2,14 +2,25 @@
 
 #include "CoreMinimal.h"
 
+class UWorld;
+
+/** The two graphics presets the player chooses between. */
+enum class EHeistGraphics : uint8
+{
+	/** The tuned default: the current lighting and shadows, performance first. */
+	Low = 0,
+	/** Epic scalability, sharper and longer shadows, contact shadows, better reflections, longer view
+	 *  distance, and Lumen global illumination and reflections where the hardware supports them. */
+	High = 1,
+};
+
 /**
  * Player settings, stored in GameUserSettings.ini next to the engine's own graphics
  * settings so they survive restarts and are shared by both save slots.
  */
 struct FHeistSettings
 {
-	/** 0 Low, 1 Medium, 2 High, 3 Epic (engine scalability). */
-	int32 Quality = 2;
+	EHeistGraphics Graphics = EHeistGraphics::Low;
 	/** 0 = 30, 1 = 60, 2 = 120, 3 = unlimited. */
 	int32 FrameLimit = 1;
 	bool bVSync = true;
@@ -21,9 +32,16 @@ struct FHeistSettings
 
 	static FHeistSettings Load();
 	void Save() const;
-	/** Pushes graphics settings to the engine (scalability, frame cap, vsync). */
+	/** Pushes the graphics preset to the engine: scalability, renderer settings, frame cap, vsync. */
 	void ApplyGraphics() const;
+	/** Per-world parts of the preset (the sun's shadow distances and contact shadows). */
+	void ApplyToWorld(UWorld* World) const;
 
-	static const TCHAR* QualityName(int32 Q);
+	/** True when this machine can run Lumen (software ray tracing through distance fields). */
+	static bool SupportsLumen();
+	/** True when hardware ray tracing is both built into the project and available on this GPU. */
+	static bool SupportsHardwareRayTracing();
+
+	static FText GraphicsName(EHeistGraphics G);
 	static const TCHAR* FrameLimitName(int32 F);
 };

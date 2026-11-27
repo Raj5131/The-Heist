@@ -96,8 +96,10 @@ void AHeistNPC::Tick(float DeltaSeconds)
 FText AHeistNPC::GetInteractPrompt(const AHeistPlayerController* PC) const
 {
 	// "Rosa Quintero" -> "Talk to Rosa": first names, the way people actually talk.
+	// Titles stay ("Mrs. Ortega"), everyone else by first name.
 	FString First = DisplayName.ToString();
-	First.Split(TEXT(" "), &First, nullptr);
+	FString Rest;
+	if (First.Split(TEXT(" "), &First, &Rest) && First.EndsWith(TEXT("."))) { First += TEXT(" ") + Rest; }
 	return FText::Format(LOCTEXT("Talk", "Talk to {0}"), FText::FromString(First));
 }
 
@@ -174,12 +176,18 @@ void AHeistDoor::Interact(AHeistPlayerController* PC)
 	}
 	else
 	{
-		// Swing away from the player. The leaf lies in the local YZ plane; which way it runs
+		// Doors swing one way only: room doors into the room, entrances out of the building
+		// (OpenTowardX, from the map data). The leaf lies in the local YZ plane; which way it runs
 		// from the hinge (+Y or -Y) comes from the mesh, so the swing works either way.
-		const APawn* Pawn = PC ? PC->GetPawn() : nullptr;
-		const FVector Local = Pawn ? GetActorTransform().InverseTransformPosition(Pawn->GetActorLocation()) : FVector(-1.f, 0.f, 0.f);
 		const float LeafSide = LeafDirection();
-		TargetAngle = (Local.X < 0.f ? -1.f : 1.f) * LeafSide * OpenAngle;
+		float Toward = OpenTowardX;
+		if (Toward == 0.f)
+		{
+			const APawn* Pawn = PC ? PC->GetPawn() : nullptr;
+			const FVector Local = Pawn ? GetActorTransform().InverseTransformPosition(Pawn->GetActorLocation()) : FVector(-1.f, 0.f, 0.f);
+			Toward = Local.X < 0.f ? 1.f : -1.f;   // legacy: away from whoever opens it
+		}
+		TargetAngle = -Toward * LeafSide * OpenAngle;
 	}
 	SetActorTickEnabled(true);
 }
@@ -210,6 +218,12 @@ void AHeistDoor::Tick(float DeltaSeconds)
 		Angle = TargetAngle;
 		SetActorTickEnabled(false);
 	}
+}
+
+float AHeistDoor::GetLeafTipLocalX() const
+{
+	const FVector Tip = Hinge->GetComponentTransform().TransformPosition(FVector(0.f, LeafDirection() * LeafWidth, 0.f));
+	return GetActorTransform().InverseTransformPosition(Tip).X;
 }
 
 float AHeistDoor::LeafDirection() const
@@ -313,6 +327,9 @@ AHeistAreaVolume::AHeistAreaVolume()
 	Box->SetGenerateOverlapEvents(true);
 	Box->SetCanEverAffectNavigation(false);
 	SetActorHiddenInGame(true);
+	// When the cell streams in around a player who is already inside (a teleport, loading a save
+	// made here), still count it as entering.
+	bGenerateOverlapEventsDuringLevelStreaming = true;
 }
 
 void AHeistAreaVolume::NotifyActorBeginOverlap(AActor* OtherActor)

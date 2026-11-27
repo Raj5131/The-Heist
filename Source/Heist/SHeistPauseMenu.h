@@ -11,6 +11,8 @@ namespace HeistMenu
 {
 	/** Large left-aligned menu entry: zooms and gains a bone bar on hover. */
 	TSharedRef<SWidget> MakeEntry(const FText& Label, TFunction<void()> OnClick, TAttribute<bool> Enabled = true, int32 FontSize = 22);
+	/** A button with no visuals of its own (rows draw their own). */
+	const FButtonStyle& InvisibleButton();
 	/** Small outlined button used for dialogs and steppers. */
 	TSharedRef<SWidget> MakeSmallButton(const FText& Label, TFunction<void()> OnClick, TAttribute<bool> Enabled = true, float Width = 0.f);
 }
@@ -27,14 +29,17 @@ public:
 	virtual bool SupportsKeyboardFocus() const override { return true; }
 	virtual FReply OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent) override;
 	virtual void Tick(const FGeometry& AllottedGeometry, const double InCurrentTime, const float InDeltaTime) override;
+	/** Dev check only: open the Settings page (or the HIGH confirmation) directly. */
+	void DevShowSettings(bool bConfirmHigh) { ShowPage(bConfirmHigh ? EPage::ConfirmHigh : EPage::Settings); }
 
 private:
-	enum class EPage : uint8 { Main, Settings, Controls, ConfirmQuit };
+	enum class EPage : uint8 { Main, Settings, Controls, ConfirmQuit, ConfirmHigh };
 	void ShowPage(EPage NewPage);
 	TSharedRef<SWidget> MakeMain();
 	TSharedRef<SWidget> MakeSettings();
 	TSharedRef<SWidget> MakeControls();
 	TSharedRef<SWidget> MakeConfirmQuit();
+	TSharedRef<SWidget> MakeConfirmHigh();
 	TSharedRef<SWidget> MakeStatus();
 
 	TWeakObjectPtr<AHeistPlayerController> Owner;

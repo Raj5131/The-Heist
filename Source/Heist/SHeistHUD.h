@@ -8,6 +8,7 @@ class AHeistPlayerController;
 class SHeistLoadingScreen;
 class SVerticalBox;
 struct FHeistMissionDef;
+struct FHeistChapterDef;
 
 /**
  * In-game HUD: objective box (top left), cash (top right), controls panel (right,
@@ -26,6 +27,7 @@ public:
 
 	void ShowToast(const FText& Title, const FText& Body);
 	void ShowMissionPassed(const FHeistMissionDef& Mission);
+	void ShowChapterComplete(const FHeistChapterDef& Chapter);
 	float GetLoadingDisplayed() const;
 
 	/** Key / action pairs shown in the controls panel (also used by the pause menu). */
@@ -38,6 +40,7 @@ private:
 	TSharedRef<SWidget> MakeDialogue();
 	TSharedRef<SWidget> MakeToast();
 	TSharedRef<SWidget> MakeMissionPassed();
+	TSharedRef<SWidget> MakeSubtitle();
 
 	FText ObjectiveHeader() const;
 	FText ObjectiveTitle() const;
@@ -54,9 +57,16 @@ private:
 	TArray<FToast> Toasts;
 	float ToastTime = 0.f;
 	FText PassedTitle;
+	FText PassedHeading;
+	FText PendingChapterHeading;
+	FText PendingChapterTitle;
 	float PassedTime = -1.f;
 	float CoverFade = 0.f;
 	float Time = 0.f;
 	float ObjectiveFlash = 0.f;
+	FText SubtitleText;
+	float SubtitleTime = 100.f;
+	FString LastArea;
+	float AreaShownTime = 100.f;
 	FString LastObjective;
 };

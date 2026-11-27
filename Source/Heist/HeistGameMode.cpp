@@ -1,4 +1,6 @@
 #include "HeistGameMode.h"
+
+#include "HeistSettings.h"
 #include "HeistCampaignSubsystem.h"
 #include "HeistDevShots.h"
 #include "HeistMaps.h"
@@ -24,6 +26,7 @@ AHeistGameMode::AHeistGameMode()
 void AHeistGameMode::BeginPlay()
 {
 	Super::BeginPlay();
+	FHeistSettings::Load().ApplyGraphics();   // the saved preset applies from the title screen on
 
 	UGameInstance* GI = GetGameInstance();
 	UHeistCampaignSubsystem* Campaign = GI ? GI->GetSubsystem<UHeistCampaignSubsystem>() : nullptr;

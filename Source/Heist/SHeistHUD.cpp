@@ -5,6 +5,7 @@
 #include "HeistStorySubsystem.h"
 #include "HeistStyle.h"
 #include "SHeistLoadingScreen.h"
+#include "SHeistMapView.h"
 #include "SHeistStartScreen.h"
 #include "Widgets/Layout/SBorder.h"
 #include "Widgets/Layout/SBox.h"
@@ -24,17 +25,20 @@ namespace
 	}
 	const FSlateBrush* KeyBrush()
 	{
-		static FSlateRoundedBoxBrush Brush(FLinearColor(0.95f, 0.93f, 0.89f, 0.06f), 3.f, HeistStyle::Bone.CopyWithNewOpacity(0.55f), 1.f);
+		static FSlateRoundedBoxBrush Brush(HeistStyle::White, 2.f);
 		return &Brush;
 	}
 
+	/** A keycap: white key, black letter. */
 	TSharedRef<SWidget> KeyChip(const FText& Key, int32 Size = 11)
 	{
-		return SNew(SBorder).BorderImage(KeyBrush()).Padding(FMargin(7.f, 2.f)).HAlign(HAlign_Center)
+		return SNew(SBorder).BorderImage(KeyBrush()).Padding(FMargin(7.f, 1.f)).HAlign(HAlign_Center)
 			[
-				SNew(STextBlock).Text(Key).Font(HeistStyle::Font("Bold", Size, 60)).ColorAndOpacity(HeistStyle::Bone)
+				SNew(STextBlock).Text(Key).Font(HeistStyle::Font("Bold", Size, 40)).ColorAndOpacity(HeistStyle::Black)
 			];
 	}
+
+	const FLinearColor TextShadow(0.f, 0.f, 0.f, 0.75f);
 }
 
 const TArray<TPair<FText, FText>>& SHeistHUD::ControlList()
@@ -43,13 +47,15 @@ const TArray<TPair<FText, FText>>& SHeistHUD::ControlList()
 		{ LOCTEXT("KMove", "W A S D"), LOCTEXT("Move", "Move") },
 		{ LOCTEXT("KLook", "Mouse"), LOCTEXT("Look", "Look around") },
 		{ LOCTEXT("KRun", "Shift"), LOCTEXT("Run", "Run (hold)") },
-		{ LOCTEXT("KJump", "Space"), LOCTEXT("Jump", "Jump") },
+		{ LOCTEXT("KJump", "Space"), LOCTEXT("Jump", "Jump, vault a railing") },
 		{ LOCTEXT("KCrouch", "C"), LOCTEXT("Crouch", "Crouch / stand") },
 		{ LOCTEXT("KUse", "E"), LOCTEXT("Use", "Talk, open doors, use objects") },
 		{ LOCTEXT("KReply", "1 - 5"), LOCTEXT("Reply", "Pick a reply in conversations") },
-		{ LOCTEXT("KJournal", "J"), LOCTEXT("Journal", "Journal: missions, NEXT MISSION, mode") },
-		{ LOCTEXT("KHelp", "H"), LOCTEXT("Help", "Show / hide these controls") },
-		{ LOCTEXT("KPause", "Esc"), LOCTEXT("Pause", "Pause, save, settings") },
+		{ LOCTEXT("KMap", "M"), LOCTEXT("Map", "Map") },
+		{ LOCTEXT("KJournal", "J"), LOCTEXT("Journal", "Journal") },
+		{ LOCTEXT("KHelp", "H"), LOCTEXT("Help", "Hide these controls") },
+		{ LOCTEXT("KSave", "F5"), LOCTEXT("QuickSave", "Quick save") },
+		{ LOCTEXT("KPause", "Esc"), LOCTEXT("Pause", "Pause") },
 	};
 	return List;
 }
@@ -68,47 +74,60 @@ void SHeistHUD::Construct(const FArguments& InArgs)
 	[
 		SNew(SOverlay)
 		.Visibility(EVisibility::SelfHitTestInvisible)
-		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(36.f, 32.f)[MakeObjectiveBox()]
-		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(36.f, 32.f)
+		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Top).Padding(40.f, 30.f)[MakeObjectiveBox()]
+		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Top).Padding(40.f, 30.f)
 		[
 			SNew(SVerticalBox)
 			.Visibility_Lambda([this]() { return InGame() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right)
 			[
-				SNew(STextBlock).Font(HeistStyle::Font("BlackItalic", 24, 60)).ColorAndOpacity(HeistStyle::Bone).ShadowOffset(FVector2D(1.f, 1.f)).ShadowColorAndOpacity(FLinearColor(0.f, 0.f, 0.f, 0.6f))
-				.Text_Lambda([this]() { return FText::FromString(FString::Printf(TEXT("$%d"), Owner.IsValid() ? Owner->GetCash() : 0)); })
-			]
-			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(0.f, 2.f, 0.f, 0.f)
-			[
-				SNew(STextBlock).Font(HeistStyle::Font("Bold", 11, 200)).ColorAndOpacity(HeistStyle::Mist).ShadowOffset(FVector2D(1.f, 1.f))
-				.Text_Lambda([this]()
-				{
-					const UHeistStorySubsystem* Story = Owner.IsValid() ? Owner->GetStory() : nullptr;
-					return Story ? FText::FromString(Story->GetState().AreaName.ToUpper()) : FText::GetEmpty();
-				})
+				SNew(STextBlock).Font(HeistStyle::Font("Black", 26, 20)).ColorAndOpacity(HeistStyle::White).ShadowOffset(FVector2D(1.5f, 1.5f)).ShadowColorAndOpacity(TextShadow)
+				.Text_Lambda([this]() { return FText::FromString(HeistStyle::FormatMoney(Owner.IsValid() ? Owner->GetCash() : 0)); })
 			]
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(0.f, 6.f, 0.f, 0.f)
 			[
-				SNew(STextBlock).Font(HeistStyle::Font("Mono", 11)).ColorAndOpacity(HeistStyle::Mist)
+				SNew(STextBlock).Font(HeistStyle::Font("Mono", 11)).ColorAndOpacity(HeistStyle::Grey).ShadowOffset(FVector2D(1.f, 1.f))
 				.Visibility_Lambda([this]() { return Owner.IsValid() && Owner->GetSettings().bShowFps ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
 				.Text_Lambda([this]() { return FText::FromString(FString::Printf(TEXT("%.0f FPS"), Owner.IsValid() ? Owner->GetFps() : 0.f)); })
 			]
 		]
-		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Center).Padding(36.f, 0.f)[MakeControlsPanel()]
-		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(36.f, 30.f)
+		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Center).Padding(40.f, 0.f)[MakeControlsPanel()]
+		// The area you just walked into, bottom right, then it fades (it comes back when you enter another).
+		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(40.f, 0.f, 40.f, 66.f)
+		[
+			SNew(STextBlock).Font(HeistStyle::Font("Bold", 20, 40)).ColorAndOpacity(HeistStyle::White).ShadowOffset(FVector2D(1.5f, 1.5f)).ShadowColorAndOpacity(TextShadow)
+			.Visibility_Lambda([this]() { return InGame() && AreaShownTime < 6.f ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+			.ColorAndOpacity_Lambda([this]() { return FLinearColor(1.f, 1.f, 1.f, FMath::Clamp(AreaShownTime / 0.4f, 0.f, 1.f) * FMath::Clamp((6.f - AreaShownTime) / 0.8f, 0.f, 1.f)); })
+			.Text_Lambda([this]() { return FText::FromString(LastArea); })
+		]
+		+ SOverlay::Slot().HAlign(HAlign_Right).VAlign(VAlign_Bottom).Padding(40.f, 30.f)
 		[
 			SNew(SHorizontalBox)
 			.Visibility_Lambda([this]() { return InGame() && !Owner->GetSettings().bShowControls ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[KeyChip(LOCTEXT("H", "H"))]
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(8.f, 0.f, 0.f, 0.f)
 			[
-				SNew(STextBlock).Text(LOCTEXT("ShowControls", "Controls")).Font(HeistStyle::Font("Bold", 11, 120)).ColorAndOpacity(HeistStyle::Mist).ShadowOffset(FVector2D(1.f, 1.f))
+				SNew(STextBlock).Text(LOCTEXT("ShowControls", "Controls")).Font(HeistStyle::Font("Bold", 11, 60)).ColorAndOpacity(HeistStyle::White).ShadowOffset(FVector2D(1.f, 1.f)).ShadowColorAndOpacity(TextShadow)
 			]
 		]
+		// Minimap, bottom left.
+		+ SOverlay::Slot().HAlign(HAlign_Left).VAlign(VAlign_Bottom).Padding(40.f, 0.f, 0.f, 34.f)
+		[
+			SNew(SBox).WidthOverride(320.f).HeightOverride(200.f)
+			.Visibility_Lambda([this]() { return InGame() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+			[
+				SNew(SBorder).BorderImage(HeistStyle::Solid()).BorderBackgroundColor(HeistStyle::Black.CopyWithNewOpacity(0.85f)).Padding(3.f)
+				[
+					SNew(SHeistMapView).Owner(Owner).bMinimap(true)
+				]
+			]
+		]
+		// Subtitles: what someone just said about the job, under the action (GTA-style).
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0.f, 0.f, 0.f, 120.f)[MakeSubtitle()]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Top).Padding(0.f, 36.f)[MakeToast()]
-		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center).Padding(0.f, 0.f, 0.f, 180.f)[MakeMissionPassed()]
-		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0.f, 0.f, 0.f, 210.f)[MakePrompt()]
-		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0.f, 0.f, 0.f, 48.f)[MakeDialogue()]
+		+ SOverlay::Slot().HAlign(HAlign_Fill).VAlign(VAlign_Center).Padding(0.f, 0.f, 0.f, 160.f)[MakeMissionPassed()]
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0.f, 0.f, 0.f, 200.f)[MakePrompt()]
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0.f, 0.f, 0.f, 64.f)[MakeDialogue()]
 		+ SOverlay::Slot()
 		[
 			SAssignNew(LoadingCover, SHeistLoadingScreen)
@@ -146,12 +165,34 @@ void SHeistHUD::Tick(const FGeometry& AllottedGeometry, const double InCurrentTi
 	if (PassedTime >= 0.f)
 	{
 		PassedTime += InDeltaTime;
-		if (PassedTime > 7.f) { PassedTime = -1.f; }
+		if (PassedTime > 6.f)
+		{
+			PassedTime = -1.f;
+			if (!PendingChapterTitle.IsEmpty())
+			{
+				PassedHeading = PendingChapterHeading;
+				PassedTitle = PendingChapterTitle;
+				PendingChapterTitle = FText::GetEmpty();
+				PassedTime = 0.f;
+			}
+		}
 	}
-	// Flash the objective box whenever the objective changes.
+	// Flash the objective box and show the line that goes with it as a subtitle when it changes.
 	const FString Current = ObjectiveLine().ToString();
-	if (Current != LastObjective) { LastObjective = Current; ObjectiveFlash = 1.f; }
+	if (Current != LastObjective)
+	{
+		LastObjective = Current;
+		ObjectiveFlash = 1.f;
+		SubtitleText = ObjectiveHelp();
+		SubtitleTime = SubtitleText.IsEmpty() ? 100.f : 0.f;
+	}
 	ObjectiveFlash = FMath::Max(0.f, ObjectiveFlash - InDeltaTime / 1.2f);
+	if (InGame()) { SubtitleTime += InDeltaTime; }
+	// Area name: shown when it changes.
+	const UHeistStorySubsystem* AreaStory = PC ? PC->GetStory() : nullptr;
+	const FString Area = AreaStory ? AreaStory->GetState().AreaName : FString();
+	if (Area != LastArea) { LastArea = Area; AreaShownTime = Area.IsEmpty() ? 100.f : 0.f; }
+	if (InGame()) { AreaShownTime += InDeltaTime; }
 
 	// Rebuild the reply list when the choices change.
 	const int32 Count = PC ? PC->GetDialogueView().Choices.Num() : 0;
@@ -161,13 +202,16 @@ void SHeistHUD::Tick(const FGeometry& AllottedGeometry, const double InCurrentTi
 		ChoiceBox->ClearChildren();
 		for (int32 i = 0; i < Count; ++i)
 		{
-			ChoiceBox->AddSlot().AutoHeight().Padding(0.f, 3.f)
+			ChoiceBox->AddSlot().AutoHeight().Padding(0.f, 2.f)
 			[
-				SNew(SHorizontalBox)
-				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[KeyChip(FText::AsNumber(i + 1), 12)]
-				+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center).Padding(12.f, 0.f, 0.f, 0.f)
+				SNew(SBorder).BorderImage(PanelBrush()).Padding(FMargin(12.f, 7.f, 18.f, 7.f))
 				[
-					SNew(STextBlock).Text(PC->GetDialogueView().Choices[i]).Font(HeistStyle::Font("Regular", 16)).ColorAndOpacity(HeistStyle::Bone)
+					SNew(SHorizontalBox)
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[KeyChip(FText::AsNumber(i + 1), 12)]
+					+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center).Padding(12.f, 0.f, 0.f, 0.f)
+					[
+						SNew(STextBlock).Text(PC->GetDialogueView().Choices[i]).Font(HeistStyle::Font("Regular", 16)).ColorAndOpacity(HeistStyle::White)
+					]
 				]
 			];
 		}
@@ -182,8 +226,17 @@ void SHeistHUD::ShowToast(const FText& Title, const FText& Body)
 
 void SHeistHUD::ShowMissionPassed(const FHeistMissionDef& Mission)
 {
+	PassedHeading = LOCTEXT("Passed", "MISSION PASSED");
 	PassedTitle = Mission.Title;
 	PassedTime = 0.f;
+}
+
+void SHeistHUD::ShowChapterComplete(const FHeistChapterDef& Chapter)
+{
+	// After the mission banner, if one is showing.
+	PendingChapterHeading = FText::Format(LOCTEXT("ChapterDone", "CHAPTER {0} COMPLETE"), FText::AsNumber(Chapter.Number));
+	PendingChapterTitle = Chapter.Title;
+	if (PassedTime < 0.f) { PassedHeading = PendingChapterHeading; PassedTitle = PendingChapterTitle; PendingChapterTitle = FText::GetEmpty(); PassedTime = 0.f; }
 }
 
 // ---------------------------------------------------------------- objective box
@@ -208,7 +261,8 @@ FText SHeistHUD::ObjectiveTitle() const
 	if (const FHeistMissionDef* M = Story->GetActiveMission()) { return M->Title; }
 	if (const FHeistMissionDef* Next = Story->GetNextMission())
 	{
-		return FText::Format(LOCTEXT("NextTitle", "Up next: {0}"), Next->Title);
+		if (Next->bPlayable) { return FText::Format(LOCTEXT("NextTitle", "Up next: {0}"), Next->Title); }
+		if (const FHeistChapterDef* C = Story->GetChapter(Next->Chapter)) { return FText::Format(LOCTEXT("ChapterTitle", "Chapter {0}: {1}"), FText::AsNumber(C->Number), C->Title); }
 	}
 	return LOCTEXT("StoryDone", "That's the story, for now");
 }
@@ -219,12 +273,12 @@ FText SHeistHUD::ObjectiveLine() const
 	if (!Story) { return FText::GetEmpty(); }
 	if (Story->GetPlayMode() == EHeistPlayMode::FreeRoam)
 	{
-		return FText::Format(LOCTEXT("FreeLine", "No jobs, no deadlines. Places you've found: {0}"), Story->GetState().DiscoveredPlaces.Num());
+		return LOCTEXT("FreeLine", "No job today. Go wherever you like.");
 	}
 	if (const FHeistObjectiveStep* S = Story->GetActiveStep()) { return S->Objective; }
 	FText Why;
-	if (Story->CanStartNextMission(&Why)) { return LOCTEXT("ReadyLine", "The next job's waiting in your Journal whenever you are."); }
-	return LOCTEXT("FreeTime", "Get to know the neighborhood again.");
+	if (Story->CanStartNextMission(&Why)) { return Story->GetNextStepText(); }
+	return Why;
 }
 
 FText SHeistHUD::ObjectiveHelp() const
@@ -233,54 +287,71 @@ FText SHeistHUD::ObjectiveHelp() const
 	if (!Story) { return FText::GetEmpty(); }
 	if (Story->GetPlayMode() == EHeistPlayMode::FreeRoam)
 	{
-		return LOCTEXT("FreeHelp", "The plan keeps. Pick it back up from your Journal (J) whenever you like.");
+		return FText::GetEmpty();
 	}
 	if (const FHeistObjectiveStep* S = Story->GetActiveStep()) { return S->Help; }
-	FText Why;
-	if (!Story->CanStartNextMission(&Why))
-	{
-		return FText::Format(LOCTEXT("NotReadyHelp", "Rosa: \"That truck's been sitting four years. It can sit a little longer.\"\n{0}"), Why);
-	}
-	return LOCTEXT("ReadyHelp", "Rosa: \"Nobody's on a clock here, mijo.\"");
+	return FText::GetEmpty();
 }
 
 TSharedRef<SWidget> SHeistHUD::MakeObjectiveBox()
 {
+	// The job and what to do now. Nothing else: the people talking show up as subtitles.
 	return SNew(SBox)
-		.WidthOverride(440.f)
+		.MaxDesiredWidth(420.f)
 		.Visibility_Lambda([this]() { return InGame() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
 		[
-			SNew(SBorder)
-			.BorderImage(PanelBrush())
-			.BorderBackgroundColor_Lambda([this]() { return FLinearColor::LerpUsingHSV(FLinearColor::White, FLinearColor(1.4f, 1.5f, 1.7f), ObjectiveFlash * 0.6f); })
-			.Padding(FMargin(20.f, 16.f, 20.f, 18.f))
+			SNew(SHorizontalBox)
+			+ SHorizontalBox::Slot().AutoWidth()
 			[
-				SNew(SVerticalBox)
-				+ SVerticalBox::Slot().AutoHeight()
+				SNew(SBox).WidthOverride(4.f)[SNew(SBorder).BorderImage(HeistStyle::Solid()).BorderBackgroundColor_Lambda([this]() { return FLinearColor::LerpUsingHSV(HeistStyle::Turquoise, HeistStyle::White, ObjectiveFlash * 0.7f); })]
+			]
+			+ SHorizontalBox::Slot().AutoWidth()
+			[
+				SNew(SBorder)
+				.BorderImage(PanelBrush())
+				.Padding(FMargin(16.f, 11.f, 20.f, 13.f))
 				[
-					SNew(STextBlock).Font(HeistStyle::Font("Bold", 10, 260)).ColorAndOpacity(HeistStyle::Steel).Text_Lambda([this]() { return ObjectiveHeader(); })
-				]
-				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 6.f, 0.f, 0.f)
-				[
-					SNew(STextBlock).Font(HeistStyle::Font("BlackItalic", 20, 40)).ColorAndOpacity(HeistStyle::Bone).Text_Lambda([this]() { return ObjectiveTitle(); })
-				]
-				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 10.f, 0.f, 0.f)
-				[
-					SNew(SHorizontalBox)
-					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Top).Padding(0.f, 6.f, 10.f, 0.f)
+					SNew(SVerticalBox)
+					+ SVerticalBox::Slot().AutoHeight()
 					[
-						SNew(SBox).WidthOverride(8.f).HeightOverride(8.f)[SNew(SBorder).BorderImage(HeistStyle::White()).BorderBackgroundColor(HeistStyle::Bone)]
+						SNew(STextBlock).Font(HeistStyle::Font("Bold", 12, 80)).ColorAndOpacity(HeistStyle::Turquoise).Text_Lambda([this]() { return ObjectiveTitle().ToUpper(); })
 					]
-					+ SHorizontalBox::Slot().FillWidth(1.f)
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f, 0.f, 0.f)
 					[
-						SNew(STextBlock).Font(HeistStyle::Font("Bold", 15)).ColorAndOpacity(HeistStyle::Bone).AutoWrapText(true).Text_Lambda([this]() { return ObjectiveLine(); })
+						// Fixed wrap width (auto-wrap inside an auto-sized box collapses to a narrow column).
+						SNew(STextBlock).Font(HeistStyle::Font("Bold", 16)).ColorAndOpacity(HeistStyle::White).WrapTextAt(360.f).Text_Lambda([this]() { return ObjectiveLine(); })
 					]
-				]
-				+ SVerticalBox::Slot().AutoHeight().Padding(18.f, 6.f, 0.f, 0.f)
-				[
-					SNew(STextBlock).Font(HeistStyle::Font("Regular", 12)).ColorAndOpacity(HeistStyle::Mist).AutoWrapText(true).Text_Lambda([this]() { return ObjectiveHelp(); })
+					// A side job running alongside: one smaller line.
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 8.f, 0.f, 0.f)
+					[
+						SNew(STextBlock).Font(HeistStyle::Font("Bold", 12)).ColorAndOpacity(HeistStyle::Grey).WrapTextAt(360.f)
+						.Visibility_Lambda([this]() { const UHeistStorySubsystem* S = Owner.IsValid() ? Owner->GetStory() : nullptr; return S && S->GetActiveSideStep() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+						.Text_Lambda([this]()
+						{
+							const UHeistStorySubsystem* S = Owner.IsValid() ? Owner->GetStory() : nullptr;
+							const FHeistObjectiveStep* Step = S ? S->GetActiveSideStep() : nullptr;
+							return Step ? FText::Format(LOCTEXT("SideLine", "SIDE JOB  ·  {0}"), Step->Objective) : FText::GetEmpty();
+						})
+					]
 				]
 			]
+		];
+}
+
+TSharedRef<SWidget> SHeistHUD::MakeSubtitle()
+{
+	return SNew(SBox)
+		.MaxDesiredWidth(900.f)
+		.Visibility_Lambda([this]()
+		{
+			const AHeistPlayerController* PC = Owner.Get();
+			return InGame() && SubtitleTime < 7.f && !PC->GetDialogueView().bActive ? EVisibility::HitTestInvisible : EVisibility::Collapsed;
+		})
+		[
+			SNew(STextBlock).Font(HeistStyle::Font("Bold", 17)).ColorAndOpacity(HeistStyle::White).Justification(ETextJustify::Center).AutoWrapText(true)
+			.ShadowOffset(FVector2D(1.5f, 1.5f)).ShadowColorAndOpacity(TextShadow)
+			.ColorAndOpacity_Lambda([this]() { return FLinearColor(1.f, 1.f, 1.f, FMath::Clamp(SubtitleTime / 0.3f, 0.f, 1.f) * FMath::Clamp((7.f - SubtitleTime) / 0.6f, 0.f, 1.f)); })
+			.Text_Lambda([this]() { return SubtitleText; })
 		];
 }
 
@@ -292,8 +363,7 @@ TSharedRef<SWidget> SHeistHUD::MakeControlsPanel()
 	Rows->AddSlot().AutoHeight().Padding(0.f, 0.f, 0.f, 10.f)
 	[
 		SNew(SHorizontalBox)
-		+ SHorizontalBox::Slot().FillWidth(1.f)[SNew(STextBlock).Text(LOCTEXT("Controls", "CONTROLS")).Font(HeistStyle::Font("Bold", 10, 260)).ColorAndOpacity(HeistStyle::Steel)]
-		+ SHorizontalBox::Slot().AutoWidth()[SNew(STextBlock).Text(LOCTEXT("HideHint", "H to hide")).Font(HeistStyle::Font("Regular", 10)).ColorAndOpacity(HeistStyle::Dim)]
+		+ SHorizontalBox::Slot().FillWidth(1.f)[SNew(STextBlock).Text(LOCTEXT("Controls", "CONTROLS")).Font(HeistStyle::Font("Bold", 11, 120)).ColorAndOpacity(HeistStyle::Turquoise)]
 	];
 	for (const TPair<FText, FText>& Pair : ControlList())
 	{
@@ -303,12 +373,12 @@ TSharedRef<SWidget> SHeistHUD::MakeControlsPanel()
 			+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[SNew(SBox).WidthOverride(74.f).HAlign(HAlign_Left)[KeyChip(Pair.Key)]]
 			+ SHorizontalBox::Slot().FillWidth(1.f).VAlign(VAlign_Center).Padding(10.f, 0.f, 0.f, 0.f)
 			[
-				SNew(STextBlock).Text(Pair.Value).Font(HeistStyle::Font("Regular", 12)).ColorAndOpacity(HeistStyle::Bone)
+				SNew(STextBlock).Text(Pair.Value).Font(HeistStyle::Font("Regular", 13)).ColorAndOpacity(HeistStyle::White)
 			]
 		];
 	}
 	return SNew(SBox)
-		.WidthOverride(330.f)
+		.WidthOverride(300.f)
 		.Visibility_Lambda([this]()
 		{
 			const AHeistPlayerController* PC = Owner.Get();
@@ -355,33 +425,40 @@ TSharedRef<SWidget> SHeistHUD::MakePrompt()
 
 TSharedRef<SWidget> SHeistHUD::MakeDialogue()
 {
+	// Conversations read like subtitles: the speaker's name in turquoise, the line in white, a soft
+	// shadow and no box. Your replies stack above as numbered rows.
 	auto View = [this]() -> const FHeistDialogueView* { return Owner.IsValid() ? &Owner->GetDialogueView() : nullptr; };
 	return SNew(SBox)
-		.WidthOverride(940.f)
+		.WidthOverride(900.f)
 		.Visibility_Lambda([this, View]() { return InGame() && View() && View()->bActive ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
 		[
-			SNew(SBorder)
-			.BorderImage(PanelBrush())
-			.Padding(FMargin(28.f, 20.f, 28.f, 18.f))
+			SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[SNew(SBox).WidthOverride(560.f)[SAssignNew(ChoiceBox, SVerticalBox)]]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 10.f, 0.f, 0.f)
 			[
-				SNew(SVerticalBox)
-				+ SVerticalBox::Slot().AutoHeight()
+				SNew(SHorizontalBox)
+				.Visibility_Lambda([View]() { return View() && View()->Choices.Num() == 0 ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Top)
 				[
-					SNew(STextBlock).Font(HeistStyle::Font("BlackItalic", 15, 160))
-					.Text_Lambda([View]() { return View() && View()->Choices.Num() == 0 ? View()->Speaker.ToUpper() : LOCTEXT("Reply", "ELI"); })
-					.ColorAndOpacity_Lambda([View]() { return FSlateColor(View() && View()->bIsTip ? HeistStyle::Steel : HeistStyle::Bone); })
+					SNew(STextBlock).Font(HeistStyle::Font("Bold", 18)).ShadowOffset(FVector2D(1.5f, 1.5f)).ShadowColorAndOpacity(TextShadow)
+					.Text_Lambda([View]() { return View() ? FText::Format(LOCTEXT("SpeakerFmt", "{0}:  "), View()->Speaker) : FText::GetEmpty(); })
+					.ColorAndOpacity_Lambda([View]() { return FSlateColor(HeistStyle::Turquoise); })
 				]
-				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 8.f, 0.f, 0.f)
+				+ SHorizontalBox::Slot().FillWidth(1.f)
 				[
-					SNew(STextBlock).Font(HeistStyle::Font("Regular", 18)).ColorAndOpacity(HeistStyle::Bone).AutoWrapText(true).LineHeightPercentage(1.1f)
-					.Visibility_Lambda([View]() { return View() && View()->Choices.Num() == 0 ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+					SNew(STextBlock).Font(HeistStyle::Font("Bold", 18)).ColorAndOpacity(HeistStyle::White).AutoWrapText(true).WrapTextAt(760.f).LineHeightPercentage(1.08f)
+					.ShadowOffset(FVector2D(1.5f, 1.5f)).ShadowColorAndOpacity(TextShadow)
 					.Text_Lambda([View]() { return View() ? View()->Text : FText::GetEmpty(); })
 				]
-				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 4.f, 0.f, 0.f)[SAssignNew(ChoiceBox, SVerticalBox)]
-				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(0.f, 10.f, 0.f, 0.f)
+			]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 10.f, 0.f, 0.f)
+			[
+				SNew(SHorizontalBox)
+				.Visibility_Lambda([View]() { return View() && View()->Choices.Num() == 0 ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[KeyChip(LOCTEXT("E2", "E"), 10)]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(6.f, 0.f, 0.f, 0.f)
 				[
-					SNew(STextBlock).Font(HeistStyle::Font("Bold", 10, 200)).ColorAndOpacity(HeistStyle::Dim)
-					.Text_Lambda([View]() { return View() && View()->Choices.Num() > 0 ? FText::GetEmpty() : LOCTEXT("NextHint", "E"); })
+					SNew(STextBlock).Text(LOCTEXT("Continue", "Continue")).Font(HeistStyle::Font("Bold", 11, 40)).ColorAndOpacity(HeistStyle::Grey).ShadowOffset(FVector2D(1.f, 1.f)).ShadowColorAndOpacity(TextShadow)
 				]
 			]
 		];
@@ -391,7 +468,7 @@ TSharedRef<SWidget> SHeistHUD::MakeToast()
 {
 	// Fixed width: auto-wrapping text inside an auto-sized box collapses to its narrowest width.
 	return SNew(SBox)
-		.WidthOverride(520.f)
+		.WidthOverride(440.f)
 		.Visibility_Lambda([this]() { return Toasts.Num() > 0 && Owner.IsValid() && Owner->IsWorldReady() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
 		.RenderTransform_Lambda([this]()
 		{
@@ -411,14 +488,14 @@ TSharedRef<SWidget> SHeistHUD::MakeToast()
 				SNew(SVerticalBox)
 				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
 				[
-					SNew(STextBlock).Font(HeistStyle::Font("Bold", 11, 260)).ColorAndOpacity(HeistStyle::Steel)
+					SNew(STextBlock).Font(HeistStyle::Font("Bold", 12, 100)).ColorAndOpacity(HeistStyle::Turquoise)
 					.Text_Lambda([this]() { return Toasts.Num() > 0 ? Toasts[0].Title.ToUpper() : FText::GetEmpty(); })
 				]
-				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 4.f, 0.f, 0.f)
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Fill).Padding(0.f, 4.f, 0.f, 0.f)
 				[
 					SNew(SBox)
 					[
-						SNew(STextBlock).Font(HeistStyle::Font("Regular", 14)).ColorAndOpacity(HeistStyle::Bone).AutoWrapText(true).Justification(ETextJustify::Center)
+						SNew(STextBlock).Font(HeistStyle::Font("Regular", 14)).ColorAndOpacity(HeistStyle::White).AutoWrapText(true).Justification(ETextJustify::Center)
 						.Text_Lambda([this]() { return Toasts.Num() > 0 ? Toasts[0].Body : FText::GetEmpty(); })
 					]
 				]
@@ -428,32 +505,31 @@ TSharedRef<SWidget> SHeistHUD::MakeToast()
 
 TSharedRef<SWidget> SHeistHUD::MakeMissionPassed()
 {
+	// A black band across the screen; the words land with a small settle.
 	return SNew(SBorder)
-		.BorderImage(HeistStyle::None())
+		.BorderImage(HeistStyle::Solid())
+		.BorderBackgroundColor(HeistStyle::Black.CopyWithNewOpacity(0.55f))
+		.Padding(FMargin(0.f, 22.f))
 		.Visibility_Lambda([this]() { return PassedTime >= 0.f ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
 		.ColorAndOpacity_Lambda([this]()
 		{
-			return FLinearColor(1.f, 1.f, 1.f, FMath::Clamp(PassedTime / 0.4f, 0.f, 1.f) * FMath::Clamp((7.f - PassedTime) / 0.8f, 0.f, 1.f));
+			return FLinearColor(1.f, 1.f, 1.f, FMath::Clamp(PassedTime / 0.35f, 0.f, 1.f) * FMath::Clamp((6.f - PassedTime) / 0.7f, 0.f, 1.f));
 		})
-		.RenderTransformPivot(FVector2D(0.5f, 0.5f))
-		.RenderTransform_Lambda([this]() { return FSlateRenderTransform(FScale2D(FMath::Lerp(1.12f, 1.f, HeistStyle::EaseOutCubic(PassedTime / 0.5f)))); })
 		[
 			SNew(SVerticalBox)
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
 			[
-				SNew(STextBlock).Text(LOCTEXT("Passed", "MISSION PASSED")).Font(HeistStyle::Font("BlackItalic", 54, 200)).ColorAndOpacity(HeistStyle::Bone)
-				.ShadowOffset(FVector2D(2.f, 2.f)).ShadowColorAndOpacity(FLinearColor(0.f, 0.f, 0.f, 0.7f))
+				SNew(SBox)
+				.RenderTransformPivot(FVector2D(0.5f, 0.5f))
+				.RenderTransform_Lambda([this]() { return FSlateRenderTransform(FScale2D(FMath::Lerp(1.15f, 1.f, HeistStyle::EaseOutCubic(PassedTime / 0.45f)))); })
+				[
+					SNew(STextBlock).Text_Lambda([this]() { return PassedHeading; }).Font(HeistStyle::Font("BlackItalic", 50, 60)).ColorAndOpacity(HeistStyle::Turquoise)
+					.ShadowOffset(FVector2D(2.f, 2.f)).ShadowColorAndOpacity(FLinearColor(0.f, 0.f, 0.f, 0.6f))
+				]
 			]
-			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 4.f, 0.f, 0.f)
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 2.f, 0.f, 0.f)
 			[
-				SNew(STextBlock).Text_Lambda([this]() { return PassedTitle.ToUpper(); }).Font(HeistStyle::Font("Bold", 18, 300)).ColorAndOpacity(HeistStyle::Mist)
-				.ShadowOffset(FVector2D(1.f, 1.f)).ShadowColorAndOpacity(FLinearColor(0.f, 0.f, 0.f, 0.7f))
-			]
-			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 14.f, 0.f, 0.f)
-			[
-				SNew(STextBlock).Text(LOCTEXT("PassedHint", "Saved. The next job's in your Journal (J) whenever you're ready for it."))
-				.Font(HeistStyle::Font("Regular", 14)).ColorAndOpacity(HeistStyle::Bone)
-				.ShadowOffset(FVector2D(1.f, 1.f)).ShadowColorAndOpacity(FLinearColor(0.f, 0.f, 0.f, 0.7f))
+				SNew(STextBlock).Text_Lambda([this]() { return PassedTitle; }).Font(HeistStyle::Font("Bold", 20, 40)).ColorAndOpacity(HeistStyle::White)
 			]
 		];
 }
