@@ -176,7 +176,7 @@ def build(place, finish, Asset, parking_lot, blockers, mark_signal):
                          max(p[0] for p in I9.ramp(kind, ic["x"], widths[ic["street"]])) + 4 > x0
                          for ic in I9.INTERCHANGES for kind in ic["ramps"])
         y0, y1 = (-283.0, -255.0) if ramps_here else (-300.0, -245.0)
-        parking_lot((x0, x1, y0, y1), "I9lot_%d" % int(a_.c), cars=True, lights=False, axis="x")
+        parking_lot((x0, x1, y0, y1), "I9lot_%d" % int(a_.c), cars=True, lights=False, axis="x", fill=0.15)
     x = CP.SHORE_X + 30.0
     while x < I9.X_E:
         place("SM_ChainLink_10m", x, I9.SOUTH_EDGE + 0.3, 0.0, 0, shadow=False, cull=200)

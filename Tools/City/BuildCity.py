@@ -370,7 +370,7 @@ def LK_bays(items):
     return [dict(kind=k, w=w) for k, w in items]
 
 
-def parking_lot(rect, key, cars=True, lights=True, axis=None):
+def parking_lot(rect, key, cars=True, lights=True, axis=None, fill=0.55):
     """Surface lot: asphalt, stall lines, wheel stops, planter islands with palms, light poles, cars."""
     x0, x1, y0, y1 = rect
     r = CP.rng_for("lot", key)
@@ -387,7 +387,7 @@ def parking_lot(rect, key, cars=True, lights=True, axis=None):
             x = x0 + 3.0
             while x + 2.7 < x1 - 3.0:
                 mark(x, x + 0.1, yy, yy + 5.2 * sgn, z=-0.002) if sgn > 0 else mark(x, x + 0.1, yy - 5.2, yy, z=-0.002)
-                if cars and r.random() < 0.55:
+                if cars and r.random() < fill:
                     cy = yy + 2.6 * sgn
                     place_car(x + 1.35, cy, 90 if sgn > 0 else -90, r)
                 x += 2.7
@@ -400,7 +400,7 @@ def parking_lot(rect, key, cars=True, lights=True, axis=None):
                 y = y0 + 3.0
                 while y + 2.7 < y1 - 3.0:
                     mark(xx, xx + 5.2 * sgn, y, y + 0.1, z=-0.002)
-                    if cars and r.random() < 0.55:
+                    if cars and r.random() < fill:
                         place_car(xx + 2.6 * sgn, y + 1.35, 0 if sgn > 0 else 180, r)
                     y += 2.7
             x += 17.0

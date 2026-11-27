@@ -103,6 +103,20 @@ for k in range(3):
     yy = -116 + 18 + k * 30
     rect(CP.SHORE_X - 60, CP.SHORE_X, yy - 1.5, yy + 1.5, SIDEWALK)
 
+# I-9 on top of everything: the viaduct (open stretch bright, closed ends dimmer), the ramps.
+import Interstate as I9  # noqa: E402
+HWY = (214, 168, 70)
+HWY_CLOSED = (120, 104, 70)
+rect(I9.X_W, I9.OPEN[0], I9.Y - I9.HALF, I9.Y + I9.HALF, HWY_CLOSED)
+rect(I9.OPEN[1], I9.X_E, I9.Y - I9.HALF, I9.Y + I9.HALF, HWY_CLOSED)
+rect(I9.OPEN[0], I9.OPEN[1], I9.Y - I9.HALF, I9.Y + I9.HALF, HWY)
+_w = {s.name: s.width for s in CP.NS}
+for ic in I9.INTERCHANGES:
+    for kind in ic["ramps"]:
+        pts = [px(x, y) for x, y, _z in I9.ramp(kind, ic["x"], _w[ic["street"]])]
+        d.line(pts, fill=HWY, width=max(2, int(I9.RAMP_W / (X1 - X0) * W)))
+    rect(ic["x"] - _w[ic["street"]] / 2, ic["x"] + _w[ic["street"]] / 2, I9.TERM_S - 4, CP.PLAY[2], ROAD)
+
 img = img.resize((SIZE, SIZE), Image.LANCZOS).filter(ImageFilter.SMOOTH)
 img.save(OUT)
 print("map", OUT, img.size, "extent", MAP_EXTENT)

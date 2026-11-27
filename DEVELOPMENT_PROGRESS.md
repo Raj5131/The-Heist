@@ -37,7 +37,7 @@ old backup, which would have lost newer progress).
 | 12 Vehicle doors, theft, driving | `stage-12-driving` | **Done** (see below) |
 | 13 Traffic, traffic lights | `stage-13-traffic` | **Done** (see below) |
 | 14 City polish | `stage-14-city-polish` | **Done** (see below) |
-| 15 Interstate | `stage-15-interstate` | |
+| 15 Interstate | `stage-15-interstate` | **Done** (see below) |
 | 16 Second island | `stage-16-island` | |
 | 17 Streaming and performance | `stage-17-performance` | |
 | 18 UI polish | `stage-18-ui` | |
@@ -88,6 +88,27 @@ old backup, which would have lost newer progress).
 - Checked in game (`quickshots.sh vehicles`): all 31 spawned on Bayshore Drive, photographed four at a time,
   doors opened on a sedan, the scissor and dihedral supercars, a pickup, the roadster and a hypercar; 58 fps with
   all 31 in view.
+
+### Stage 15: I-9, the Port Alamar Spur (2026-11-27)
+- **An elevated interstate** along the south side of the city (`Tools/City/Interstate.py` is the one layout
+  for both the meshes and the traffic lanes, `interstate_kit.py` builds it): a 1.5 km viaduct, 9 m up, three
+  lanes each way with shoulders, painted lanes and edge lines, jersey barriers on both edges and the median,
+  concrete piers with cap beams every 32 m (clear of the streets below), median light poles, overhead sign
+  gantries with the I-9 shield and green exit signs.
+- **Two interchanges** (half diamonds, ramps on retained fill with barriers, ~4.5% grade): Exit 1 Calusa Blvd
+  (downtown) and Exit 2 11th St (Las Palmas). The ramps come down to signalled terminal intersections on those
+  two streets, which now continue south under the viaduct. Between the exits the spur is open; beyond them it
+  is closed since Hurricane Delphine: the deck runs on to end walls with ROAD CLOSED signs over the bay in the
+  west and past 12th St in the east (you can drive all of it).
+- **The strip under it** joins the city: surface lots between the piers (lightly used), the playable edge moved
+  south of the viaduct with a fence and an invisible wall; the other side streets stay closed at Pelican St.
+- **Traffic uses it**: main-line lanes, exit and entry ramps, lane drops into the last exit, merges where ramp
+  traffic yields to the outer lane, the terminal signals. Cars spawn on the main line too. Cars on the deck
+  ignore people and cars underneath it (height check).
+- Map image: I-9 drawn in amber (closed ends dimmer) with its ramps.
+- Checked in game (`quickshots.sh interstate`): 5-7 of the 26 cars on I-9 at a time, 0 red-light runs, 0
+  overlaps, 0.25 ms traffic tick; a Sorrento Fiamma driven up the deck to 123 km/h in 5 s, 9.7 m up, four
+  wheels on the deck; views of Exit 1, the viaduct from Pelican St, the deck with its gantry, the closed end.
 
 ### Stage 14: city polish (2026-11-27)
 - **Las Palmas lots feel lived in**: every house gets a mailbox at the curb; many get flowering bougainvillea,

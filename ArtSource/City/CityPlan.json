@@ -3883,6 +3883,116 @@
 482.66
 ],
 "kind": "construction"
+},
+{
+"name": "Parking",
+"rect": [
+-555.0,
+-478.0,
+-300.0,
+-245.0
+],
+"kind": "parking"
+},
+{
+"name": "Parking",
+"rect": [
+-446.0,
+-365.0,
+-283.0,
+-255.0
+],
+"kind": "parking"
+},
+{
+"name": "Parking",
+"rect": [
+-345.0,
+-260.0,
+-283.0,
+-255.0
+],
+"kind": "parking"
+},
+{
+"name": "Parking",
+"rect": [
+-240.0,
+-160.0,
+-283.0,
+-255.0
+],
+"kind": "parking"
+},
+{
+"name": "Parking",
+"rect": [
+-140.0,
+-76.0,
+-300.0,
+-245.0
+],
+"kind": "parking"
+},
+{
+"name": "Parking",
+"rect": [
+-56.0,
+2.0,
+-300.0,
+-245.0
+],
+"kind": "parking"
+},
+{
+"name": "Parking",
+"rect": [
+22.0,
+148.0,
+-300.0,
+-245.0
+],
+"kind": "parking"
+},
+{
+"name": "Parking",
+"rect": [
+168.0,
+240.0,
+-283.0,
+-255.0
+],
+"kind": "parking"
+},
+{
+"name": "Parking",
+"rect": [
+260.0,
+339.66,
+-283.0,
+-255.0
+],
+"kind": "parking"
+},
+{
+"name": "Parking",
+"rect": [
+359.66,
+432.0,
+-283.0,
+-255.0
+],
+"kind": "parking"
+},
+{
+"name": "Parking",
+"rect": [
+452.0,
+550.0,
+-300.0,
+-245.0
+],
+"kind": "parking"
 }
 ]
 }

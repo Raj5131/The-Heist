@@ -7,6 +7,9 @@
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "HeistDevShots.h"
+#include "Engine/StaticMeshActor.h"
+#include "Engine/StaticMesh.h"
+#include "PhysicsEngine/BodySetup.h"
 #include "HeistPlayerCharacter.h"
 #include "HeistPlayerController.h"
 #include "HeistVehicles.h"
@@ -345,6 +348,100 @@ void AHeistWorldGameMode::AddExpansionShots(TSharedRef<HeistDevShots::FSequence>
 		.Wait(3.0f)
 		.Do([PC]() { if (PC()) { PC()->DevClearDriveInput(); PC()->ExitVehicle(); } })
 		.Wait(2.5f)
+		.Do([Cam]() { if (Cam->IsValid()) { Cam->Get()->Destroy(); } });
+	}
+
+	if (Wants(TEXT("interstate")))
+	{
+		// I-9: traffic on the viaduct and ramps, then a drive along the eastbound deck at speed.
+		auto Traffic = [this]() { return UHeistTrafficSubsystem::Get(this); };
+		TSharedRef<TWeakObjectPtr<ACameraActor>> Cam = MakeShared<TWeakObjectPtr<ACameraActor>>();
+		TSharedRef<TWeakObjectPtr<AHeistVehicle>> Car = MakeShared<TWeakObjectPtr<AHeistVehicle>>();
+		auto Look = [Cam](const FVector& From, const FVector& At) { if (ACameraActor* C = Cam->Get()) { C->SetActorLocationAndRotation(From, (At - From).Rotation()); } };
+		auto Count = [Traffic]()
+		{
+			UHeistTrafficSubsystem* T = Traffic();
+			int32 OnI9 = 0;
+			if (T) { for (const FHeistTrafficCar& C : T->GetCars()) { if (T->GetLanes().IsValidIndex(C.Lane) && T->GetLanes()[C.Lane].Road <= -10) { ++OnI9; } } }
+			return OnI9;
+		};
+		Seq->Do([PC, Char, CityToWorld]()
+		{
+			if (PC()) { PC()->SetAdminMode(true); }
+			if (AHeistPlayerCharacter* C = Char()) { C->TeleportTo(CityToWorld(-300.0, -262.0, 25.0), FRotator::ZeroRotator); }
+		})
+		.Wait(0.5f).WaitUntil(Streamed, 40.f).Wait(20.f)
+		.Do([this, Cam, Look, CityToWorld]()
+		{
+			ACameraActor* C = GetWorld()->SpawnActor<ACameraActor>(FVector::ZeroVector, FRotator::ZeroRotator);
+			if (C) { C->GetCameraComponent()->SetFieldOfView(72.f); C->GetCameraComponent()->bConstrainAspectRatio = false; }
+			*Cam = C;
+			if (APlayerController* P = UGameplayStatics::GetPlayerController(this, 0)) { P->SetViewTargetWithBlend(C, 0.f); }
+			Look(CityToWorld(-380.0, -225.0, 32.0), CityToWorld(-462.0, -268.0, 0.0));
+		})
+		.Wait(1.5f).WaitUntil(Streamed, 20.f).Wait(1.0f)
+		.Do([Count, Traffic]()
+		{
+			UHeistTrafficSubsystem* T = Traffic();
+			UE_LOG(LogTemp, Display, TEXT("HeistShots: interstate cars on I-9 %d of %d; red runs %d, overlaps %d; tick %.2f ms"), Count(), T ? T->NumCars() : 0,
+				T ? T->DevRedRuns : -1, T ? T->DevOverlaps : -1, T ? T->DevTickMsAvg : 0.f);
+		})
+		.Shot(TEXT("HeistI9_Exit1"))
+		.Do([Look, CityToWorld]() { Look(CityToWorld(0.0, -232.0, 6.0), CityToWorld(60.0, -268.0, 9.0)); })
+		.Wait(1.0f).WaitUntil(Streamed, 20.f).Wait(1.0f).Shot(TEXT("HeistI9_FromPelican"))
+		.Do([Look, CityToWorld]() { Look(CityToWorld(-200.0, -275.0, 12.5), CityToWorld(-120.0, -275.0, 10.0)); })
+		.Wait(1.0f).Shot(TEXT("HeistI9_Deck"))
+		.Do([Look, CityToWorld]() { Look(CityToWorld(-700.0, -262.0, 13.0), CityToWorld(-735.0, -268.0, 9.5)); })
+		.Wait(1.0f).WaitUntil(Streamed, 20.f).Wait(1.0f).Shot(TEXT("HeistI9_ClosedEnd"))
+		// Drive the deck eastbound from the open stretch.
+		.Do([this, Car, PC, Char, CityToWorld]()
+		{
+			if (APlayerController* P = UGameplayStatics::GetPlayerController(this, 0)) { P->SetViewTargetWithBlend(P->GetPawn(), 0.f); }
+			const FVector At = CityToWorld(-200.0, -274.0, 9.0);
+			const FHeistVehicleSpec* Sp = HeistVehicles::Find(TEXT("SorrentoFiamma"));
+			const float Lift = Sp ? Sp->Ride + 4.f + (Sp->Height - Sp->Ride - 4.f) * 0.5f + 5.f : 80.f;
+			const FTransform Xf(FRotator(0.f, 0.f, 0.f), At + FVector(0, 0, Lift));
+			AHeistVehicle* V = GetWorld()->SpawnActorDeferred<AHeistVehicle>(AHeistVehicle::StaticClass(), Xf, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+			if (!V) { return; }
+			V->ModelId = TEXT("SorrentoFiamma");
+			V->PaintIndex = 0;
+			V->FinishSpawning(Xf);
+			*Car = V;
+			if (AHeistPlayerCharacter* C = Char())
+			{
+				const FTransform Stand = V->GetDoorStandTransform();
+				C->TeleportTo(Stand.GetLocation() + FVector(0, 0, 140.f), FRotator(0.f, Stand.Rotator().Yaw + 180.f, 0.f));
+			}
+		})
+		.Wait(0.5f).WaitUntil(Streamed, 30.f).Wait(0.5f)
+		.Do([this, PC, Char]()
+		{
+			if (AHeistPlayerCharacter* C = Char())
+			{
+				FHitResult Hit;
+				const FVector L = C->GetActorLocation();
+				const bool bHit = GetWorld()->LineTraceSingleByChannel(Hit, L, L - FVector(0, 0, 3000), ECC_Visibility, FCollisionQueryParams(TEXT("dbg"), false, C));
+				UE_LOG(LogTemp, Display, TEXT("HeistShots: interstate before landing at %s; below: %s at z %.0f"), *L.ToString(), bHit && Hit.GetActor() ? *Hit.GetActor()->GetName() : TEXT("nothing"), Hit.ImpactPoint.Z);
+
+			}
+			if (PC()) { UE_LOG(LogTemp, Display, TEXT("HeistShots: interstate landed on the deck=%d"), !PC()->SetAdminMode(false)); }
+		})
+		.Wait(1.0f)
+		.Do([PC, Car]() { if (PC() && Car->IsValid()) { PC()->BeginEnterVehicle(Car->Get()); } })
+		.WaitUntil([PC]() { return PC() && PC()->GetDrivenVehicle() != nullptr; }, 8.f)
+		.Wait(0.8f)
+		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(1.f, 0.f, false); } })
+		.Wait(5.0f)
+		.Do([PC]()
+		{
+			const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr;
+			UE_LOG(LogTemp, Display, TEXT("HeistShots: interstate driving on the deck %.0f km/h at height %.1f m, wheels on ground %d"), V ? V->GetSpeedKmh() : -1.f,
+				V ? V->GetActorLocation().Z / 100.f : 0.f, V ? V->DevWheelsOnGround() : -1);
+		})
+		.Shot(TEXT("HeistI9_Driving"))
+		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(-1.f, 0.f, false); } })
+		.WaitUntil([PC]() { const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr; return V && V->GetSpeedKmh() < 1.f; }, 10.f)
+		.Do([PC]() { if (PC()) { PC()->DevClearDriveInput(); } })
 		.Do([Cam]() { if (Cam->IsValid()) { Cam->Get()->Destroy(); } });
 	}
 
