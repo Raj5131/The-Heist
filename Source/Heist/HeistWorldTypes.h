@@ -17,7 +17,9 @@ enum class EHeistObjectiveType : uint8
 {
 	TalkTo,    // finish a conversation with an NPC (TargetId = NPC id)
 	Interact,  // use an object (TargetId = interactable id)
-	ReachArea  // walk into a trigger volume (TargetId = area id)
+	ReachArea, // walk (or drive) into a trigger volume (TargetId = area id)
+	Follow,    // tail an NPC along their route without being seen or losing them (TargetId = NPC id)
+	GetVehicle // be at the wheel of a car (TargetId = "Any" or "Fast")
 };
 
 USTRUCT(BlueprintType)
@@ -31,6 +33,15 @@ struct FHeistObjectiveStep
 	UPROPERTY(BlueprintReadOnly) FText Objective;
 	/** One or two sentences of help under the objective. */
 	UPROPERTY(BlueprintReadOnly) FText Help;
+	/** Seconds to finish this step (0 = no limit). Running out restarts from RetryStep. */
+	UPROPERTY(BlueprintReadOnly) float TimeLimit = 0.f;
+	/** Step to go back to when the time runs out or a tail is blown (-1 = this step). */
+	UPROPERTY(BlueprintReadOnly) int32 RetryStep = -1;
+	/** Follow steps: the route the NPC walks (world cm), and how fast (cm/s). */
+	UPROPERTY(BlueprintReadOnly) TArray<FVector> Route;
+	UPROPERTY(BlueprintReadOnly) float RouteSpeed = 150.f;
+	/** Skipped when the target crew member has walked away (TalkTo a crew member). */
+	UPROPERTY(BlueprintReadOnly) bool bSkipIfLost = false;
 };
 
 USTRUCT(BlueprintType)
@@ -47,6 +58,9 @@ struct FHeistMissionDef
 	/** The NPC who hands out this mission. Talking to them when the mission is next starts it
 	 *  (its first step is a TalkTo with the giver). Only one giver is available at a time. */
 	UPROPERTY(BlueprintReadOnly) FName GiverId;
+	/** Gives the mission instead when GiverId has walked away from the crew (Lost). */
+	UPROPERTY(BlueprintReadOnly) FName FallbackGiverId;
+	UPROPERTY(BlueprintReadOnly) FText FallbackPlace;
 	/** Where to find the giver, e.g. "Café Marisol, Las Palmas". */
 	UPROPERTY(BlueprintReadOnly) FText GiverPlace;
 	UPROPERTY(BlueprintReadOnly) FText Synopsis;

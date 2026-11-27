@@ -35,6 +35,17 @@ public:
 
 	void SetTalking(bool bTalking, const FVector& FacePoint);
 
+	/** Walk a route (world cm; only x and y are followed, the ground decides height), glancing back now and then. */
+	void BeginRoute(const TArray<FVector>& Points, float Speed);
+	/** Back to where he stood, standing still. */
+	void ResetRoute();
+	bool IsRouteDone() const { return bRouteDone; }
+	bool IsWalking() const { return Route.Num() > 0 && !bRouteDone; }
+	/** Gone through a door: hidden and out of the way until the route is reset. */
+	void Vanish();
+	/** True while he has stopped to look over his shoulder. */
+	bool IsLookingBack() const { return GlanceTime > 0.f; }
+
 	UPROPERTY(EditAnywhere, Category = "Heist") FName NpcId = TEXT("Rosa");
 	UPROPERTY(EditAnywhere, Category = "Heist") FText DisplayName;
 	/** Optional override of the body mesh (defaults to the free UE5 mannequin). */
@@ -43,9 +54,18 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Heist") FLinearColor BodyTint = FLinearColor(0.32f, 0.07f, 0.08f);
 
 private:
+	void TickRoute(float Dt);
+
 	FRotator HomeRotation;
 	FRotator TargetRotation;
+	FVector HomeLocation = FVector::ZeroVector;
 	bool bTalking = false;
+	TArray<FVector> Route;
+	int32 RouteIndex = 0;
+	bool bRouteDone = false;
+	float NextGlance = 0.f;
+	float GlanceTime = 0.f;
+	float StuckTime = 0.f;
 };
 
 /** A hinged door: the leaf swings away from whoever opens it. */
@@ -122,6 +142,8 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Heist") FName RequiredFlag;
 	/** Once this flag is set the object is spent and shows no prompt. */
 	UPROPERTY(EditAnywhere, Category = "Heist") FName SpentFlag;
+	/** Only usable (and only shows a prompt) while the active story step asks for it. */
+	UPROPERTY(EditAnywhere, Category = "Heist") bool bObjectiveOnly = false;
 	UPROPERTY(EditAnywhere, Category = "Heist") TObjectPtr<UStaticMesh> BodyMesh;
 	/** Optional lid that hinges open (around its own pivot, about local Y) once used. */
 	UPROPERTY(EditAnywhere, Category = "Heist") TObjectPtr<UStaticMesh> LidMesh;

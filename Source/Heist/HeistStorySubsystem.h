@@ -112,9 +112,28 @@ public:
 	EHeistPlayMode GetPlayMode() const { return State.PlayMode; }
 	void SetPlayMode(EHeistPlayMode Mode);
 
+	/** Runs the parts of a mission that take time (step timers, tailing someone, being in a car).
+	 *  Called every frame by the player controller with the player's pawn (Eli or his car). */
+	void Update(float DeltaSeconds, APawn* PlayerPawn);
+	/** Seconds left on a timed step (-1 without a limit). */
+	float GetStepTimeLeft() const;
+	/** Tailing: distance to the target (m, -1 when not tailing) and whether he's looking back. */
+	float GetTailDistance() const { return TailDistance; }
+	bool IsTailTargetLookingBack() const { return bTailGlance; }
+	/** The giver of a mission right now (the fallback when the giver has walked away). */
+	FName EffectiveGiver(const FHeistMissionDef& M) const;
+#if !UE_BUILD_SHIPPING
+	/** Dev checks: finish every mission before chapter N (default choices) and stand at its start. */
+	void DevJumpToChapter(int32 Number);
+	void DevSetCrew(FName Id, EHeistCrewStatus Status) { SetCrewStatus(Id, Status, false); }
+#endif
+
 	// Events from the world
+	void NotifyEnteredVehicle(float TopSpeedKmh);
 	void NotifyConversationFinished(FName NpcId);
 	void NotifyInteracted(FName ObjectId);
+	/** True while the active step is "use this object" (objects that only matter to one step). */
+	bool IsInteractStep(FName ObjectId) const { return StepMatches(EHeistObjectiveType::Interact, ObjectId); }
 	void NotifyReachedArea(FName AreaId);
 	/** Records a newly found place; returns true the first time. */
 	bool DiscoverPlace(FName PlaceId, const FText& DisplayName);
@@ -141,6 +160,12 @@ private:
 	FHeistConversation DominicConversation() const;
 	FHeistConversation BennyConversation() const;
 	FHeistConversation OrtegaConversation() const;
+	FHeistConversation MaraConversation() const;
+	FHeistConversation HarlanConversation() const;
+	FHeistConversation GuardConversation() const;
+	FHeistConversation AlexConversation() const;
+	void FailStep(const FText& Title, const FText& Body);
+	void UpdateTail(float Dt, APawn* PlayerPawn);
 	bool SideStepMatches(EHeistObjectiveType Type, FName Id) const;
 	void AdvanceSideStep();
 	/** True when the active step is "talk to NpcId". */
@@ -154,4 +179,25 @@ private:
 	TArray<FHeistChapterDef> Chapters;
 	TArray<FHeistCrewDef> CrewDefs;
 	FHeistWorldState State;
+
+	// Not saved: a timed step or a tail restarts when the game is loaded.
+	float StepTime = 0.f;
+	int32 TimedStepKey = -1;
+	float TailDistance = -1.f;
+	bool bTailGlance = false;
+	float TailTooClose = 0.f;
+	float TailTooFar = 0.f;
+	bool bTailStarted = false;
+	float LastTopSpeed = -1.f;
+	TWeakObjectPtr<class AHeistAreaVolume> StepArea;
+	float AreaSearch = 0.f;
+	FName NextMissionId() const;
+	FName ActiveMissionId() const;
+	void SkipLostSteps();
+	void CheckVehicleStep(bool bJustGotIn);
+public:
+	/** "Get something fast": top speed at least this (km/h). */
+	static constexpr float FastCarKmh = 260.f;
+private:
+	TWeakObjectPtr<class AHeistNPC> TailTarget;
 };

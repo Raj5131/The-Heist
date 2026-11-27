@@ -2,6 +2,10 @@
 
 #include "HeistCampaignSubsystem.h"
 #include "Engine/GameInstance.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "GameFramework/Pawn.h"
+#include "HeistWorldActors.h"
 
 #define LOCTEXT_NAMESPACE "HeistStory"
 
@@ -25,6 +29,28 @@ namespace
 	}
 
 	FHeistDialogueLine Line(const FText& Speaker, const FText& Text) { return { Speaker, Text }; }
+
+	/** A step against the clock; running out goes back to Retry (-1 = start this step again). */
+	FHeistObjectiveStep Timed(FHeistObjectiveStep S, float Seconds, int32 Retry = -1)
+	{
+		S.TimeLimit = Seconds;
+		S.RetryStep = Retry;
+		return S;
+	}
+
+	FHeistObjectiveStep SkipIfLost(FHeistObjectiveStep S)
+	{
+		S.bSkipIfLost = true;
+		return S;
+	}
+
+	/** Tail an NPC along a route given in city metres (x east, y north). */
+	FHeistObjectiveStep Tail(FHeistObjectiveStep S, std::initializer_list<FVector2D> CityMetres, float SpeedCm)
+	{
+		for (const FVector2D& P : CityMetres) { S.Route.Add(FVector(P.X * 100.f, -P.Y * 100.f, 0.f)); }
+		S.RouteSpeed = SpeedCm;
+		return S;
+	}
 }
 
 void UHeistStorySubsystem::Initialize(FSubsystemCollectionBase& Collection)
@@ -78,8 +104,8 @@ void UHeistStorySubsystem::BuildMissions()
 	// and the deposits vanished into Celeste Varga's foundation. He's broke, behind on rent, and done
 	// with Port Alamar. The Meridian job is his ticket out of the country, for good.
 	Chapter(LOCTEXT("Ch1", "Underwater"), LOCTEXT("Ch1T", "Thirty-eight thousand dollars, gone into a hole in the bay."), true);
-	Chapter(LOCTEXT("Ch2", "Phase Two"), LOCTEXT("Ch2T", "Everyone in this town is selling something."), false);
-	Chapter(LOCTEXT("Ch3", "Storm Season"), LOCTEXT("Ch3T", "The gala goes on, rain or shine."), false);
+	Chapter(LOCTEXT("Ch2", "Phase Two"), LOCTEXT("Ch2T", "Everyone in this town is selling something."), true);
+	Chapter(LOCTEXT("Ch3", "Storm Season"), LOCTEXT("Ch3T", "The gala goes on, rain or shine."), true);
 	Chapter(LOCTEXT("Ch4", "The Meridian Job"), LOCTEXT("Ch4T", "One night. One vault. No second tries."), false);
 	Chapter(LOCTEXT("Ch5", "Open Water"), LOCTEXT("Ch5T", "A new name, a long way from here."), false);
 
@@ -167,13 +193,101 @@ void UHeistStorySubsystem::BuildMissions()
 		SideQuests.Add(Q);
 	}
 
-	// ---- Chapters 2-5: outlined, built one chapter at a time.
-	Add(TEXT("C2_GalaSeason"), 2, nullptr, FText::GetEmpty(), LOCTEXT("C2a", "Gala Season"), LOCTEXT("C2aS", "Mara Okafor can get two people inside the Meridian Gala."), 0, {});
-	Add(TEXT("C2_OpenHouse"), 2, nullptr, FText::GetEmpty(), LOCTEXT("C2b", "Open House"), LOCTEXT("C2bS", "Walk the Meridian Pavilion as a visitor. Count the cameras."), 0, {});
-	Add(TEXT("C2_Sentinel"), 2, nullptr, FText::GetEmpty(), LOCTEXT("C2c", "Sentinel"), LOCTEXT("C2cS", "Follow Varga's head of security through the harbor."), 0, {});
-	Add(TEXT("C3_Saltgrass"), 3, nullptr, FText::GetEmpty(), LOCTEXT("C3a", "Saltgrass"), LOCTEXT("C3aS", "A boat, a channel, and a way out nobody's watching."), 0, {});
-	Add(TEXT("C3_FaultLines"), 3, nullptr, FText::GetEmpty(), LOCTEXT("C3b", "Fault Lines"), LOCTEXT("C3bS", "The crew argues about the split. Hold it together."), 0, {});
-	Add(TEXT("C3_DryRun"), 3, nullptr, FText::GetEmpty(), LOCTEXT("C3c", "Dry Run"), LOCTEXT("C3cS", "Rehearse the whole night, end to end."), 0, {});
+	const FText Alcazar = LOCTEXT("PlAlcazar", "Hotel Alcazar, Bayshore Drive");
+	const FText Marina = LOCTEXT("PlMarina", "the marina, Bayshore Drive");
+	auto Fallback = [this](const TCHAR* Giver, const FText& Place)
+	{
+		Missions.Last().FallbackGiverId = FName(Giver);
+		Missions.Last().FallbackPlace = Place;
+	};
+
+	// ---- Chapter 2: Phase Two (playable). Getting in, and learning who guards the door.
+	Add(TEXT("C2_GalaSeason"), 2, TEXT("June"), Cafe, LOCTEXT("C2a", "Gala Season"),
+		LOCTEXT("C2aS", "Mara Okafor can get two people inside the Meridian Gala."), 0,
+		{
+			Step(EHeistObjectiveType::TalkTo, TEXT("June"), LOCTEXT("C2a0", "Meet June at Café Marisol."), FText::GetEmpty()),
+			Step(EHeistObjectiveType::TalkTo, TEXT("Mara"), LOCTEXT("C2a1", "Find Mara Okafor outside the Hotel Alcazar."),
+				LOCTEXT("C2a1h", "June: \"Bayshore Drive, the pink hotel. She'll be the one on two phones.\"")),
+			Step(EHeistObjectiveType::Interact, TEXT("GalaBinder"), LOCTEXT("C2a2", "Take the guest binder from the catering cart behind the Pavilion."),
+				LOCTEXT("C2a2h", "Mara: \"South side, by the water. Green cart. She leaves it there while she smokes.\"")),
+			Step(EHeistObjectiveType::TalkTo, TEXT("Mara"), LOCTEXT("C2a3", "Bring the binder to Mara."),
+				LOCTEXT("C2a3h", "Mara: \"Don't open it on the street. People read over shoulders in this town.\"")),
+		});
+	Add(TEXT("C2_OpenHouse"), 2, TEXT("Mara"), Alcazar, LOCTEXT("C2b", "Open House"),
+		LOCTEXT("C2bS", "Walk the Meridian Pavilion as a visitor. Count the cameras."), 250,
+		{
+			Step(EHeistObjectiveType::TalkTo, TEXT("Mara"), LOCTEXT("C2b0", "Meet Mara at the Hotel Alcazar."), FText::GetEmpty()),
+			Step(EHeistObjectiveType::ReachArea, TEXT("PavilionForecourt"), LOCTEXT("C2b1", "Walk into the Pavilion's open house."),
+				LOCTEXT("C2b1h", "Mara: \"You're my assistant. Carry the clipboard and look bored. Nobody looks at the help.\"")),
+			Step(EHeistObjectiveType::Interact, TEXT("PavilionPlan"), LOCTEXT("C2b2", "Look at the floor plan by the lobby glass."),
+				LOCTEXT("C2b2h", "Mara: \"They put the whole building on an easel for the donors. Look at it like you're thinking about a check.\"")),
+			Step(EHeistObjectiveType::Interact, TEXT("CameraBox"), LOCTEXT("C2b3", "Find where the camera lines run."),
+				LOCTEXT("C2b3h", "Kenji, by text: \"Every camera there feeds one cabinet. Gray box, north end, waist high. Take a picture.\"")),
+			Step(EHeistObjectiveType::Interact, TEXT("ServiceKeypad"), LOCTEXT("C2b4", "Get a look at the keypad on the service gate."),
+				LOCTEXT("C2b4h", "Mara: \"The caterers come in through the north gate on gala night. Whatever code they use, I want to know it.\"")),
+			SkipIfLost(Step(EHeistObjectiveType::TalkTo, TEXT("Kenji"), LOCTEXT("C2b5", "Show Kenji the camera cabinet."),
+				LOCTEXT("C2b5h", "Kenji, by text: \"Bring me that picture. In person. I don't trust my phone either.\""))),
+		});
+	Fallback(TEXT("June"), Cafe);
+	Add(TEXT("C2_Sentinel"), 2, TEXT("Dominic"), Taller, LOCTEXT("C2c", "Sentinel"),
+		LOCTEXT("C2cS", "Follow Varga's head of security along the waterfront. Learn his habits."), 0,
+		{
+			Step(EHeistObjectiveType::TalkTo, TEXT("Dominic"), LOCTEXT("C2c0", "Find Dominic at Taller Ruiz."), FText::GetEmpty()),
+			Step(EHeistObjectiveType::ReachArea, TEXT("Marina"), LOCTEXT("C2c1", "Go to the marina on Bayshore Drive."),
+				LOCTEXT("C2c1h", "Dominic: \"Gray suit, no tie, walks like the sidewalk owes him money. Four o'clock, every day.\"")),
+			Tail(Step(EHeistObjectiveType::Follow, TEXT("Harlan"), LOCTEXT("C2c2", "Follow Wade Harlan. Don't let him see you."),
+				LOCTEXT("C2c2h", "Not too close, not too far. When he stops and looks back, be somewhere else.")),
+				{ {-603.0, -36.0}, {-603.0, 0.0}, {-603.0, 60.0}, {-602.5, 104.0}, {-588.0, 118.0}, {-587.5, 150.0}, {-587.5, 205.0}, {-596.0, 216.0}, {-600.5, 219.5} }, 160.f),
+			Step(EHeistObjectiveType::TalkTo, TEXT("SentinelGuard"), LOCTEXT("C2c3", "Talk to the guard at the service gate."),
+				LOCTEXT("C2c3h", "He went in through the north gate. The man on it has been standing there all day. He's bored.")),
+			Step(EHeistObjectiveType::TalkTo, TEXT("June"), LOCTEXT("C2c4", "Tell June what you learned."),
+				LOCTEXT("C2c4h", "June: \"Café Marisol. And walk the long way, in case he's better at this than you.\"")),
+		});
+	Fallback(TEXT("June"), Cafe);
+
+	// ---- Chapter 3: Storm Season (playable). A way out, an argument, and a rehearsal.
+	Add(TEXT("C3_Saltgrass"), 3, TEXT("Alex"), Marina, LOCTEXT("C3a", "Saltgrass"),
+		LOCTEXT("C3aS", "Alex Kessler has a boat and a grudge. First he wants to see you drive."), 0,
+		{
+			Step(EHeistObjectiveType::TalkTo, TEXT("Alex"), LOCTEXT("C3a0", "Find Alex Kessler at the marina."), FText::GetEmpty()),
+			Step(EHeistObjectiveType::GetVehicle, TEXT("Fast"), LOCTEXT("C3a1", "Get something fast."),
+				LOCTEXT("C3a1h", "Alex: \"Not a minivan. Something that does two-sixty and doesn't apologize for it.\"")),
+			Step(EHeistObjectiveType::ReachArea, TEXT("Marina"), LOCTEXT("C3a2", "Bring it to the marina."),
+				LOCTEXT("C3a2h", "Alex: \"I'll be on the dock with a stopwatch.\"")),
+			Timed(Step(EHeistObjectiveType::ReachArea, TEXT("Exit2"), LOCTEXT("C3a3", "Make it to Exit 2 on the I-9."),
+				LOCTEXT("C3a3h", "Alex: \"Off at 11th Street, where the old Glades road used to start. Clock's running.\"")), 110.f, 2),
+			Timed(Step(EHeistObjectiveType::ReachArea, TEXT("Marina"), LOCTEXT("C3a4", "Get back to the marina."),
+				LOCTEXT("C3a4h", "Alex: \"Now back. Same clock. The storm won't wait and neither will Sentinel.\"")), 110.f, 2),
+			Step(EHeistObjectiveType::TalkTo, TEXT("Alex"), LOCTEXT("C3a5", "Talk to Alex."), FText::GetEmpty()),
+		});
+	Add(TEXT("C3_FaultLines"), 3, TEXT("June"), Cafe, LOCTEXT("C3b", "Fault Lines"),
+		LOCTEXT("C3bS", "The crew argues about the split. Hold it together."), 0,
+		{
+			Step(EHeistObjectiveType::TalkTo, TEXT("June"), LOCTEXT("C3b0", "Meet June at Café Marisol."), FText::GetEmpty()),
+			SkipIfLost(Step(EHeistObjectiveType::TalkTo, TEXT("Kenji"), LOCTEXT("C3b1", "Ask Kenji what he wants from the vault."),
+				LOCTEXT("C3b1h", "June: \"Kenji wants something too. Everybody does. Find out what.\""))),
+			Step(EHeistObjectiveType::TalkTo, TEXT("Benny"), LOCTEXT("C3b2", "Ask Benny about a buyer."),
+				LOCTEXT("C3b2h", "June: \"Nobody in Port Alamar can sell what's in that vault. Benny says he knows somebody. Benny says a lot of things.\"")),
+			SkipIfLost(Step(EHeistObjectiveType::TalkTo, TEXT("Dominic"), LOCTEXT("C3b3", "Ask Dominic about the vault door's bad habit."),
+				LOCTEXT("C3b3h", "June: \"He's been hinting about that door for weeks. Make him say it.\""))),
+			Step(EHeistObjectiveType::TalkTo, TEXT("June"), LOCTEXT("C3b4", "Tell June where everyone stands."), FText::GetEmpty()),
+		});
+	Add(TEXT("C3_DryRun"), 3, TEXT("June"), Cafe, LOCTEXT("C3c", "Dry Run"),
+		LOCTEXT("C3cS", "Rehearse the getaway, end to end, against the clock."), 400,
+		{
+			Step(EHeistObjectiveType::TalkTo, TEXT("June"), LOCTEXT("C3c0", "Meet June at Café Marisol."), FText::GetEmpty()),
+			Step(EHeistObjectiveType::GetVehicle, TEXT("Any"), LOCTEXT("C3c1", "Get a car."),
+				LOCTEXT("C3c1h", "June: \"Anything with four wheels and a full tank. Nothing with a name on the side.\"")),
+			Step(EHeistObjectiveType::ReachArea, TEXT("PavilionGate"), LOCTEXT("C3c2", "Drive to the Pavilion's service gate."),
+				LOCTEXT("C3c2h", "June: \"The clock starts at the north gate. That's where we'll come out.\"")),
+			Timed(Step(EHeistObjectiveType::ReachArea, TEXT("I9Deck"), LOCTEXT("C3c3", "Get on the I-9 at Calusa Boulevard."),
+				LOCTEXT("C3c3h", "June: \"South on Calusa, up the ramp. Don't run anyone over. That's the whole plan.\"")), 90.f, 2),
+			Timed(Step(EHeistObjectiveType::ReachArea, TEXT("Exit2"), LOCTEXT("C3c4", "Take the I-9 east to Exit 2."),
+				LOCTEXT("C3c4h", "June: \"Exit 2, 11th Street. If Sentinel follows us, this is where we lose them.\"")), 60.f, 2),
+			Timed(Step(EHeistObjectiveType::ReachArea, TEXT("Marina"), LOCTEXT("C3c5", "Get to the marina."),
+				LOCTEXT("C3c5h", "June: \"Back west to the boat. Any way you like. Just fast.\"")), 150.f, 2),
+			SkipIfLost(Step(EHeistObjectiveType::TalkTo, TEXT("Alex"), LOCTEXT("C3c6", "Talk to Alex on the dock."), FText::GetEmpty())),
+		});
 	Add(TEXT("C4_MeridianJob"), 4, nullptr, FText::GetEmpty(), LOCTEXT("C4a", "The Meridian Job"), LOCTEXT("C4aS", "Tropical Storm Ines closes the city. The gala goes on."), 0, {});
 	Add(TEXT("C5_OpenWater"), 5, nullptr, FText::GetEmpty(), LOCTEXT("C5a", "Open Water"), LOCTEXT("C5aS", "Get out with what you took."), 0, {});
 }
@@ -270,17 +384,23 @@ bool UHeistStorySubsystem::StartNextMission()
 	return true;
 }
 
+FName UHeistStorySubsystem::EffectiveGiver(const FHeistMissionDef& M) const
+{
+	if (!M.FallbackGiverId.IsNone() && GetCrewStatus(M.GiverId) == EHeistCrewStatus::Lost) { return M.FallbackGiverId; }
+	return M.GiverId;
+}
+
 FName UHeistStorySubsystem::GetAvailableGiver() const
 {
 	FText Why;
 	if (!CanStartNextMission(&Why)) { return NAME_None; }
 	const FHeistMissionDef* Next = GetNextMission();
-	return Next ? Next->GiverId : NAME_None;
+	return Next ? EffectiveGiver(*Next) : NAME_None;
 }
 
 bool UHeistStorySubsystem::IsMissionGiver(FName NpcId) const
 {
-	return !NpcId.IsNone() && Missions.ContainsByPredicate([NpcId](const FHeistMissionDef& M) { return M.GiverId == NpcId; });
+	return !NpcId.IsNone() && Missions.ContainsByPredicate([NpcId](const FHeistMissionDef& M) { return M.GiverId == NpcId || M.FallbackGiverId == NpcId; });
 }
 
 FText UHeistStorySubsystem::GetNextStepText() const
@@ -288,9 +408,11 @@ FText UHeistStorySubsystem::GetNextStepText() const
 	FText Why;
 	if (!CanStartNextMission(&Why)) { return Why; }
 	const FHeistMissionDef* Next = GetNextMission();
-	const FHeistCrewDef* Who = Next ? CrewDefs.FindByPredicate([Next](const FHeistCrewDef& D) { return D.Id == Next->GiverId; }) : nullptr;
-	const FText Name = Who ? Who->Name : (Next ? FText::FromName(Next->GiverId) : FText::GetEmpty());
-	return FText::Format(LOCTEXT("NextStep", "Find {0}: {1}."), Name, Next ? Next->GiverPlace : FText::GetEmpty());
+	const FName Giver = Next ? EffectiveGiver(*Next) : NAME_None;
+	const bool bFallback = Next && Giver != Next->GiverId;
+	const FHeistCrewDef* Who = CrewDefs.FindByPredicate([Giver](const FHeistCrewDef& D) { return D.Id == Giver; });
+	const FText Name = Who ? Who->Name : FText::FromName(Giver);
+	return FText::Format(LOCTEXT("NextStep", "Find {0}: {1}."), Name, Next ? (bFallback ? Next->FallbackPlace : Next->GiverPlace) : FText::GetEmpty());
 }
 
 float UHeistStorySubsystem::GetStoryProgress() const
@@ -379,7 +501,12 @@ void UHeistStorySubsystem::NotifyConversationFinished(FName NpcId)
 	// The giver of the next mission starts it by talking (that talk is the mission's first step).
 	if (!State.bMissionActive && !NpcId.IsNone() && GetAvailableGiver() == NpcId)
 	{
-		if (StartNextMission() && StepMatches(EHeistObjectiveType::TalkTo, NpcId)) { AdvanceStep(); }
+		// That talk was the mission's first step (with the giver, or the fallback giver standing in).
+		if (StartNextMission())
+		{
+			const FHeistObjectiveStep* First = GetActiveStep();
+			if (First && First->Type == EHeistObjectiveType::TalkTo) { AdvanceStep(); }
+		}
 		return;
 	}
 	if (StepMatches(EHeistObjectiveType::TalkTo, NpcId)) { AdvanceStep(); }
@@ -445,7 +572,32 @@ void UHeistStorySubsystem::AdvanceStep()
 		return;
 	}
 	++State.MissionStep;
+	SkipLostSteps();
 	OnObjectiveChanged.Broadcast();
+}
+
+void UHeistStorySubsystem::SkipLostSteps()
+{
+	// "Talk to Kenji" means nothing once Kenji has walked away: those steps fall out of the mission.
+	while (const FHeistObjectiveStep* S = GetActiveStep())
+	{
+		if (!S->bSkipIfLost || GetCrewStatus(S->TargetId) != EHeistCrewStatus::Lost) { return; }
+		const FHeistMissionDef* M = GetActiveMission();
+		if (State.MissionStep + 1 >= M->Steps.Num()) { CompleteActiveMission(); return; }
+		++State.MissionStep;
+	}
+}
+
+FName UHeistStorySubsystem::NextMissionId() const
+{
+	const FHeistMissionDef* Next = GetAvailableGiver().IsNone() ? nullptr : GetNextMission();
+	return Next ? Next->Id : NAME_None;
+}
+
+FName UHeistStorySubsystem::ActiveMissionId() const
+{
+	const FHeistMissionDef* M = GetActiveMission();
+	return M ? M->Id : NAME_None;
 }
 
 void UHeistStorySubsystem::CompleteActiveMission()
@@ -491,6 +643,10 @@ FHeistConversation UHeistStorySubsystem::GetConversation(FName NpcId) const
 	if (NpcId == TEXT("Dominic")) { return DominicConversation(); }
 	if (NpcId == TEXT("Benny")) { return BennyConversation(); }
 	if (NpcId == TEXT("Ortega")) { return OrtegaConversation(); }
+	if (NpcId == TEXT("Mara")) { return MaraConversation(); }
+	if (NpcId == TEXT("Harlan")) { return HarlanConversation(); }
+	if (NpcId == TEXT("SentinelGuard")) { return GuardConversation(); }
+	if (NpcId == TEXT("Alex")) { return AlexConversation(); }
 	return FHeistConversation();
 }
 
@@ -596,7 +752,95 @@ FHeistConversation UHeistStorySubsystem::JuneConversation() const
 	FHeistConversation C;
 	const FText June = LOCTEXT("SpkJune", "June");
 	const FText Eli = SpkEli();
-	if (GetAvailableGiver() == TEXT("June"))
+	const FName NextId = GetAvailableGiver() == TEXT("June") ? NextMissionId() : NAME_None;
+	const FName Active = ActiveMissionId();
+	if (NextId == TEXT("C2_GalaSeason"))
+	{
+		C.Lines = {
+			Line(June, LOCTEXT("J2a1", "The gala's in three weeks. Black tie, four hundred guests, and Varga's vault right under the dance floor.")),
+			Line(June, LOCTEXT("J2a2", "We need two names on the guest list. Mara Okafor plans parties for that crowd. She's at the Hotel Alcazar most afternoons.")),
+			Line(June, LOCTEXT("J2a3", "Her family had the Sea Breeze Motel on Pelican Street. Varga bought them out after Delphine for about what a used car costs.")),
+		};
+		C.Choices = {
+			Choice(LOCTEXT("J2aC1", "Can we trust her?"), {
+				Line(June, LOCTEXT("J2aC1a", "Nobody in this town is trustworthy. She's angry. That's close enough.")) }, false, TEXT("June_AskedMara")),
+			Choice(LOCTEXT("J2aC2", "I'll go talk to her."), {
+				Line(June, LOCTEXT("J2aC2a", "Be charming. If you can't manage charming, be quick.")) }, true),
+		};
+		return C;
+	}
+	if (NextId == TEXT("C2_OpenHouse"))      // standing in for Mara
+	{
+		C.Lines = {
+			Line(June, LOCTEXT("J2b1", "Mara called me. She put your name on the Pavilion's open-house list, like you asked.")),
+			Line(June, LOCTEXT("J2b2", "She also said if she sees your face again she calls Sentinel. What did you say to her?")),
+			Line(Eli, LOCTEXT("J2b3", "Something I shouldn't have.")),
+			Line(June, LOCTEXT("J2b4", "Well. You're going in alone, then. Look at the floor plan, find where the cameras are wired, and look at the service gate.")),
+		};
+		return C;
+	}
+	if (NextId == TEXT("C2_Sentinel"))       // standing in for Dominic
+	{
+		C.Lines = {
+			Line(June, LOCTEXT("J2c1", "Wade Harlan runs Sentinel Gulf. Varga's security, the Pavilion, all of it.")),
+			Line(June, LOCTEXT("J2c2", "He walks the marina every afternoon at four like he's inspecting troops. Follow him. See where he goes and who he talks to.")),
+			Line(June, LOCTEXT("J2c3", "Don't get clever. Don't get close.")),
+		};
+		return C;
+	}
+	if (NextId == TEXT("C3_FaultLines"))
+	{
+		C.Lines = {
+			Line(June, LOCTEXT("J3b1", "Sit down. We need to talk about money before the money exists. That's when people are still polite.")),
+			Line(June, LOCTEXT("J3b2", "Kenji wants the ledger. Benny wants a cut for his buyer. Dominic wants to be left alone. And I want to know how we split it.")),
+		};
+		C.Choices = {
+			Decide(LOCTEXT("J3bD1", "Even split. Everyone the same."), TEXT("Split"), TEXT("Even"), {
+				Line(June, LOCTEXT("J3bD1a", "Fair. Fair gets people killed sometimes, but fair.")) }),
+			Decide(LOCTEXT("J3bD2", "Whoever takes the biggest risk takes the biggest cut."), TEXT("Split"), TEXT("Risk"), {
+				Line(June, LOCTEXT("J3bD2a", "Then everyone will tell you their job is the dangerous one. Fine. I'll keep score.")) }),
+			Decide(LOCTEXT("J3bD3", "You planned it. You take more."), TEXT("Split"), TEXT("JuneMore"), {
+				Line(June, LOCTEXT("J3bD3a", "...I wasn't going to ask. Thank you, Eli.")) }),
+		};
+		return C;
+	}
+	if (NextId == TEXT("C3_DryRun"))
+	{
+		C.Lines = {
+			Line(June, LOCTEXT("J3c1", "Tonight we run it. Every street, every turn, start to finish.")),
+			Line(June, LOCTEXT("J3c2", "The clock starts at the Pavilion's north gate. Calusa to the I-9, east to Exit 2, then back west to the marina.")),
+			Line(June, LOCTEXT("J3c3", "If you can do it tonight with nobody chasing you, you might do it on gala night with everybody chasing you.")),
+		};
+		return C;
+	}
+	if (IsTalkStep(TEXT("June")) && Active == TEXT("C2_Sentinel"))
+	{
+		const bool bBribed = GetDecision(TEXT("Guard_Deal")) == TEXT("Bribed");
+		C.Lines = {
+			Line(Eli, LOCTEXT("J2d1", "Harlan checks the Pavilion's north gate himself. Every day, same time, same walk.")),
+			Line(Eli, bBribed ? LOCTEXT("J2d2a", "Shifts change at six and midnight. Two on the gate, one on the cameras.")
+			                  : LOCTEXT("J2d2b", "The guards work twelve hours, six to six. They hate it.")),
+			Line(June, LOCTEXT("J2d3", "A habit. Habits are holes.")),
+			Line(June, LOCTEXT("J2d4", "So we have a way in. Now we need a way out, and the causeway closes when the storm comes.")),
+			Line(June, LOCTEXT("J2d5", "Alex Kessler runs charters out of the marina. Ex-Coast Guard. He hates Harlan more than we do, and he has a boat.")),
+		};
+		return C;
+	}
+	if (IsTalkStep(TEXT("June")) && Active == TEXT("C3_FaultLines"))
+	{
+		const bool bLedger = GetDecision(TEXT("Kenji_Ledger")) == TEXT("Copy");
+		const bool bBenny = GetDecision(TEXT("Buyer")) == TEXT("Benny");
+		C.Lines = {
+			Line(June, LOCTEXT("J3d1", "Well? Who's still with us?")),
+			Line(Eli, bLedger ? LOCTEXT("J3d2a", "Kenji copies the ledger on the night. He won't do it any other way.")
+			                  : LOCTEXT("J3d2b", "No ledger. We go in for the money and we come out with the money.")),
+			Line(Eli, bBenny ? LOCTEXT("J3d3a", "Benny's buyer takes the crown. Twenty percent.")
+			                 : LOCTEXT("J3d3b", "We sell it ourselves. Benny's not happy.")),
+			Line(June, LOCTEXT("J3d4", "Then that's the plan. One more thing before it's real: we rehearse.")),
+		};
+		return C;
+	}
+	if (NextId == TEXT("C1_Ventanita"))
 	{
 		C.Lines = {
 			Line(June, LOCTEXT("J1", "Eli Navarro. Unit 14C, Meridian Shores. Thirty-eight thousand down.")),
@@ -613,7 +857,7 @@ FHeistConversation UHeistStorySubsystem::JuneConversation() const
 		};
 		return C;
 	}
-	if (IsTalkStep(TEXT("June")))
+	if (IsTalkStep(TEXT("June")) && Active == TEXT("C1_Ventanita"))
 	{
 		C.Lines = {
 			Line(June, LOCTEXT("J6", "Well?")),
@@ -668,6 +912,33 @@ FHeistConversation UHeistStorySubsystem::KenjiConversation() const
 	FHeistConversation C;
 	const FText Kenji = LOCTEXT("SpkKenji", "Kenji");
 	const FText Eli = SpkEli();
+	const FName Active = ActiveMissionId();
+	if (IsTalkStep(TEXT("Kenji")) && Active == TEXT("C2_OpenHouse"))
+	{
+		C.Lines = {
+			Line(Kenji, LOCTEXT("K2a1", "Show me. ...Okay. That's the camera trunk. Every lens in the Pavilion runs through that cabinet.")),
+			Line(Kenji, LOCTEXT("K2a2", "And it's on the same network as the foundation's mail server. Somebody saved a lot of money on IT.")),
+			Line(Kenji, LOCTEXT("K2a3", "If I get ten minutes at that box, I can loop the cameras. Four minutes of the same empty hallway, over and over.")),
+			Line(Eli, LOCTEXT("K2a4", "Four minutes.")),
+			Line(Kenji, LOCTEXT("K2a5", "You wanted a miracle, you should've hired a priest.")),
+		};
+		return C;
+	}
+	if (IsTalkStep(TEXT("Kenji")) && Active == TEXT("C3_FaultLines"))
+	{
+		C.Lines = {
+			Line(Kenji, LOCTEXT("K3a1", "June says we're dividing up the money. I want something else.")),
+			Line(Kenji, LOCTEXT("K3a2", "Varga keeps a second set of books in the vault. Who really paid for Phase Two, who got paid to look away. The black ledger.")),
+			Line(Kenji, LOCTEXT("K3a3", "I copy it. Ninety seconds. Then everybody in Port Alamar gets to read it.")),
+		};
+		C.Choices = {
+			Decide(LOCTEXT("K3aD1", "Copy it. Let them all read it."), TEXT("Kenji_Ledger"), TEXT("Copy"), {
+				Line(Kenji, LOCTEXT("K3aD1a", "Yes. Okay. Yes. I'm buying a new drive tonight.")) }),
+			Decide(LOCTEXT("K3aD2", "No. Ninety seconds is how people get caught."), TEXT("Kenji_Ledger"), TEXT("Leave"), {
+				Line(Kenji, LOCTEXT("K3aD2a", "Right. The money. I'll do the cameras. That's all I'm doing.")) }),
+		};
+		return C;
+	}
 	if (GetAvailableGiver() == TEXT("Kenji"))
 	{
 		C.Lines = {
@@ -678,7 +949,7 @@ FHeistConversation UHeistStorySubsystem::KenjiConversation() const
 		};
 		return C;
 	}
-	if (IsTalkStep(TEXT("Kenji")))
+	if (IsTalkStep(TEXT("Kenji")) && Active == TEXT("C1_Unlocked"))
 	{
 		C.Lines = {
 			Line(Kenji, LOCTEXT("K5", "Okay. Your phone lives. And this is weird.")),
@@ -710,7 +981,36 @@ FHeistConversation UHeistStorySubsystem::DominicConversation() const
 	FHeistConversation C;
 	const FText Dom = LOCTEXT("SpkDominic", "Dominic");
 	const FText Eli = SpkEli();
-	if (GetAvailableGiver() == TEXT("Dominic"))
+	const FName NextId = GetAvailableGiver() == TEXT("Dominic") ? NextMissionId() : NAME_None;
+	const FName Active = ActiveMissionId();
+	if (NextId == TEXT("C2_Sentinel"))
+	{
+		C.Lines = {
+			Line(Dom, LOCTEXT("D2a1", "You want the Pavilion, you need to know Wade Harlan. Sentinel Gulf. Varga's security.")),
+			Line(Dom, LOCTEXT("D2a2", "He walks the marina every afternoon like he owns it. He doesn't. She does.")),
+			Line(Dom, LOCTEXT("D2a3", "Follow him. Not close. He looks back. Men like him always look back.")),
+		};
+		C.Choices = {
+			Choice(LOCTEXT("D2aC1", "How do you know him?"), {
+				Line(Dom, LOCTEXT("D2aC1a", "He came to my shop in ninety-eight and asked who else had the combination to that door. I said nobody. He didn't believe me either.")) }, false, TEXT("Dominic_AskedHarlan")),
+			Choice(LOCTEXT("D2aC2", "Four o'clock. Got it."), { Line(Dom, LOCTEXT("D2aC2a", "Wear something boring.")) }, true),
+		};
+		return C;
+	}
+	if (IsTalkStep(TEXT("Dominic")) && Active == TEXT("C3_FaultLines"))
+	{
+		C.Lines = {
+			Line(Eli, LOCTEXT("D3a1", "The vault door. Its bad habit. Tell me.")),
+			Line(Dom, LOCTEXT("D3a2", "...When the power fails, the door's backup battery holds the bolts. That's the good part.")),
+			Line(Dom, LOCTEXT("D3a3", "The bad part: when the power comes back, the lock reboots. Ninety seconds where it doesn't remember it's locked.")),
+			Line(Dom, LOCTEXT("D3a4", "I told the foundation in ninety-eight. They said it would cost too much to fix. Twenty-eight years they've been saving that money.")),
+			Line(Eli, LOCTEXT("D3a5", "And if the city's power goes out on gala night?")),
+			Line(Dom, LOCTEXT("D3a6", "Storm season. It always goes out.")),
+		};
+		C.CompletionFlag = TEXT("Know_VaultReboot");
+		return C;
+	}
+	if (NextId == TEXT("C1_OldDebts"))
 	{
 		C.Lines = {
 			Line(Dom, LOCTEXT("D1", "If Benny sent you, I'm not here.")),
@@ -722,7 +1022,7 @@ FHeistConversation UHeistStorySubsystem::DominicConversation() const
 		};
 		return C;
 	}
-	if (IsTalkStep(TEXT("Dominic")))
+	if (IsTalkStep(TEXT("Dominic")) && Active == TEXT("C1_OldDebts"))
 	{
 		const FName Debt = GetDecision(TEXT("Dominic_Debt"));
 		if (Debt == TEXT("Paid"))
@@ -759,6 +1059,21 @@ FHeistConversation UHeistStorySubsystem::BennyConversation() const
 	FHeistConversation C;
 	const FText Benny = LOCTEXT("SpkBenny", "Benny");
 	const FText Eli = SpkEli();
+	if (IsTalkStep(TEXT("Benny")) && ActiveMissionId() == TEXT("C3_FaultLines"))
+	{
+		C.Lines = {
+			Line(Benny, LOCTEXT("N3a1", "Rosa's boy again. I hear you're shopping for something big.")),
+			Line(Benny, LOCTEXT("N3a2", "Something like what you're shopping for, nobody in Port Alamar can sell. Too famous. Too heavy.")),
+			Line(Benny, LOCTEXT("N3a3", "I know a man in Nassau who doesn't read the papers. Twenty percent, and it's gone by morning.")),
+		};
+		C.Choices = {
+			Decide(LOCTEXT("N3aD1", "Twenty percent. Set it up."), TEXT("Buyer"), TEXT("Benny"), {
+				Line(Benny, LOCTEXT("N3aD1a", "See? We get along. I always said that about you. Well. I said it once.")) }),
+			Decide(LOCTEXT("N3aD2", "We'll find our own buyer."), TEXT("Buyer"), TEXT("Self"), {
+				Line(Benny, LOCTEXT("N3aD2a", "Sure. Go find one. I'll be here when you can't.")) }),
+		};
+		return C;
+	}
 	if (IsTalkStep(TEXT("Benny")))
 	{
 		C.Lines = {
@@ -811,6 +1126,307 @@ FHeistConversation UHeistStorySubsystem::OrtegaConversation() const
 	return C;
 }
 
+FHeistConversation UHeistStorySubsystem::MaraConversation() const
+{
+	FHeistConversation C;
+	const FText Mara = LOCTEXT("SpkMara", "Mara");
+	const FText Eli = SpkEli();
+	const FName Active = ActiveMissionId();
+	if (IsTalkStep(TEXT("Mara")) && Active == TEXT("C2_GalaSeason") && State.MissionStep == 1)
+	{
+		C.Lines = {
+			Line(Mara, LOCTEXT("M2a1", "If you're with the caterers, the loading dock is round the back. If you're with the press, I'm not here.")),
+			Line(Eli, LOCTEXT("M2a2", "June Lindquist sent me.")),
+			Line(Mara, LOCTEXT("M2a3", "June. The one who got fired for reading. Let me guess. The gala.")),
+			Line(Eli, LOCTEXT("M2a4", "Two invitations.")),
+			Line(Mara, LOCTEXT("M2a5", "Invitations aren't printed yet. The guest list lives in the caterer's binder, and the caterer leaves it on her cart behind the Pavilion while she smokes.")),
+			Line(Mara, LOCTEXT("M2a6", "Bring me that binder and I'll make two of those names yours.")),
+		};
+		C.Choices = {
+			Choice(LOCTEXT("M2aC1", "Why help us?"), {
+				Line(Mara, LOCTEXT("M2aC1a", "Varga bought my mother's motel for nineteen thousand dollars. It's a parking garage now.")),
+				Line(Mara, LOCTEXT("M2aC1b", "I park there sometimes. Just to be rude.")) }, false, TEXT("Mara_AskedWhy")),
+			Choice(LOCTEXT("M2aC2", "I'll get the binder."), { Line(Mara, LOCTEXT("M2aC2a", "Green cart. South side. Walk like you're supposed to be there.")) }, true),
+		};
+		return C;
+	}
+	if (IsTalkStep(TEXT("Mara")) && Active == TEXT("C2_GalaSeason"))
+	{
+		C.Lines = {
+			Line(Mara, LOCTEXT("M2b1", "Let me see. ...Tremaine Wallace and guest. Old money, never shows, sends a check every year.")),
+			Line(Mara, LOCTEXT("M2b2", "Congratulations, Mr. Wallace. You're on the list.")),
+			Line(Mara, LOCTEXT("M2b3", "Now. What do I get?")),
+		};
+		C.Choices = {
+			Decide(LOCTEXT("M2bD1", "A full share, same as everyone."), TEXT("Mara_Deal"), TEXT("In"), {
+				Line(Mara, LOCTEXT("M2bD1a", "Same as everyone. I like how that sounds. I'm in.")) }),
+			Decide(LOCTEXT("M2bD2", "$250 now, for your trouble."), TEXT("Mara_Deal"), TEXT("Paid"), {
+				Line(Mara, LOCTEXT("M2bD2a", "Cash. How old-fashioned. Fine, I'm in. For now.")) }, 250),
+			Decide(LOCTEXT("M2bD3", "You keep your job. Varga never hears about this binder."), TEXT("Mara_Deal"), TEXT("Threat"), {
+				Line(Mara, LOCTEXT("M2bD3a", "...You'll have your names. And then I never want to see you again.")) }),
+		};
+		return C;
+	}
+	if (GetAvailableGiver() == TEXT("Mara"))
+	{
+		C.Lines = {
+			Line(Mara, LOCTEXT("M2c1", "The Pavilion's doing an open house for donors today. You're my assistant.")),
+			Line(Mara, LOCTEXT("M2c2", "Look at the floor plan. Find where the cameras are wired. And look at the service gate. The caterers use it on gala night.")),
+			Line(Mara, LOCTEXT("M2c3", "Don't touch anything that's roped off. Don't eat the shrimp. The shrimp are for donors.")),
+		};
+		return C;
+	}
+	switch (GetCrewStatus(TEXT("Mara")))
+	{
+	case EHeistCrewStatus::Recruited: C.Lines = { Line(Mara, LOCTEXT("M2d1", "If anyone asks, you're from the florist.")) }; break;
+	case EHeistCrewStatus::Lost: C.Lines = { Line(Mara, LOCTEXT("M2d2", "We're done. You have your names. Walk.")) }; break;
+	default: C.Lines = { Line(Mara, LOCTEXT("M2d3", "Are you lost? The Alcazar has a dress code. It's mostly \"don't.\"")) }; break;
+	}
+	return C;
+}
+
+FHeistConversation UHeistStorySubsystem::HarlanConversation() const
+{
+	FHeistConversation C;
+	const FText Harlan = LOCTEXT("SpkHarlan", "Wade Harlan");
+	C.Lines = { Line(Harlan, StepMatches(EHeistObjectiveType::Follow, TEXT("Harlan"))
+		? LOCTEXT("H1", "Do I know you? ...Didn't think so. Keep walking, friend.")
+		: LOCTEXT("H2", "Private dock. Unless you've got a boat here, you don't.")) };
+	return C;
+}
+
+FHeistConversation UHeistStorySubsystem::GuardConversation() const
+{
+	FHeistConversation C;
+	const FText Guard = LOCTEXT("SpkGuard", "Sentinel guard");
+	const FText Eli = SpkEli();
+	if (IsTalkStep(TEXT("SentinelGuard")))
+	{
+		C.Lines = {
+			Line(Guard, LOCTEXT("G1", "Gate's closed. Deliveries go round on Bayshore.")),
+			Line(Eli, LOCTEXT("G2", "Was that Wade Harlan who just went in?")),
+			Line(Guard, LOCTEXT("G3", "Who's asking?")),
+		};
+		C.Choices = {
+			Decide(LOCTEXT("GD1", "$150 says you tell me when the shifts change."), TEXT("Guard_Deal"), TEXT("Bribed"), {
+				Line(Guard, LOCTEXT("GD1a", "...Six and midnight. Two on the gate, one watching cameras. Harlan walks it himself at four.")),
+				Line(Guard, LOCTEXT("GD1b", "You didn't hear it from me. You didn't hear anything.")) }, 150),
+			Decide(LOCTEXT("GD2", "Long day? I used to do nights at the port."), TEXT("Guard_Deal"), TEXT("Chatted"), {
+				Line(Guard, LOCTEXT("GD2a", "Twelve hours. Six to six. And the boss checks this gate himself every day, like it's going to walk off.")),
+				Line(Guard, LOCTEXT("GD2b", "Go on. Before he comes back out.")) }),
+		};
+		return C;
+	}
+	C.Lines = { Line(Guard, LOCTEXT("G4", "Keep moving. This gate's not for you.")) };
+	return C;
+}
+
+FHeistConversation UHeistStorySubsystem::AlexConversation() const
+{
+	FHeistConversation C;
+	const FText Alex = LOCTEXT("SpkAlex", "Alex");
+	const FText Eli = SpkEli();
+	const FName Active = ActiveMissionId();
+	if (GetAvailableGiver() == TEXT("Alex"))
+	{
+		C.Lines = {
+			Line(Alex, LOCTEXT("X1", "You're June's guy. She said you'd be taller.")),
+			Line(Alex, LOCTEXT("X2", "She says you need a boat on gala night. I've got a boat. What I don't have is a reason.")),
+			Line(Eli, LOCTEXT("X3", "Wade Harlan runs the security.")),
+			Line(Alex, LOCTEXT("X4", "...After Delphine, Harlan's men pulled my brother out of a flooded house. Said he was looting. It was his house.")),
+			Line(Alex, LOCTEXT("X5", "Okay. First I see how you drive. Get something fast. Not a minivan.")),
+		};
+		return C;
+	}
+	if (IsTalkStep(TEXT("Alex")) && Active == TEXT("C3_Saltgrass"))
+	{
+		C.Lines = {
+			Line(Alex, LOCTEXT("X6", "Not bad. You drive like somebody's chasing you. On the night, somebody will be.")),
+			Line(Alex, LOCTEXT("X7", "From the dock it's twenty minutes through the Saltgrass channels with the lights off. Sentinel's boats don't go in there. They don't know how.")),
+			Line(Alex, LOCTEXT("X8", "So. What do I get out of it?")),
+		};
+		C.Choices = {
+			Decide(LOCTEXT("XD1", "You'll get your shot at Harlan."), TEXT("Alex_Harlan"), TEXT("Revenge"), {
+				Line(Alex, LOCTEXT("XD1a", "That's all I wanted to hear.")) }),
+			Decide(LOCTEXT("XD2", "A full share. Harlan stays out of it."), TEXT("Alex_Harlan"), TEXT("Share"), {
+				Line(Alex, LOCTEXT("XD2a", "Money spends. Fine. But if he's standing in front of me on the night, I'm not walking round him.")) }),
+			Decide(LOCTEXT("XD3", "I need a driver, not a vendetta."), TEXT("Alex_Harlan"), TEXT("Refused"), {
+				Line(Alex, LOCTEXT("XD3a", "Then find another driver.")) }),
+		};
+		return C;
+	}
+	if (IsTalkStep(TEXT("Alex")) && Active == TEXT("C3_DryRun"))
+	{
+		C.Lines = {
+			Line(Alex, LOCTEXT("X9", "Gate to dock. That's the run. Do it like that on the night and I'll have the engine warm.")),
+			Line(Alex, LOCTEXT("X10", "Radio says Ines turns this way by the weekend. The gala's not moving. Neither are we.")),
+		};
+		return C;
+	}
+	switch (GetCrewStatus(TEXT("Alex")))
+	{
+	case EHeistCrewStatus::Recruited: C.Lines = { Line(Alex, LOCTEXT("X11", "Tide's out at nine. Don't be late.")) }; break;
+	case EHeistCrewStatus::Lost: C.Lines = { Line(Alex, LOCTEXT("X12", "Charters are four hundred an hour. You can't afford me.")) }; break;
+	default: C.Lines = { Line(Alex, LOCTEXT("X13", "Charters, fishing, sunset cruises. No, I don't do bachelor parties.")) }; break;
+	}
+	return C;
+}
+
+// ------------------------------------------------------------------ timed steps, tailing, cars
+
+float UHeistStorySubsystem::GetStepTimeLeft() const
+{
+	const FHeistObjectiveStep* S = GetActiveStep();
+	return S && S->TimeLimit > 0.f ? FMath::Max(0.f, S->TimeLimit - StepTime) : -1.f;
+}
+
+void UHeistStorySubsystem::FailStep(const FText& Title, const FText& Body)
+{
+	const FHeistObjectiveStep* S = GetActiveStep();
+	if (!S) { return; }
+	if (S->RetryStep >= 0) { State.MissionStep = S->RetryStep; }
+	StepTime = 0.f;
+	TimedStepKey = -1;
+	bTailStarted = false;
+	if (AHeistNPC* N = TailTarget.Get()) { N->ResetRoute(); }
+	OnToast.Broadcast(Title, Body);
+	OnObjectiveChanged.Broadcast();
+}
+
+void UHeistStorySubsystem::Update(float Dt, APawn* PlayerPawn)
+{
+	if (State.PlayMode != EHeistPlayMode::Storyline) { return; }
+	const FHeistObjectiveStep* S = GetActiveStep();
+	if (!S)
+	{
+		TailDistance = -1.f;
+		return;
+	}
+	// A new step restarts its clock.
+	const int32 Key = State.MissionIndex * 100 + State.MissionStep;
+	if (Key != TimedStepKey)
+	{
+		TimedStepKey = Key;
+		StepTime = 0.f;
+		bTailStarted = false;
+		StepArea = nullptr;
+		AreaSearch = 0.f;
+	}
+	StepTime += Dt;
+	// Already standing (or parked) in the place the step asks for, or it streamed in around you:
+	// a plain "is he inside the box" check, since no overlap begins in either case.
+	if (S->Type == EHeistObjectiveType::ReachArea && PlayerPawn)
+	{
+		if (!StepArea.IsValid() && (AreaSearch -= Dt) <= 0.f)
+		{
+			AreaSearch = 0.5f;
+			for (TActorIterator<AHeistAreaVolume> It(PlayerPawn->GetWorld()); It; ++It) { if (It->AreaId == S->TargetId) { StepArea = *It; break; } }
+		}
+		if (const AHeistAreaVolume* A = StepArea.Get())
+		{
+			if (A->GetComponentsBoundingBox(true).IsInsideOrOn(PlayerPawn->GetActorLocation())) { StepArea = nullptr; NotifyReachedArea(S->TargetId); return; }
+		}
+	}
+	if (S->TimeLimit > 0.f && StepTime > S->TimeLimit)
+	{
+		FailStep(LOCTEXT("TooSlow", "Too slow"), LOCTEXT("TooSlowBody", "Run it again."));
+		return;
+	}
+	if (S->Type == EHeistObjectiveType::Follow) { UpdateTail(Dt, PlayerPawn); }
+	else { TailDistance = -1.f; bTailGlance = false; }
+	// Already at the wheel of the right kind of car when the step begins.
+	if (S->Type == EHeistObjectiveType::GetVehicle) { CheckVehicleStep(false); }
+}
+
+void UHeistStorySubsystem::UpdateTail(float Dt, APawn* PlayerPawn)
+{
+	const FHeistObjectiveStep* S = GetActiveStep();
+	UWorld* W = PlayerPawn ? PlayerPawn->GetWorld() : nullptr;
+	if (!S || !W) { return; }
+	if (!TailTarget.IsValid() || TailTarget->NpcId != S->TargetId)
+	{
+		TailTarget = nullptr;
+		for (TActorIterator<AHeistNPC> It(W); It; ++It) { if (It->NpcId == S->TargetId) { TailTarget = *It; break; } }
+	}
+	AHeistNPC* N = TailTarget.Get();
+	if (!N) { TailDistance = -1.f; return; }       // not streamed in yet
+	const FVector ToPlayer = PlayerPawn->GetActorLocation() - N->GetActorLocation();
+	TailDistance = ToPlayer.Size2D() / 100.f;
+	if (!bTailStarted)
+	{
+		// He sets off once you're watching from a sensible distance, not while you're in his face.
+		if (TailDistance < 9.f || TailDistance > 40.f) { return; }
+		bTailStarted = true;
+		TailTooClose = TailTooFar = 0.f;
+		N->BeginRoute(S->Route, S->RouteSpeed);
+	}
+	bTailGlance = N->IsLookingBack();
+	// Seen: right on his heels, or in front of him and near while he looks back.
+	const bool bFacing = FVector::DotProduct(N->GetActorForwardVector(), ToPlayer.GetSafeNormal2D()) > 0.4f;
+	const bool bSeen = TailDistance < 6.f || (bTailGlance && bFacing && TailDistance < 18.f);
+	TailTooClose = bSeen ? TailTooClose + Dt : FMath::Max(0.f, TailTooClose - Dt);
+	TailTooFar = TailDistance > 50.f ? TailTooFar + Dt : 0.f;
+	if (TailTooClose > 1.2f)
+	{
+		FailStep(LOCTEXT("Spotted", "He saw you"), LOCTEXT("SpottedBody", "Back off and pick him up again from the start."));
+		return;
+	}
+	if (TailTooFar > 5.f)
+	{
+		FailStep(LOCTEXT("Lost", "You lost him"), LOCTEXT("LostBody", "Pick him up again from the start."));
+		return;
+	}
+	if (N->IsRouteDone())
+	{
+		TailDistance = -1.f;
+		bTailGlance = false;
+		N->Vanish();      // through the gate and gone
+		AdvanceStep();
+	}
+}
+
+void UHeistStorySubsystem::NotifyEnteredVehicle(float TopSpeedKmh)
+{
+	LastTopSpeed = TopSpeedKmh;
+	CheckVehicleStep(true);
+}
+
+void UHeistStorySubsystem::CheckVehicleStep(bool bJustGotIn)
+{
+	const FHeistObjectiveStep* S = GetActiveStep();
+	if (!S || S->Type != EHeistObjectiveType::GetVehicle || LastTopSpeed < 0.f) { return; }
+	if (S->TargetId == TEXT("Fast") && LastTopSpeed < FastCarKmh)
+	{
+		if (bJustGotIn)
+		{
+			OnToast.Broadcast(LOCTEXT("NotFast", "Not fast enough"), FText::Format(LOCTEXT("NotFastB", "This one tops out at {0} km/h. Alex wants {1}."),
+				FText::AsNumber(FMath::RoundToInt(LastTopSpeed)), FText::AsNumber(FMath::RoundToInt(FastCarKmh))));
+		}
+		return;
+	}
+	AdvanceStep();
+}
+
+#if !UE_BUILD_SHIPPING
+void UHeistStorySubsystem::DevJumpToChapter(int32 Number)
+{
+	// Finish every mission before the chapter with the choices most players make.
+	while (State.Chapter < Number)
+	{
+		const FHeistMissionDef* Next = Missions.IsValidIndex(State.MissionIndex) ? &Missions[State.MissionIndex] : nullptr;
+		if (!Next || !Next->bPlayable) { break; }
+		State.PlayMode = EHeistPlayMode::Storyline;
+		State.bMissionActive = true;
+		State.MissionStep = 0;
+		CompleteActiveMission();
+	}
+	for (const TCHAR* Id : { TEXT("June"), TEXT("Kenji"), TEXT("Dominic") }) { if (GetCrewStatus(Id) == EHeistCrewStatus::Unmet) { SetCrewStatus(Id, EHeistCrewStatus::Recruited, false); } }
+	State.Flags.AddUnique(TEXT("Rosa_Intro"));
+	State.Flags.AddUnique(TEXT("Item_TruckKeys"));
+	OnObjectiveChanged.Broadcast();
+}
+#endif
+
 void UHeistStorySubsystem::ApplyChoice(const FHeistDialogueChoice& Choice)
 {
 	SetFlag(Choice.Flag);
@@ -839,6 +1455,29 @@ void UHeistStorySubsystem::ApplyDecision(FName DecisionId, FName Value)
 		if (Value == TEXT("Paid")) { Cash(-300); SetCrewStatus(TEXT("Dominic"), EHeistCrewStatus::Recruited); SetCrewStatus(TEXT("Benny"), EHeistCrewStatus::Met, false); }
 		else if (Value == TEXT("Told")) { Cash(200); SetCrewStatus(TEXT("Dominic"), EHeistCrewStatus::Lost); SetCrewStatus(TEXT("Benny"), EHeistCrewStatus::Recruited); }
 		else { SetCrewStatus(TEXT("Dominic"), EHeistCrewStatus::Met, false); SetCrewStatus(TEXT("Benny"), EHeistCrewStatus::Met, false); }
+	}
+	else if (DecisionId == TEXT("Mara_Deal"))
+	{
+		if (Value == TEXT("Paid")) { Cash(-250); }
+		SetCrewStatus(TEXT("Mara"), Value == TEXT("Threat") ? EHeistCrewStatus::Lost : EHeistCrewStatus::Recruited);
+	}
+	else if (DecisionId == TEXT("Guard_Deal"))
+	{
+		if (Value == TEXT("Bribed")) { Cash(-150); }
+	}
+	else if (DecisionId == TEXT("Alex_Harlan"))
+	{
+		SetCrewStatus(TEXT("Alex"), Value == TEXT("Refused") ? EHeistCrewStatus::Lost : EHeistCrewStatus::Recruited);
+	}
+	else if (DecisionId == TEXT("Kenji_Ledger"))
+	{
+		// The ledger is why Kenji is here. Say no and he does the cameras, nothing more.
+		if (Value == TEXT("Copy") && GetCrewStatus(TEXT("Kenji")) == EHeistCrewStatus::Met) { SetCrewStatus(TEXT("Kenji"), EHeistCrewStatus::Recruited); }
+		else if (Value == TEXT("Leave") && GetCrewStatus(TEXT("Kenji")) == EHeistCrewStatus::Recruited) { SetCrewStatus(TEXT("Kenji"), EHeistCrewStatus::Met, false); }
+	}
+	else if (DecisionId == TEXT("Buyer"))
+	{
+		if (Value == TEXT("Benny")) { SetCrewStatus(TEXT("Benny"), EHeistCrewStatus::Recruited); }
 	}
 	OnObjectiveChanged.Broadcast();
 }

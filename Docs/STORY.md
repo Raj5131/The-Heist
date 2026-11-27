@@ -36,8 +36,8 @@ salvage claim; the father, the crown and the black ledger remain as background a
 | # | Chapter | Missions | Status |
 |---|---|---|---|
 | 1 | **Underwater** | Overdue (Rosa), Ventanita (June), Unlocked (Kenji), Old Debts (Dominic, Benny) | Playable |
-| 2 | **Phase Two** | Gala Season (Mara), Open House, Sentinel | Outlined |
-| 3 | **Storm Season** | Saltgrass (Alex), Fault Lines, Dry Run | Outlined |
+| 2 | **Phase Two** | Gala Season (June, Mara), Open House (Mara), Sentinel (Dominic) | Playable |
+| 3 | **Storm Season** | Saltgrass (Alex), Fault Lines (June), Dry Run (June) | Playable |
 | 4 | **The Meridian Job** | The heist on gala night during Tropical Storm Ines | Outlined |
 | 5 | **Open Water** | The escape and the endings | Outlined |
 
@@ -47,7 +47,27 @@ recorded as decisions and change the crew:
 - **Kenji** (hacker) joins if you pay him; a promise keeps him open; brushing him off loses him.
 - **Dominic** (safecracker) joins if you pay toward his debt; giving him up to **Benny** loses Dominic and
   gains Benny (fixer) and $200; lying to Benny keeps both at arm's length.
-- Later chapters add Mara (inside woman) and Alex (boat), with their own conditions.
+- **Mara** (inside woman) joins for a full share or $250; threatening her loses her, and June gives
+  *Open House* in her place.
+- **Alex** (boat) joins if you promise him a shot at Harlan or a full share; calling it a vendetta loses him
+  (the Dry Run then ends at the marina without him).
+- *Sentinel*: bribe the gate guard ($150) for the exact shift times, or talk shop for the rough version.
+- *Fault Lines*: the split (even, by risk, or June takes more); Kenji's ledger (copying it is why he's in:
+  saying no drops him to a contact); Benny's buyer (20%) or your own. Dominic tells you the vault door's
+  bad habit: after a power cut it reboots and forgets it's locked for ninety seconds.
+- A step with someone who has walked away drops out of the mission; a mission whose giver walked away is
+  given by June instead.
+
+### Chapter 2 and 3 mechanics
+- **Tailing** (*Sentinel*): Wade Harlan walks from the marina up the waterfront to the Pavilion's north
+  gate. Keep between 9 and 40 m: closer than 6 m for a moment, or in front of him while he looks back (he
+  stops every 9-14 s), and he sees you; past 50 m for five seconds and you've lost him. Either way he goes
+  back to the start. The HUD shows the distance and warns when he looks back.
+- **Timed runs** (*Saltgrass*, *Dry Run*): a clock under the objective (red in the last ten seconds).
+  Running out sends you back to the start of the run.
+- **Get a car**: any car, or a fast one (260 km/h or more; a slower one gets a "not fast enough" note).
+- **Story objects** (the caterer's binder, the floor plan, the camera cabinet, the gate keypad) only show a
+  prompt while their step is active.
 
 ## 3. Supporting cast
 

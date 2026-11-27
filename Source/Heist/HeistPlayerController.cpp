@@ -429,6 +429,7 @@ void AHeistPlayerController::FinishEnterVehicle(AHeistVehicle* Vehicle)
 		SetViewTargetWithBlend(Vehicle, 0.7f, VTBlend_EaseInOut, 2.f);
 	}
 	if (Hud.IsValid() && Vehicle->GetSpec()) { Hud->ShowVehicleName(FText::FromString(Vehicle->GetSpec()->Make), FText::FromString(Vehicle->GetSpec()->Model)); }
+	if (UHeistStorySubsystem* Story = GetStory()) { Story->NotifyEnteredVehicle(Vehicle->GetSpec() ? float(Vehicle->GetSpec()->TopSpeedKmh) : 150.f); }
 	UE_LOG(LogTemp, Display, TEXT("Heist: driving the %s"), Vehicle->GetSpec() ? *Vehicle->GetSpec()->DisplayName() : TEXT("car"));
 }
 
@@ -448,6 +449,7 @@ bool AHeistPlayerController::ExitVehicle()
 		return false;
 	}
 	const FRotator View = GetControlRotation();
+	if (UHeistStorySubsystem* Story = GetStory()) { Story->NotifyEnteredVehicle(-1.f); }
 	V->OnPlayerLeft();
 	Possess(C);
 	SetControlRotation(View);
@@ -489,7 +491,11 @@ void AHeistPlayerController::PlayerTick(float DeltaTime)
 
 	if (UHeistStorySubsystem* Story = GetStory())
 	{
-		if (!IsPaused()) { Story->AddPlayTime(DeltaTime); }
+		if (!IsPaused())
+		{
+			Story->AddPlayTime(DeltaTime);
+			Story->Update(DeltaTime, GetPawn());
+		}
 	}
 	UpdateFocus();
 	if (AHeistVehicle* V = GetDrivenVehicle())

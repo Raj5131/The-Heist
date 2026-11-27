@@ -27,5 +27,7 @@ private:
 	/** Checks for the expansion-2 features (admin mode, vehicles, traffic, ...). Sections are named;
 	 *  -HeistOnly=admin,vehicles runs just those (with -HeistSkipFront, no save slot is touched). */
 	void AddExpansionShots(TSharedRef<class HeistDevShots::FSequence> Seq, const TArray<FString>& Only);
+	/** Chapters 2 and 3 played start to finish (HeistChapterShots.cpp). */
+	void AddChapterShots(TSharedRef<class HeistDevShots::FSequence> Seq);
 #endif
 };

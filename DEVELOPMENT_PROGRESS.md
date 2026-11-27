@@ -38,10 +38,37 @@ old backup, which would have lost newer progress).
 | 13 Traffic, traffic lights | `stage-13-traffic` | **Done** (see below) |
 | 14 City polish | `stage-14-city-polish` | **Done** (see below) |
 | 15 Interstate | `stage-15-interstate` | **Done** (see below) |
-| 16 Second island | `stage-16-island` | |
-| 17 Streaming and performance | `stage-17-performance` | |
-| 18 UI polish | `stage-18-ui` | |
-| 19 Integration, QA, handoff summary | `stage-19-qa` | |
+| 16 Second island | - | **Parked by the owner** (2026-11-27). Layout and Blender code written but not hooked in: `Tools/City/Island.py`, `island_kit.py` |
+| 17 Streaming and performance | - | Paused (owner: chapters first). Known: street-level downtown views ~30 fps (GPU) |
+| 18 UI polish | - | Paused |
+| 19 Integration, QA, handoff summary | - | Paused |
+
+**New priority (owner, 2026-11-27): finish the story chapters up to the heist** - Chapter 2 *Phase Two*,
+then Chapter 3 *Storm Season*. Both are **done and playable** on `chapter-2-phase-two` (they share the new
+mission mechanics, so Chapter 3 rode along on the same branch instead of `chapter-3-storm-season`).
+Chapter 4 (the heist) is not started: waiting for the owner.
+
+### Chapters 2 and 3 (2026-11-27)
+- Story and choices: `Docs/STORY.md` (chapter table, crew conditions, "Chapter 2 and 3 mechanics").
+- New mission mechanics in `UHeistStorySubsystem` (`Update`, called every frame by the player controller):
+  - **Follow** steps: an NPC walks a route (`AHeistNPC::BeginRoute`, glancing back every 9-14 s); the tail
+    starts when you're 9-40 m away, fails if you're within 6 m (or in front of him and near while he looks
+    back) or past 50 m for 5 s. He then walks back to the start. At the end he goes through the gate
+    (`Vanish`). Harlan is always loaded (`always: True` in `BuildCity.py`) so he can't stream out mid-walk.
+  - **Timed** steps (`TimeLimit`, `RetryStep`): a clock in the objective box; running out goes back.
+  - **GetVehicle** steps: "Any", or "Fast" (`FastCarKmh` = 260).
+  - `bSkipIfLost` steps fall out when that crew member has walked away; `FallbackGiverId`/`FallbackPlace`
+    let June give a mission whose giver walked away.
+  - ReachArea also completes when you're already inside the area, or it streamed in around you
+    (area volumes now generate overlaps during streaming too).
+  - Story objects (`bObjectiveOnly` usables, no lid needed) only prompt during their step.
+- City: Mara (Hotel Alcazar), Wade Harlan and Alex (marina), a Sentinel guard (Pavilion north gate); the
+  caterer's cart, the floor-plan easel, the camera cabinet and the gate keypad (`city_kit.py`); areas
+  PavilionForecourt, Marina, PavilionGate, I9Deck (on the deck), Exit2.
+- Test: `Tools/Test/quickshots.sh chapters` (`HeistChapterShots.cpp`) plays both chapters start to finish,
+  the tail (including being spotted), a run that times out, a slow car that doesn't count, and the other
+  road (threaten Mara, June stands in; Kenji gone, his step drops out). 42/42 checks pass.
+- Dev: `DevJumpToChapter(N)` finishes everything before chapter N with the usual choices.
 
 ### Stage 10: admin mode (2026-11-27)
 - **N** toggles it (development builds only: the key, the HUD bar and the code paths are compiled out of
@@ -391,8 +418,9 @@ HIGH, so part of the drop is likely thermal throttling; re-measure on a cool mac
 ## What's next (for the owner)
 - Merge the stage branches into `main` when you're happy (each branch builds on the previous one; `stage-9-qa`
   contains everything).
-- Chapter 2 (*Phase Two*): Mara, the gala, scouting the Pavilion. The system is ready: add missions with
-  givers and steps in `HeistStorySubsystem::BuildMissions`, conversations, NPC placements in `BuildCity.py`.
+- Chapter 4 (*The Meridian Job*): the heist. Chapters 2 and 3 set it up: invitations (Mara), the camera
+  loop (Kenji), the vault reboot after a power cut (Dominic), the shift times (guard), the boat (Alex), and
+  the split, ledger and buyer decisions.
 - More side jobs (data + a conversation + an NPC placement; the map picks them up automatically).
 - Characters: replace the mannequin stand-ins and the procedural crouch/swim clips (MetaHuman / Mixamo).
 - Traffic and pedestrians; more enterable interiors (with data layers); Route 19, Seabreeze, Harbor districts.

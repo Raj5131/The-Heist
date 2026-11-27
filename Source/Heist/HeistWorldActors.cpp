@@ -72,7 +72,8 @@ void AHeistNPC::BeginPlay()
 		}
 	}
 	HomeRotation = TargetRotation = GetActorRotation();
-	// NPCs stand still: no movement simulation to tick.
+	HomeLocation = GetActorLocation();
+	// NPCs stand still until a mission walks one somewhere: no movement simulation to tick.
 	GetCharacterMovement()->SetComponentTickEnabled(false);
 	UHeistInteractionSubsystem::RegisterActor(this);
 }
@@ -83,9 +84,98 @@ void AHeistNPC::EndPlay(const EEndPlayReason::Type Reason)
 	Super::EndPlay(Reason);
 }
 
+void AHeistNPC::BeginRoute(const TArray<FVector>& Points, float Speed)
+{
+	Route = Points;
+	RouteIndex = 0;
+	bRouteDone = Points.Num() == 0;
+	GlanceTime = 0.f;
+	NextGlance = 9.f;
+	StuckTime = 0.f;
+	UCharacterMovementComponent* Move = GetCharacterMovement();
+	Move->bRunPhysicsWithNoController = true;
+	Move->MaxWalkSpeed = Speed;
+	Move->bOrientRotationToMovement = true;
+	Move->RotationRate = FRotator(0.f, 360.f, 0.f);
+	bUseControllerRotationYaw = false;
+	Move->SetComponentTickEnabled(true);
+	Move->SetMovementMode(MOVE_Walking);
+}
+
+void AHeistNPC::Vanish()
+{
+	SetActorHiddenInGame(true);
+	SetActorEnableCollision(false);
+	GetCharacterMovement()->StopMovementImmediately();
+	GetCharacterMovement()->SetComponentTickEnabled(false);
+	UHeistInteractionSubsystem::UnregisterActor(this);
+}
+
+void AHeistNPC::ResetRoute()
+{
+	if (IsHidden())
+	{
+		SetActorHiddenInGame(false);
+		SetActorEnableCollision(true);
+		UHeistInteractionSubsystem::RegisterActor(this);
+	}
+	Route.Reset();
+	bRouteDone = false;
+	GlanceTime = 0.f;
+	UCharacterMovementComponent* Move = GetCharacterMovement();
+	Move->StopMovementImmediately();
+	Move->SetComponentTickEnabled(false);
+	SetActorLocationAndRotation(HomeLocation, HomeRotation, false, nullptr, ETeleportType::ResetPhysics);
+}
+
+void AHeistNPC::TickRoute(float Dt)
+{
+	if (!IsWalking()) { return; }
+	UCharacterMovementComponent* Move = GetCharacterMovement();
+	// A look over his shoulder: stop, turn round, hold it, carry on.
+	if (GlanceTime > 0.f)
+	{
+		GlanceTime -= Dt;
+		const FVector Back = -(FVector(Route[RouteIndex].X, Route[RouteIndex].Y, 0.f) - FVector(GetActorLocation().X, GetActorLocation().Y, 0.f));
+		if (!Back.IsNearlyZero()) { SetActorRotation(FMath::RInterpTo(GetActorRotation(), Back.Rotation(), Dt, 6.f)); }
+		if (GlanceTime <= 0.f) { Move->bOrientRotationToMovement = true; NextGlance = FMath::FRandRange(9.f, 14.f); }
+		return;
+	}
+	FVector To = Route[RouteIndex] - GetActorLocation();
+	To.Z = 0.f;
+	if (To.Size() < 60.f)
+	{
+		if (++RouteIndex >= Route.Num())
+		{
+			bRouteDone = true;
+			Move->StopMovementImmediately();
+			HomeRotation = GetActorRotation();
+			return;
+		}
+		To = Route[RouteIndex] - GetActorLocation();
+		To.Z = 0.f;
+	}
+	AddMovementInput(To.GetSafeNormal(), 1.f);
+	// Blocked by something (a parked van, a bin): sidestep a little rather than walking in place forever.
+	StuckTime = Move->Velocity.Size2D() < 20.f ? StuckTime + Dt : 0.f;
+	if (StuckTime > 1.5f)
+	{
+		SetActorLocation(GetActorLocation() + To.GetSafeNormal() * 80.f + FVector(0.f, 0.f, 20.f), false, nullptr, ETeleportType::TeleportPhysics);
+		StuckTime = 0.f;
+	}
+	NextGlance -= Dt;
+	if (NextGlance <= 0.f && RouteIndex < Route.Num() - 1)
+	{
+		GlanceTime = 1.8f;
+		Move->bOrientRotationToMovement = false;
+		Move->StopMovementImmediately();
+	}
+}
+
 void AHeistNPC::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if (IsWalking() && !bTalking) { TickRoute(DeltaSeconds); return; }
 	const FRotator Goal = bTalking ? TargetRotation : HomeRotation;
 	if (!GetActorRotation().Equals(Goal, 0.5f))
 	{
@@ -280,12 +370,14 @@ bool AHeistUsableActor::IsSpent() const
 FText AHeistUsableActor::GetInteractPrompt(const AHeistPlayerController* PC) const
 {
 	if (IsSpent()) { return FText::GetEmpty(); }
+	if (bObjectiveOnly) { return CanInteract(PC) ? Prompt : FText::GetEmpty(); }
 	return CanInteract(PC) ? Prompt : LockedPrompt;
 }
 
 bool AHeistUsableActor::CanInteract(const AHeistPlayerController* PC) const
 {
 	const UHeistStorySubsystem* Story = StoryOf(this);
+	if (bObjectiveOnly && !(Story && Story->IsInteractStep(UsableId))) { return false; }
 	return !IsSpent() && (RequiredFlag.IsNone() || (Story && Story->HasFlag(RequiredFlag)));
 }
 
@@ -327,6 +419,8 @@ AHeistAreaVolume::AHeistAreaVolume()
 	Box->SetCollisionResponseToChannel(ECC_Vehicle, ECR_Overlap);      // driving in counts too
 	Box->SetGenerateOverlapEvents(true);
 	Box->SetCanEverAffectNavigation(false);
+	// Loading in around someone already standing in it (a save, a car arriving fast) still counts.
+	bGenerateOverlapEventsDuringLevelStreaming = true;
 	SetActorHiddenInGame(true);
 	// When the cell streams in around a player who is already inside (a teleport, loading a save
 	// made here), still count it as entering.

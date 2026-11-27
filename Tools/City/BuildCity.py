@@ -1157,6 +1157,31 @@ npcs = [
     dict(id="Dominic", name="Dominic Reyes", loc=[57.0, -8.4, 0.0], yaw=90.0, tint=[0.30, 0.22, 0.12]),       # Taller Ruiz
     dict(id="Benny", name="Benny Salas", loc=[288.6, 8.4, 0.0], yaw=-90.0, tint=[0.35, 0.03, 0.04]),          # Bodega La Esquina
     dict(id="Ortega", name="Mrs. Ortega", loc=[293.8, 172.4, 0.0], yaw=-90.0, tint=[0.42, 0.32, 0.45]),       # side job: Parque Delphine
+    # Chapters 2 and 3
+    dict(id="Mara", name="Mara Okafor", loc=[-556.5, 276.0, 0.0], yaw=180.0, tint=[0.42, 0.08, 0.26]),       # Hotel Alcazar, Bayshore Dr
+    dict(id="Harlan", name="Wade Harlan", loc=[-603.0, -42.0, 0.0], yaw=90.0, tint=[0.19, 0.20, 0.21], always=True),  # marina; walks (tail)
+    dict(id="SentinelGuard", name="Sentinel guard", loc=[-604.2, 220.6, 0.0], yaw=-90.0, tint=[0.03, 0.035, 0.05]),  # Pavilion north gate
+    dict(id="Alex", name="Alex Kessler", loc=[-606.0, -70.0, 0.0], yaw=180.0, tint=[0.08, 0.16, 0.30]),     # marina
+]
+# Story objects: only usable while their step is active (bObjectiveOnly).
+usables = []
+
+
+def usable(uid, mesh, x, y, yaw, prompt):
+    usables.append(dict(id=uid, body=mesh, lid=None, lid_offset=[0, 0, 0], loc=[x, y, 0.0], yaw=yaw, prompt=prompt, locked_prompt="",
+                        required_flag="", spent_flag="", objective_only=True))
+
+
+usable("GalaBinder", shared("SM_CateringCart", CK.catering_cart), -604.0, 109.0, 0.0, "Take the guest binder")
+usable("PavilionPlan", shared("SM_FloorPlanEasel", CK.floor_plan_easel), -593.0, 152.0, 90.0, "Study the floor plan")
+usable("CameraBox", shared("SM_CameraCabinet", CK.camera_cabinet), -607.5, 210.0, 90.0, "Photograph the camera cabinet")
+usable("ServiceKeypad", shared("SM_GateKeypad", CK.gate_keypad), -601.5, 221.0, 0.0, "Look at the keypad")
+areas += [
+    dict(id="PavilionForecourt", name="Meridian Pavilion forecourt", min=[-598.0, 140.0, -0.5], max=[-586.0, 200.0, 4.0], discoverable=False),
+    dict(id="Marina", name="The marina", min=[-612.0, -112.0, -0.5], max=[-571.0, -22.0, 5.0], discoverable=False),
+    dict(id="PavilionGate", name="Pavilion service gate", min=[-612.0, 212.0, -0.5], max=[-571.0, 240.0, 5.0], discoverable=False),
+    dict(id="I9Deck", name="I-9 at Calusa Boulevard", min=[-236.0, -284.0, 6.0], max=[-220.0, -268.0, 14.0], discoverable=False),
+    dict(id="Exit2", name="I-9 Exit 2, 11th St", min=[425.0, -300.0, -0.5], max=[452.0, -280.0, 5.0], discoverable=False),
 ]
 areas.append(dict(id="VargaPlaza", name="Meridian Tower, Calusa Boulevard", min=[-462.0, 140.0, -0.5], max=[-436.0, 200.0, 6.0], discoverable=True))
 
@@ -1255,7 +1280,7 @@ for inst in instances:
 print("parked cars converted to the collection:", converted)
 coll.hide_viewport = True
 layout = dict(units="metres; city frame x east, y north, z up; yaw degrees counter-clockwise from +x", origin=[0.0, 0.0, 0.0],
-              meshes=mesh_info, instances=instances, doors=[], usables=[], npcs=npcs, areas=areas, blockers=blockers, lights=[], cameras=cameras,
+              meshes=mesh_info, instances=instances, doors=[], usables=usables, npcs=npcs, areas=areas, blockers=blockers, lights=[], cameras=cameras,
               water=water_bodies)
 with open(os.path.join(OUT, "CityLayout.json"), "w") as f:
     json.dump(layout, f, indent=0)

@@ -382,6 +382,56 @@ TSharedRef<SWidget> SHeistHUD::MakeObjectiveBox()
 						// Fixed wrap width (auto-wrap inside an auto-sized box collapses to a narrow column).
 						SNew(STextBlock).Font(HeistStyle::Font("Bold", 16)).ColorAndOpacity(HeistStyle::White).WrapTextAt(360.f).Text_Lambda([this]() { return ObjectiveLine(); })
 					]
+					// A timed step: the clock, red in the last ten seconds.
+					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 8.f, 0.f, 0.f)
+					[
+						SNew(STextBlock).Font(HeistStyle::Font("Bold", 20, 40))
+						.Visibility_Lambda([this]() { const UHeistStorySubsystem* S = Owner.IsValid() ? Owner->GetStory() : nullptr; return S && S->GetStepTimeLeft() >= 0.f ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+						.ColorAndOpacity_Lambda([this]()
+						{
+							const UHeistStorySubsystem* S = Owner.IsValid() ? Owner->GetStory() : nullptr;
+							return FSlateColor(S && S->GetStepTimeLeft() < 10.f ? HeistStyle::DeepRed : HeistStyle::Turquoise);
+						})
+						.Text_Lambda([this]()
+						{
+							const UHeistStorySubsystem* S = Owner.IsValid() ? Owner->GetStory() : nullptr;
+							const int32 T = S ? FMath::CeilToInt(FMath::Max(0.f, S->GetStepTimeLeft())) : 0;
+							return FText::FromString(FString::Printf(TEXT("%d:%02d"), T / 60, T % 60));
+						})
+					]
+					// Tailing someone: how close you are; a deep red badge when it's going wrong.
+					+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Left).Padding(0.f, 8.f, 0.f, 0.f)
+					[
+						SNew(SBorder)
+						.BorderImage(HeistStyle::Solid())
+						.Padding(FMargin(6.f, 2.f))
+						.Visibility_Lambda([this]() { const UHeistStorySubsystem* S = Owner.IsValid() ? Owner->GetStory() : nullptr; return S && S->GetTailDistance() >= 0.f ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+						.BorderBackgroundColor_Lambda([this]()
+						{
+							const UHeistStorySubsystem* S = Owner.IsValid() ? Owner->GetStory() : nullptr;
+							const bool bWarn = S && (S->IsTailTargetLookingBack() || S->GetTailDistance() < 9.f || S->GetTailDistance() > 40.f);
+							return bWarn ? HeistStyle::DeepRed : FLinearColor::Transparent;
+						})
+						[
+							SNew(STextBlock).Font(HeistStyle::Font("Bold", 12, 40))
+							.ColorAndOpacity_Lambda([this]()
+							{
+								const UHeistStorySubsystem* S = Owner.IsValid() ? Owner->GetStory() : nullptr;
+								const bool bWarn = S && (S->IsTailTargetLookingBack() || S->GetTailDistance() < 9.f || S->GetTailDistance() > 40.f);
+								return FSlateColor(bWarn ? HeistStyle::White : HeistStyle::Turquoise);
+							})
+							.Text_Lambda([this]()
+							{
+								const UHeistStorySubsystem* S = Owner.IsValid() ? Owner->GetStory() : nullptr;
+								if (!S) { return FText::GetEmpty(); }
+								const float D = S->GetTailDistance();
+								if (S->IsTailTargetLookingBack()) { return LOCTEXT("TailLook", "HE'S LOOKING BACK"); }
+								if (D < 9.f) { return FText::Format(LOCTEXT("TailClose", "TOO CLOSE  ·  {0} M"), FText::AsNumber(FMath::RoundToInt(D))); }
+								if (D > 40.f) { return FText::Format(LOCTEXT("TailFar", "LOSING HIM  ·  {0} M"), FText::AsNumber(FMath::RoundToInt(D))); }
+								return FText::Format(LOCTEXT("TailOk", "GOOD DISTANCE  ·  {0} M"), FText::AsNumber(FMath::RoundToInt(D)));
+							})
+						]
+					]
 					// A side job running alongside: one smaller line.
 					+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 8.f, 0.f, 0.f)
 					[

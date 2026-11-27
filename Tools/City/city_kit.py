@@ -1322,3 +1322,70 @@ def street_sign_corner():
     a.quad(1.22, 0.24, loc=(0.011, 0.6, 3.33), rot=(0, 0, 90), material="Sign_StreetCoral")
     a.quad(1.22, 0.24, loc=(-0.011, 0.6, 3.33), rot=(0, 0, -90), material="Sign_StreetCoral")
     return a, []
+
+
+# =========================================================================== story props (Chapter 2)
+# Usable objects: built facing -Y (the side the player stands on), origin on the ground.
+def catering_cart():
+    """The caterer's green cart behind the Pavilion, the guest binder on top."""
+    a = Asset("CateringCart")
+    a.box((1.3, 0.62, 0.78), (0, 0, 0.55), "Paint_Dumpster", bevel=0.03)
+    a.box((1.34, 0.66, 0.04), (0, 0, 0.96), "Metal_Brushed", bevel=0.01)
+    a.box((1.26, 0.02, 0.6), (0, -0.315, 0.55), "Canvas_White")
+    for x in (-0.55, 0.55):
+        for y in (-0.24, 0.24):
+            a.cylinder(0.075, 0.05, loc=(x, y, 0.08), material="Rubber_Black", rot=(90, 0, 0), segments=12)
+    a.cylinder(0.018, 0.62, loc=(0.72, 0, 1.02), material="Metal_Brushed", rot=(90, 0, 0), segments=8)
+    for y in (-0.28, 0.28):
+        a.cylinder(0.016, 0.14, loc=(0.69, y, 0.98), material="Metal_Brushed", rot=(0, 60, 0), segments=8)
+    # The binder (black, a white label) and a stack of menus.
+    a.box((0.34, 0.27, 0.06), (-0.2, -0.05, 1.01), "Plastic_Case", bevel=0.008)
+    a.box((0.14, 0.004, 0.035), (-0.2, -0.186, 1.01), "Paper")
+    a.box((0.22, 0.3, 0.03), (0.25, 0.08, 0.995), "Paper")
+    a.box((0.3, 0.3, 0.12), (0.3, -0.1, 1.04), "Metal_Brushed", bevel=0.01)
+    return a, []
+
+
+def floor_plan_easel():
+    """The donors' floor plan of the Pavilion on an easel."""
+    a = Asset("FloorPlanEasel")
+    for x in (-0.38, 0.38):
+        a.box((0.04, 0.04, 1.75), (x, 0.05, 0.86), "Wood_Board", rot=(-8, 0, 0))
+    a.box((0.04, 0.04, 1.6), (0, 0.42, 0.78), "Wood_Board", rot=(20, 0, 0))
+    a.box((0.9, 0.05, 0.03), (0, -0.04, 0.62), "Wood_Board")
+    a.box((0.86, 0.025, 1.12), (0, -0.07, 1.2), "Concrete_White", bevel=0.005)
+    a.box((0.8, 0.004, 1.02), (0, -0.085, 1.17), "Paper")
+    a.quad(0.78, 0.07, loc=(0, -0.088, 1.62), material="Sign_Pavilion")
+    # The plan: walls, the vault level drawn hatched, the service corridor.
+    for (x0, x1, z0, z1) in ((-0.34, 0.34, 0.74, 0.745), (-0.34, 0.34, 1.52, 1.525), (-0.34, -0.335, 0.74, 1.525), (0.335, 0.34, 0.74, 1.525),
+                             (-0.34, 0.1, 1.1, 1.105), (0.1, 0.105, 0.74, 1.3), (-0.2, -0.195, 1.105, 1.525), (0.105, 0.34, 1.3, 1.305)):
+        a.box((x1 - x0, 0.003, z1 - z0), ((x0 + x1) / 2, -0.088, (z0 + z1) / 2), "Plastic_Black")
+    a.box((0.2, 0.003, 0.18), (0.22, -0.089, 0.86), "Plastic_CaseRed")
+    return a, []
+
+
+def camera_cabinet():
+    """The gray cabinet every camera in the Pavilion is wired to."""
+    a = Asset("CameraCabinet")
+    a.box((0.8, 0.5, 0.12), (0, 0, 0.06), "Concrete_Curb")
+    a.box((0.7, 0.38, 1.3), (0, 0, 0.77), "Metal_PaintedGrey", bevel=0.015)
+    a.box((0.004, 0.005, 1.2), (0, -0.192, 0.77), "Plastic_Black")
+    for z in (0.35, 0.45, 0.55):
+        a.box((0.3, 0.005, 0.02), (0.15, -0.192, z), "Plastic_Black")
+    a.box((0.05, 0.03, 0.08), (-0.06, -0.2, 0.9), "Metal_Brushed")
+    a.box((0.16, 0.004, 0.1), (-0.2, -0.192, 1.25), "Paint_Yellow")
+    a.cylinder(0.04, 0.5, loc=(0.25, 0.1, 1.6), material="Metal_PaintedGrey", segments=10)
+    return a, []
+
+
+def gate_keypad():
+    """A keypad on a post at the Pavilion's north service gate."""
+    a = Asset("GateKeypad")
+    a.box((0.1, 0.1, 1.3), (0, 0.05, 0.65), "Metal_PaintedBlack", bevel=0.01)
+    a.box((0.17, 0.07, 0.24), (0, -0.03, 1.22), "Plastic_Black", bevel=0.012)
+    a.box((0.12, 0.004, 0.05), (0, -0.067, 1.3), "Screen_Off")
+    for i in range(3):
+        for j in range(4):
+            a.box((0.026, 0.008, 0.02), (-0.035 + i * 0.035, -0.068, 1.25 - j * 0.03), "Metal_Brushed")
+    a.box((0.3, 0.01, 0.16), (0, 0.11, 1.0), "Plastic_White")
+    return a, []

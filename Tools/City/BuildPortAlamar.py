@@ -367,14 +367,17 @@ for i, d in enumerate(LAYOUT["doors"]):
 
 for u in LAYOUT["usables"]:
     a = spawn(unreal.HeistUsableActor, P(u["loc"]), yaw(u["yaw"]), "Usable_" + u["id"], "QuinteroPawn/Gameplay")
-    body, lid = mesh(u["body"]), mesh(u["lid"])
+    body = mesh(u["body"])
     a.set_editor_property("body_mesh", body)
-    a.set_editor_property("lid_mesh", lid)
     a.get_editor_property("body").set_static_mesh(body)
-    a.get_editor_property("lid").set_static_mesh(lid)
-    off = P(u["lid_offset"], local=True)
-    a.set_editor_property("lid_offset", off)
-    a.get_editor_property("lid").set_editor_property("relative_location", off)
+    if u.get("lid"):
+        lid = mesh(u["lid"])
+        a.set_editor_property("lid_mesh", lid)
+        a.get_editor_property("lid").set_static_mesh(lid)
+        off = P(u["lid_offset"], local=True)
+        a.set_editor_property("lid_offset", off)
+        a.get_editor_property("lid").set_editor_property("relative_location", off)
+    a.set_editor_property("objective_only", bool(u.get("objective_only", False)))
     for key in ("prompt", "locked_prompt"):
         a.set_editor_property(key, u[key])
     a.set_editor_property("usable_id", u["id"])
@@ -389,6 +392,8 @@ for n in LAYOUT["npcs"]:
     a.set_editor_property("display_name", n["name"])
     t = n.get("tint", [0.36, 0.12, 0.10])
     a.set_editor_property("body_tint", unreal.LinearColor(t[0], t[1], t[2], 1.0))
+    if n.get("always"):
+        a.set_editor_property("is_spatially_loaded", False)   # walks out of his own cell (tailing)
 
 ps = LAYOUT["player_start"]
 loc = P(ps["loc"])

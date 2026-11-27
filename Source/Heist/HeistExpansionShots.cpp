@@ -575,6 +575,7 @@ void AHeistWorldGameMode::AddExpansionShots(TSharedRef<HeistDevShots::FSequence>
 			if (Cam->IsValid()) { Cam->Get()->Destroy(); }
 		});
 	}
+	if (Wants(TEXT("chapters"))) { AddChapterShots(Seq); }
 }
 
 #endif
