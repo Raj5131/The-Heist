@@ -117,6 +117,8 @@ public:
 	bool DevIsEndingShowing() const { return bEndingShowing; }
 #endif
 	bool IsEndingShowing() const { return bEndingShowing; }
+	/** A cut-away is playing (the vault): the HUD steps aside, only the conversation shows. */
+	bool IsInCutscene() const { return VaultCutTime >= 0.f; }
 
 private:
 	void BuildInput();

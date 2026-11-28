@@ -31,5 +31,7 @@ private:
 	void AddChapterShots(TSharedRef<class HeistDevShots::FSequence> Seq);
 	/** The people pass: bodies, crowd, car doors, swimming (HeistPeopleShots.cpp). */
 	void AddPeopleShots(TSharedRef<class HeistDevShots::FSequence> Seq);
+	/** Chapters 4 and 5, both endings (-HeistOnly=finale). */
+	void AddFinaleShots(TSharedRef<class HeistDevShots::FSequence> Seq);
 #endif
 };

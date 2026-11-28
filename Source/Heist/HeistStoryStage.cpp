@@ -7,6 +7,9 @@
 #include "HeistStorySubsystem.h"
 #include "HeistVaultBackdropActor.h"
 #include "HeistWorldActors.h"
+#include "Components/DirectionalLightComponent.h"
+#include "Components/PostProcessComponent.h"
+#include "Engine/DirectionalLight.h"
 
 #define LOCTEXT_NAMESPACE "HeistStoryStage"
 
@@ -16,8 +19,8 @@ namespace HeistStage
 	const TCHAR* KeypadMesh = TEXT("/Game/Art/City/Meshes/SM_GateKeypad/StaticMeshes/SM_GateKeypad.SM_GateKeypad");
 	// Spots in city metres (x east, y north); yaw is the facing, degrees counter-clockwise from east.
 	const FVector2D BellPark(281.5, 165.5);
-	const FVector2D BellTower(-443.5, 161.5);
-	const FVector2D VargaTower(-444.0, 165.5);
+	const FVector2D BellTower(-446.0, 164.0);
+	const FVector2D VargaTower(-446.5, 167.5);
 	const FVector2D BuyerAlcazar(-557.0, 266.0);
 	const FVector2D MaraGala(-591.0, 178.0);
 	const FVector2D VaultAt(-625.0, 180.0);
@@ -28,6 +31,41 @@ AHeistStoryStage::AHeistStoryStage()
 {
 	PrimaryActorTick.bCanEverTick = true;
 	SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Root")));
+	// Gala night: Tropical Storm Ines over the bay. Darker, colder, flatter light.
+	Storm = CreateDefaultSubobject<UPostProcessComponent>(TEXT("StormMood"));
+	Storm->SetupAttachment(GetRootComponent());
+	Storm->bUnbound = true;
+	Storm->BlendWeight = 0.f;
+	FPostProcessSettings& S = Storm->Settings;
+	S.bOverride_AutoExposureBias = true;
+	S.AutoExposureBias = -1.6f;
+	S.bOverride_ColorSaturation = true;
+	S.ColorSaturation = FVector4(0.62f, 0.66f, 0.72f, 1.f);
+	S.bOverride_ColorGain = true;
+	S.ColorGain = FVector4(0.80f, 0.90f, 1.08f, 1.f);
+	S.bOverride_ColorContrast = true;
+	S.ColorContrast = FVector4(1.08f, 1.08f, 1.08f, 1.f);
+	S.bOverride_VignetteIntensity = true;
+	S.VignetteIntensity = 0.6f;
+}
+
+void AHeistStoryStage::UpdateStorm(float DeltaSeconds)
+{
+	// From the start of the job until you're on the boat: the storm is in.
+	const UHeistStorySubsystem* S = Story();
+	const FHeistMissionDef* M = S ? S->GetActiveMission() : nullptr;
+	const bool bStorm = M && M->Id == TEXT("C4_MeridianJob") && S->GetState().MissionStep >= 1 && !Vault;
+	StormWeight = FMath::FInterpConstantTo(StormWeight, bStorm ? 1.f : 0.f, DeltaSeconds, 0.25f);
+	Storm->BlendWeight = StormWeight;
+	for (TActorIterator<ADirectionalLight> It(GetWorld()); It; ++It)
+	{
+		UDirectionalLightComponent* Sun = Cast<UDirectionalLightComponent>(It->GetLightComponent());
+		if (!Sun) { continue; }
+		const float* Base = SunBase.Find(Sun);
+		if (!Base) { Base = &SunBase.Add(Sun, Sun->Intensity); }
+		const float Want = *Base * FMath::Lerp(1.f, 0.18f, StormWeight);
+		if (!FMath::IsNearlyEqual(Sun->Intensity, Want, 0.01f)) { Sun->SetIntensity(Want); }
+	}
 }
 
 AHeistStoryStage* AHeistStoryStage::Get(const UObject* WorldContext)
@@ -47,6 +85,7 @@ UHeistStorySubsystem* AHeistStoryStage::Story() const
 void AHeistStoryStage::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	UpdateStorm(DeltaSeconds);
 	if ((NextCheck -= DeltaSeconds) > 0.f) { return; }
 	NextCheck = 0.5f;
 	Refresh();
@@ -60,8 +99,9 @@ void AHeistStoryStage::EndPlay(const EEndPlayReason::Type Reason)
 
 bool AHeistStoryStage::GroundAt(const FVector2D& CityXY, FVector& OutWorld) const
 {
-	// Only once the ground there has streamed in: a hit on the city's own static geometry.
-	const FVector Top = CityToWorld(CityXY.X, CityXY.Y, 3000.0);
+	// Only once the ground there has streamed in: a hit on the city's own static geometry. From just
+	// above head height, so an awning or a tree over the spot isn't taken for the ground.
+	const FVector Top = CityToWorld(CityXY.X, CityXY.Y, 400.0);
 	FHitResult Hit;
 	FCollisionQueryParams Q(TEXT("HeistStage"), false, this);
 	if (!GetWorld()->LineTraceSingleByObjectType(Hit, Top, Top - FVector(0.f, 0.f, 5000.f), FCollisionObjectQueryParams(ECC_WorldStatic), Q)) { return false; }

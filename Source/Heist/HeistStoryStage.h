@@ -38,6 +38,7 @@ public:
 
 private:
 	void Refresh();
+	void UpdateStorm(float DeltaSeconds);
 	bool GroundAt(const FVector2D& CityXY, FVector& OutWorld) const;
 	UHeistStorySubsystem* Story() const;
 
@@ -50,4 +51,7 @@ private:
 	/** Where map-placed people (Mara) stand when the story isn't moving them. */
 	TMap<FName, TPair<FVector, FRotator>> PlacedHomes;
 	float NextCheck = 0.f;
+	UPROPERTY() TObjectPtr<class UPostProcessComponent> Storm;
+	float StormWeight = 0.f;
+	TMap<TWeakObjectPtr<class UDirectionalLightComponent>, float> SunBase;
 };

@@ -70,6 +70,12 @@ const TArray<TPair<FText, FText>>& SHeistHUD::ControlList()
 bool SHeistHUD::InGame() const
 {
 	const AHeistPlayerController* PC = Owner.Get();
+	return InWorld() && !PC->IsInCutscene() && !PC->IsEndingShowing();
+}
+
+bool SHeistHUD::InWorld() const
+{
+	const AHeistPlayerController* PC = Owner.Get();
 	return PC && PC->IsWorldReady() && !PC->IsMenuOpen();
 }
 
@@ -643,7 +649,7 @@ TSharedRef<SWidget> SHeistHUD::MakeDialogue()
 	auto View = [this]() -> const FHeistDialogueView* { return Owner.IsValid() ? &Owner->GetDialogueView() : nullptr; };
 	return SNew(SBox)
 		.WidthOverride(900.f)
-		.Visibility_Lambda([this, View]() { return InGame() && View() && View()->bActive ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+		.Visibility_Lambda([this, View]() { return InWorld() && View() && View()->bActive ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
 		[
 			SNew(SVerticalBox)
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[SNew(SBox).WidthOverride(560.f)[SAssignNew(ChoiceBox, SVerticalBox)]]

@@ -57,6 +57,8 @@ private:
 	FText ObjectiveLine() const;
 	FText ObjectiveHelp() const;
 	bool InGame() const;
+	/** In the world with no menu open (a cut-away still counts: the conversation shows over it). */
+	bool InWorld() const;
 
 	TWeakObjectPtr<AHeistPlayerController> Owner;
 	TSharedPtr<SHeistLoadingScreen> LoadingCover;

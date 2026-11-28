@@ -392,10 +392,9 @@ void AHeistWorldGameMode::AddChapterShots(TSharedRef<HeistDevShots::FSequence> S
 	GetOut();
 	GoTo(TEXT("Alex"), AtAlex);
 	Talk(TEXT(""));
-	Expect(TEXT("chapter 3 complete, chapter 4 not out yet"), [](const UHeistStorySubsystem* S)
+	Expect(TEXT("chapter 3 complete, chapter 4 opens with June"), [](const UHeistStorySubsystem* S)
 	{
-		FText Why;
-		return S->GetState().CompletedChapters.Contains(3) && S->GetState().Chapter == 4 && !S->CanStartNextMission(&Why);
+		return S->GetState().CompletedChapters.Contains(3) && S->GetState().Chapter == 4 && S->GetAvailableGiver() == TEXT("June");
 	});
 	Log(TEXT("chapter 3 done"));
 

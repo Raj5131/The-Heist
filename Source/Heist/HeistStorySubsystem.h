@@ -132,6 +132,7 @@ public:
 	/** Dev checks: finish every mission before chapter N (default choices) and stand at its start. */
 	void DevJumpToChapter(int32 Number);
 	void DevSetCrew(FName Id, EHeistCrewStatus Status) { SetCrewStatus(Id, Status, false); }
+	void DevSetDecision(FName Id, FName Value) { State.Decisions.Add(Id, Value); }
 #endif
 
 	// Events from the world

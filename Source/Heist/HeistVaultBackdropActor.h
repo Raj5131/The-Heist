@@ -45,6 +45,7 @@ private:
 	UPROPERTY() UPointLightComponent* VaultGlow;
 	UPROPERTY() USkyLightComponent* SkyCapture;
 	UPROPERTY() TArray<UMaterialInstanceDynamic*> StripMaterials;
+	UPROPERTY() class UPostProcessComponent* Mood;
 
 	float Time = 0.f;
 	float UnlockTime = -1.f;

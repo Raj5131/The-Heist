@@ -615,7 +615,7 @@ void UHeistStorySubsystem::CompleteActiveMission()
 	if (bChapterDone && !State.CompletedChapters.Contains(Done.Chapter))
 	{
 		State.CompletedChapters.Add(Done.Chapter);
-		State.Chapter = Done.Chapter + 1;
+		State.Chapter = FMath::Min(Done.Chapter + 1, FMath::Max(1, Chapters.Num()));
 		if (const FHeistChapterDef* C = GetChapter(Done.Chapter)) { OnChapterCompleted.Broadcast(*C); }
 	}
 	OnObjectiveChanged.Broadcast();

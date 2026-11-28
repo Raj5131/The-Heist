@@ -146,7 +146,7 @@ AHeistVaultBackdropActor::AHeistVaultBackdropActor()
 	Reflections->bLowerHemisphereIsBlack = false;
 	SkyCapture = Reflections;
 
-	UPostProcessComponent* Mood = CreateDefaultSubobject<UPostProcessComponent>(TEXT("VaultMood"));
+	Mood = CreateDefaultSubobject<UPostProcessComponent>(TEXT("VaultMood"));
 	Mood->SetupAttachment(Root);
 	Mood->bUnbound = true;
 	FPostProcessSettings& S = Mood->Settings;
@@ -181,6 +181,13 @@ void AHeistVaultBackdropActor::BeginPlay()
 	{
 		SkyCapture->DestroyComponent();
 		SkyCapture = nullptr;
+		// The city's sky light reaches in here (no occlusion without Lumen): keep the room to its own lamps.
+		if (Mood)
+		{
+			Mood->Priority = 10.f;
+			Mood->Settings.bOverride_IndirectLightingIntensity = true;
+			Mood->Settings.IndirectLightingIntensity = 0.04f;
+		}
 	}
 	if (SkyCapture)
 	{
