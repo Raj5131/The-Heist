@@ -69,6 +69,7 @@ void AHeistNPC::BeginPlay()
 	{
 		bPerson = true;
 		HeistPeople::ConfigureComponent(GetMesh(), false);
+		HeistPeople::AttachMetaHuman(GetMesh(), NpcId);
 	}
 	for (int32 i = 0; !bPerson && i < GetMesh()->GetNumMaterials(); ++i)
 	{

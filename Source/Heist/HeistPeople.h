@@ -3,6 +3,8 @@
 #include "CoreMinimal.h"
 #include "Animation/AnimInstance.h"
 #include "Animation/AnimInstanceProxy.h"
+#include "Components/ActorComponent.h"
+#include "Components/SkinnedMeshComponent.h"
 #include "Kismet/BlueprintFunctionLibrary.h"
 #include "HeistPeople.generated.h"
 
@@ -50,6 +52,18 @@ namespace HeistPeople
 	HEIST_API bool IsCrowdLoaded();
 	/** Mocap clip /Game/Characters/People/Anims/A_Ped_<Name>, cached. */
 	HEIST_API UAnimSequence* Clip(const TCHAR* Name);
+	/**
+	 * The MetaHuman built for a story character by Tools/Characters/CreateMetaHumans.py
+	 * (/Game/Characters/MetaHumans/Built/<Who>/BP_<Who>), or nullptr if there is none.
+	 */
+	HEIST_API UClass* MetaHumanClass(FName Who);
+	/**
+	 * Puts a story character's MetaHuman over their Rocketbox body (Leader): the MetaHuman follows the
+	 * Rocketbox pose bone by bone (same mannequin bone names; rotations copied, its own proportions
+	 * kept), the Rocketbox body is hidden but keeps animating, and comes back when the person is far
+	 * from the camera or the MetaHuman is missing. Returns false (nothing changed) if there is none.
+	 */
+	HEIST_API bool AttachMetaHuman(USkeletalMeshComponent* Leader, FName Who);
 }
 
 /** The crowd's clips for one body type (gendered mocap). */
@@ -122,6 +136,61 @@ struct FHeistCrowdAnimProxy : public FAnimInstanceProxy
 	float VariantTime = 0.f, VariantWeight = 0.f;
 	int32 IdleSerial = 0;
 	bool bPhaseSet = false;
+};
+
+/**
+ * Drives a MetaHuman body from another mesh on the mannequin skeleton: each frame it copies the
+ * source's local bone rotations by bone name and keeps the MetaHuman's own bone lengths (the pelvis
+ * height is scaled), so a 1.72 m Rocketbox pose does not stretch a 1.80 m MetaHuman. Bones the source
+ * does not have (face, correctives) stay at the reference pose for the body's post-process graph.
+ */
+UCLASS(Transient, NotBlueprintable)
+class HEIST_API UHeistFollowAnimInstance : public UAnimInstance
+{
+	GENERATED_BODY()
+public:
+	TWeakObjectPtr<USkeletalMeshComponent> Source;
+protected:
+	virtual FAnimInstanceProxy* CreateAnimInstanceProxy() override;
+};
+
+struct FHeistFollowAnimProxy : public FAnimInstanceProxy
+{
+	FHeistFollowAnimProxy() = default;
+	explicit FHeistFollowAnimProxy(UAnimInstance* Instance) : FAnimInstanceProxy(Instance) {}
+	virtual void PreUpdate(UAnimInstance* InAnimInstance, float DeltaSeconds) override;
+	virtual bool Evaluate(FPoseContext& Output) override;
+
+	TArray<FQuat> SourceRotations;         // per target mesh bone (identity where unmapped)
+	TArray<uint8> Mapped;                  // per target mesh bone
+	FVector PelvisTranslation = FVector::ZeroVector;
+	int32 PelvisIndex = INDEX_NONE;        // target mesh bone index
+	float PelvisScale = 1.f;
+	bool bValid = false;
+	// Game-thread cache of the bone map.
+	TWeakObjectPtr<const USkeletalMesh> MappedSource, MappedTarget;
+	TArray<int32> TargetToSource;
+};
+
+/** Shows a story character's MetaHuman near the camera and the Rocketbox body (Leader) further away. */
+UCLASS()
+class HEIST_API UHeistMetaHumanLink : public UActorComponent
+{
+	GENERATED_BODY()
+public:
+	UHeistMetaHumanLink();
+	void Init(USkeletalMeshComponent* InLeader, AActor* InMetaHuman, USkeletalMeshComponent* InBody);
+	/** Beyond this the Rocketbox body is drawn instead (cm; switches back 10 % closer). */
+	float FarDistance = 3500.f;
+	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+private:
+	void SetUseMetaHuman(bool bUse);
+	UPROPERTY() TObjectPtr<USkeletalMeshComponent> Leader;
+	UPROPERTY() TObjectPtr<AActor> MetaHuman;
+	UPROPERTY() TObjectPtr<USkeletalMeshComponent> Body;
+	EVisibilityBasedAnimTickOption LeaderTick = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
+	int8 bUsing = -1;
 };
 
 /** Editor helpers called from the import scripts. */

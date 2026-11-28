@@ -115,6 +115,7 @@ void AHeistPlayerCharacter::BeginPlay()
 	{
 		GetMesh()->bEnableUpdateRateOptimizations = false;   // always close to the camera
 		GetMesh()->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
+		HeistPeople::AttachMetaHuman(GetMesh(), TEXT("Eli"));   // close-up face and body when built
 	}
 	for (int32 i = 0; !bPerson && i < GetMesh()->GetNumMaterials(); ++i)
 	{

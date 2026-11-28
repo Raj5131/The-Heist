@@ -46,8 +46,14 @@ Cut from `cleanup-audit`. Details and rebuild steps: `Tools/Characters/README.md
   Separate clips for low sports cars. The old clip bent sideways because its forward lean was applied
   about the wrong axis once the body had turned.
 - Check: `Tools/Test/quickshots.sh people` (lineup, crowd, pulled-out driver, get in/out, swim).
-- **Not done / needs the owner**: MetaHumans for the main cast need an Epic sign-in (steps in
-  `Tools/Characters/README.md`).
+- **MetaHumans for the main cast** (Eli, June, Kenji, Dominic, Mara, Alex, Harlan): made by
+  `Tools/Characters/CreateMetaHumans.py` from Epic's preset MetaHumans (face blend, body, skin, hair),
+  auto-rigged and textured in Epic's cloud (owner's sign-in), built with the OPTIMIZED pipeline into
+  `/Game/Characters/MetaHumans/Built`. In the game they sit over the Rocketbox body and copy its pose
+  (`HeistPeople::AttachMetaHuman`); the Rocketbox body takes over beyond 35 m. Engine is now 5.8.4 (the
+  Launcher installed the hotfix together with the MetaHuman content). Details and the remake steps in
+  `Tools/Characters/README.md`. Still to do: real clothes (the wardrobe only has the default T-shirt and
+  shorts), facial animation (rigs are joints-only), MetaHuman Crowd for the pavement crowd.
 - `chapters` check: 41/42 on the last run. The one failure, "Sentinel: tail Harlan", is the area
   trigger after a teleport and passes on other runs. The test now waits for Eli to be out of the car
   (the realistic get-out takes 2.5 s; the old fixed 1.5 s wait broke Saltgrass). Earlier steps can

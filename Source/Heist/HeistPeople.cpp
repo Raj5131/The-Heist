@@ -5,10 +5,13 @@
 #include "Animation/AnimationPoseData.h"
 #include "Animation/Skeleton.h"
 #include "AnimationRuntime.h"
+#include "Camera/PlayerCameraManager.h"
 #include "Components/SkeletalMeshComponent.h"
 #include "Engine/AssetManager.h"
 #include "Engine/SkeletalMesh.h"
 #include "Engine/StreamableManager.h"
+#include "Engine/World.h"
+#include "GameFramework/PlayerController.h"
 #include "UObject/StrongObjectPtr.h"
 
 namespace
@@ -412,4 +415,180 @@ int32 UHeistEditorTools::SetPersonLods(USkeletalMesh* Mesh, const TArray<float>&
 #else
 	return 0;
 #endif
+}
+
+// ------------------------------------------------------------------ MetaHumans for the story cast
+
+UClass* HeistPeople::MetaHumanClass(FName Who)
+{
+	static TMap<FName, TStrongObjectPtr<UClass>> Cache;
+	if (Who.IsNone() || FParse::Param(FCommandLine::Get(), TEXT("HeistNoMetaHumans"))) { return nullptr; }
+	if (TStrongObjectPtr<UClass>* Found = Cache.Find(Who)) { return Found->Get(); }
+	const FString S = Who.ToString();
+	UClass* C = LoadClass<AActor>(nullptr, *FString::Printf(TEXT("/Game/Characters/MetaHumans/Built/%s/BP_%s.BP_%s_C"), *S, *S, *S), nullptr, LOAD_NoWarn | LOAD_Quiet);
+	Cache.Add(Who, TStrongObjectPtr<UClass>(C));
+	return C;
+}
+
+bool HeistPeople::AttachMetaHuman(USkeletalMeshComponent* Leader, FName Who)
+{
+	UClass* Class = Leader ? MetaHumanClass(Who) : nullptr;
+	AActor* Owner = Leader ? Leader->GetOwner() : nullptr;
+	UWorld* World = Leader ? Leader->GetWorld() : nullptr;
+	if (!Class || !Owner || !World || !Leader->GetSkeletalMeshAsset()) { return false; }
+
+	FActorSpawnParameters P;
+	P.Owner = Owner;
+	P.ObjectFlags |= RF_Transient;
+	P.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	AActor* MH = World->SpawnActor<AActor>(Class, Leader->GetComponentTransform(), P);
+	if (!MH) { return false; }
+	MH->SetActorEnableCollision(false);
+	MH->AttachToComponent(Leader, FAttachmentTransformRules::SnapToTargetNotIncludingScale);
+
+	// The body is the component the pipeline calls "Body"; the face, clothes and grooms follow it
+	// the way the MetaHuman blueprint already sets them up.
+	TArray<USkeletalMeshComponent*> Meshes;
+	MH->GetComponents(Meshes);
+	USkeletalMeshComponent* Body = nullptr;
+	for (USkeletalMeshComponent* C : Meshes) { if (C->GetFName() == TEXT("Body")) { Body = C; break; } }
+	if (!Body || !Body->GetSkeletalMeshAsset() || Body->GetSkeletalMeshAsset()->GetRefSkeleton().FindBoneIndex(TEXT("pelvis")) == INDEX_NONE)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("Heist: MetaHuman %s has no Body on the mannequin bones; keeping the Rocketbox body"), *Who.ToString());
+		MH->Destroy();
+		return false;
+	}
+	Body->SetLeaderPoseComponent(nullptr);
+	Body->SetAnimInstanceClass(UHeistFollowAnimInstance::StaticClass());
+	if (UHeistFollowAnimInstance* Anim = Cast<UHeistFollowAnimInstance>(Body->GetAnimInstance())) { Anim->Source = Leader; }
+	Body->AddTickPrerequisiteComponent(Leader);   // copy this frame's pose, not last frame's
+	for (USkeletalMeshComponent* C : Meshes)
+	{
+		C->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;
+		C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		C->SetGenerateOverlapEvents(false);
+		if (C != Body) { C->AddTickPrerequisiteComponent(Body); }
+	}
+
+	UHeistMetaHumanLink* Link = NewObject<UHeistMetaHumanLink>(Owner, NAME_None, RF_Transient);
+	Link->RegisterComponent();
+	Link->Init(Leader, MH, Body);
+	UE_LOG(LogTemp, Display, TEXT("Heist: MetaHuman %s on %s"), *Who.ToString(), *Owner->GetName());
+	return true;
+}
+
+FAnimInstanceProxy* UHeistFollowAnimInstance::CreateAnimInstanceProxy()
+{
+	return new FHeistFollowAnimProxy(this);
+}
+
+void FHeistFollowAnimProxy::PreUpdate(UAnimInstance* InAnimInstance, float DeltaSeconds)
+{
+	FAnimInstanceProxy::PreUpdate(InAnimInstance, DeltaSeconds);
+	bValid = false;
+	const UHeistFollowAnimInstance* Inst = Cast<UHeistFollowAnimInstance>(InAnimInstance);
+	const USkeletalMeshComponent* Src = Inst ? Inst->Source.Get() : nullptr;
+	const USkeletalMeshComponent* Dst = InAnimInstance ? InAnimInstance->GetSkelMeshComponent() : nullptr;
+	const USkeletalMesh* SrcMesh = Src ? Src->GetSkeletalMeshAsset() : nullptr;
+	const USkeletalMesh* DstMesh = Dst ? Dst->GetSkeletalMeshAsset() : nullptr;
+	if (!SrcMesh || !DstMesh) { return; }
+
+	const FReferenceSkeleton& SrcRef = SrcMesh->GetRefSkeleton();
+	const FReferenceSkeleton& DstRef = DstMesh->GetRefSkeleton();
+	if (MappedSource.Get() != SrcMesh || MappedTarget.Get() != DstMesh)
+	{
+		MappedSource = SrcMesh;
+		MappedTarget = DstMesh;
+		TargetToSource.SetNumUninitialized(DstRef.GetNum());
+		Mapped.SetNumZeroed(DstRef.GetNum());
+		for (int32 i = 0; i < DstRef.GetNum(); ++i)
+		{
+			TargetToSource[i] = SrcRef.FindBoneIndex(DstRef.GetBoneName(i));
+			Mapped[i] = TargetToSource[i] != INDEX_NONE ? 1 : 0;
+		}
+		PelvisIndex = DstRef.FindBoneIndex(TEXT("pelvis"));
+		const int32 SrcPelvis = SrcRef.FindBoneIndex(TEXT("pelvis"));
+		const float SrcZ = SrcPelvis != INDEX_NONE ? FAnimationRuntime::GetComponentSpaceTransformRefPose(SrcRef, SrcPelvis).GetLocation().Z : 0.f;
+		const float DstZ = PelvisIndex != INDEX_NONE ? FAnimationRuntime::GetComponentSpaceTransformRefPose(DstRef, PelvisIndex).GetLocation().Z : 0.f;
+		PelvisScale = SrcZ > 1.f ? DstZ / SrcZ : 1.f;
+	}
+
+	const TArray<FTransform>& Local = const_cast<USkeletalMeshComponent*>(Src)->GetBoneSpaceTransforms();
+	if (Local.Num() != SrcRef.GetNum()) { return; }
+	SourceRotations.SetNumUninitialized(DstRef.GetNum());
+	for (int32 i = 0; i < DstRef.GetNum(); ++i)
+	{
+		SourceRotations[i] = Mapped[i] ? Local[TargetToSource[i]].GetRotation() : FQuat::Identity;
+	}
+	if (PelvisIndex != INDEX_NONE && Mapped[PelvisIndex]) { PelvisTranslation = Local[TargetToSource[PelvisIndex]].GetTranslation(); }
+	bValid = true;
+}
+
+bool FHeistFollowAnimProxy::Evaluate(FPoseContext& Output)
+{
+	Output.ResetToRefPose();
+	if (!bValid) { return true; }
+	const FBoneContainer& Bones = Output.Pose.GetBoneContainer();
+	for (const FCompactPoseBoneIndex I : Output.Pose.ForEachBoneIndex())
+	{
+		const int32 M = Bones.MakeMeshPoseIndex(I).GetInt();
+		if (!Mapped.IsValidIndex(M) || !Mapped[M]) { continue; }
+		FTransform& T = Output.Pose[I];
+		T.SetRotation(SourceRotations[M]);
+		if (M == PelvisIndex) { T.SetTranslation(PelvisTranslation * PelvisScale); }
+	}
+	return true;
+}
+
+UHeistMetaHumanLink::UHeistMetaHumanLink()
+{
+	PrimaryComponentTick.bCanEverTick = true;
+	PrimaryComponentTick.TickGroup = TG_PrePhysics;
+}
+
+void UHeistMetaHumanLink::Init(USkeletalMeshComponent* InLeader, AActor* InMetaHuman, USkeletalMeshComponent* InBody)
+{
+	Leader = InLeader;
+	MetaHuman = InMetaHuman;
+	Body = InBody;
+	LeaderTick = Leader->VisibilityBasedAnimTickOption;
+	// The leader must finish its pose before the MetaHuman copies it.
+	PrimaryComponentTick.AddPrerequisite(Leader, Leader->PrimaryComponentTick);
+	SetUseMetaHuman(true);
+}
+
+void UHeistMetaHumanLink::SetUseMetaHuman(bool bUse)
+{
+	if (!Leader || !MetaHuman || bUsing == (bUse ? 1 : 0)) { return; }
+	bUsing = bUse ? 1 : 0;
+	MetaHuman->SetActorHiddenInGame(!bUse);
+	// bHiddenInGame, not bVisible: game code shows and hides the character with SetVisibility.
+	Leader->SetHiddenInGame(bUse, false);
+	Leader->VisibilityBasedAnimTickOption = bUse ? EVisibilityBasedAnimTickOption::AlwaysTickPoseAndRefreshBones : LeaderTick;
+}
+
+void UHeistMetaHumanLink::TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction)
+{
+	Super::TickComponent(DeltaTime, TickType, ThisTickFunction);
+	if (!Leader || !MetaHuman) { return; }
+	// GetVisibleFlag, not IsVisible: IsVisible is also false while we hide the leader in game.
+	const bool bShown = Leader->GetVisibleFlag() && !GetOwner()->IsHidden();
+	bool bNear = true;
+	if (const APlayerController* PC = GetWorld()->GetFirstPlayerController())
+	{
+		if (PC->PlayerCameraManager)
+		{
+			const float Limit = FarDistance * (bUsing == 1 ? 1.f : 0.9f);
+			bNear = FVector::DistSquared(PC->PlayerCameraManager->GetCameraLocation(), Leader->GetComponentLocation()) < FMath::Square(Limit);
+		}
+	}
+	// Hidden with the character (car seats, cut-aways) hides the MetaHuman too.
+	SetUseMetaHuman(bShown && bNear);
+}
+
+void UHeistMetaHumanLink::EndPlay(const EEndPlayReason::Type Reason)
+{
+	if (MetaHuman) { MetaHuman->Destroy(); MetaHuman = nullptr; }
+	if (Leader) { Leader->SetHiddenInGame(false, false); Leader->VisibilityBasedAnimTickOption = LeaderTick; }
+	Super::EndPlay(Reason);
 }

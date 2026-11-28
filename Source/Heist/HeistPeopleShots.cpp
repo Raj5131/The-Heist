@@ -19,6 +19,7 @@
 #include "HeistPlayerCharacter.h"
 #include "HeistPlayerController.h"
 #include "HeistVehicles.h"
+#include "HeistWorldActors.h"
 #include "Kismet/GameplayStatics.h"
 #include "RHI.h"
 #include "RenderCore.h"
@@ -79,6 +80,7 @@ void AHeistWorldGameMode::AddPeopleShots(TSharedRef<HeistDevShots::FSequence> Se
 	// A quiet stretch of pavement downtown.
 	const FVector Spot = CityToWorld(-60.0, -120.5, 0.0);
 	TSharedRef<TArray<TWeakObjectPtr<AHeistPedestrian>>> Line = MakeShared<TArray<TWeakObjectPtr<AHeistPedestrian>>>();
+	TSharedRef<TArray<TWeakObjectPtr<AHeistNPC>>> CastLine = MakeShared<TArray<TWeakObjectPtr<AHeistNPC>>>();
 	Seq->Do([PC, Char, Spot]()
 	{
 		if (PC()) { PC()->SetAdminMode(true); }
@@ -129,6 +131,46 @@ void AHeistWorldGameMode::AddPeopleShots(TSharedRef<HeistDevShots::FSequence> Se
 		if (PC()) { PC()->SetControlRotation(FRotator(-10.f, -90.f, 0.f)); }
 	})
 	.Wait(1.0f).Shot(TEXT("HeistPeople_6_Eli"))
+	// Close-up: Eli's MetaHuman when built (Tools/Characters/CreateMetaHumans.py), else the Rocketbox face.
+	.Do(UseCam(true))
+	.Do([CamAt, Spot, Ground]() { const float Z = Ground(Spot); CamAt(FVector(Spot.X + 30.f, Spot.Y + 120.f, Z + 168.f), FVector(Spot.X, Spot.Y, Z + 160.f), 35.f); })
+	.Wait(1.5f).WaitUntil(Streamed, 20.f).Shot(TEXT("HeistPeople_6b_EliClose"))
+	// The story cast on their MetaHumans, in a row a few metres away.
+	.Do([this, CastLine, Spot, Ground, CamAt]()
+	{
+		static const TCHAR* Who[] = { TEXT("June"), TEXT("Kenji"), TEXT("Dominic"), TEXT("Mara"), TEXT("Alex"), TEXT("Harlan") };
+		for (int32 i = 0; i < UE_ARRAY_COUNT(Who); ++i)
+		{
+			FVector P = Spot + FVector((i - 2.5f) * 95.f, 700.f, 0.f);
+			P.Z = Ground(P) + 92.f;
+			const FTransform T(FRotator(0.f, -90.f, 0.f), P);
+			if (AHeistNPC* N = GetWorld()->SpawnActorDeferred<AHeistNPC>(AHeistNPC::StaticClass(), T, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn))
+			{
+				N->NpcId = Who[i];
+				N->FinishSpawning(T);
+				CastLine->Add(N);
+				UE_LOG(LogTemp, Display, TEXT("HeistShots: people cast %s metahuman=%s"), Who[i], HeistPeople::MetaHumanClass(Who[i]) ? TEXT("yes") : TEXT("no"));
+			}
+		}
+		const float Z = Ground(Spot + FVector(0, 700.f, 0));
+		CamAt(FVector(Spot.X, Spot.Y + 330.f, Z + 150.f), FVector(Spot.X, Spot.Y + 700.f, Z + 110.f), 60.f);
+	})
+	.Wait(0.5f)
+	.Do([CastLine]()
+	{
+		// The story hides extra copies of a placed NPC; these are only for the camera.
+		for (auto& A : *CastLine)
+		{
+			if (!A.IsValid()) { continue; }
+			A->SetActorHiddenInGame(false);
+			UE_LOG(LogTemp, Display, TEXT("HeistShots: people cast %s at %s"), *A->NpcId.ToString(), *A->GetActorLocation().ToCompactString());
+		}
+	})
+	.Wait(1.5f).WaitUntil(Streamed, 30.f).Wait(1.0f).Shot(TEXT("HeistPeople_6c_Cast"))
+	.Do([CamAt, Spot, Ground]() { const float Z = Ground(Spot + FVector(0, 700.f, 0)); CamAt(FVector(Spot.X + 70.f, Spot.Y + 575.f, Z + 165.f), FVector(Spot.X + 47.f, Spot.Y + 700.f, Z + 158.f), 35.f); })   // Mara
+	.Wait(0.8f).Shot(TEXT("HeistPeople_6d_CastClose"))
+	.Do([CastLine]() { for (auto& A : *CastLine) { if (A.IsValid()) { A->Destroy(); } } CastLine->Reset(); })
+	.Do(UseCam(false))
 	.Do([Char]() { if (AHeistPlayerCharacter* C = Char()) { C->SetDevMoveInput(FVector(1, 0, 0)); } })
 	.Wait(1.2f).Shot(TEXT("HeistPeople_7_EliJog"))
 	.Do([Char]() { if (AHeistPlayerCharacter* C = Char()) { C->SetDevMoveInput(FVector::ZeroVector); } })

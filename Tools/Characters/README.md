@@ -56,21 +56,49 @@ Tools/Test/quickshots.sh people           # in-game check: bodies, crowd, car do
 The other 18 (10 men, 8 women; young, adult and older; casual, business, street, work, party clothes)
 are the crowd and the drivers. Cast bodies never appear in the crowd.
 
-## MetaHumans for the main cast (needs you)
+## MetaHumans for the main cast
 
-MetaHuman Creator and Fab downloads need your Epic account, so they could not be done unattended.
-The bodies above already work everywhere; MetaHumans would be an upgrade for the close-up cast
-(Eli, June, Kenji, Dominic, Mara, Alex, Harlan). To make one:
+Eli, June, Kenji, Dominic, Mara, Alex and Harlan also have a MetaHuman (`CreateMetaHumans.py`):
+`/Game/Characters/MetaHumans/MHC_<Name>` is the editable MetaHuman Character, and
+`/Game/Characters/MetaHumans/Built/<Name>/BP_<Name>` the OPTIMIZED (High) build the game uses
+(`Built/Common` holds the shared rigs and anim blueprints).
 
-1. Open the project in the editor, **Edit > Plugins**, enable **MetaHuman Creator** (and **MetaHuman
-   Core Tech** if asked), restart.
-2. **Content Browser > right-click > MetaHuman > MetaHuman Character**, name it e.g. `MHC_Eli` in
-   `/Game/Characters/MetaHumans/`. Open it, pick a preset, shape the face, choose hair and clothes.
-3. Sign in when the editor asks (Auto-Rig and texture download use Epic's service). Click
-   **Assemble**, choose the **UE Optimized** pipeline at the **Cinematic or High** quality you want.
-4. Tell me which characters you made. MetaHuman bodies use the same bone names as the mannequin,
-   so I can drive them from the existing animation with a leader pose (no retargeting), keep
-   the Rocketbox body as the low-LOD stand-in, and check it in the game.
+| Character | Preset base + face blend | Hair |
+|---|---|---|
+| Eli | Victor + Lorenzo | WI_Hair_S_Casual, stubble |
+| June | Vivian + Jelena | WI_Hair_M_BobStraight |
+| Kenji | Kelvin + Aoi | WI_Hair_M_Layered |
+| Dominic | Mateo + Jorge | WI_Hair_S_CurlyFade, stubble |
+| Mara | Zuri + Etta | WI_Hair_L_Straight |
+| Alex | Orlando + Bruce | WI_Hair_S_Messy |
+| Harlan | Walter + Victor | WI_Hair_S_BaldingStubble |
 
-Optional, also needs your sign-in: Epic's free **City Sample Crowds** on Fab (Add to My Library, then
-Add to Project) has more crowd variety on the MetaHuman skeleton.
+Body (height, masculine/feminine, fat, muscularity) and skin tone are set to match the Rocketbox body.
+The wardrobe has one garment (`WI_DefaultGarment`, T-shirt and shorts); everyone wears it until there
+are real clothes.
+
+**In the game** (`HeistPeople::AttachMetaHuman`): the MetaHuman actor is attached to the character's
+Rocketbox mesh. Its body runs `UHeistFollowAnimInstance`, which copies the Rocketbox pose bone by bone
+(rotations, by mannequin bone name; the MetaHuman keeps its own bone lengths, the pelvis height is
+scaled), so every existing clip and the car/swim code drive it unchanged. The face, outfit and grooms
+follow the body as Epic's blueprint sets them up. The Rocketbox body stays (hidden, still animating) and
+is drawn instead beyond 35 m, when the MetaHuman is missing, or with `-HeistNoMetaHumans`.
+
+**Remaking them** (needs the Epic sign-in for the cloud steps, and the MetaHuman Creator Core Data
+option of UE 5.8 in the Launcher):
+
+```
+# 1. shape + auto-rig + textures, headless (a browser opens for Epic's device sign-in the first time)
+HEIST_MH_STAGE=cloud UnrealEditor-Cmd "$PWD/Heist.uproject" -run=pythonscript \
+    -script="$PWD/Tools/Characters/CreateMetaHumans.py" -EnablePlugins=PythonScriptPlugin -AllowCommandletRendering -unattended
+# 2. hair/shirt colours + build: GUI editor only (the build opens editor tabs and crashes a commandlet)
+HEIST_MH_STAGE=build UnrealEditor "$PWD/Heist.uproject" -EnablePlugins=PythonScriptPlugin \
+    -ExecutePythonScript="$PWD/Tools/Characters/CreateMetaHumans.py"
+```
+
+`HEIST_MH_ONLY=Eli,June` limits it to some characters. Known engine limits (5.8.4):
+`set_face_model_coefficients` hits an ensure and crashes, so faces are blended with landmarks; the
+first build into an empty `Built/Common` can fail on a Control Rig link, so build again.
+
+Not used: Epic's **City Sample Crowds** on Fab supports UE 5.0-5.3 only. The experimental MetaHuman
+Crowd plugin (`Engine/Plugins/MetaHuman/MetaHumanCrowd`) has not been tried yet; the crowd stays Rocketbox.
