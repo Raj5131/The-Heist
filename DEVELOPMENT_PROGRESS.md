@@ -21,6 +21,9 @@ the plan for the next session.
 
 ## People, crowd, swimming and car doors (2026-11-27, branch `people-overhaul`)
 
+**2026-11-28:** natural car get-in/out, crawl leg kick, tyre handling and stability assist, black tyres on
+every car. Current state and next steps: `Docs/HANDOFF.md`.
+
 Cut from `cleanup-audit`. Details and rebuild steps: `Tools/Characters/README.md`.
 
 - **30 real people replace the mannequins** (Microsoft Rocketbox, MIT licence, from Microsoft's GitHub, no
