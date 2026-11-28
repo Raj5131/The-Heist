@@ -116,7 +116,7 @@ void UHeistStorySubsystem::BuildFinaleMissions()
 			/* 5 */ Branch(MakeStep(T::TalkTo, TEXT("Mara"), LOCTEXT("C4b5", "Find Mara in the crowd."),
 				LOCTEXT("C4b5h", "June: \"She's the one in red, working the room. She'll get you out the side door.\"")), TEXT("Approach"), TEXT("Gala")),
 			/* 6 */ MakeStep(T::Interact, TEXT("CameraBox"), LOCTEXT("C4b6", "Loop the cameras."),
-				LOCTEXT("C4b6h", "Kenji: \"Clip goes on the cabinet, green light, walk away. Everything they see after that is ten minutes ago.\"")),
+				LOCTEXT("C4b6h", "June: \"Gray cabinet, north end. Once it's looped, everything they see is ten minutes ago.\"")),
 			/* 7 */ MakeStep(T::Interact, TEXT("Breaker"), LOCTEXT("C4b7", "Kill the power at the breaker when the storm hits."),
 				LOCTEXT("C4b7h", "June: \"Ines does the rest of the block. You do the Pavilion. Gray box by the gate, big red handle.\"")),
 			/* 8 */ TimedStep(MakeStep(T::Interact, TEXT("VaultHatch"), LOCTEXT("C4b8", "Get down to the vault before the door remembers it's locked."),

@@ -1,6 +1,6 @@
 # Development Progress
 
-Last updated: 2026-11-27 (end of session). Keep this file current: completed features, work in progress, known bugs, next steps.
+Last updated: 2026-11-28 (overnight session: swim fix, Chapters 4-5, two endings). Keep this file current: completed features, work in progress, known bugs, next steps.
 
 **Start with `Docs/HANDOFF.md`**: where everything stands, the code audit (what exists but isn't used) and
 the plan for the next session.
@@ -17,7 +17,26 @@ the plan for the next session.
 | 5 | Starting building: Quintero Pawn & Loan (exterior, interior, furniture, lighting) | **Done (first pass)** |
 | 6 | Import to Unreal, streaming and optimisation | **Done for the first block** (World Partition map, LODs, culling) |
 | 7 | Initial playable experience (spawn, objective box, controls, Rosa, interactions, pause menu) | **Done** |
-| 8 | Two gameplay modes + storyline | **Done**: Free Roam / Storyline; Chapters 1-3 playable; Chapters 4-5 outlined |
+| 8 | Two gameplay modes + storyline | **Done**: Free Roam / Storyline; **all five chapters playable, two endings** |
+
+## The finale: Chapters 4 and 5, two endings (2026-11-28, branch `chapters-4-5`)
+
+- **Swimming fixed**: the leg IK in `ABP_Unarmed` reaches for the `ik_foot_*` bones; the procedural clips
+  never moved them, so the legs were dragged to the standing feet (straight down under a flat torso, the
+  "sitting face down" look). `BuildMannequinAnims.py` keys `ik_foot_*`/`ik_hand_*` onto the real feet and
+  hands in every clip. Check: `quickshots.sh people -HeistSwimOnly` (hides the opaque water).
+- **Chapter 4, The Meridian Job**: *Landfall* (choose gala or gate; Kenji, Dominic, Alex) and *The Meridian
+  Job* (car, gate keypad or gala with Mara, cameras, breaker, 90 s to the stairs, vault cut-away and the
+  crown/ledger choice, the timed run to the marina, Alex's boat). Gala night has a storm mood (darker sun,
+  cold grade) from `AHeistStoryStage`.
+- **Chapter 5, Open Water**: *Undertow* (Rosa's confession and your answer, Det. Bell in Parque Delphine,
+  June) and *Open Water* (crown: the buyer, the marina, the boat; ledger: the Meridian Tower, Varga, Bell).
+- **Two endings** on a full-screen card (`SHeistHUD::ShowEnding`): *Open Water* and *Daylight*; each
+  paragraph follows the crew, the buyer, Alex, Kenji's ledger copy and Rosa. After the card, free roam.
+- New code: `HeistStoryFinale.cpp` (missions, conversations, endings), `HeistStoryStage.*` (late-story
+  people and objects placed at runtime, staging, vault, storm), step branches (`OnlyIfDecision`),
+  speaker-less conversations (`StartConversationWith`), the vault cut-away in the controller.
+- Check: `Tools/Test/quickshots.sh finale -HeistNoTraffic` plays both roads to both endings (~5 min).
 
 ## People, crowd, swimming and car doors (2026-11-27, branch `people-overhaul`)
 

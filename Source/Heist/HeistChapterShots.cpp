@@ -272,7 +272,9 @@ void AHeistWorldGameMode::AddChapterShots(TSharedRef<HeistDevShots::FSequence> S
 	GoTo(TEXT("Dominic"), AtDominic);
 	Talk(TEXT("Four o'clock"));
 	Expect(TEXT("Sentinel: marina"), AtStep(TEXT("C2_Sentinel"), 1));
-	Seq->Do([Place, City]() { Place(City(-596.0, -72.0, 1.0), 90.f); }).Wait(0.4f).WaitUntil(Streamed, 30.f).Wait(1.0f);
+	// On the dock, not its edge (a teleport onto the edge can drop Eli into the water, outside the area).
+	Seq->Do([Place, City]() { Place(City(-600.0, -76.0, 1.0), 90.f); }).Wait(0.4f).WaitUntil(Streamed, 30.f).Wait(1.5f)
+	.Do([Place, City]() { Place(City(-600.0, -76.0, 1.0), 90.f); }).Wait(1.0f);
 	Expect(TEXT("Sentinel: tail Harlan"), AtStep(TEXT("C2_Sentinel"), 2));
 	// Watch from 24 m: he sets off.
 	Seq->Do([Place, FindNpc]() { if (AHeistNPC* H = FindNpc(TEXT("Harlan"))) { Place(H->GetActorLocation() + FVector(0.f, 2400.f, 0.f), 90.f); } }).Wait(2.5f)

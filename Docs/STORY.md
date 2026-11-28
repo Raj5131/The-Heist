@@ -38,8 +38,8 @@ salvage claim; the father, the crown and the black ledger remain as background a
 | 1 | **Underwater** | Overdue (Rosa), Ventanita (June), Unlocked (Kenji), Old Debts (Dominic, Benny) | Playable |
 | 2 | **Phase Two** | Gala Season (June, Mara), Open House (Mara), Sentinel (Dominic) | Playable |
 | 3 | **Storm Season** | Saltgrass (Alex), Fault Lines (June), Dry Run (June) | Playable |
-| 4 | **The Meridian Job** | The heist on gala night during Tropical Storm Ines | Outlined |
-| 5 | **Open Water** | The escape and the endings | Outlined |
+| 4 | **The Meridian Job** | Landfall (June), The Meridian Job (June) | Playable |
+| 5 | **Open Water** | Undertow (Rosa), Open Water (June) | Playable |
 
 Missions start with the person who gives them (one giver at a time, in order). Choices that matter are
 recorded as decisions and change the crew:
@@ -57,6 +57,21 @@ recorded as decisions and change the crew:
   bad habit: after a power cut it reboots and forgets it's locked for ninety seconds.
 - A step with someone who has walked away drops out of the mission; a mission whose giver walked away is
   given by June instead.
+
+### Chapters 4 and 5 (the finale, `HeistStoryFinale.cpp`)
+- *Landfall*: June asks how you go in: **through the gala** with Mara's invitations (only if Mara is in) or
+  **the caterers' gate**. Pick up Kenji's camera loop and Dominic's tools, look over the marina, see Alex.
+- *The Meridian Job* (gala night, Tropical Storm Ines: the city goes dark and blue): get a car; the gate
+  (keypad) or the gala (find Mara, moved to the forecourt for the night); loop the cameras; pull the
+  breaker; **90 seconds** to the service stairs (miss it and the door locks: back to the breaker); the
+  vault cut-away (the start-screen vault door opens) and **the choice: the crown or the ledger**; then the
+  rehearsed run against the clock (car, I-9, Exit 2, marina) and Alex's boat.
+- *Undertow*: Rosa confesses she sold Tomás's flood survey to Varga's people (**forgive her or cut her
+  off**). Det. Marcus Bell meets you in Parque Delphine: he wants the ledger, or warns you off the crown.
+- *Open Water*: the crown road sells it (Benny's buyer, or Mr. Calloway at the Hotel Alcazar if you chose
+  your own buyer) and leaves by boat; the ledger road goes to the Meridian Tower, where Varga is led out.
+- Branch steps use `OnlyIfDecision` (`Approach`, `Vault_Take`, `Sale`). Late-story people and objects
+  (Bell, Varga, Calloway, the breaker, the service stairs) are placed at runtime by `AHeistStoryStage`.
 
 ### Chapter 2 and 3 mechanics
 - **Tailing** (*Sentinel*): Wade Harlan walks from the marina up the waterfront to the Pavilion's north
@@ -157,6 +172,13 @@ camera positions, meeting vendors) feeds the plan quality used by the final heis
 - **Exit**: by boat through the flooded marina and into the Glades, or by road across the closing causeway.
 
 ## 9. Endings
+
+**In the game now: two endings**, decided by the vault choice and coloured by everything else (crew,
+split, buyer, Alex's grudge, Kenji's copy of the ledger, Rosa):
+- **Open Water** (the crown): rich, gone, a new name; Varga untouched unless Kenji leaked the ledger.
+- **Daylight** (the ledger): Varga indicted, the deposits returned, Eli stays in Port Alamar.
+
+The table below is the original, larger plan (kept for reference):
 
 | Ending | How you get it | What happens |
 |---|---|---|
