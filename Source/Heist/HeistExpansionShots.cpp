@@ -643,6 +643,8 @@ void AHeistWorldGameMode::AddExpansionShots(TSharedRef<HeistDevShots::FSequence>
 	if (Wants(TEXT("chapters"))) { AddChapterShots(Seq); }
 	if (Wants(TEXT("people"))) { AddPeopleShots(Seq); }
 	if (Wants(TEXT("finale"))) { AddFinaleShots(Seq); }
+	if (Wants(TEXT("ramps"))) { AddRampShots(Seq); }
+	if (Wants(TEXT("garage"))) { AddGarageShots(Seq); }
 }
 
 #endif

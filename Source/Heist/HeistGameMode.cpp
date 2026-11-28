@@ -144,8 +144,37 @@ void AHeistGameMode::RunFrontEndShots()
 			StartScreen.IsValid() && StartScreen->DevIsOnSlots() ? TEXT("opened the slots") : TEXT("did NOT open the slots"),
 			StartScreen.IsValid() && StartScreen->DevIsConfirmEnabled());
 	})
-	.Shot(TEXT("HeistSlots"))
-	.Do([this, Slot]() { if (StartScreen.IsValid()) { StartScreen->DevSelectSlot(Slot); } })
+	.Shot(TEXT("HeistSlots"));
+	if (FParse::Param(FCommandLine::Get(), TEXT("HeistTitleOnly")))
+	{
+		// The title screen only (Tools/Test/quicktitle.sh): Slot B selected, the delete dialog, cancel; with
+		// -HeistDeleteSlotB it deletes Slot B for real (the script puts the saves back). Never Slot A.
+		Seq->Do([this]() { if (StartScreen.IsValid()) { StartScreen->DevSelectSlot(1); } })
+		.Wait(0.6f).Shot(TEXT("HeistSlotB"))
+		.Do([this]() { if (StartScreen.IsValid()) { StartScreen->DevAskDelete(); } })
+		.Wait(0.5f)
+		.Do([this]() { UE_LOG(LogTemp, Display, TEXT("HeistShots: delete dialog up=%d"), StartScreen.IsValid() && StartScreen->DevIsAskingDelete()); })
+		.Shot(TEXT("HeistDeleteAsk"));
+		if (FParse::Param(FCommandLine::Get(), TEXT("HeistDeleteSlotB")))
+		{
+			Seq->Do([this]() { if (StartScreen.IsValid()) { StartScreen->DevConfirmDelete(); } })
+			.Wait(0.6f)
+			.Do([this]()
+			{
+				const UHeistCampaignSubsystem* C = GetGameInstance()->GetSubsystem<UHeistCampaignSubsystem>();
+				UE_LOG(LogTemp, Display, TEXT("HeistShots: check Slot B deleted: %s; Slot A still there: %s"), C && !C->HasSaveSlot(1) ? TEXT("ok") : TEXT("FAILED"), C && C->HasSaveSlot(0) ? TEXT("ok") : TEXT("FAILED"));
+			})
+			.Shot(TEXT("HeistAfterDelete"));
+		}
+		else
+		{
+			Seq->Do([this]() { if (StartScreen.IsValid()) { StartScreen->DevCancelDelete(); } }).Wait(0.4f).Shot(TEXT("HeistDeleteCancelled"));
+		}
+		Seq->Do([]() { FPlatformMisc::RequestExit(false); });
+		Seq->Start();
+		return;
+	}
+	Seq->Do([this, Slot]() { if (StartScreen.IsValid()) { StartScreen->DevSelectSlot(Slot); } })
 	.Wait(0.6f)
 	.Do([this]() { UE_LOG(LogTemp, Display, TEXT("HeistShots: CONFIRM enabled after selecting=%d"), StartScreen.IsValid() && StartScreen->DevIsConfirmEnabled()); })
 	.Shot(TEXT("HeistSlotSelected"))

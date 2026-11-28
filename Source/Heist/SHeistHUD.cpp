@@ -62,6 +62,7 @@ const TArray<TPair<FText, FText>>& SHeistHUD::ControlList()
 		{ LOCTEXT("KPause", "Esc"), LOCTEXT("Pause", "Pause") },
 #if !UE_BUILD_SHIPPING
 		{ LOCTEXT("KAdmin", "N"), LOCTEXT("Admin", "Admin fly (dev)") },
+		{ LOCTEXT("KGarage", "B"), LOCTEXT("Garage", "Spawn a car (dev)") },
 #endif
 	};
 	return List;

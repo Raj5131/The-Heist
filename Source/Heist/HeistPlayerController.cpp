@@ -1,5 +1,7 @@
 #include "HeistPlayerController.h"
 #include "HeistStoryStage.h"
+#include "SHeistCarPicker.h"
+#include "HeistWater.h"
 #include "HeistVaultBackdropActor.h"
 
 #include "SHeistMapScreen.h"
@@ -103,7 +105,7 @@ void AHeistPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
 	if (AHeistStoryStage* Stage = AHeistStoryStage::Get(this)) { Stage->HideVault(); }
 	if (GEngine && GEngine->GameViewport)
 	{
-		for (TSharedPtr<SWidget>* W : { &HudHost, &PauseMenu, &Journal })
+		for (TSharedPtr<SWidget>* W : { &HudHost, &PauseMenu, &Journal, &CarPicker })
 		{
 			if (W->IsValid()) { GEngine->GameViewport->RemoveViewportWidgetContent(W->ToSharedRef()); }
 			W->Reset();
@@ -150,6 +152,11 @@ void AHeistPlayerController::SetupInputComponent()
 		Input->BindActionValueLambda(AdminVerticalAction, ETriggerEvent::Triggered, [this](const FInputActionValue& V)
 		{
 			if (AHeistPlayerCharacter* C = GetHeistCharacter(); C && C->IsAdminFlying() && !IsMenuOpen()) { C->SetAdminVertical(V.Get<float>()); }
+		});
+		Input->BindActionValueLambda(GarageAction, ETriggerEvent::Started, [this](const FInputActionValue&)
+		{
+			if (CarPicker.IsValid()) { CloseCarPicker(); }
+			else if (bWorldReady && !IsMenuOpen() && !DialogueView.bActive && !GetDrivenVehicle() && !bEndingShowing && VaultCutTime < 0.f) { OpenCarPicker(); }
 		});
 		Input->BindActionValueLambda(AdminSpeedAction, ETriggerEvent::Triggered, [this](const FInputActionValue& V)
 		{
@@ -231,9 +238,11 @@ void AHeistPlayerController::BuildInput()
 	AdminToggleAction = MakeAction(TEXT("IA_AdminToggle"), EInputActionValueType::Boolean);
 	AdminVerticalAction = MakeAction(TEXT("IA_AdminVertical"), EInputActionValueType::Axis1D);
 	AdminSpeedAction = MakeAction(TEXT("IA_AdminSpeed"), EInputActionValueType::Axis1D);
+	GarageAction = MakeAction(TEXT("IA_Garage"), EInputActionValueType::Boolean);
 	if (AdminModeAvailable())
 	{
 		Mapping->MapKey(AdminToggleAction, EKeys::N);
+		Mapping->MapKey(GarageAction, EKeys::B);
 		Mapping->MapKey(AdminVerticalAction, EKeys::SpaceBar);
 		Mapping->MapKey(AdminVerticalAction, EKeys::E);
 		Mapping->MapKey(AdminVerticalAction, EKeys::LeftControl).Modifiers.Add(Negate());
@@ -364,6 +373,7 @@ void AHeistPlayerController::OnInteract()
 
 void AHeistPlayerController::OnPause()
 {
+	if (CarPicker.IsValid()) { CloseCarPicker(); return; }
 	if (Journal.IsValid()) { CloseJournal(); return; }
 	if (PauseMenu.IsValid()) { ClosePauseMenu(); return; }
 	if (bWorldReady) { OpenPauseMenu(); }
@@ -845,6 +855,62 @@ void AHeistPlayerController::ClearWaypoint()
 	bHasWaypoint = false;
 }
 
+void AHeistPlayerController::OpenCarPicker()
+{
+	if (CarPicker.IsValid() || !AdminModeAvailable()) { return; }
+	CarPicker = SNew(SHeistCarPicker).Owner(this);
+	ShowMenuWidget(CarPicker.ToSharedRef(), 50);
+	SetPause(true);
+	RefreshInputMode();
+}
+
+void AHeistPlayerController::CloseCarPicker()
+{
+	RemoveMenuWidget(CarPicker);
+	SetPause(false);
+	RefreshInputMode();
+}
+
+bool AHeistPlayerController::SpawnCarInFront(FName ModelId)
+{
+	AHeistPlayerCharacter* C = GetHeistCharacter();
+	const FHeistVehicleSpec* Spec = HeistVehicles::Find(ModelId);
+	if (!AdminModeAvailable() || !C || !Spec || GetDrivenVehicle()) { return false; }
+	// Ahead of where the camera looks, on whatever is below that spot (street, deck, car park).
+	FVector Fwd = GetControlRotation().Vector().GetSafeNormal2D();
+	if (Fwd.IsNearlyZero()) { Fwd = C->GetActorForwardVector().GetSafeNormal2D(); }
+	const FVector Ahead = C->GetActorLocation() + Fwd * (Spec->Length * 0.5f + 350.f);
+	FCollisionQueryParams Q(TEXT("HeistGarage"), false, C);
+	if (GarageCar.IsValid()) { Q.AddIgnoredActor(GarageCar.Get()); }
+	FHitResult Hit;
+	const bool bGround = GetWorld()->LineTraceSingleByChannel(Hit, Ahead + FVector(0.f, 0.f, 300.f), Ahead - FVector(0.f, 0.f, 30000.f), ECC_Visibility, Q);
+	float Surface = 0.f;
+	if (!bGround || AHeistWaterBody::FindWaterAt(GetWorld(), Hit.ImpactPoint + FVector(0.f, 0.f, 30.f), Surface))
+	{
+		HandleToast(LOCTEXT("GarageNoRoad", "No road here"), LOCTEXT("GarageNoRoadBody", "Face a street, a car park or the highway and try again."));
+		return false;
+	}
+	if (GarageCar.IsValid()) { GarageCar->Destroy(); }
+	const float Lift = Spec->Ride + 4.f + (Spec->Height - Spec->Ride - 4.f) * 0.5f + 8.f;
+	const FTransform Xf(Fwd.Rotation(), Hit.ImpactPoint + FVector(0.f, 0.f, Lift));
+	AHeistVehicle* V = GetWorld()->SpawnActorDeferred<AHeistVehicle>(AHeistVehicle::StaticClass(), Xf, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+	if (!V) { return false; }
+	V->ModelId = ModelId;
+	V->PaintIndex = FMath::RandRange(0, FMath::Max(0, Spec->Paints.Num() - 1));
+	V->FinishSpawning(Xf);
+	GarageCar = V;
+	// Flying: come down by the driver's door, facing the car.
+	if (C->IsAdminFlying())
+	{
+		const FTransform Stand = V->GetDoorStandTransform();
+		C->TeleportTo(Stand.GetLocation() + FVector(0.f, 0.f, 100.f), FRotator(0.f, V->GetDoorOutward().Rotation().Yaw + 180.f, 0.f));
+		SetAdminMode(false);
+	}
+	HandleToast(LOCTEXT("GarageReady", "From the garage"), FText::FromString(Spec->DisplayName()));
+	UE_LOG(LogTemp, Display, TEXT("Heist: garage spawned %s at %s"), *ModelId.ToString(), *Xf.GetLocation().ToString());
+	return true;
+}
+
 void AHeistPlayerController::OpenJournal()
 {
 	if (Journal.IsValid()) { return; }
@@ -863,7 +929,7 @@ void AHeistPlayerController::CloseJournal()
 
 void AHeistPlayerController::RefreshInputMode()
 {
-	TSharedPtr<SWidget> Menu = PauseMenu.IsValid() ? PauseMenu : (Journal.IsValid() ? Journal : MapScreen);
+	TSharedPtr<SWidget> Menu = PauseMenu.IsValid() ? PauseMenu : (Journal.IsValid() ? Journal : (CarPicker.IsValid() ? CarPicker : MapScreen));
 	if (Menu.IsValid())
 	{
 		FInputModeGameAndUI Mode;

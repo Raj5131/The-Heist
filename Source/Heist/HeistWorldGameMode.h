@@ -33,5 +33,9 @@ private:
 	void AddPeopleShots(TSharedRef<class HeistDevShots::FSequence> Seq);
 	/** Chapters 4 and 5, both endings (-HeistOnly=finale). */
 	void AddFinaleShots(TSharedRef<class HeistDevShots::FSequence> Seq);
+	/** Drive a real car up every I-9 ramp (-HeistOnly=ramps). */
+	void AddRampShots(TSharedRef<class HeistDevShots::FSequence> Seq);
+	/** The admin garage (-HeistOnly=garage). */
+	void AddGarageShots(TSharedRef<class HeistDevShots::FSequence> Seq);
 #endif
 };

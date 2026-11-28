@@ -578,6 +578,14 @@ bool UHeistCampaignSubsystem::HasSaveSlot(int32 SlotIndex) const
 	return SlotIndex >= 0 && SlotIndex <= 1 && UGameplayStatics::DoesSaveGameExist(GetSaveSlotName(SlotIndex), 0);
 }
 
+bool UHeistCampaignSubsystem::DeleteSlot(int32 SlotIndex)
+{
+	if (SlotIndex < 0 || SlotIndex > 1 || SlotIndex == ActiveSlot || !HasSaveSlot(SlotIndex)) { return false; }
+	const bool bOk = UGameplayStatics::DeleteGameInSlot(GetSaveSlotName(SlotIndex), 0);
+	UE_LOG(LogTemp, Display, TEXT("Heist: deleted the save in Slot %s: %s"), *SlotLetter(SlotIndex), bOk ? TEXT("ok") : TEXT("failed"));
+	return bOk;
+}
+
 FString UHeistCampaignSubsystem::GetSaveSlotName(int32 SlotIndex)
 {
 	return FString::Printf(TEXT("HeistCampaignSlot%d"), SlotIndex);

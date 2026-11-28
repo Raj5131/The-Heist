@@ -1027,6 +1027,24 @@ def build_tiles(rects, prefix, collision, shadow):
     return len(tiles)
 
 
+# Openings for the I-9 turn-ins: no kerb, sidewalk or median between a cross street and its ramps, and
+# no palm, tree grate or street light standing in the way.
+_holes = I9K.ground_holes()
+_cut = []
+for _r in GROUND:
+    _pieces = [_r]
+    if _r[5] > -0.1:                     # kerbs, sidewalks, medians, grass; not the road itself
+        for _h in _holes:
+            _pieces = [q for p_ in _pieces for q in subtract(p_, _h)]
+    _cut += _pieces
+GROUND[:] = _cut
+_in_way = ("SM_RoyalPalm", "SM_CoconutPalm", "SM_PalmTree", "SM_PalmTree_Short", "SM_TreeGrate", "SM_StreetLight", "SM_Bench", "SM_TrashCan", "SM_Hydrant")
+instances[:] = [i for i in instances if not (i["mesh"] in _in_way and any(h[0] - 1.0 < i["loc"][0] < h[1] + 1.0 and h[2] - 1.0 < i["loc"][1] < h[3] + 1.0 for h in _holes))]
+# Nothing at street level may stand on a ramp (street lights along Pelican St stood in one).
+_keep = ("SM_I9_", "SM_TrafficSignal")
+_n0 = len(instances)
+instances[:] = [i for i in instances if i["mesh"].startswith(_keep) or i["loc"][2] > 2.0 or not I9K.in_ramp_corridor(i["loc"][0], i["loc"][1])]
+print("props cleared off the ramps: %d" % (_n0 - len(instances)))
 n_ground = build_tiles(GROUND, "City_Ground", "complex", False)
 n_marks = build_tiles(MARKS, "City_Marks", "none", False)
 

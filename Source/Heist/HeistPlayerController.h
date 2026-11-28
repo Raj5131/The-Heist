@@ -60,7 +60,12 @@ public:
 	void DevOpenSettings(bool bConfirmHigh);
 	void OpenJournal();
 	void CloseJournal();
-	bool IsMenuOpen() const { return PauseMenu.IsValid() || Journal.IsValid() || MapScreen.IsValid(); }
+	bool IsMenuOpen() const { return PauseMenu.IsValid() || Journal.IsValid() || MapScreen.IsValid() || CarPicker.IsValid(); }
+	/** Admin garage (B, dev builds): every car in the collection; picking one parks it in front of Eli. */
+	void OpenCarPicker();
+	void CloseCarPicker();
+	/** Spawns a car of that model on the ground ahead of Eli; lands him by its door if he was flying. */
+	bool SpawnCarInFront(FName ModelId);
 
 	// Map and waypoint
 	void OpenMap();
@@ -169,12 +174,16 @@ private:
 	UPROPERTY() UInputAction* AdminToggleAction;
 	UPROPERTY() UInputAction* AdminVerticalAction;
 	UPROPERTY() UInputAction* AdminSpeedAction;
+	UPROPERTY() UInputAction* GarageAction;
 
 	TSharedPtr<SHeistHUD> Hud;
 	TSharedPtr<SWidget> HudHost;
 	TSharedPtr<SWidget> PauseMenu;
 	TSharedPtr<SWidget> Journal;
 	TSharedPtr<SWidget> MapScreen;
+	TSharedPtr<SWidget> CarPicker;
+	/** The last car the garage made: replaced by the next one unless you're driving it. */
+	TWeakObjectPtr<AHeistVehicle> GarageCar;
 	bool bHasWaypoint = false;
 	FVector2D Waypoint = FVector2D::ZeroVector;
 

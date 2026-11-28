@@ -47,6 +47,10 @@ public:
 	void DevSelectSlot(int32 SlotIndex) { SelectSlot(SlotIndex); }
 	bool DevIsConfirmEnabled() const { return SelectedSlot != INDEX_NONE; }
 	void DevConfirm() { Confirm(); }
+	void DevAskDelete() { AskDelete(); }
+	void DevCancelDelete() { bAskDelete = false; }
+	void DevConfirmDelete() { DeleteSelected(); }
+	bool DevIsAskingDelete() const { return bAskDelete; }
 #endif
 
 private:
@@ -59,7 +63,13 @@ private:
 	TSharedRef<SWidget> MakeTitlePage();
 	TSharedRef<SWidget> MakeSlotsPage();
 	TSharedRef<SWidget> MakeFooter();
-	TSharedRef<SWidget> MakeButton(const FText& Label, TFunction<void()> Action, float Width, float Height, int32 FontSize, TAttribute<bool> Enabled = true);
+	TSharedRef<SWidget> MakeButton(const FText& Label, TFunction<void()> Action, float Width, float Height, int32 FontSize, TAttribute<bool> Enabled = true, bool bDanger = false);
+	/** Delete save: asks first (an overlay with DELETE and CANCEL), then rebuilds the cards. */
+	void AskDelete();
+	void DeleteSelected();
+	void RebuildCards();
+	TSharedRef<SWidget> MakeDeleteDialog();
+	bool CanDeleteSelected() const;
 	TSharedRef<SWidget> MakeSlotCard(int32 SlotIndex);
 
 	float PageAlpha(EPage ForPage) const;
@@ -91,4 +101,6 @@ private:
 	float Elapsed = 0.f;
 	float PageElapsed = 0.f;
 	bool bHandedOff = false;
+	bool bAskDelete = false;
+	TSharedPtr<class SBox> CardsHost;
 };

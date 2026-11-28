@@ -43,10 +43,28 @@ def lane_y(direction, k):
     return Y - off if direction > 0 else Y + off
 
 
-def ramp_profile(t):
-    """Height along a ramp, t 0 at the main line .. 1 at the terminal (smooth 4.5% grade)."""
-    u = max(0.0, min(1.0, (t - 0.12) / 0.7))
-    return Z * (1.0 - (u * u * (3 - 2 * u)))
+def ease_linear(u, e=0.2):
+    """0..1 with a constant slope in the middle and eased ends (peak grade only 1.25x the average)."""
+    u = max(0.0, min(1.0, u))
+    a = 1.0 / (e * (1.0 - e))                # acceleration over the eased ends (the curve ends at 1)
+    if u < e:
+        return 0.5 * a * u * u
+    if u > 1.0 - e:
+        return 1.0 - 0.5 * a * (1.0 - u) ** 2
+    return 0.5 * a * e * e + a * e * (u - e)
+
+
+# Along a ramp, s runs 0 at the street terminal .. 1 where it joins the main line. The ramp climbs to
+# deck height first (CLIMB), runs level beside the deck, and only then slides sideways onto it (SLIDE),
+# through a gap in the deck's edge barrier: no step or wall where ramp and deck meet.
+CLIMB = (0.04, 0.64)
+SLIDE = (0.70, 1.0)
+DECK_GAP = 0.015          # the ramp top sits this far under the deck surface where the two overlap
+
+
+def ramp_profile(s):
+    """Height of a ramp at s (0 street .. 1 main line): ~7% average grade, ~9% at most."""
+    return Z * ease_linear((s - CLIMB[0]) / (CLIMB[1] - CLIMB[0]))
 
 
 def cross_half(street_width):
@@ -65,17 +83,17 @@ def ramp(kind, x0, street_width):
     else:                      # eb_on: south terminal -> main line east of the street, travelling east
         xs, xe, y0, y1 = x0 + ch, x0 + RAMP_LEN, TERM_S, lane_y(1, LANES - 1)
     on = kind.endswith("_on")
+    y_term, y_lane = (y0, y1) if on else (y1, y0)
     n = max(8, int(abs(xe - xs) / 6.0))
     pts = []
     for i in range(n + 1):
         t = i / n
         x = xs + (xe - xs) * t
-        # Off-ramps leave the main line sideways over their first 35%; on-ramps join it over their last 35%.
-        u = min(1.0, t / 0.35) if not on else max(0.0, (t - 0.65) / 0.35)
+        s_ = t if on else 1.0 - t
+        u = max(0.0, min(1.0, (s_ - SLIDE[0]) / (SLIDE[1] - SLIDE[0])))
         u = u * u * (3 - 2 * u)
-        y = y0 + (y1 - y0) * u
-        z = ramp_profile(t if not on else 1.0 - t)
-        pts.append((x, y, z))
+        y = y_term + (y_lane - y_term) * u
+        pts.append((x, y, ramp_profile(s_)))
     return pts
 
 

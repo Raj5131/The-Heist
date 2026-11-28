@@ -85,6 +85,7 @@ void SHeistStartScreen::Construct(const FArguments& InArgs)
 		]
 		+ SOverlay::Slot()[MakeTitlePage()]
 		+ SOverlay::Slot()[MakeSlotsPage()]
+		+ SOverlay::Slot()[MakeDeleteDialog()]
 		+ SOverlay::Slot().VAlign(VAlign_Bottom)[MakeFooter()]
 		+ SOverlay::Slot()
 		[
@@ -102,7 +103,92 @@ void SHeistStartScreen::Construct(const FArguments& InArgs)
 			.BorderBackgroundColor_Lambda([this]() { return FLinearColor(0.f, 0.f, 0.f, 1.f - FMath::Clamp(Elapsed / 0.8f, 0.f, 1.f)); })
 		]
 	];
+	RebuildCards();
 	ShowPage(EPage::Title);
+}
+
+void SHeistStartScreen::RebuildCards()
+{
+	if (!CardsHost.IsValid()) { return; }
+	CardsHost->SetContent(
+		SNew(SHorizontalBox)
+		+ SHorizontalBox::Slot().AutoWidth().Padding(0.f, 0.f, 22.f, 0.f)[MakeSlotCard(0)]
+		+ SHorizontalBox::Slot().AutoWidth().Padding(22.f, 0.f, 0.f, 0.f)[MakeSlotCard(1)]);
+}
+
+bool SHeistStartScreen::CanDeleteSelected() const
+{
+	const UHeistCampaignSubsystem* C = Campaign.Get();
+	return Page == EPage::Slots && SelectedSlot != INDEX_NONE && C && C->GetSlotInfo(SelectedSlot).bUsed;
+}
+
+void SHeistStartScreen::AskDelete()
+{
+	if (CanDeleteSelected()) { bAskDelete = true; }
+}
+
+void SHeistStartScreen::DeleteSelected()
+{
+	UHeistCampaignSubsystem* C = Campaign.Get();
+	if (!bAskDelete || !C || !CanDeleteSelected()) { bAskDelete = false; return; }
+	bAskDelete = false;
+	C->DeleteSlot(SelectedSlot);
+	RebuildCards();
+}
+
+TSharedRef<SWidget> SHeistStartScreen::MakeDeleteDialog()
+{
+	// Over the slot cards: dark veil, a black card with a deep red rule, what will be lost, two buttons.
+	return SNew(SBorder)
+		.Visibility_Lambda([this]() { return bAskDelete && Page == EPage::Slots ? EVisibility::Visible : EVisibility::Collapsed; })
+		.BorderImage(HeistStyle::Solid())
+		.BorderBackgroundColor(FLinearColor(0.f, 0.f, 0.f, 0.7f))
+		.HAlign(HAlign_Center).VAlign(VAlign_Center)
+		[
+			SNew(SBorder)
+			.BorderImage(HeistStyle::Solid())
+			.BorderBackgroundColor(HeistStyle::Black.CopyWithNewOpacity(0.96f))
+			.Padding(FMargin(44.f, 36.f))
+			[
+				SNew(SBox).WidthOverride(560.f)
+				[
+					SNew(SVerticalBox)
+					+ SVerticalBox::Slot().AutoHeight()
+					[
+						SNew(STextBlock).Font(HeistStyle::Font("BlackItalic", 30, 40)).ColorAndOpacity(HeistStyle::White)
+						.Text_Lambda([this]() { return FText::Format(LOCTEXT("DeleteTitle", "DELETE SLOT {0}?"), FText::FromString(UHeistCampaignSubsystem::SlotLetter(FMath::Max(0, SelectedSlot)))); })
+					]
+					+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Left).Padding(0.f, 10.f, 0.f, 18.f)
+					[
+						SNew(SBox).WidthOverride(64.f).HeightOverride(4.f)[SNew(SBorder).BorderImage(HeistStyle::Solid()).BorderBackgroundColor(HeistStyle::DeepRed)]
+					]
+					+ SVerticalBox::Slot().AutoHeight()
+					[
+						SNew(STextBlock).Font(HeistStyle::Font("Regular", 15)).ColorAndOpacity(HeistStyle::Mist).AutoWrapText(true)
+						.Text_Lambda([this]()
+						{
+							const UHeistCampaignSubsystem* C = Campaign.Get();
+							const FHeistSlotInfo Info = C && SelectedSlot != INDEX_NONE ? C->GetSlotInfo(SelectedSlot) : FHeistSlotInfo();
+							return FText::Format(LOCTEXT("DeleteBody", "{0}, {1} played. This save is gone for good once you delete it. There's no undo."),
+								FText::FromString(Info.MissionTitle.IsEmpty() ? FString(TEXT("Your progress")) : Info.MissionTitle),
+								FText::FromString(HeistStyle::FormatPlayTime(Info.PlayTimeSeconds)));
+						})
+					]
+					+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Right).Padding(0.f, 30.f, 0.f, 0.f)
+					[
+						SNew(SHorizontalBox)
+						+ SHorizontalBox::Slot().AutoWidth().Padding(0.f, 0.f, 12.f, 0.f)
+						[
+							MakeButton(LOCTEXT("Cancel", "CANCEL"), [this]() { bAskDelete = false; }, 170.f, 48.f, 14)
+						]
+						+ SHorizontalBox::Slot().AutoWidth()
+						[
+							MakeButton(LOCTEXT("DeleteForGood", "DELETE"), [this]() { DeleteSelected(); }, 170.f, 48.f, 14, true, true)
+						]
+					]
+				]
+			]
+		];
 }
 
 void SHeistStartScreen::Tick(const FGeometry& AllottedGeometry, const double InCurrentTime, const float InDeltaTime)
@@ -138,6 +224,12 @@ FReply SHeistStartScreen::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent
 	}
 	if (Page == EPage::Slots)
 	{
+		if (bAskDelete)
+		{
+			if (Key == EKeys::Escape || Key == EKeys::BackSpace || Key == EKeys::N) { bAskDelete = false; }
+			return FReply::Handled();
+		}
+		if (Key == EKeys::Delete) { AskDelete(); return FReply::Handled(); }
 		if (Key == EKeys::Left || Key == EKeys::A) { SelectSlot(0); return FReply::Handled(); }
 		if (Key == EKeys::Right || Key == EKeys::D || Key == EKeys::B) { SelectSlot(1); return FReply::Handled(); }
 		if (Key == EKeys::Enter && SelectedSlot != INDEX_NONE) { Confirm(); return FReply::Handled(); }
@@ -190,8 +282,12 @@ TSharedRef<SWidget> SHeistStartScreen::MakeTitle()
 		];
 }
 
-TSharedRef<SWidget> SHeistStartScreen::MakeButton(const FText& Label, TFunction<void()> Action, float Width, float Height, int32 FontSize, TAttribute<bool> Enabled)
+TSharedRef<SWidget> SHeistStartScreen::MakeButton(const FText& Label, TFunction<void()> Action, float Width, float Height, int32 FontSize, TAttribute<bool> Enabled, bool bDanger)
 {
+	// bDanger: deep red edge and fill when selected, white type (for DELETE).
+	const FLinearColor Fill = bDanger ? HeistStyle::DeepRed : HeistStyle::White;
+	const FLinearColor Edge = bDanger ? HeistStyle::White : HeistStyle::Turquoise;
+	const FLinearColor TypeOn = bDanger ? HeistStyle::White : HeistStyle::Black;
 	// Black box with white type; selected (hover or keyboard focus) it fills white with black type,
 	// a turquoise edge slides in and it grows a little with a short pop.
 	TSharedPtr<SButton> Button;
@@ -206,29 +302,30 @@ TSharedRef<SWidget> SHeistStartScreen::MakeButton(const FText& Label, TFunction<
 	Button->SetContent(
 		SNew(SBorder)
 		.BorderImage(HeistStyle::Solid())
-		.BorderBackgroundColor_Lambda([Weak, Sel]()
+		.BorderBackgroundColor_Lambda([Weak, Sel, Fill]()
 		{
 			const TSharedPtr<SButton> B = Weak.Pin();
 			const FLinearColor Rest = HeistStyle::Black.CopyWithNewOpacity(B && !B->IsEnabled() ? 0.4f : 0.8f);
-			return FLinearColor::LerpUsingHSV(Rest, HeistStyle::White, *Sel);
+			return FLinearColor::LerpUsingHSV(Rest, Fill, *Sel);
 		})
 		.Padding(0.f)
 		[
 			SNew(SHorizontalBox)
 			+ SHorizontalBox::Slot().AutoWidth()
 			[
-				SNew(SBox).WidthOverride(5.f)[SNew(SBorder).BorderImage(HeistStyle::Solid()).BorderBackgroundColor_Lambda([Sel]() { return HeistStyle::Turquoise.CopyWithNewOpacity(*Sel); })]
+				SNew(SBox).WidthOverride(5.f)[SNew(SBorder).BorderImage(HeistStyle::Solid()).BorderBackgroundColor_Lambda([Sel, Edge]() { return Edge.CopyWithNewOpacity(*Sel); })]
 			]
 			+ SHorizontalBox::Slot().FillWidth(1.f).HAlign(HAlign_Center).VAlign(VAlign_Center).Padding(0.f, 0.f, 5.f, 0.f)
 			[
 				SNew(STextBlock)
 				.Text(Label)
 				.Font(HeistStyle::Font("Bold", FontSize, 80))
-				.ColorAndOpacity_Lambda([Weak, Sel]()
+				.ColorAndOpacity_Lambda([Weak, Sel, TypeOn, bDanger]()
 				{
 					const TSharedPtr<SButton> B = Weak.Pin();
 					if (B && !B->IsEnabled()) { return FSlateColor(HeistStyle::White.CopyWithNewOpacity(0.3f)); }
-					return FSlateColor(FLinearColor::LerpUsingHSV(HeistStyle::White, HeistStyle::Black, *Sel));
+					const FLinearColor Rest = bDanger ? FLinearColor::LerpUsingHSV(HeistStyle::DeepRed, HeistStyle::White, 0.35f) : HeistStyle::White;
+					return FSlateColor(FLinearColor::LerpUsingHSV(Rest, TypeOn, *Sel));
 				})
 			]
 		]);
@@ -255,8 +352,8 @@ TSharedRef<SWidget> SHeistStartScreen::MakeTitlePage()
 		.Visibility_Lambda([this]() { return Page == EPage::Title ? EVisibility::SelfHitTestInvisible : EVisibility::Collapsed; })
 		[
 			SNew(SVerticalBox)
-			+ SVerticalBox::Slot().FillHeight(0.36f)[SNew(SSpacer)]
-			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(40.f, 0.f)[MakeTitle()]
+			+ SVerticalBox::Slot().FillHeight(1.f)[SNew(SSpacer)]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[MakeTitle()]
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 18.f, 0.f, 0.f)
 			[
 				SNew(SBorder).BorderImage(HeistStyle::None()).Padding(0.f)
@@ -298,9 +395,7 @@ TSharedRef<SWidget> SHeistStartScreen::MakeSlotsPage()
 			]
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
 			[
-				SNew(SHorizontalBox)
-				+ SHorizontalBox::Slot().AutoWidth().Padding(0.f, 0.f, 22.f, 0.f)[MakeSlotCard(0)]
-				+ SHorizontalBox::Slot().AutoWidth().Padding(22.f, 0.f, 0.f, 0.f)[MakeSlotCard(1)]
+				SAssignNew(CardsHost, SBox)
 			]
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 40.f, 0.f, 0.f)
 			[
@@ -323,7 +418,16 @@ TSharedRef<SWidget> SHeistStartScreen::MakeSlotsPage()
 			]
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 18.f, 0.f, 0.f)
 			[
-				MakeButton(LOCTEXT("Back", "BACK"), [this]() { ShowPage(EPage::Title); }, 150.f, 40.f, 12)
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().Padding(0.f, 0.f, 8.f, 0.f)
+				[
+					MakeButton(LOCTEXT("Back", "BACK"), [this]() { ShowPage(EPage::Title); }, 150.f, 40.f, 12)
+				]
+				+ SHorizontalBox::Slot().AutoWidth().Padding(8.f, 0.f, 0.f, 0.f)
+				[
+					MakeButton(LOCTEXT("DeleteSave", "DELETE SAVE"), [this]() { AskDelete(); }, 190.f, 40.f, 12,
+						TAttribute<bool>::CreateLambda([this]() { return CanDeleteSelected(); }), true)
+				]
 			]
 			+ SVerticalBox::Slot().FillHeight(1.2f)[SNew(SSpacer)]
 		];
@@ -485,7 +589,7 @@ TSharedRef<SWidget> SHeistStartScreen::MakeFooter()
 				.Text_Lambda([this]()
 				{
 					return Page == EPage::Slots
-						? LOCTEXT("SlotHints", "←  →   SELECT        ENTER   CONFIRM        ESC   BACK")
+						? LOCTEXT("SlotHints", "←  →   SELECT        ENTER   CONFIRM        DEL   DELETE SAVE        ESC   BACK")
 						: LOCTEXT("TitleHints", "ENTER   PLAY");
 				})
 			]
@@ -508,6 +612,7 @@ TOptional<FVector2D> SHeistStartScreen::DevPlayButtonCenter() const
 void SHeistStartScreen::ShowPage(EPage NewPage)
 {
 	if (NewPage == EPage::Slots && Page != EPage::Slots) { SelectedSlot = INDEX_NONE; }
+	bAskDelete = false;
 	Page = NewPage;
 	PageElapsed = 0.f;
 }

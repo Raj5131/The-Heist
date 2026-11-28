@@ -71,6 +71,8 @@ public:
 	 * Every later save (pause menu, autosave) goes to this slot.
 	 */
 	bool BeginSessionInSlot(int32 SlotIndex);
+	/** Deletes a slot's save file for good (title screen only: never the slot being played). */
+	bool DeleteSlot(int32 SlotIndex);
 	/** Saves everything (planning + open world) to the active slot. */
 	bool SaveActiveSlot();
 	int32 GetActiveSlot() const { return ActiveSlot; }
