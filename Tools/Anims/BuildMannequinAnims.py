@@ -186,6 +186,25 @@ def solve(pose):
         local_p = qrot(qinv(rot[p]), sub(x, pos[p]))
         if moved or max(abs(a - b) for a, b in zip(local_r, lr)) > 1e-5 or max(abs(a - b) for a, b in zip(local_p, lp)) > 1e-3:
             out[n] = (local_p, local_r)
+    # The animation blueprint's leg / hand IK reaches for the ik_* bones: key them onto the real feet
+    # and hands, or the IK drags the limbs back to where they are in the standing reference pose
+    # (that is what kept the swimmer's legs hanging straight down).
+    for ik, real in (("ik_foot_l", "foot_l"), ("ik_foot_r", "foot_r"), ("ik_hand_l", "hand_l"), ("ik_hand_r", "hand_r")):
+        par = PARENT.get(ik)
+        if par is None or ik not in pos or real not in pos:
+            continue
+        # keep the reference offset between the ik bone and the real one, expressed in the real bone's frame
+        rp, rr = WORLD[real]
+        ip, ir = WORLD[ik]
+        off_p = qrot(qinv(rr), sub(ip, rp))
+        off_r = qmul(qinv(rr), ir)
+        want_p = add(pos[real], qrot(rot[real], off_p))
+        want_r = qmul(rot[real], off_r)
+        local_p = qrot(qinv(rot[par]), sub(want_p, pos[par]))
+        local_r = qnorm(qmul(qinv(rot[par]), want_r))
+        lp, lr = LOCAL[ik]
+        if max(abs(a - b) for a, b in zip(local_r, lr)) > 1e-5 or max(abs(a - b) for a, b in zip(local_p, lp)) > 1e-3:
+            out[ik] = (local_p, local_r)
     return out, pos
 
 

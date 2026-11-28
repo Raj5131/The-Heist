@@ -11,6 +11,9 @@
 #include "Components/SkeletalMeshComponent.h"
 #include "EngineUtils.h"
 #include "Engine/World.h"
+#include "Engine/StaticMeshActor.h"
+#include "Engine/StaticMesh.h"
+#include "Components/StaticMeshComponent.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "HeistCivilian.h"
 #include "HeistCrowd.h"
@@ -76,6 +79,10 @@ void AHeistWorldGameMode::AddPeopleShots(TSharedRef<HeistDevShots::FSequence> Se
 		};
 	};
 
+	// -HeistSwimOnly: just the swimming part (the water is made see-through for it).
+	const bool bSwimOnly = FParse::Param(FCommandLine::Get(), TEXT("HeistSwimOnly"));
+	if (!bSwimOnly)
+	{
 	// ---------------------------------------------------------------- the bodies, up close
 	// A quiet stretch of pavement downtown.
 	const FVector Spot = CityToWorld(-60.0, -120.5, 0.0);
@@ -290,7 +297,21 @@ void AHeistWorldGameMode::AddPeopleShots(TSharedRef<HeistDevShots::FSequence> Se
 	.Shot(TEXT("HeistPeople_15_OnFoot"))
 	.Do([Car]() { if (Car->IsValid()) { Car->Get()->Destroy(); } });
 
+	}
+
 	// ---------------------------------------------------------------- swimming, from the side
+	// The bay surface is opaque; hide it for these shots so the whole body shows.
+	auto WaterVisible = [this](bool bVisible)
+	{
+		return [this, bVisible]()
+		{
+			for (TActorIterator<AStaticMeshActor> It(GetWorld()); It; ++It)
+			{
+				const UStaticMesh* M = It->GetStaticMeshComponent() ? It->GetStaticMeshComponent()->GetStaticMesh() : nullptr;
+				if (M && M->GetName().Contains(TEXT("Water"))) { It->SetActorHiddenInGame(!bVisible); }
+			}
+		};
+	};
 	const FVector Water = CityToWorld(-640.0, 62.0, -0.4);
 	auto Follow = [Char, CamAt](float Side, float Height, float Back)
 	{
@@ -328,11 +349,13 @@ void AHeistWorldGameMode::AddPeopleShots(TSharedRef<HeistDevShots::FSequence> Se
 				(int32)C->GetCharacterMovement()->MovementMode.GetValue(), C->IsClimbingOut(), M ? *M->GetName() : TEXT("-"), M && A ? A->Montage_GetPosition(M) : -1.f);
 		}
 	};
+	Seq->Do(WaterVisible(false));
 	for (const TCHAR* N : SwimSide) { Seq->Repeat(0.27f, Follow(330.f, 60.f, 0.f)).Do(SwimLog).Shot(N); }
 	Seq->Repeat(0.3f, Follow(120.f, 260.f, 260.f)).Shot(TEXT("HeistPeople_18_Swim_Above"))
 	.Do([Char]() { if (AHeistPlayerCharacter* C = Char()) { C->SetDevMoveInput(FVector::ZeroVector); } })
 	.Repeat(2.5f, Follow(300.f, 70.f, -60.f)).Shot(TEXT("HeistPeople_19_Tread_a"))
 	.Repeat(0.5f, Follow(300.f, 70.f, -60.f)).Shot(TEXT("HeistPeople_19_Tread_b"))
+	.Do(WaterVisible(true))
 	.Do(UseCam(false))
 	.Do([Cam]() { if (Cam->IsValid()) { Cam->Get()->Destroy(); } });
 }
