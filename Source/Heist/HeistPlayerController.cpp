@@ -1,4 +1,6 @@
 #include "HeistPlayerController.h"
+#include "HeistStoryStage.h"
+#include "HeistVaultBackdropActor.h"
 
 #include "SHeistMapScreen.h"
 
@@ -78,6 +80,7 @@ void AHeistPlayerController::BeginPlay()
 			SaveGame();
 		});
 		Story->OnToast.AddUObject(this, &AHeistPlayerController::HandleToast);
+		Story->OnStoryEnded.AddUObject(this, &AHeistPlayerController::HandleStoryEnded);
 	}
 
 	if (GEngine && GEngine->GameViewport)
@@ -95,7 +98,9 @@ void AHeistPlayerController::EndPlay(const EEndPlayReason::Type EndPlayReason)
 	{
 		Story->OnMissionCompleted.RemoveAll(this);
 		Story->OnToast.RemoveAll(this);
+		Story->OnStoryEnded.RemoveAll(this);
 	}
+	if (AHeistStoryStage* Stage = AHeistStoryStage::Get(this)) { Stage->HideVault(); }
 	if (GEngine && GEngine->GameViewport)
 	{
 		for (TSharedPtr<SWidget>* W : { &HudHost, &PauseMenu, &Journal })
@@ -335,6 +340,18 @@ void AHeistPlayerController::OnCrouch()
 void AHeistPlayerController::OnInteract()
 {
 	if (!bWorldReady || IsMenuOpen()) { return; }
+	if (bEndingShowing)
+	{
+		// The ending card closes after a moment; then Port Alamar is yours.
+		if (EndingTime > SHeistHUD::EndingDelay + 4.f)
+		{
+			bEndingShowing = false;
+			if (Hud.IsValid()) { Hud->HideEnding(); }
+			if (AHeistPlayerCharacter* C = GetHeistCharacter()) { C->SetMovementLocked(false); }
+		}
+		return;
+	}
+	if (VaultCutTime >= 0.f && !DialogueView.bActive) { return; }
 	if (DialogueView.bActive)
 	{
 		if (!bChoicesShowing) { ShowLine(); }
@@ -491,6 +508,8 @@ void AHeistPlayerController::PlayerTick(float DeltaTime)
 			Story->Update(DeltaTime, GetPawn());
 		}
 	}
+	UpdateVaultCutscene(DeltaTime);
+	if (bEndingShowing) { EndingTime += DeltaTime; }
 	UpdateFocus();
 	if (AHeistVehicle* V = GetDrivenVehicle())
 	{
@@ -616,6 +635,23 @@ IHeistInteractable* AHeistPlayerController::GetFocusedInteractable() const
 
 // ------------------------------------------------------------------ Conversations
 
+void AHeistPlayerController::StartConversationWith(FName SpeakerId)
+{
+	UHeistStorySubsystem* Story = GetStory();
+	if (SpeakerId.IsNone() || !Story || DialogueView.bActive) { return; }
+	Conversation = Story->GetConversation(SpeakerId);
+	if (Conversation.Lines.Num() == 0 && Conversation.Choices.Num() == 0) { return; }
+	TalkingTo = nullptr;
+	TalkingId = SpeakerId;
+	Queue = Conversation.Lines;
+	bChoicesShowing = false;
+	bEndAfterQueue = Conversation.Choices.Num() == 0;
+	DialogueView = FHeistDialogueView();
+	DialogueView.bActive = true;
+	if (AHeistPlayerCharacter* C = GetHeistCharacter()) { C->SetMovementLocked(true); }
+	ShowLine();
+}
+
 void AHeistPlayerController::StartConversation(AHeistNPC* Npc)
 {
 	UHeistStorySubsystem* Story = GetStory();
@@ -623,6 +659,7 @@ void AHeistPlayerController::StartConversation(AHeistNPC* Npc)
 	Conversation = Story->GetConversation(Npc->NpcId);
 	if (Conversation.Lines.Num() == 0 && Conversation.Choices.Num() == 0) { return; }
 	TalkingTo = Npc;
+	TalkingId = Npc->NpcId;
 	Queue = Conversation.Lines;
 	bChoicesShowing = false;
 	bEndAfterQueue = Conversation.Choices.Num() == 0;
@@ -685,9 +722,10 @@ void AHeistPlayerController::PickDialogueChoice(int32 Index)
 
 void AHeistPlayerController::EndConversation()
 {
-	const FName NpcId = TalkingTo.IsValid() ? TalkingTo->NpcId : NAME_None;
+	const FName NpcId = TalkingId;
 	if (TalkingTo.IsValid()) { TalkingTo->SetTalking(false, FVector::ZeroVector); }
 	TalkingTo = nullptr;
+	TalkingId = NAME_None;
 	DialogueView = FHeistDialogueView();
 	bChoicesShowing = false;
 	Queue.Reset();
@@ -698,6 +736,51 @@ void AHeistPlayerController::EndConversation()
 		Story->NotifyConversationFinished(NpcId);
 	}
 	Conversation = FHeistConversation();
+	if (NpcId == TEXT("Vault") && VaultCutTime >= 0.f)
+	{
+		// Back up the stairs: the run starts where Eli left the car.
+		VaultCutTime = -1.f;
+		if (GetPawn()) { SetViewTargetWithBlend(GetPawn(), 0.f); }
+		if (AHeistStoryStage* Stage = AHeistStoryStage::Get(this)) { Stage->HideVault(); }
+	}
+}
+
+void AHeistPlayerController::UpdateVaultCutscene(float DeltaTime)
+{
+	UHeistStorySubsystem* Story = GetStory();
+	if (!Story) { return; }
+	if (VaultCutTime < 0.f)
+	{
+		if (!Story->IsCutsceneStep(TEXT("Vault")) || DialogueView.bActive || IsMenuOpen()) { return; }
+		AHeistStoryStage* Stage = AHeistStoryStage::Get(this);
+		AHeistVaultBackdropActor* Vault = Stage ? Stage->ShowVault() : nullptr;
+		if (!Vault) { return; }
+		if (GetDrivenVehicle()) { return; }
+		VaultCutTime = 0.f;
+		if (AHeistPlayerCharacter* C = GetHeistCharacter()) { C->SetMovementLocked(true); }
+		SetViewTargetWithBlend(Vault, 0.f);
+		return;
+	}
+	if (DialogueView.bActive) { return; }
+	const float Before = VaultCutTime;
+	VaultCutTime += DeltaTime;
+	// A beat in the dark, then the dial, the wheel, the bolts and the door; then the choice.
+	if (Before < 1.2f && VaultCutTime >= 1.2f)
+	{
+		if (AHeistStoryStage* Stage = AHeistStoryStage::Get(this); Stage && Stage->GetVault()) { Stage->GetVault()->BeginUnlock(); }
+	}
+	if (VaultCutTime >= 1.2f + AHeistVaultBackdropActor::UnlockDuration + 0.6f)
+	{
+		StartConversationWith(TEXT("Vault"));
+	}
+}
+
+void AHeistPlayerController::HandleStoryEnded(const FHeistEnding& Ending)
+{
+	bEndingShowing = true;
+	EndingTime = 0.f;
+	if (Hud.IsValid()) { Hud->ShowEnding(Ending); }
+	if (AHeistPlayerCharacter* C = GetHeistCharacter()) { C->SetMovementLocked(true); }
 }
 
 // ------------------------------------------------------------------ Menus

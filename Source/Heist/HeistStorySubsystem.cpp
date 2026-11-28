@@ -106,8 +106,8 @@ void UHeistStorySubsystem::BuildMissions()
 	Chapter(LOCTEXT("Ch1", "Underwater"), LOCTEXT("Ch1T", "Thirty-eight thousand dollars, gone into a hole in the bay."), true);
 	Chapter(LOCTEXT("Ch2", "Phase Two"), LOCTEXT("Ch2T", "Everyone in this town is selling something."), true);
 	Chapter(LOCTEXT("Ch3", "Storm Season"), LOCTEXT("Ch3T", "The gala goes on, rain or shine."), true);
-	Chapter(LOCTEXT("Ch4", "The Meridian Job"), LOCTEXT("Ch4T", "One night. One vault. No second tries."), false);
-	Chapter(LOCTEXT("Ch5", "Open Water"), LOCTEXT("Ch5T", "A new name, a long way from here."), false);
+	Chapter(LOCTEXT("Ch4", "The Meridian Job"), LOCTEXT("Ch4T", "One night. One vault. No second tries."), true);
+	Chapter(LOCTEXT("Ch5", "Open Water"), LOCTEXT("Ch5T", "A new name, a long way from here."), true);
 
 	Crew(TEXT("June"), LOCTEXT("CrJune", "June Lindquist"), LOCTEXT("CrJuneR", "Planner"),
 		LOCTEXT("CrJuneW", "Used to check claims for Varga's foundation. Wants her name cleared, and the money."), 1);
@@ -288,8 +288,8 @@ void UHeistStorySubsystem::BuildMissions()
 				LOCTEXT("C3c5h", "June: \"Back west to the boat. Any way you like. Just fast.\"")), 150.f, 2),
 			SkipIfLost(Step(EHeistObjectiveType::TalkTo, TEXT("Alex"), LOCTEXT("C3c6", "Talk to Alex on the dock."), FText::GetEmpty())),
 		});
-	Add(TEXT("C4_MeridianJob"), 4, nullptr, FText::GetEmpty(), LOCTEXT("C4a", "The Meridian Job"), LOCTEXT("C4aS", "Tropical Storm Ines closes the city. The gala goes on."), 0, {});
-	Add(TEXT("C5_OpenWater"), 5, nullptr, FText::GetEmpty(), LOCTEXT("C5a", "Open Water"), LOCTEXT("C5aS", "Get out with what you took."), 0, {});
+	// ---- Chapters 4 and 5: the job, and what it costs (HeistStoryFinale.cpp).
+	BuildFinaleMissions();
 }
 
 TArray<int32> UHeistStorySubsystem::GetChapterMissionIndices(int32 Number) const
@@ -362,7 +362,7 @@ bool UHeistStorySubsystem::CanStartNextMission(FText* OutReason) const
 		return Fail(LOCTEXT("Busy", "One thing at a time. Finish what you started."));
 	}
 	const FHeistMissionDef* Next = GetNextMission();
-	if (!Next) { return Fail(LOCTEXT("Done", "That's the whole story. For now.")); }
+	if (!Next) { return Fail(IsStoryFinished() ? LOCTEXT("DoneAll", "That's Eli's story. Port Alamar's still here.") : LOCTEXT("Done", "That's the whole story. For now.")); }
 	if (!Next->bPlayable)
 	{
 		const FHeistChapterDef* C = GetChapter(Next->Chapter);
@@ -568,9 +568,10 @@ void UHeistStorySubsystem::AdvanceStep()
 void UHeistStorySubsystem::SkipLostSteps()
 {
 	// "Talk to Kenji" means nothing once Kenji has walked away: those steps fall out of the mission.
+	// So do the steps of a branch the player didn't take.
 	while (const FHeistObjectiveStep* S = GetActiveStep())
 	{
-		if (!S->bSkipIfLost || GetCrewStatus(S->TargetId) != EHeistCrewStatus::Lost) { return; }
+		if (!IsStepSkipped(*S)) { return; }
 		const FHeistMissionDef* M = GetActiveMission();
 		if (State.MissionStep + 1 >= M->Steps.Num()) { CompleteActiveMission(); return; }
 		++State.MissionStep;
@@ -606,6 +607,8 @@ void UHeistStorySubsystem::CompleteActiveMission()
 		}
 	}
 	OnMissionCompleted.Broadcast(Done);
+	const bool bLast = Missions.Num() > 0 && Missions.Last().Id == Done.Id;
+	if (bLast) { State.Decisions.Add(TEXT("Ending"), GetEnding().Id); }
 	// The last mission of a chapter closes it and opens the next.
 	const TArray<int32> InChapter = GetChapterMissionIndices(Done.Chapter);
 	const bool bChapterDone = InChapter.Num() > 0 && InChapter.Last() == State.MissionIndex - 1;
@@ -616,6 +619,13 @@ void UHeistStorySubsystem::CompleteActiveMission()
 		if (const FHeistChapterDef* C = GetChapter(Done.Chapter)) { OnChapterCompleted.Broadcast(*C); }
 	}
 	OnObjectiveChanged.Broadcast();
+	if (bLast) { OnStoryEnded.Broadcast(GetEnding()); }
+}
+
+bool UHeistStorySubsystem::IsStepSkipped(const FHeistObjectiveStep& S) const
+{
+	if (S.bSkipIfLost && GetCrewStatus(S.TargetId) == EHeistCrewStatus::Lost) { return true; }
+	return !S.OnlyIfDecision.IsNone() && GetDecision(S.OnlyIfDecision) != S.OnlyIfValue;
 }
 
 bool UHeistStorySubsystem::IsTalkStep(FName NpcId) const
@@ -625,6 +635,8 @@ bool UHeistStorySubsystem::IsTalkStep(FName NpcId) const
 
 FHeistConversation UHeistStorySubsystem::GetConversation(FName NpcId) const
 {
+	FHeistConversation Finale;
+	if (FinaleConversation(NpcId, Finale)) { return Finale; }
 	if (NpcId == TEXT("Rosa")) { return RosaConversation(); }
 	if (NpcId == TEXT("June")) { return JuneConversation(); }
 	if (NpcId == TEXT("SalesRep")) { return SalesRepConversation(); }
@@ -1467,6 +1479,12 @@ void UHeistStorySubsystem::ApplyDecision(FName DecisionId, FName Value)
 	else if (DecisionId == TEXT("Buyer"))
 	{
 		if (Value == TEXT("Benny")) { SetCrewStatus(TEXT("Benny"), EHeistCrewStatus::Recruited); }
+	}
+	else if (DecisionId == TEXT("Vault_Take"))
+	{
+		// Who sells the crown (Chapter 5 follows it): Benny's buyer, your own, or nobody.
+		const FName Sale = Value != TEXT("Crown") ? FName(TEXT("None")) : (GetDecision(TEXT("Buyer")) == TEXT("Benny") ? FName(TEXT("Benny")) : FName(TEXT("Self")));
+		State.Decisions.Add(TEXT("Sale"), Sale);
 	}
 	OnObjectiveChanged.Broadcast();
 }

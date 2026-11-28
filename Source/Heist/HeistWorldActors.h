@@ -45,6 +45,12 @@ public:
 	void Vanish();
 	/** True while he has stopped to look over his shoulder. */
 	bool IsLookingBack() const { return GlanceTime > 0.f; }
+	/** Where he stands when not walking (the story moves people for a scene). */
+	void SetHome(const FVector& Location, const FRotator& Rotation);
+	const FVector& GetHome() const { return HomeLocation; }
+	/** Shown and talkable, or hidden and out of the way (not in this part of the story). */
+	void SetPresent(bool bPresent);
+	bool IsPresent() const { return !IsHidden(); }
 
 	UPROPERTY(EditAnywhere, Category = "Heist") FName NpcId = TEXT("Rosa");
 	UPROPERTY(EditAnywhere, Category = "Heist") FText DisplayName;

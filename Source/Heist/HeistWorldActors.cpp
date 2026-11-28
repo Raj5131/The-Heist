@@ -119,6 +119,22 @@ void AHeistNPC::Vanish()
 	UHeistInteractionSubsystem::UnregisterActor(this);
 }
 
+void AHeistNPC::SetHome(const FVector& Location, const FRotator& Rotation)
+{
+	HomeLocation = Location;
+	HomeRotation = TargetRotation = Rotation;
+	if (!IsWalking()) { SetActorLocationAndRotation(Location, Rotation, false, nullptr, ETeleportType::ResetPhysics); }
+}
+
+void AHeistNPC::SetPresent(bool bPresent)
+{
+	if (bPresent == !IsHidden()) { return; }
+	SetActorHiddenInGame(!bPresent);
+	SetActorEnableCollision(bPresent);
+	if (bPresent) { UHeistInteractionSubsystem::RegisterActor(this); }
+	else { UHeistInteractionSubsystem::UnregisterActor(this); }
+}
+
 void AHeistNPC::ResetRoute()
 {
 	if (IsHidden())

@@ -29,6 +29,9 @@ public:
 	/** Spin the wheel and swing the door open. Takes about UnlockDuration seconds. */
 	void BeginUnlock();
 	static constexpr float UnlockDuration = 3.2f;
+	/** Set before BeginPlay when used inside the city (the heist cut-away): no sky light of its own,
+	 *  so the city's sky light stays the only one. */
+	bool bInWorld = false;
 
 private:
 	UPROPERTY() UCameraComponent* Camera;

@@ -156,6 +156,7 @@ void SHeistHUD::Construct(const FArguments& InArgs)
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0.f, 0.f, 0.f, 200.f)[MakePrompt()]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0.f, 0.f, 0.f, 64.f)[MakeDialogue()]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0.f, 0.f, 0.f, 34.f)[MakeAdminBar()]
+		+ SOverlay::Slot()[MakeEnding()]
 		+ SOverlay::Slot()
 		[
 			SAssignNew(LoadingCover, SHeistLoadingScreen)
@@ -185,6 +186,7 @@ void SHeistHUD::Tick(const FGeometry& AllottedGeometry, const double InCurrentTi
 	const AHeistPlayerController* PC = Owner.Get();
 	if (PC && PC->IsWorldReady()) { CoverFade = FMath::Min(1.f, CoverFade + InDeltaTime / 0.9f); }
 
+	if (EndingTime >= 0.f) { EndingTime += InDeltaTime; }
 	if (Toasts.Num() > 0)
 	{
 		ToastTime += InDeltaTime;
@@ -300,6 +302,70 @@ void SHeistHUD::ShowChapterComplete(const FHeistChapterDef& Chapter)
 	if (PassedTime < 0.f) { PassedHeading = PendingChapterHeading; PassedTitle = PendingChapterTitle; PendingChapterTitle = FText::GetEmpty(); PassedTime = 0.f; }
 }
 
+void SHeistHUD::ShowEnding(const FHeistEnding& Ending)
+{
+	EndingTitle = FText::FromString(Ending.Title.ToString().ToUpper());
+	EndingSubtitle = Ending.Subtitle;
+	FString Body;
+	for (const FText& P : Ending.Paragraphs) { Body += (Body.IsEmpty() ? TEXT("") : TEXT("\n\n")) + P.ToString(); }
+	EndingBody = FText::FromString(Body);
+	EndingTime = 0.f;
+}
+
+void SHeistHUD::HideEnding()
+{
+	EndingTime = -1.f;
+}
+
+TSharedRef<SWidget> SHeistHUD::MakeEnding()
+{
+	// Black, the title in white, a deep red rule, the epilogue, and "E  Continue" once it's been read.
+	auto Fade = [this]() { return EndingTime < 0.f ? 0.f : HeistStyle::EaseOutCubic((EndingTime - EndingDelay) / 1.6f); };
+	return SNew(SBorder)
+		.BorderImage(HeistStyle::Solid())
+		.Visibility_Lambda([this]() { return EndingTime >= EndingDelay ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+		.BorderBackgroundColor_Lambda([Fade]() { return HeistStyle::Black.CopyWithNewOpacity(Fade()); })
+		.ColorAndOpacity_Lambda([Fade]() { return FLinearColor(1.f, 1.f, 1.f, Fade()); })
+		.HAlign(HAlign_Center).VAlign(VAlign_Center)
+		[
+			SNew(SBox).WidthOverride(860.f)
+			[
+				SNew(SVerticalBox)
+				+ SVerticalBox::Slot().AutoHeight()
+				[
+					SNew(STextBlock).Text(LOCTEXT("EndingKicker", "THE END")).Font(HeistStyle::Font("Bold", 13, 400)).ColorAndOpacity(HeistStyle::Turquoise)
+				]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 10.f, 0.f, 0.f)
+				[
+					SNew(STextBlock).Text_Lambda([this]() { return EndingTitle; }).Font(HeistStyle::Font("Black", 60, 30)).ColorAndOpacity(HeistStyle::White)
+				]
+				+ SVerticalBox::Slot().AutoHeight().Padding(0.f, 2.f, 0.f, 0.f)
+				[
+					SNew(STextBlock).Text_Lambda([this]() { return EndingSubtitle; }).Font(HeistStyle::Font("Italic", 19)).ColorAndOpacity(HeistStyle::Grey)
+				]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Left).Padding(0.f, 22.f, 0.f, 22.f)
+				[
+					SNew(SBox).WidthOverride(72.f).HeightOverride(3.f)[SNew(SBorder).BorderImage(HeistStyle::Solid()).BorderBackgroundColor(HeistStyle::DeepRed)]
+				]
+				+ SVerticalBox::Slot().AutoHeight()
+				[
+					SNew(STextBlock).Text_Lambda([this]() { return EndingBody; }).Font(HeistStyle::Font("Regular", 16)).ColorAndOpacity(HeistStyle::White)
+					.AutoWrapText(true).LineHeightPercentage(1.18f)
+				]
+				+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Left).Padding(0.f, 34.f, 0.f, 0.f)
+				[
+					SNew(SHorizontalBox)
+					.Visibility_Lambda([this]() { return EndingTime > EndingDelay + 4.f ? EVisibility::HitTestInvisible : EVisibility::Hidden; })
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[KeyChip(LOCTEXT("EndingKey", "E"))]
+					+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(10.f, 0.f, 0.f, 0.f)
+					[
+						SNew(STextBlock).Text(LOCTEXT("EndingContinue", "Back to Port Alamar")).Font(HeistStyle::Font("Bold", 12, 60)).ColorAndOpacity(HeistStyle::White)
+					]
+				]
+			]
+		];
+}
+
 // ---------------------------------------------------------------- objective box
 
 FText SHeistHUD::ObjectiveTitle() const
@@ -312,6 +378,11 @@ FText SHeistHUD::ObjectiveTitle() const
 	{
 		if (Next->bPlayable) { return FText::Format(LOCTEXT("NextTitle", "Up next: {0}"), Next->Title); }
 		if (const FHeistChapterDef* C = Story->GetChapter(Next->Chapter)) { return FText::Format(LOCTEXT("ChapterTitle", "Chapter {0}: {1}"), FText::AsNumber(C->Number), C->Title); }
+	}
+	if (Story->IsStoryFinished())
+	{
+		const FName End = Story->GetDecision(TEXT("Ending"));
+		return End == TEXT("Daylight") ? LOCTEXT("EndedB", "Daylight") : LOCTEXT("EndedA", "Open Water");
 	}
 	return LOCTEXT("StoryDone", "That's the story, for now");
 }

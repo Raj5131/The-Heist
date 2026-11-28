@@ -42,6 +42,9 @@ struct FHeistObjectiveStep
 	UPROPERTY(BlueprintReadOnly) float RouteSpeed = 150.f;
 	/** Skipped when the target crew member has walked away (TalkTo a crew member). */
 	UPROPERTY(BlueprintReadOnly) bool bSkipIfLost = false;
+	/** Only part of the mission when Decisions[OnlyIfDecision] == OnlyIfValue (a branch of the story). */
+	UPROPERTY(BlueprintReadOnly) FName OnlyIfDecision;
+	UPROPERTY(BlueprintReadOnly) FName OnlyIfValue;
 };
 
 USTRUCT(BlueprintType)

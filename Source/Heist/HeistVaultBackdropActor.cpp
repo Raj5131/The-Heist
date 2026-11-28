@@ -177,6 +177,11 @@ AHeistVaultBackdropActor::AHeistVaultBackdropActor()
 void AHeistVaultBackdropActor::BeginPlay()
 {
 	Super::BeginPlay();
+	if (bInWorld && SkyCapture)
+	{
+		SkyCapture->DestroyComponent();
+		SkyCapture = nullptr;
+	}
 	if (SkyCapture)
 	{
 		// Recapture once the meshes are streamed in and lit.

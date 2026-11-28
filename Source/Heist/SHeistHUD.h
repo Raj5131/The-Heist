@@ -32,6 +32,10 @@ public:
 	void ShowVehicleName(const FText& Make, const FText& Model);
 	void ShowMissionPassed(const FHeistMissionDef& Mission);
 	void ShowChapterComplete(const FHeistChapterDef& Chapter);
+	/** The ending card: full screen, after the last mission (fades in after a short beat). */
+	void ShowEnding(const struct FHeistEnding& Ending);
+	void HideEnding();
+	static constexpr float EndingDelay = 2.5f;
 	float GetLoadingDisplayed() const;
 
 	/** Key / action pairs shown in the controls panel (also used by the pause menu). */
@@ -47,6 +51,7 @@ private:
 	TSharedRef<SWidget> MakeSubtitle();
 	TSharedRef<SWidget> MakeAdminBar();
 	TSharedRef<SWidget> MakeSpeedometer();
+	TSharedRef<SWidget> MakeEnding();
 
 	FText ObjectiveTitle() const;
 	FText ObjectiveLine() const;
@@ -77,4 +82,8 @@ private:
 	FText VehicleMake;
 	FText VehicleModel;
 	float VehicleNameTime = 100.f;
+	FText EndingTitle;
+	FText EndingSubtitle;
+	FText EndingBody;
+	float EndingTime = -1.f;
 };

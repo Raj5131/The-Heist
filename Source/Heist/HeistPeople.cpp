@@ -30,6 +30,9 @@ namespace
 		{ TEXT("Female_Adult_11"), true, 1, TEXT("casual"), TEXT("Rosa") },
 		{ TEXT("Business_Female_01"), true, 1, TEXT("business"), TEXT("Mara") },
 		{ TEXT("Business_Female_02"), true, 2, TEXT("business"), TEXT("Ortega") },
+		{ TEXT("Business_Male_05"), false, 1, TEXT("business"), TEXT("Bell") },
+		{ TEXT("Female_Party_01"), true, 0, TEXT("party"), TEXT("Varga") },
+		{ TEXT("Business_Male_07"), false, 1, TEXT("business"), TEXT("Buyer") },
 		// The crowd.
 		{ TEXT("Male_Adult_01"), false, 0, TEXT("casual"), nullptr },
 		{ TEXT("Male_Adult_03"), false, 2, TEXT("smart"), nullptr },
@@ -38,8 +41,6 @@ namespace
 		{ TEXT("Male_Adult_13"), false, 2, TEXT("casual"), nullptr },
 		{ TEXT("Male_Adult_14"), false, 2, TEXT("casual"), nullptr },
 		{ TEXT("Male_Adult_17"), false, 0, TEXT("street"), nullptr },
-		{ TEXT("Business_Male_05"), false, 1, TEXT("business"), nullptr },
-		{ TEXT("Business_Male_07"), false, 1, TEXT("business"), nullptr },
 		{ TEXT("Delivery_Male_01"), false, 1, TEXT("work"), nullptr },
 		{ TEXT("Female_Adult_01"), true, 0, TEXT("casual"), nullptr },
 		{ TEXT("Female_Adult_03"), true, 0, TEXT("casual"), nullptr },
@@ -47,7 +48,6 @@ namespace
 		{ TEXT("Female_Adult_08"), true, 1, TEXT("casual"), nullptr },
 		{ TEXT("Female_Adult_12"), true, 0, TEXT("street"), nullptr },
 		{ TEXT("Female_Adult_17"), true, 0, TEXT("casual"), nullptr },
-		{ TEXT("Female_Party_01"), true, 0, TEXT("party"), nullptr },
 		{ TEXT("Medical_Female_01"), true, 1, TEXT("work"), nullptr },
 	};
 

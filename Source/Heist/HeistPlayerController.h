@@ -48,6 +48,8 @@ public:
 
 	// Conversations
 	void StartConversation(AHeistNPC* Npc);
+	/** A conversation with nobody to walk up to (the crew on the radio in the vault). */
+	void StartConversationWith(FName SpeakerId);
 	const FHeistDialogueView& GetDialogueView() const { return DialogueView; }
 	void PickDialogueChoice(int32 Index);
 
@@ -111,7 +113,10 @@ public:
 	/** Dev hooks for the automated visual check. */
 	void DevInteract() { OnInteract(); }
 	bool DevIsDialogueActive() const { return DialogueView.bActive; }
+	bool DevIsCutscene() const { return VaultCutTime >= 0.f; }
+	bool DevIsEndingShowing() const { return bEndingShowing; }
 #endif
+	bool IsEndingShowing() const { return bEndingShowing; }
 
 private:
 	void BuildInput();
@@ -141,6 +146,9 @@ private:
 
 	void HandleMissionCompleted(const FHeistMissionDef& Mission);
 	void HandleToast(const FText& Title, const FText& Body);
+	void HandleStoryEnded(const FHeistEnding& Ending);
+	/** The vault cut-away: the door opens, then the choice. */
+	void UpdateVaultCutscene(float DeltaTime);
 
 	UPROPERTY() UInputMappingContext* Mapping;
 	UPROPERTY() UInputAction* MoveAction;
@@ -173,6 +181,10 @@ private:
 
 	// Conversation state
 	TWeakObjectPtr<AHeistNPC> TalkingTo;
+	FName TalkingId;
+	float VaultCutTime = -1.f;
+	bool bEndingShowing = false;
+	float EndingTime = 0.f;
 	FHeistConversation Conversation;
 	/** Conversation.Choices index for each reply on screen (topics already asked are hidden). */
 	TArray<int32> VisibleChoices;

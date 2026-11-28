@@ -19,3 +19,7 @@ The owner left the session open overnight with three asks, in order:
   the flat torso = "sitting face down"). `BuildMannequinAnims.py` now keys `ik_foot_*`/`ik_hand_*` onto the
   real feet/hands in every clip. Checked with `quickshots.sh people -HeistSwimOnly` (new flag; hides the
   opaque water for the swim shots). Car get-in/out unchanged.
+- 06:00Z Branch `chapters-4-5`. Chapters 4-5 written (`HeistStoryFinale.cpp`): Landfall, The Meridian Job,
+  Undertow, Open Water. Branch steps (`OnlyIfDecision`), new people/objects placed at runtime
+  (`HeistStoryStage`), vault cut-away (start-screen vault reused), ending card (HUD). Builds; not yet
+  played through. Next: `HeistFinaleShots.cpp` (`quickshots.sh finale`), both endings.

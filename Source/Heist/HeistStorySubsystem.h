@@ -37,7 +37,17 @@ struct FHeistConversation
 	FName CompletionFlag;
 };
 
+/** How the story ended: the card shown after the last mission. */
+struct FHeistEnding
+{
+	FName Id;
+	FText Title;
+	FText Subtitle;
+	TArray<FText> Paragraphs;
+};
+
 DECLARE_MULTICAST_DELEGATE(FHeistObjectiveChanged);
+DECLARE_MULTICAST_DELEGATE_OneParam(FHeistStoryEnded, const FHeistEnding& /*Ending*/);
 DECLARE_MULTICAST_DELEGATE_OneParam(FHeistMissionCompleted, const FHeistMissionDef& /*Mission*/);
 DECLARE_MULTICAST_DELEGATE_TwoParams(FHeistToast, const FText& /*Title*/, const FText& /*Body*/);
 DECLARE_MULTICAST_DELEGATE_OneParam(FHeistChapterCompleted, const FHeistChapterDef& /*Chapter*/);
@@ -140,6 +150,15 @@ public:
 	/** The conversation an NPC offers in the current state. */
 	FHeistConversation GetConversation(FName NpcId) const;
 
+	// The ending (Chapter 5)
+	/** True once the last mission is done. */
+	bool IsStoryFinished() const;
+	/** The ending the player's choices add up to (valid once the vault choice is made). */
+	FHeistEnding GetEnding() const;
+	/** The active step is a cut-away with no one to walk up to (the vault): the controller plays it. */
+	bool IsCutsceneStep(FName Id) const { return IsTalkStep(Id); }
+	FHeistStoryEnded OnStoryEnded;
+
 	FHeistObjectiveChanged OnObjectiveChanged;
 	FHeistMissionCompleted OnMissionCompleted;
 	FHeistChapterCompleted OnChapterCompleted;
@@ -160,6 +179,11 @@ private:
 	FHeistConversation HarlanConversation() const;
 	FHeistConversation GuardConversation() const;
 	FHeistConversation AlexConversation() const;
+	/** Chapters 4 and 5 (HeistStoryFinale.cpp): their missions, and what everyone says during them. */
+	void BuildFinaleMissions();
+	bool FinaleConversation(FName NpcId, FHeistConversation& Out) const;
+	/** A step that drops out of the mission (a crew member who walked away, a branch not taken). */
+	bool IsStepSkipped(const FHeistObjectiveStep& S) const;
 	void FailStep(const FText& Title, const FText& Body);
 	void UpdateTail(float Dt, APawn* PlayerPawn);
 	bool SideStepMatches(EHeistObjectiveType Type, FName Id) const;

@@ -1,4 +1,5 @@
 #include "HeistWorldGameMode.h"
+#include "HeistStoryStage.h"
 
 #include "EngineUtils.h"
 #include "Engine/StaticMesh.h"
@@ -68,6 +69,8 @@ void AHeistWorldGameMode::BeginPlay()
 		UGameplayStatics::OpenLevel(this, FName(HeistMaps::MainMenu), true, HeistMaps::MenuGameOption);
 		return;
 	}
+	// Chapters 4 and 5: late-story people, the heist's objects and the vault (see HeistStoryStage.h).
+	GetWorld()->SpawnActor<AHeistStoryStage>();
 #if !UE_BUILD_SHIPPING
 	if (HeistDevShots::IsEnabled()) { RunWorldShots(); }
 #endif
