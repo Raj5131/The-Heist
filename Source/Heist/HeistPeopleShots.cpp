@@ -225,8 +225,8 @@ void AHeistWorldGameMode::AddPeopleShots(TSharedRef<HeistDevShots::FSequence> Se
 		*Car = V;
 		AHeistPlayerCharacter* C = Char();
 		const FTransform Stand = V->GetDoorStandTransform();
-		const float Yaw = Stand.Rotator().Yaw + 180.f;
-		if (C) { C->TeleportTo(Stand.GetLocation() + Stand.GetRotation().GetForwardVector() * 60.f + FVector(0, 0, 95.f), FRotator(0.f, Yaw, 0.f)); }
+		const float Yaw = V->GetDoorOutward().Rotation().Yaw + 180.f;
+		if (C) { C->TeleportTo(Stand.GetLocation() + V->GetDoorOutward() * 60.f + FVector(0, 0, 95.f), FRotator(0.f, Yaw, 0.f)); }
 		if (PC()) { PC()->SetControlRotation(FRotator(-12.f, Yaw - 35.f, 0.f)); }
 	})
 	.Wait(0.5f).WaitUntil(Streamed, 60.f).Wait(1.0f)
@@ -237,7 +237,7 @@ void AHeistWorldGameMode::AddPeopleShots(TSharedRef<HeistDevShots::FSequence> Se
 		{
 			// Beside the driver's door, a little ahead of it, at eye level.
 			const FTransform Stand = V->GetDoorStandTransform();
-			const FVector Out = Stand.GetRotation().GetForwardVector();
+			const FVector Out = V->GetDoorOutward();
 			const FVector Fwd = V->GetActorForwardVector();
 			// Behind the opened door (it hinges at the front), looking forward at the seat.
 			CamAt(Stand.GetLocation() + Out * 330.f - Fwd * 300.f + FVector(0, 0, 140.f), Stand.GetLocation() - Out * 70.f + Fwd * 20.f + FVector(0, 0, 85.f), 60.f);
@@ -270,7 +270,7 @@ void AHeistWorldGameMode::AddPeopleShots(TSharedRef<HeistDevShots::FSequence> Se
 		if (AHeistVehicle* V = Car->Get())
 		{
 			const FTransform Stand = V->GetDoorStandTransform();
-			const FVector Out = Stand.GetRotation().GetForwardVector();
+			const FVector Out = V->GetDoorOutward();
 			const FVector Fwd = V->GetActorForwardVector();
 			CamAt(Stand.GetLocation() + Out * 330.f - Fwd * 300.f + FVector(0, 0, 140.f), Stand.GetLocation() - Out * 70.f + Fwd * 20.f + FVector(0, 0, 85.f), 60.f);
 		}

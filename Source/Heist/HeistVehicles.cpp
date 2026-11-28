@@ -450,7 +450,7 @@ FTransform AHeistVehicle::GetSeatedMeshTransform() const
 FTransform AHeistVehicle::GetDoorStandTransform() const
 {
 	if (!Spec) { return GetActorTransform(); }
-	// Feet half a metre outside the driver's door, facing out (the get-out clip ends turned 82 degrees).
+	// Feet half a metre outside the driver's door, in the gap by the open door, facing along the car.
 	const FVector Feet(Spec->Seat.X + 6.f, -(Spec->Width * 0.5f + 48.f), 0.f);
 	const FTransform Local(FRotator(0.f, HeistVehicles::ExitClipTurn, 0.f), Feet);
 	FTransform W = Local * Visual->GetComponentTransform();
@@ -460,6 +460,12 @@ FTransform AHeistVehicle::GetDoorStandTransform() const
 	R.Roll = 0.f;
 	W.SetRotation(R.Quaternion());
 	return W;
+}
+
+FVector AHeistVehicle::GetDoorOutward() const
+{
+	// The driver's door is on the car's left (-Y in the car frame).
+	return (-Visual->GetComponentTransform().GetUnitAxis(EAxis::Y)).GetSafeNormal2D();
 }
 
 FTransform AHeistVehicle::GetExitPathMeshTransform(float T) const
@@ -696,9 +702,26 @@ void AHeistVehicle::UpdateDriving(float Dt)
 	const bool bDriven = Seat == EHeistSeat::Player;
 	const float In = bDriven ? Throttle : 0.f;
 
-	// Steering: lighter at speed (36 degrees parking, 8 at 150 km/h).
-	const float MaxSteer = FMath::Lerp(36.f, 8.f, FMath::Clamp(SpeedKmh / 150.f, 0.f, 1.f));
-	SteerAngle = FMath::FInterpConstantTo(SteerAngle, (bDriven ? SteerInput : 0.f) * MaxSteer, Dt, 140.f);
+	// Body slip (how sideways the car is moving) and yaw rate, for steering limits, drifting and the assist.
+	const FVector VelNow = Box->GetPhysicsLinearVelocity();
+	const float Vlong = FVector::DotProduct(VelNow, Fwd);
+	const float Vlat = FVector::DotProduct(VelNow, CarXf.GetUnitAxis(EAxis::Y));
+	const float BetaDeg = FMath::Abs(Vlong) > 300.f ? FMath::RadiansToDegrees(FMath::Atan2(Vlat, FMath::Abs(Vlong))) : 0.f;
+	const float YawRate = FVector::DotProduct(Box->GetPhysicsAngularVelocityInRadians(), Up);     // rad/s
+	if (bDriven && bHandbrake && SpeedKmh > 25.f) { DriftTime = 1.2f; }
+	else { DriftTime = FMath::Max(0.f, DriftTime - Dt); }
+	const bool bDrifting = DriftTime > 0.f;                                    // handbrake drift: assist off
+	const bool bCounter = FMath::Abs(BetaDeg) > 10.f && SteerInput * BetaDeg > 0.f;   // steering into a slide
+
+	// Steering: the lock the tyres can actually use at this speed (about 1.6 g of cornering plus a
+	// little for the tyres' slip), so a tap at 150 km/h is a lane change, not a spin. Counter-steering
+	// into a slide (or drifting on the handbrake) opens the lock up so the slide can be held and caught.
+	const float Wb = FMath::Max(Spec->Wheelbase, 150.f);
+	const float GripSteer = FMath::RadiansToDegrees(FMath::Atan(1.6f * Gravity * Wb / FMath::Max(Speed * Speed, 1.f))) + 1.5f;
+	float MaxSteer = FMath::Clamp(GripSteer, 2.5f, 36.f);
+	if (bDrifting || bCounter) { MaxSteer = FMath::Max(MaxSteer, FMath::Min(FMath::Abs(BetaDeg) + 10.f, 32.f)); }
+	const float SteerRate = FMath::Lerp(150.f, 45.f, FMath::Clamp(SpeedKmh / 140.f, 0.f, 1.f)) * ((bDrifting || bCounter) ? 2.5f : 1.f);
+	SteerAngle = FMath::FInterpConstantTo(SteerAngle, (bDriven ? SteerInput : 0.f) * MaxSteer, Dt, SteerRate);
 
 	// Drive and brake demand.
 	float Drive = 0.f;       // -1..1 of the available drive force
@@ -755,11 +778,19 @@ void AHeistVehicle::UpdateDriving(float Dt)
 		const float Vs = FVector::DotProduct(V, WSide);
 
 		const bool bRear = !bFront;
-		float Mu = GripBase;
-		float MuLat = Mu * ((bHand && bRear && bDriven) ? 0.35f : 1.f);
-		// Lateral: slip angle -> force, saturating at about 8 degrees.
+		// Tyres: grip falls a little as the load on a tyre rises (weight transfer cannot glue the outside
+		// tyres down), the rears hold slightly more than the fronts (stable at speed: the car pushes wide
+		// before the tail steps out), and the handbrake breaks the rears loose for a drift.
+		const float StaticLoad = Mass * Gravity * 0.25f;
+		float Mu = GripBase * FMath::Clamp(1.f - 0.12f * (Load / StaticLoad - 1.f), 0.8f, 1.1f);
+		float MuLat = Mu * (bRear ? 1.1f : 1.f);
+		if (bHand && bRear && bDriven) { MuLat *= 0.45f; }
+		// Lateral: slip angle -> force. Rises to its peak at ~7 degrees, then eases off to 80 % as the tyre
+		// slides (a real tyre's curve): past the limit the car slides progressively instead of snapping.
 		const float Alpha = FMath::Atan2(Vs, FMath::Abs(Vf) + 150.f);
-		float Fy = -MuLat * Load * FMath::Clamp(Alpha / 0.14f, -1.f, 1.f);
+		const float X = FMath::Abs(Alpha) / 0.12f;
+		const float Curve = X <= 1.f ? X * (2.f - X) : FMath::Max(0.8f, 1.f - 0.1f * (X - 1.f));
+		float Fy = -FMath::Sign(Alpha) * MuLat * Load * Curve;
 		// Longitudinal: drive, brakes, rolling resistance, parking hold.
 		float Fx = 0.f;
 		const bool bDrivenWheel = Spec->Drive == EHeistDrive::AWD || (Spec->Drive == EHeistDrive::FWD ? bFront : bRear);
@@ -773,6 +804,17 @@ void AHeistVehicle::UpdateDriving(float Dt)
 		const float Total = FMath::Sqrt(Fx * Fx + Fy * Fy);
 		if (Total > Limit && Total > 0.f) { Fx *= Limit / Total; Fy *= Limit / Total; }
 		Box->AddForceAtLocation(WFwd * Fx + WSide * Fy, Contact);
+	}
+
+	// Stability assist (like ESC): above town speeds, damp yaw the steering did not ask for, so the tail
+	// does not swing out on its own. It eases right off for a handbrake drift so that can be held.
+	if (bDriven && SpeedKmh > 35.f && WheelsGrounded() >= 3)
+	{
+		const float WantYaw = Speed * FMath::Tan(FMath::DegreesToRadians(SteerAngle)) / Wb;
+		const float Err = YawRate - WantYaw;
+		const float Strength = (bDrifting ? 0.1f : (bCounter ? 0.35f : 0.7f)) * FMath::Clamp((SpeedKmh - 35.f) / 40.f, 0.f, 1.f);
+		const float Izz = Mass * (Spec->Length * Spec->Length + Spec->Width * Spec->Width) / 12.f;     // kg cm^2
+		Box->AddTorqueInRadians(-Up * Err * Izz * Strength * 12.f);
 	}
 
 	// Aerodynamic drag sets the top speed for the power; supercars get a little downforce.
@@ -874,10 +916,15 @@ void AHeistVehicle::NotifyHit(UPrimitiveComponent* MyComp, AActor* Other, UPrimi
 #if !UE_BUILD_SHIPPING
 int32 AHeistVehicle::DevWheelsOnGround() const
 {
+	return WheelsGrounded();
+}
+#endif
+
+int32 AHeistVehicle::WheelsGrounded() const
+{
 	int32 N = 0;
 	for (const FWheelState& W : WheelStates) { N += W.bGrounded ? 1 : 0; }
 	return N;
 }
-#endif
 
 #undef LOCTEXT_NAMESPACE

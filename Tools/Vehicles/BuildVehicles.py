@@ -1004,7 +1004,12 @@ def export(obj):
     bpy.context.view_layer.objects.active = obj
     me = obj.data
     if "Col" in me.color_attributes:
+        # Only "Col" may go out: glTF writes every colour attribute, Unreal reads COLOR_0 only, and a
+        # stray white attribute first made every tyre, seat and trim piece import white.
+        for ca in [c for c in me.color_attributes if c.name != "Col"]:
+            me.color_attributes.remove(ca)
         me.color_attributes.active_color = me.color_attributes["Col"]
+        me.color_attributes.render_color_index = me.color_attributes.find("Col")
     kw = dict(filepath=os.path.join(MESH_DIR, obj.name + ".glb"), export_format="GLB", use_selection=True, export_apply=True,
               export_yup=True, export_materials="EXPORT", export_normals=True, export_texcoords=True,
               export_tangents=False, export_animations=False, export_cameras=False, export_lights=False)

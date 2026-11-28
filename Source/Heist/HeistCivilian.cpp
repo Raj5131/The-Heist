@@ -97,7 +97,7 @@ void AHeistCivilian::Tick(float DeltaSeconds)
 			const FTransform Stand = V->GetDoorStandTransform();
 			SetActorLocationAndRotation(Stand.GetLocation() + FVector(0.f, 0.f, GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 2.f), FRotator(0.f, Stand.Rotator().Yaw, 0.f));
 			// Out from the door and along the car, whichever way leads away from the thief.
-			const FVector Out = Stand.GetRotation().GetForwardVector().GetSafeNormal2D();
+			const FVector Out = V->GetDoorOutward();
 			FVector Along = V->GetActorForwardVector().GetSafeNormal2D();
 			if (Threat.IsValid() && FVector::DotProduct(Along, Threat->GetActorLocation() - Stand.GetLocation()) > 0.f) { Along = -Along; }
 			FleeDir = (Along * 1.0f + Out * 0.45f).GetSafeNormal2D();

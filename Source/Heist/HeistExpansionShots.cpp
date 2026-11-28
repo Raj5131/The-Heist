@@ -133,8 +133,8 @@ void AHeistWorldGameMode::AddExpansionShots(TSharedRef<HeistDevShots::FSequence>
 			AHeistPlayerCharacter* C = Char();
 			if (!V || !C) { return; }
 			const FTransform Stand = V->GetDoorStandTransform();
-			const FVector Back = Stand.GetRotation().GetForwardVector() * 60.f;      // a step further out from the door
-			const float Yaw = Stand.Rotator().Yaw + 180.f;                            // facing the car
+			const FVector Back = V->GetDoorOutward() * 60.f;      // a step further out from the door
+			const float Yaw = V->GetDoorOutward().Rotation().Yaw + 180.f;            // facing the car
 			C->TeleportTo(Stand.GetLocation() + Back + FVector(0, 0, 95.f), FRotator(0.f, Yaw, 0.f));
 			if (PC()) { PC()->SetControlRotation(FRotator(-12.f, Yaw - 35.f, 0.f)); }
 		};
@@ -219,6 +219,17 @@ void AHeistWorldGameMode::AddExpansionShots(TSharedRef<HeistDevShots::FSequence>
 		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(0.f, 0.f, true); } })
 		.WaitUntil([PC]() { const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr; return V && V->GetSpeedKmh() < 1.f; }, 6.f)
 		.Wait(0.5f)
+		.Do([PC, Char]()
+		{
+			// The S-turn can leave the driver's door against the median (a palm tree): slide clear first.
+			AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr;
+			if (V && Char() && !Char()->CanExitVehicle())
+			{
+				V->SetActorLocation(V->GetActorLocation() + V->GetActorRightVector() * 300.f, false, nullptr, ETeleportType::ResetPhysics);
+				UE_LOG(LogTemp, Display, TEXT("HeistShots: drive door blocked; moved the car 3 m right"));
+			}
+		})
+		.Wait(0.5f)
 		.Do([PC]() { if (PC()) { PC()->DevClearDriveInput(); UE_LOG(LogTemp, Display, TEXT("HeistShots: drive exit started=%d"), PC()->ExitVehicle()); } })
 		.Wait(0.6f).Shot(TEXT("HeistDrive_9_Exit_a"))
 		.Wait(0.8f).Shot(TEXT("HeistDrive_9_Exit_b"))
@@ -247,7 +258,8 @@ void AHeistWorldGameMode::AddExpansionShots(TSharedRef<HeistDevShots::FSequence>
 			}
 		})
 		.Do([PC]() { if (const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr) { UE_LOG(LogTemp, Display, TEXT("HeistShots: drive hypercar after 5 s: %.0f km/h"), V->GetSpeedKmh()); } })
-		.Shot(TEXT("HeistDrive_11_Hypercar"))
+		.Shot(TEXT("HeistDrive_11_Hypercar"));
+		Seq->Wait(0.f)
 		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(-1.f, 0.f, false); } })
 		.WaitUntil([PC]() { const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr; return V && V->GetSpeedKmh() < 1.f; }, 12.f)
 		.Do([PC]() { if (PC()) { PC()->DevClearDriveInput(); PC()->ExitVehicle(); } })
@@ -321,8 +333,8 @@ void AHeistWorldGameMode::AddExpansionShots(TSharedRef<HeistDevShots::FSequence>
 			if (AHeistVehicle* V = Car->Get())
 			{
 				const FTransform Stand = V->GetDoorStandTransform();
-				C->TeleportTo(Stand.GetLocation() + Stand.GetRotation().GetForwardVector() * 60.f + FVector(0, 0, 95.f), FRotator(0.f, Stand.Rotator().Yaw + 180.f, 0.f));
-				if (PC()) { PC()->SetControlRotation(FRotator(-12.f, Stand.Rotator().Yaw + 145.f, 0.f)); }
+				C->TeleportTo(Stand.GetLocation() + V->GetDoorOutward() * 60.f + FVector(0, 0, 95.f), FRotator(0.f, V->GetDoorOutward().Rotation().Yaw + 180.f, 0.f));
+				if (PC()) { PC()->SetControlRotation(FRotator(-12.f, V->GetDoorOutward().Rotation().Yaw + 145.f, 0.f)); }
 				UE_LOG(LogTemp, Display, TEXT("HeistShots: traffic stealing a stopped %s %.0f m away"), V->GetSpec() ? *V->GetSpec()->DisplayName() : TEXT("car"), Best / 100.f);
 			}
 		})
@@ -410,7 +422,7 @@ void AHeistWorldGameMode::AddExpansionShots(TSharedRef<HeistDevShots::FSequence>
 			if (AHeistPlayerCharacter* C = Char())
 			{
 				const FTransform Stand = V->GetDoorStandTransform();
-				C->TeleportTo(Stand.GetLocation() + FVector(0, 0, 140.f), FRotator(0.f, Stand.Rotator().Yaw + 180.f, 0.f));
+				C->TeleportTo(Stand.GetLocation() + FVector(0, 0, 140.f), FRotator(0.f, V->GetDoorOutward().Rotation().Yaw + 180.f, 0.f));
 			}
 		})
 		.Wait(0.5f).WaitUntil(Streamed, 30.f).Wait(0.5f)
@@ -438,7 +450,60 @@ void AHeistWorldGameMode::AddExpansionShots(TSharedRef<HeistDevShots::FSequence>
 			UE_LOG(LogTemp, Display, TEXT("HeistShots: interstate driving on the deck %.0f km/h at height %.1f m, wheels on ground %d"), V ? V->GetSpeedKmh() : -1.f,
 				V ? V->GetActorLocation().Z / 100.f : 0.f, V ? V->DevWheelsOnGround() : -1);
 		})
-		.Shot(TEXT("HeistI9_Driving"))
+		.Shot(TEXT("HeistI9_Driving"));
+		// Handling at speed on the long, straight deck: a short steering tap and a lane change (the car must not snap sideways), then
+		// a handbrake turn (the tail must come round and the car keep moving). Body slip = how sideways
+		// the car moves, in degrees.
+		auto Slip = [](const AHeistVehicle* V)
+		{
+			const FVector Vel = V->GetVelocity();
+			const float Fw = FVector::DotProduct(Vel, V->GetActorForwardVector());
+			const float Sd = FVector::DotProduct(Vel, V->GetActorRightVector());
+			return Vel.Size() > 300.f ? FMath::RadiansToDegrees(FMath::Atan2(Sd, FMath::Abs(Fw))) : 0.f;
+		};
+		TSharedRef<TArray<float>> H = MakeShared<TArray<float>>();      // max |slip|, start yaw, start speed
+		auto Measure = [PC, H, Slip](const TCHAR* What)
+		{
+			return [PC, H, Slip, What]()
+			{
+				const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr;
+				if (!V || H->Num() < 3) { return; }
+				UE_LOG(LogTemp, Display, TEXT("HeistShots: handling %s from %.0f km/h: max body slip %.1f deg, heading change %.0f deg, now %.0f km/h"),
+					What, (*H)[2], (*H)[0], FMath::FindDeltaAngleDegrees((*H)[1], V->GetActorRotation().Yaw), V->GetSpeedKmh());
+			};
+		};
+		auto StartH = [PC, H]() { const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr; H->Reset(); if (V) { H->Add(0.f); H->Add(V->GetActorRotation().Yaw); H->Add(V->GetSpeedKmh()); } };
+		auto TrackSlip = [PC, H, Slip]() { const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr; if (V && H->Num() == 3) { (*H)[0] = FMath::Max((*H)[0], FMath::Abs(Slip(V))); } };
+		Seq->Do([PC]() { if (PC()) { PC()->DevSetDriveInput(0.4f, 0.f, false); } })
+		.Do(StartH)
+		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(0.4f, 1.f, false); } })
+		.Repeat(0.2f, TrackSlip)
+		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(0.4f, -1.f, false); } })
+		.Repeat(0.2f, TrackSlip)
+		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(0.4f, 0.f, false); } })
+		.Repeat(1.0f, TrackSlip)
+		.Do(Measure(TEXT("full-lock flick right-left 0.2 + 0.2 s")))
+		.Shot(TEXT("HeistI9_Flick"))
+		.Do(StartH)
+		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(0.4f, -0.5f, false); } })
+		.Repeat(0.4f, TrackSlip)
+		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(0.4f, 0.5f, false); } })
+		.Repeat(0.4f, TrackSlip)
+		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(0.4f, 0.f, false); } })
+		.Repeat(1.0f, TrackSlip)
+		.Do(Measure(TEXT("lane change")))
+		// Down to ~70 km/h, then the handbrake with the wheel turned.
+		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(-1.f, 0.f, false); } })
+		.WaitUntil([PC]() { const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr; return !V || V->GetSpeedKmh() < 75.f; }, 10.f)
+		.Do(StartH)
+		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(0.3f, 1.f, true); } })
+		.Repeat(0.6f, TrackSlip)
+		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(0.6f, -0.4f, false); } })
+		.Repeat(0.4f, TrackSlip)
+		.Shot(TEXT("HeistI9_Drift"))
+		.Repeat(1.0f, TrackSlip)
+		.Do(Measure(TEXT("handbrake turn")));
+		Seq->Wait(0.f)
 		.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(-1.f, 0.f, false); } })
 		.WaitUntil([PC]() { const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr; return V && V->GetSpeedKmh() < 1.f; }, 10.f)
 		.Do([PC]() { if (PC()) { PC()->DevClearDriveInput(); } })

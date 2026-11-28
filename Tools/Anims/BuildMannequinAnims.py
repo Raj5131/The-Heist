@@ -347,7 +347,9 @@ def swim_forward(t):
     breath = ss(0.10, 0.26, t) * (1.0 - ss(0.40, 0.56, t))
     turn = qaxis(SWIM_DIR, math.radians(48.0) * ROLL_LEFT_DOWN * breath)
     pose = dict(pelvis_offset=offset, pelvis_rot=B,
-                rot={"neck_01": qmul(turn, lean(-14.0 + 6.0 * breath)), "head": lean(-6.0)}, leg={}, aim={}, arm={})
+                rot={"neck_01": qmul(turn, lean(-14.0 + 6.0 * breath)), "head": lean(-6.0),
+                     "spine_01": lean(3.0 * math.sin(6 * ph))},          # the hips pulse with the kick
+                leg={}, aim={}, arm={})
 
     def body(v):
         return qrot(B, v)
@@ -360,13 +362,19 @@ def swim_forward(t):
         pole = (sx * 0.8, -1.0, 0.25 if pull else -0.1)                   # the elbow stays toward the surface
         pose["arm"][s_] = (add(sh, body(rel)), body(norm(pole)))
         pose["aim"]["hand_" + s_] = hand_follow(s_)
-        # flutter kick from the hip: three beats per arm cycle, knee bending a little on the down-beat
+        # flutter kick from the hip, three beats per arm cycle per leg: the thigh swings ~15 degrees, the
+        # knee bends and lags behind it (the shin trails on the up-beat), then snaps straight on the
+        # down-beat with the toes pointed, so the legs whip rather than hang straight from the hips.
         hip = add(pel, body(sub(REF_POS["thigh_" + s_], REF_POS["pelvis"])))
-        k = math.sin(3 * ph + (0.0 if s_ == "l" else math.pi))
-        reach = (THIGH + SHIN) * (0.985 - 0.05 * max(0.0, k))
-        ank = add(hip, body((sx * 3.0, 15.0 * k + 4.0, -reach)))
+        a = 3 * ph + (0.0 if s_ == "l" else math.pi)
+        th = math.radians(15.0 * math.sin(a))                              # + : thigh toward the bottom
+        knee_bend = math.radians(14.0 + 26.0 * max(0.0, math.sin(a - 1.9)) ** 1.5)
+        d1 = (0.0, math.sin(th), -math.cos(th))
+        d2 = (0.0, math.sin(th - knee_bend), -math.cos(th - knee_bend))   # the heel lifts toward the surface
+        knee = add(hip, body(mul(d1, THIGH)))
+        ank = add(knee, body(add(mul(d2, SHIN), (sx * 2.5, 0.0, 0.0))))
         pose["leg"][s_] = (ank, body((0.0, 1.0, 0.0)))
-        pose["aim"]["foot_" + s_] = ("ball_" + s_, body(norm((sx * 0.08, 0.30 + 0.15 * k, -1.0))))   # toes pointed
+        pose["aim"]["foot_" + s_] = ("ball_" + s_, body(norm((sx * 0.08, 0.10 + 0.25 * math.sin(a - 0.6), -1.0))))   # toes pointed, ankles loose
     return pose
 
 
@@ -425,96 +433,104 @@ def lerpv(a, b, t):
     return tuple(x + (y - x) * t for x, y in zip(a, b))
 
 
-# Getting out through the driver's door (on the left). The mesh origin stays where it is when seated;
-# the clip carries the whole movement: hands to the door frame and seat, the hips swivel toward the
-# door as the left leg goes out over the sill and down to the ground, the right leg follows, the body
-# slides off the seat with the head ducked under the roof line, lands on both feet and straightens up,
-# turned to face away from the car. EXIT_END is where the feet end up (component space, from the
-# seated origin): out to the left, and down to the road (the seat's floor is above the road).
+# Where the get-out clip puts the feet (component space, from the seated mesh origin): out to the
+# left, and down to the road (the seat's floor is above the road). HeistVehicles::ExitClipEnd.
 EXIT_END = dict(drive=(104.0, 2.0, -51.0), low=(111.0, 2.0, -40.0))
-EXIT_TURN = -82.0
 
 
 def lean_about(deg, Y):
     return qaxis(qrot(Y, LEFT), math.radians(deg) * LEAN_SIGN)
 
 
-def car_exit_pose(kind, t):
+# Getting in, the way people actually do it: standing in the gap between the open door and the car,
+# facing along the car, the left hand takes the door frame and the inner (right) leg swings in over the
+# sill with the right arm reaching for the wheel; the hips follow onto the seat edge with the head ducked
+# under the roof, the body turns square to the wheel, and last the outer (left) leg is lifted in.
+# The hips stay about seat height throughout (a car seat is at standing hip height): no crouching.
+# Getting out is the same movement backwards (outer leg out first, body out, inner leg last).
+ENTER_TURN = -10.0          # facing at the door (EXIT_TURN for the get-out clip); HeistVehicles::ExitClipTurn
+REACH_REPORT = {}
+
+
+def car_enter_pose(kind, t):
     k = SIT[kind]
     end = EXIT_END[kind]
     pel = REF_POS["pelvis"]
     seat_pel = (0.0, pel[1] + k["back"], pel[2] + k["drop"])
-    yaw = -74.0 * ss(0.06, 0.46, t) + (EXIT_TURN + 74.0) * ss(0.78, 1.0, t)
-    Y = qaxis(UP, math.radians(yaw))
-    Yend = qaxis(UP, math.radians(EXIT_TURN))
-    stand_pel = add(end, qrot(Yend, (0.0, pel[1] - 2.0, pel[2])))
-    # the hips: swivel on the seat, slide to its edge, out over the feet (knees soak up the drop), stand
-    hips = spline([(0.00, seat_pel), (0.10, seat_pel), (0.46, (18.0, seat_pel[1] + 4.0, seat_pel[2] + 1.5)),
-                   (0.66, (52.0, 3.0, stand_pel[2] - 9.0)), (0.82, (end[0] - 8.0, 2.0, stand_pel[2] - 6.0)), (1.00, stand_pel)], t)
-    # torso: seat recline -> upright -> ducked forward under the roof -> upright
-    torso = spline([(0.0, (-k["recline"],)), (0.12, (-k["recline"],)), (0.45, (6.0,)), (0.62, (24.0,)), (0.76, (20.0,)), (0.92, (4.0,)), (1.0, (0.0,))], t)[0]
-    pose = dict(pelvis_offset=sub(hips, pel), pelvis_rot=Y,
-                rot={"spine_01": lean_about(torso * 0.55, Y), "spine_03": lean_about(torso * 0.45, Y),
-                     "neck_01": lean_about(8.0 * math.sin(math.pi * ss(0.45, 0.88, t)) - 2.0 * (1 - ss(0.0, 0.3, t)), Y),
-                     "head": lean_about(2.0, Y)},
-                leg={}, aim={}, arm={})
+    Y0 = qaxis(UP, math.radians(ENTER_TURN))
+    stand_pel = add(end, qrot(Y0, (0.0, pel[1] - 2.0, pel[2])))
     ground = end[2] + REF_POS["foot_l"][2]               # ankle height above the road
     heel_z = pel[2] + k["drop"] + k["heel_down"]
     heel_y = pel[1] + k["back"] + k["heel_fwd"]
+    sill_z = heel_z + 20.0
+    # facing: along the car, a little toward the cabin while ducking in, then square to the wheel
+    yaw = spline([(0.0, (ENTER_TURN,)), (0.20, (ENTER_TURN,)), (0.48, (14.0,)), (0.66, (10.0,)), (0.86, (0.0,)), (1.0, (0.0,))], t)[0]
+    Y = qaxis(UP, math.radians(yaw))
+    # hips: weight onto the left leg, toward the opening, over the seat edge, onto the seat
+    hips = spline([(0.00, stand_pel), (0.12, add(stand_pel, (3.0, 0.0, -1.0))),
+                   (0.36, (stand_pel[0] - 26.0, stand_pel[1] + 2.0, stand_pel[2] - 3.0)),
+                   (0.56, (40.0, seat_pel[1] + 4.0, seat_pel[2] + 3.0)),
+                   (0.74, (10.0, seat_pel[1] + 1.0, seat_pel[2] + 1.0)), (1.00, seat_pel)], t)
+    # torso: upright -> ducked forward under the roof line -> back into the seat
+    torso = spline([(0.0, (0.0,)), (0.18, (5.0,)), (0.42, (24.0,)), (0.60, (22.0,)), (0.80, (6.0,)), (1.0, (-k["recline"],))], t)[0]
+    duck = math.sin(math.pi * ss(0.25, 0.80, t))
+    pose = dict(pelvis_offset=sub(hips, pel), pelvis_rot=Y,
+                rot={"spine_01": lean_about(torso * 0.55, Y), "spine_03": lean_about(torso * 0.45, Y),
+                     "neck_01": lean_about(14.0 * duck + 4.0 * (1 - ss(0.0, 0.3, t)) * 0.0, Y),
+                     "head": lean_about(4.0 * duck + 2.0 * ss(0.8, 1.0, t), Y)},
+                leg={}, aim={}, arm={})
 
     def stance(side):
         f = REF_POS["foot_" + side]
-        return add((end[0], end[1], 0.0), qrot(Yend, (f[0], f[1], ground)))
-    feet = {}
-    # left foot: lifted over the sill, planted outside, one settling step at the end
-    lf_seat = (15.0, heel_y, heel_z)
-    lf_out = (end[0] - 26.0, end[1] + 22.0, ground)
-    feet["l"] = spline([(0.0, lf_seat), (0.08, lf_seat), (0.22, (40.0, heel_y - 6.0, heel_z + 16.0)),
-                        (0.34, (lf_out[0] - 6.0, lf_out[1] + 4.0, ground + 12.0)), (0.42, lf_out), (0.80, lf_out)], t)
-    if t > 0.80:
-        u = ss(0.80, 0.94, t)
-        feet["l"] = add(lerpv(lf_out, stance("l"), u), (0.0, 0.0, 7.0 * math.sin(math.pi * u)))
-    # right foot: follows once the hips have turned, then steps in beside the left
-    rf_seat = (-15.0, heel_y, heel_z)
-    rf_out = (end[0] - 34.0, end[1] - 14.0, ground)
-    feet["r"] = spline([(0.0, rf_seat), (0.30, rf_seat), (0.42, (20.0, heel_y - 10.0, heel_z + 14.0)),
-                        (0.54, (rf_out[0] - 10.0, rf_out[1], ground + 14.0)), (0.62, rf_out), (0.86, rf_out)], t)
-    if t > 0.86:
-        u = ss(0.86, 1.0, t)
-        feet["r"] = add(lerpv(rf_out, stance("r"), u), (0.0, 0.0, 6.0 * math.sin(math.pi * u)))
+        return add((end[0], end[1], 0.0), qrot(Y0, (f[0], f[1], ground)))
+    rs, ls = stance("r"), stance("l")
+    # right (inner) leg: knee up, swung over the sill into the footwell, then to the pedals
+    feet = {
+        "r": spline([(0.00, rs), (0.10, rs), (0.20, (rs[0] - 6.0, rs[1] + 12.0, ground + 24.0)),
+                     (0.30, (66.0, heel_y - 8.0, sill_z + 8.0)), (0.42, (26.0, heel_y - 6.0, heel_z + 2.0)),
+                     (0.50, (22.0, heel_y - 6.0, heel_z)), (0.80, (14.0, heel_y - 4.0, heel_z)), (1.00, (-15.0, heel_y, heel_z))], t),
+        # left (outer) leg: stays planted while the body goes in, a small step toward the car, then lifted in last
+        "l": spline([(0.00, ls), (0.28, ls), (0.38, (ls[0] - 26.0, ls[1] + 4.0, ground)), (0.46, (ls[0] - 26.0, ls[1] + 4.0, ground)),
+                     (0.56, (ls[0] - 34.0, heel_y - 16.0, ground + 34.0)), (0.68, (58.0, heel_y - 8.0, sill_z + 10.0)),
+                     (0.84, (20.0, heel_y - 2.0, heel_z + 4.0)), (1.00, (15.0, heel_y, heel_z))], t),
+    }
+    lift = {"r": math.sin(math.pi * ss(0.10, 0.50, t)), "l": math.sin(math.pi * ss(0.46, 0.92, t))}
     for s_, sx in (("l", 1), ("r", -1)):
-        pose["leg"][s_] = (feet[s_], qrot(Y, norm((sx * 0.2, 1.0, 0.3))))
-        pose["aim"]["foot_" + s_] = ("ball_" + s_, qrot(Y, norm((sx * 0.05, 0.95, -0.25 * (1 - ss(0.3, 0.6, t))))))
-    # hands: left from the wheel to the door frame (pull), right from the wheel to the seat (push), then free
+        pose["leg"][s_] = (feet[s_], qrot(Y, norm((sx * 0.25, 1.0, 0.3 + 1.2 * lift[s_]))))     # knee up and forward when lifting
+        pose["aim"]["foot_" + s_] = ("ball_" + s_, qrot(Y, norm((sx * 0.05, 0.95, -0.25 - 0.5 * lift[s_]))))
+        hip = add(hips, qrot(Y, sub(REF_POS["thigh_" + s_], pel)))
+        r = length(sub(feet[s_], hip)) / (THIGH + SHIN)
+        REACH_REPORT[(kind, s_)] = max(REACH_REPORT.get((kind, s_), (0.0, 0.0)), (r, t))
+    # hands: left to the door frame and holds it while ducking in, then to the wheel;
+    # right swings in with the right leg (to the wheel rim) and stays there
     wheel_l = (19.0, pel[1] + k["back"] + k["hand_fwd"], pel[2] + k["drop"] + k["hand_up"])
     wheel_r = (-19.0, pel[1] + k["back"] + k["hand_fwd"], pel[2] + k["drop"] + k["hand_up"])
-    frame = (70.0, pel[1] + 26.0, seat_pel[2] + 52.0)
-    bolster = (8.0, pel[1] - 10.0, seat_pel[2] + 6.0)
-    hang_l = add(hips, qrot(Y, (22.0, 6.0, -14.0)))
-    hang_r = add(hips, qrot(Y, (-22.0, 6.0, -14.0)))
-    hl = lerpv(lerpv(wheel_l, frame, ss(0.04, 0.24, t)), hang_l, ss(0.70, 0.92, t))
-    hr = lerpv(lerpv(wheel_r, bolster, ss(0.12, 0.34, t)), hang_r, ss(0.58, 0.82, t))
+    frame = (74.0, pel[1] + 30.0, seat_pel[2] + 56.0)
+    hang_l = add(stand_pel, qrot(Y0, (22.0, 4.0, -14.0)))
+    hang_r = add(stand_pel, qrot(Y0, (-22.0, 4.0, -14.0)))
+    hl = lerpv(lerpv(hang_l, frame, ss(0.02, 0.20, t)), wheel_l, ss(0.70, 0.92, t))
+    hr = lerpv(hang_r, wheel_r, ss(0.14, 0.44, t))
     pose["arm"]["l"] = (hl, qrot(Y, norm((1.0, -0.5, -0.45))))
-    pose["arm"]["r"] = (hr, qrot(Y, norm((-1.0, -0.6, -0.3))))
+    pose["arm"]["r"] = (hr, qrot(Y, norm((-1.0, -0.4, -0.5))))
     pose["aim"]["hand_l"] = hand_follow("l")
     pose["aim"]["hand_r"] = hand_follow("r")
     return pose
 
 
 def car_exit(t):
-    return car_exit_pose("drive", t)
+    return car_enter_pose("drive", 1.0 - t)
 
 
 def car_exit_low(t):
-    return car_exit_pose("low", t)
+    return car_enter_pose("low", 1.0 - t)
 
 
 def car_enter(t):
-    return car_exit_pose("drive", 1.0 - t)
+    return car_enter_pose("drive", t)
 
 
 def car_enter_low(t):
-    return car_exit_pose("low", 1.0 - t)
+    return car_enter_pose("low", t)
 
 
 def reach_door(t):
@@ -598,11 +614,13 @@ for name, fn, frames in CLIPS:
     log("%s: %d frames, %d bone tracks" % (name, frames, len(bones)))
 # Where the pelvis ends up when seated (component space): the game puts it on the seat's hip point.
 for kind in ("drive", "low"):
-    _o, _pp = solve(car_exit_pose(kind, 1.0))
+    _o, _pp = solve(car_exit(1.0) if kind == "drive" else car_exit_low(1.0))
     log("EXIT %s end pelvis %.1f %.1f %.1f feet l %s r %s" % (kind, _pp["pelvis"][0], _pp["pelvis"][1], _pp["pelvis"][2],
         tuple(round(c, 1) for c in _pp["foot_l"]), tuple(round(c, 1) for c in _pp["foot_r"])))
     _o, _pp = solve(sit_pose(kind))
     log("SIT %s pelvis %.1f %.1f %.1f" % (kind, _pp["pelvis"][0], _pp["pelvis"][1], _pp["pelvis"][2]))
+for _k, (_r, _t) in sorted(REACH_REPORT.items()):
+    log("REACH %s leg %s: max hip-ankle %.2f of leg length at t=%.2f (get-in)" % (_k[0], _k[1], _r, _t))
 log("ANIMS_DONE")
 # Sanity check of the swim poses (component space: +Y forward, +Z up).
 for _t in (0.0, 0.25, 0.5, 0.75):

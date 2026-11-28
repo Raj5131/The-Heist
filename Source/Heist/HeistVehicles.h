@@ -71,7 +71,7 @@ namespace HeistVehicles
 	 * few centimetres by which a given car differs (Tools/Anims/BuildMannequinAnims.py, EXIT_END).
 	 */
 	inline FVector ExitClipEnd(bool bLow) { return bLow ? FVector(111.f, 2.f, -40.f) : FVector(104.f, 2.f, -51.f); }
-	constexpr float ExitClipTurn = -82.f;     // degrees of yaw at the end of the get-out clip
+	constexpr float ExitClipTurn = -10.f;     // yaw at the door: start of the get-in clip, end of the get-out clip (ENTER_TURN)
 	constexpr float ExitSeconds = 2.2f;
 	inline const TCHAR* ExitClip(bool bLow) { return bLow ? TEXT("A_Heist_CarExitLow") : TEXT("A_Heist_CarExit"); }
 	inline const TCHAR* EnterClip(bool bLow) { return bLow ? TEXT("A_Heist_CarEnterLow") : TEXT("A_Heist_CarEnter"); }
@@ -142,6 +142,8 @@ public:
 	FName NpcBody;
 	/** Where a person's feet go to stand outside the driver's door (world), facing away from the car. */
 	FTransform GetDoorStandTransform() const;
+	/** Level direction out of the driver's door, away from the car (the stand transform faces along the car). */
+	FVector GetDoorOutward() const;
 	/** World transform of the mannequin's mesh origin while seated (the seated clip puts the hips on the seat). */
 	FTransform GetSeatedMeshTransform() const;
 	/** Mesh origin along the get-out path, T 0 (seated) .. 1 (standing by the door). Reverse for getting in. */
@@ -196,6 +198,7 @@ protected:
 	void UpdateTickNeed();
 	void UpdateDriving(float Dt);
 	void UpdateWheelVisuals(float Dt);
+	int32 WheelsGrounded() const;
 	void StartSimulating();
 	void StopSimulating();
 	void PullDriverOut(AHeistPlayerController* PC);
@@ -218,6 +221,7 @@ protected:
 	float SteerInput = 0.f;     // -1 left .. 1 right
 	bool bHandbrake = false;
 	float SteerAngle = 0.f;     // degrees, smoothed
+	float DriftTime = 0.f;      // seconds of drift handling left (handbrake pulled at speed)
 	bool bSimulating = false;
 	float RestTime = 0.f;
 	float UpsideDownTime = 0.f;

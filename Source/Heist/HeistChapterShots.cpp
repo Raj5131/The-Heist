@@ -170,7 +170,7 @@ void AHeistWorldGameMode::AddChapterShots(TSharedRef<HeistDevShots::FSequence> S
 			if (APawn* P = Pawn())
 			{
 				const FTransform Stand = V->GetDoorStandTransform();
-				P->TeleportTo(Stand.GetLocation() + FVector(0, 0, 100.f), FRotator(0.f, Stand.Rotator().Yaw + 180.f, 0.f));
+				P->TeleportTo(Stand.GetLocation() + FVector(0, 0, 100.f), FRotator(0.f, V->GetDoorOutward().Rotation().Yaw + 180.f, 0.f));
 			}
 		})
 		.Wait(1.0f)
