@@ -12,6 +12,19 @@ Read this first, then `DEVELOPMENT_PROGRESS.md` only for detail. Delete this fil
   section (it used to stop at the first comma). `people -HeistSwimOnly` = just swimming, water hidden.
 - `Docs/OVERNIGHT.md` is the overnight log (what ran when); can be deleted after reading.
 
+## Play-test fixes (branch `playtest-fixes`, cut from `chapters-4-5`)
+- **Highway ramps**: the ramp surface faced down, so physics only met the seams between pieces (walls),
+  and ramps reached the deck 0.5 m low into its edge barrier. Now one continuous upward-facing strip,
+  ~7% climb (9% max), level before it slides onto the deck through a gap in the barrier; turn-ins from the
+  cross streets (kerb cut, sloped apron, arrows), Calusa Blvd's median opened at both ramps, street lights
+  moved off the ramps (`Interstate.py`, `interstate_kit.py`, `BuildCity.py`). Check: `quickshots.sh ramps`
+  drives a real car up all four ramps (all pass, with and without traffic).
+- **Admin garage**: B (dev builds) opens every car by class; pick one and it's parked in front of you (lands
+  you by its door if flying). Check: `quickshots.sh garage`.
+- **Delete save**: DELETE SAVE on the slots page (or Del) asks first, then deletes. Check:
+  `Tools/Test/quicktitle.sh` (title only; `-HeistDeleteSlotB` deletes Slot B and the script puts it back).
+- Title page centred. Owner's Slot A save never touched (backup in `Saved/SaveGames/Backup_2026-11-28_playtest`).
+
 ## Done this session
 - **Swimming fixed.** The body lay flat but the legs hung straight down ("sitting, face down"): the
   animation blueprint's leg IK pulls the feet to the `ik_foot_*` bones, which our procedural clips never
