@@ -48,9 +48,12 @@ Cut from `cleanup-audit`. Details and rebuild steps: `Tools/Characters/README.md
 - Check: `Tools/Test/quickshots.sh people` (lineup, crowd, pulled-out driver, get in/out, swim).
 - **Not done / needs the owner**: MetaHumans for the main cast need an Epic sign-in (steps in
   `Tools/Characters/README.md`).
-- **Known**: the `chapters` check is timing-flaky on this machine. Different checks fail on each run,
-  with or without the crowd (with `-HeistNoPeds` it failed 14 at 55 fps). The car's suspension can
-  kick when a frame takes ~1 s (seen during screenshot captures).
+- `chapters` check: 41/42 on the last run. The one failure, "Sentinel: tail Harlan", is the area
+  trigger after a teleport and passes on other runs. The test now waits for Eli to be out of the car
+  (the realistic get-out takes 2.5 s; the old fixed 1.5 s wait broke Saltgrass). Earlier steps can
+  still fail at random: the teleports use fixed waits, and the camera can be left pointing straight down
+  after the tail.
+- Known: the car's suspension can kick when a frame takes ~1 s (seen during screenshot captures).
 
 ## Expansion 2 status and handoff
 

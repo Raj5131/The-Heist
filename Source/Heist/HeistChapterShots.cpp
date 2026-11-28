@@ -196,7 +196,10 @@ void AHeistWorldGameMode::AddChapterShots(TSharedRef<HeistDevShots::FSequence> S
 	};
 	auto GetOut = [Seq, PC]()
 	{
-		Seq->Wait(1.0f).Do([PC]() { if (PC()) { UE_LOG(LogTemp, Display, TEXT("HeistShots:   out of the car=%d"), PC()->ExitVehicle()); } }).Wait(1.5f);
+		// Getting out takes the door plus the 2.2 s clip: wait until Eli is on his feet.
+		Seq->Wait(1.0f).Do([PC]() { if (PC()) { UE_LOG(LogTemp, Display, TEXT("HeistShots:   out of the car=%d"), PC()->ExitVehicle()); } })
+		.WaitUntil([PC]() { const AHeistPlayerCharacter* C = PC() ? Cast<AHeistPlayerCharacter>(PC()->GetPawn()) : nullptr; return C && !C->IsInVehicle(); }, 6.f)
+		.Wait(0.5f);
 	};
 
 	const FVector AtJune = City(126.0, -5.0, 1.0), AtMara = City(-560.0, 276.0, 1.0), AtKenji = City(271.0, 7.0, 1.0), AtDominic = City(57.0, -5.0, 1.0);

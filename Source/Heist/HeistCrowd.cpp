@@ -13,13 +13,13 @@
 
 namespace
 {
-	constexpr float Curb = 16.f;
-	constexpr float SidewalkCentre = 175.f;   // from the kerb to the walking line (sidewalks are 3.5 m)
-	constexpr float LateralMax = 115.f;
-	constexpr float SpawnMin = 3500.f, SpawnMax = 10000.f, RecycleAt = 12000.f;
-	constexpr float NearRange = 6000.f;       // full-rate updates inside this
-	constexpr float ShadowRange = 3500.f;
-	constexpr float RunSpeed = 330.f;
+	constexpr float PedCurb = 16.f;
+	constexpr float PedSidewalkCentre = 175.f;   // from the kerb to the walking line (sidewalks are 3.5 m)
+	constexpr float PedLateralMax = 115.f;
+	constexpr float PedSpawnMin = 3500.f, PedSpawnMax = 10000.f, PedRecycleAt = 12000.f;
+	constexpr float PedNearRange = 6000.f;       // full-rate updates inside this
+	constexpr float PedShadowRange = 3500.f;
+	constexpr float PedRunSpeed = 330.f;
 }
 
 // ------------------------------------------------------------------ pedestrian actor
@@ -102,7 +102,7 @@ void UHeistCrowdSubsystem::Deinitialize()
 float UHeistCrowdSubsystem::SidewalkOffset(int32 Road) const
 {
 	const UHeistTrafficSubsystem* T = UHeistTrafficSubsystem::Get(this);
-	return T && T->GetRoads().IsValidIndex(Road) ? T->GetRoads()[Road].Width * 0.5f + Curb + SidewalkCentre : 800.f;
+	return T && T->GetRoads().IsValidIndex(Road) ? T->GetRoads()[Road].Width * 0.5f + PedCurb + PedSidewalkCentre : 800.f;
 }
 
 bool UHeistCrowdSubsystem::BuildLines()
@@ -186,8 +186,8 @@ bool UHeistCrowdSubsystem::Spawn(const FVector& Viewer, const FVector& ViewDir, 
 	if (!T || Lines.Num() == 0) { return false; }
 	const TArray<FHeistTrafficRoad>& Roads = T->GetRoads();
 	const FVector Centre = Near ? *Near : Viewer;
-	const float MinD = Near ? 300.f : (bAnywhere ? 1500.f : SpawnMin);
-	const float MaxD = Near ? 4000.f : SpawnMax;
+	const float MinD = Near ? 300.f : (bAnywhere ? 1500.f : PedSpawnMin);
+	const float MaxD = Near ? 4000.f : PedSpawnMax;
 	for (int32 Try = 0; Try < 16; ++Try)
 	{
 		FHeistWalker W;
@@ -200,8 +200,8 @@ bool UHeistCrowdSubsystem::Spawn(const FVector& Viewer, const FVector& ViewDir, 
 		W.S = FMath::Clamp(AlongC + Rng.FRandRange(-MaxD, MaxD), R.Lo + 300.f, R.Hi - 300.f);
 		W.Side = Rng.FRand() < 0.5f ? -1 : 1;
 		W.Dir = Rng.FRand() < 0.5f ? -1 : 1;
-		W.Lateral = W.LateralGoal = Rng.FRandRange(-LateralMax, LateralMax) * 0.8f;
-		W.Z = R.Z + Curb;
+		W.Lateral = W.LateralGoal = Rng.FRandRange(-PedLateralMax, PedLateralMax) * 0.8f;
+		W.Z = R.Z + PedCurb;
 		const FVector P = WorldAt(W);
 		const float D = FVector::Dist2D(P, Centre);
 		if (D < MinD || D > MaxD) { continue; }
@@ -215,7 +215,7 @@ bool UHeistCrowdSubsystem::Spawn(const FVector& Viewer, const FVector& ViewDir, 
 		FHitResult Hit;
 		FCollisionQueryParams Q(TEXT("HeistCrowdSpawn"), false);
 		if (!GetWorld()->LineTraceSingleByChannel(Hit, P + FVector(0, 0, 250.f), P - FVector(0, 0, 400.f), ECC_Visibility, Q)) { continue; }
-		if (FMath::Abs(Hit.ImpactPoint.Z - (R.Z + Curb)) > 80.f || Hit.ImpactNormal.Z < 0.8f) { continue; }
+		if (FMath::Abs(Hit.ImpactPoint.Z - (R.Z + PedCurb)) > 80.f || Hit.ImpactNormal.Z < 0.8f) { continue; }
 		W.Z = Hit.ImpactPoint.Z;
 		if (GetWorld()->OverlapAnyTestByChannel(FVector(P.X, P.Y, W.Z + 100.f), FQuat::Identity, ECC_WorldStatic, FCollisionShape::MakeCapsule(30.f, 60.f), Q)) { continue; }
 		AHeistPedestrian* A = TakeActor();
@@ -326,7 +326,7 @@ void UHeistCrowdSubsystem::UpdateWalker(FHeistWalker& W, float Dt, const FVector
 			// The side of the sidewalk away from him (along "away from the road" when that has room).
 			const float PLat = (R.bAlongX ? Player.Y : Player.X) - R.C;
 			const float PLatLocal = W.Side * PLat - SidewalkOffset(W.Road);
-			W.LateralGoal = PLatLocal > W.Lateral ? -LateralMax : LateralMax;
+			W.LateralGoal = PLatLocal > W.Lateral ? -PedLateralMax : PedLateralMax;
 			if (FMath::Abs(PLatLocal - W.Lateral) < 60.f) { Want *= 0.35f; }
 			if (W.ActTime > 0.5f) { ++DevDodges; W.ActTime = 0.f; }
 		}
@@ -334,7 +334,7 @@ void UHeistCrowdSubsystem::UpdateWalker(FHeistWalker& W, float Dt, const FVector
 		{
 			// Bumped: shuffle out of his capsule.
 			const float Push = (55.f - DP) * (W.Side * ((R.bAlongX ? ToP.Y : ToP.X) > 0.f ? -1.f : 1.f));
-			W.Lateral = FMath::Clamp(W.Lateral + Push, -LateralMax - 40.f, LateralMax + 40.f);
+			W.Lateral = FMath::Clamp(W.Lateral + Push, -PedLateralMax - 40.f, PedLateralMax + 40.f);
 		}
 	}
 	// A car coming at them fast (Eli driving onto the pavement): run.
@@ -348,7 +348,7 @@ void UHeistCrowdSubsystem::UpdateWalker(FHeistWalker& W, float Dt, const FVector
 		{
 			W.Act = FHeistWalker::EAct::Flee;
 			W.ActTime = 0.f;
-			W.LateralGoal = LateralMax + 40.f;      // toward the buildings
+			W.LateralGoal = PedLateralMax + 40.f;      // toward the buildings
 			if (FVector::DotProduct(V, FRotator(0.f, Heading, 0.f).Vector()) < 0.f) { W.Dir = int8(-W.Dir); W.Node = NextNode(W); }
 			++DevFlees;
 		}
@@ -364,7 +364,7 @@ void UHeistCrowdSubsystem::UpdateWalker(FHeistWalker& W, float Dt, const FVector
 			W.Act = FHeistWalker::EAct::Pause;
 			W.ActTime = 0.f;
 			W.ActLength = Rng.FRandRange(4.f, 11.f);
-			W.LateralGoal = LateralMax * 0.9f;                         // to the shop-front side
+			W.LateralGoal = PedLateralMax * 0.9f;                         // to the shop-front side
 			if (Anim) { Anim->PlayIdleVariant(Rng.RandRange(0, 7)); }
 			++DevPauses;
 			break;
@@ -390,7 +390,7 @@ void UHeistCrowdSubsystem::UpdateWalker(FHeistWalker& W, float Dt, const FVector
 		if (W.ActTime >= W.ActLength)
 		{
 			W.NextPause = Rng.FRandRange(20.f, 70.f);
-			W.LateralGoal = Rng.FRandRange(-LateralMax, LateralMax) * 0.7f;
+			W.LateralGoal = Rng.FRandRange(-PedLateralMax, PedLateralMax) * 0.7f;
 			if (Rng.FRand() < 0.25f) { W.Act = FHeistWalker::EAct::TurnBack; W.ActTime = 0.f; }
 			else { W.Act = FHeistWalker::EAct::Walk; }
 		}
@@ -446,8 +446,8 @@ void UHeistCrowdSubsystem::UpdateWalker(FHeistWalker& W, float Dt, const FVector
 		break;
 	}
 	case FHeistWalker::EAct::Flee:
-		Want = RunSpeed;
-		if (W.ActTime > 3.5f) { W.Act = FHeistWalker::EAct::Walk; W.LateralGoal = LateralMax * 0.5f; }
+		Want = PedRunSpeed;
+		if (W.ActTime > 3.5f) { W.Act = FHeistWalker::EAct::Walk; W.LateralGoal = PedLateralMax * 0.5f; }
 		break;
 	}
 
@@ -463,7 +463,7 @@ void UHeistCrowdSubsystem::UpdateWalker(FHeistWalker& W, float Dt, const FVector
 			else
 			{
 				const float RightSign = (R.bAlongX ? 1.f : -1.f) * W.Side * W.Dir;
-				W.LateralGoal = FMath::Clamp(O.Lateral + RightSign * 95.f, -LateralMax, LateralMax);
+				W.LateralGoal = FMath::Clamp(O.Lateral + RightSign * 95.f, -PedLateralMax, PedLateralMax);
 			}
 		}
 	}
@@ -532,14 +532,14 @@ void UHeistCrowdSubsystem::Tick(float DeltaTime)
 		AHeistPedestrian* A = W.Actor.Get();
 		if (!A) { Walkers.RemoveAtSwap(i); continue; }
 		const float D = FVector::Dist2D(A->GetActorLocation(), PlayerLoc);
-		if (D > RecycleAt || FMath::Abs(A->GetActorLocation().Z - PlayerLoc.Z) > 3000.f) { Recycle(i); continue; }
-		const bool bNear = D < NearRange;
+		if (D > PedRecycleAt || FMath::Abs(A->GetActorLocation().Z - PlayerLoc.Z) > 3000.f) { Recycle(i); continue; }
+		const bool bNear = D < PedNearRange;
 		W.PendingDt += DeltaTime;
 		if (!bNear && (W.Slot % 3) != (Frame % 3)) { continue; }      // far walkers: every third frame
 		const float Dt = FMath::Min(W.PendingDt, 0.25f);
 		W.PendingDt = 0.f;
 		UpdateWalker(W, Dt, PlayerLoc, PlayerVel, bNear);
-		const bool bShadow = D < ShadowRange;
+		const bool bShadow = D < PedShadowRange;
 		if (bShadow != W.bShadow) { W.bShadow = bShadow; A->GetBody()->SetCastShadow(bShadow); }
 	}
 	const float Ms = float((FPlatformTime::Seconds() - T0) * 1000.0);
