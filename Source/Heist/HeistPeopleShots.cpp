@@ -143,7 +143,7 @@ void AHeistWorldGameMode::AddPeopleShots(TSharedRef<HeistDevShots::FSequence> Se
 		{
 			FVector P = Spot + FVector((i - 2.5f) * 95.f, 700.f, 0.f);
 			P.Z = Ground(P) + 92.f;
-			const FTransform T(FRotator(0.f, -90.f, 0.f), P);
+			const FTransform T(FRotator(0.f, 90.f, 0.f), P);   // face the camera at +Y, lit like Eli's shot
 			if (AHeistNPC* N = GetWorld()->SpawnActorDeferred<AHeistNPC>(AHeistNPC::StaticClass(), T, nullptr, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn))
 			{
 				N->NpcId = Who[i];
@@ -153,7 +153,7 @@ void AHeistWorldGameMode::AddPeopleShots(TSharedRef<HeistDevShots::FSequence> Se
 			}
 		}
 		const float Z = Ground(Spot + FVector(0, 700.f, 0));
-		CamAt(FVector(Spot.X, Spot.Y + 330.f, Z + 150.f), FVector(Spot.X, Spot.Y + 700.f, Z + 110.f), 60.f);
+		CamAt(FVector(Spot.X, Spot.Y + 1070.f, Z + 150.f), FVector(Spot.X, Spot.Y + 700.f, Z + 110.f), 60.f);
 	})
 	.Wait(0.5f)
 	.Do([CastLine]()
@@ -167,7 +167,7 @@ void AHeistWorldGameMode::AddPeopleShots(TSharedRef<HeistDevShots::FSequence> Se
 		}
 	})
 	.Wait(1.5f).WaitUntil(Streamed, 30.f).Wait(1.0f).Shot(TEXT("HeistPeople_6c_Cast"))
-	.Do([CamAt, Spot, Ground]() { const float Z = Ground(Spot + FVector(0, 700.f, 0)); CamAt(FVector(Spot.X + 70.f, Spot.Y + 575.f, Z + 165.f), FVector(Spot.X + 47.f, Spot.Y + 700.f, Z + 158.f), 35.f); })   // Mara
+	.Do([CamAt, Spot, Ground]() { const float Z = Ground(Spot + FVector(0, 700.f, 0)); CamAt(FVector(Spot.X + 70.f, Spot.Y + 825.f, Z + 165.f), FVector(Spot.X + 47.f, Spot.Y + 700.f, Z + 158.f), 35.f); })   // Mara
 	.Wait(0.8f).Shot(TEXT("HeistPeople_6d_CastClose"))
 	.Do([CastLine]() { for (auto& A : *CastLine) { if (A.IsValid()) { A->Destroy(); } } CastLine->Reset(); })
 	.Do(UseCam(false))

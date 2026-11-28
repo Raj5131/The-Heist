@@ -12,6 +12,7 @@ Options (environment variables):
     HEIST_MH_STAGE=shape       only shape (no cloud steps, no build)
     HEIST_MH_STAGE=cloud       shape + auto-rig + textures (works headless in a -run=pythonscript
                                commandlet; Epic's device sign-in opens in the browser the first time)
+    HEIST_MH_STAGE=hair        only rewrite hair colour/shading in the built groom materials (headless)
     HEIST_MH_STAGE=build       hair/shirt colours + build of the existing MHC_ assets (GUI editor only:
                                the build opens editor tabs and crashes a commandlet)
 
@@ -36,14 +37,15 @@ WARDROBE = "/MetaHumanCharacter/Optional"
 # one of the wardrobe's preset MetaHumans (base) with a second preset blended into the face (mix, weight)
 # and a seeded offset, so none of them is a stock preset face.
 #   height cm; masc/fat/muscle in the constraint units (Masculine/Feminine: -2 male .. +2 female);
-#   tone = skin (u: 0 light .. 1 dark, v: 0 cool .. 1 warm); melanin = hair (0 blond .. 1 black);
+#   tone = skin (u: 0 light .. 1 dark, v: 0 cool .. 1 warm); melanin = hair (0.25 blond, 0.5 light
+#   brown, 0.75 brown, 1 black);
 #   hair/beard = wardrobe groom names; shirt = outfit colour.
 CAST = {
     "Eli":     dict(base="Victor", mix="Lorenzo", w=0.35, height=180, masc=-1.2, fat=-0.4, muscle=0.3,
-                    tone=(0.30, 0.50), face_tex=28, melanin=0.55, hair="WI_Hair_S_Casual",
+                    tone=(0.30, 0.50), face_tex=28, melanin=0.75, hair="WI_Hair_S_Casual",
                     beard="WI_Beard_S_Stubble", shirt=(0.05, 0.06, 0.08), seed=11),
     "June":    dict(base="Vivian", mix="Jelena", w=0.30, height=166, masc=0.6, fat=-0.3, muscle=-0.5,
-                    tone=(0.22, 0.45), face_tex=17, melanin=0.95, hair="WI_Hair_M_BobStraight",
+                    tone=(0.22, 0.45), face_tex=17, melanin=1.0, hair="WI_Hair_M_BobStraight",
                     beard=None, shirt=(0.75, 0.74, 0.70), seed=23),
     "Kenji":   dict(base="Kelvin", mix="Aoi", w=0.35, height=174, masc=-0.8, fat=0.1, muscle=-0.2,
                     tone=(0.30, 0.30), face_tex=27, melanin=1.0, hair="WI_Hair_M_Layered",
@@ -55,10 +57,10 @@ CAST = {
                     tone=(0.78, 0.75), face_tex=56, melanin=1.0, hair="WI_Hair_L_Straight",
                     beard=None, shirt=(0.02, 0.02, 0.02), seed=53),
     "Alex":    dict(base="Orlando", mix="Bruce", w=0.30, height=184, masc=-1.1, fat=-0.5, muscle=0.2,
-                    tone=(0.16, 0.40), face_tex=13, melanin=0.12, hair="WI_Hair_S_Messy",
+                    tone=(0.16, 0.40), face_tex=13, melanin=0.25, hair="WI_Hair_S_Messy",
                     beard=None, shirt=(0.20, 0.42, 0.45), seed=67),
     "Harlan":  dict(base="Walter", mix="Victor", w=0.25, height=178, masc=-1.1, fat=0.9, muscle=-0.6,
-                    tone=(0.22, 0.62), face_tex=121, melanin=0.35, hair="WI_Hair_S_BaldingStubble",
+                    tone=(0.22, 0.62), face_tex=121, melanin=0.45, white=0.35, hair="WI_Hair_S_BaldingStubble",
                     beard=None, shirt=(0.85, 0.85, 0.85), seed=79),
 }
 PRESETS = "/MetaHumanCharacter/Optional/Presets/"
@@ -194,6 +196,34 @@ def dress(ch, name, spec):
         sub.remove_object_to_edit(ch)
 
 
+# The default hair shading (MI_Hair: Spec0 .45, Spec1 .75, roughness .37, Desat .1) turns dark hair and
+# thin brows grey-white under Port Alamar's bright sky; a duller, rougher strand reads as real dark hair.
+HAIR_SHADING = {"Spec0": 0.2, "Spec1": 0.35, "SpecFront": 0.25, "SpecEdge": 0.25, "HairRoughness": 0.5, "Desat": 0.0}
+HAIR_ITEMS = ("Hair_", "Eyebrows", "Beard", "Mustache", "Goatee")
+
+
+def tune_hair(name, spec):
+    """Hair colour and shading written straight into the built groom materials (headless is fine).
+    The MetaHuman instance parameters (Melanin etc.) are not reachable from Python in 5.8."""
+    mel = unreal.MaterialEditingLibrary
+    folder = "%s/%s/Grooms" % (BUILT, name)
+    done = []
+    for a in registry.get_assets_by_path(folder, recursive=False):
+        n = str(a.asset_name)
+        if not n.startswith("MI_WI_") or not any(k in n for k in HAIR_ITEMS):
+            continue
+        mi = unreal.load_asset(str(a.package_name) + "." + n)
+        if not isinstance(mi, unreal.MaterialInstanceConstant):
+            continue
+        values = dict(HAIR_SHADING, hairMelanin=spec["melanin"], WhiteAmount=spec.get("white", 0.0))
+        for k, v in values.items():
+            mel.set_material_instance_scalar_parameter_value(mi, k, v)
+        mel.update_material_instance(mi)
+        unreal.EditorAssetLibrary.save_loaded_asset(mi, only_if_is_dirty=False)
+        done.append(n)
+    LOG("%s: hair melanin %.2f on %s" % (name, spec["melanin"], ", ".join(done) or "NOTHING (not built?)"))
+
+
 def cloud(ch, name):
     if not sub.try_add_object_to_edit(ch):
         raise RuntimeError("cannot edit " + name)
@@ -246,6 +276,9 @@ def main():
         if only and name not in only:
             continue
         try:
+            if stage == "hair":
+                tune_hair(name, spec)
+                continue
             if stage in ("all", "shape", "cloud"):
                 ch = shape(name, spec)
             else:
@@ -258,6 +291,7 @@ def main():
                     continue
                 dress(ch, name, spec)
                 build(ch, name)
+                tune_hair(name, spec)
         except Exception as e:  # keep going with the others
             LOG("%s: FAILED %s" % (name, e))
     LOG("DONE")

@@ -96,7 +96,12 @@ HEIST_MH_STAGE=build UnrealEditor "$PWD/Heist.uproject" -EnablePlugins=PythonScr
     -ExecutePythonScript="$PWD/Tools/Characters/CreateMetaHumans.py"
 ```
 
-`HEIST_MH_ONLY=Eli,June` limits it to some characters. Known engine limits (5.8.4):
+`HEIST_MH_ONLY=Eli,June` limits it to some characters. `HEIST_MH_STAGE=hair` (headless) only rewrites
+hair colour and shading in the built groom materials: the MetaHuman hair colour parameters are not
+reachable from Python, so the script sets `hairMelanin` (0.25 blond .. 1 black) and a duller, rougher
+strand (Epic's default shine turns dark hair and thin brows grey-white under the game's bright sky)
+directly on `Built/<Name>/Grooms/MI_WI_*`. A rebuild overwrites them, so the build stage reapplies it.
+Known engine limits (5.8.4):
 `set_face_model_coefficients` hits an ensure and crashes, so faces are blended with landmarks; the
 first build into an empty `Built/Common` can fail on a Control Rig link, so build again.
 
