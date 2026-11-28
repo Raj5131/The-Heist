@@ -188,10 +188,28 @@ void AHeistWorldGameMode::AddFinaleShots(TSharedRef<HeistDevShots::FSequence> Se
 				Story()->GetState().MissionStep, Story()->GetStepTimeLeft());
 		});
 	};
-	auto GetOut = [Seq, PC]()
+	// Brake, get out; if the door is blocked (a wall, a parked car), roll a few metres on and try again.
+	auto GetOut = [Seq, PC, Place, Pawn]()
 	{
-		Seq->Wait(1.0f).Do([PC]() { if (PC()) { UE_LOG(LogTemp, Display, TEXT("HeistShots:   out of the car=%d"), PC()->ExitVehicle()); } })
-		.WaitUntil([PC]() { const AHeistPlayerCharacter* C = PC() ? Cast<AHeistPlayerCharacter>(PC()->GetPawn()) : nullptr; return C && !C->IsInVehicle(); }, 6.f)
+		for (int32 Try = 0; Try < 3; ++Try)
+		{
+			Seq->Do([PC]() { if (PC() && PC()->GetDrivenVehicle()) { PC()->DevSetDriveInput(0.f, 0.f, true); } })
+			.WaitUntil([PC]() { const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr; return !V || V->GetSpeedKmh() < 1.f; }, 6.f)
+			.Do([PC, Place, Pawn, Try]()
+			{
+				if (!PC() || !PC()->GetDrivenVehicle()) { return; }
+				PC()->DevClearDriveInput();
+				const bool bOut = PC()->ExitVehicle();
+				UE_LOG(LogTemp, Display, TEXT("HeistShots:   out of the car=%d (try %d)"), bOut, Try + 1);
+				if (!bOut && Pawn())
+				{
+					const APawn* P = Pawn();
+					Place(P->GetActorLocation() + P->GetActorForwardVector() * 600.f + FVector(0, 0, 40.f), P->GetActorRotation().Yaw);
+				}
+			})
+			.Wait(1.2f);
+		}
+		Seq->WaitUntil([PC]() { const AHeistPlayerCharacter* C = PC() ? Cast<AHeistPlayerCharacter>(PC()->GetPawn()) : nullptr; return C && !C->IsInVehicle(); }, 6.f)
 		.Wait(0.5f);
 	};
 	// The vault: the cut-away plays, the door opens, then the crew asks which one you carry.

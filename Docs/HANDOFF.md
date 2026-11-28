@@ -1,44 +1,52 @@
-# Handoff (2026-11-28)
+# Handoff (2026-11-28, overnight session)
 
 Read this first, then `DEVELOPMENT_PROGRESS.md` only for detail. Delete this file once it has been acted on.
 
 ## Where things are
-- Branch **`people-overhaul`**, last commit `8bf653720`, pushed, working tree clean. Chain:
-  `main` ← … ← `chapter-2-phase-two` ← `cleanup-audit` ← `people-overhaul`. **Nothing of this is on `main`**;
+- Branch **`chapters-4-5`** (cut from `people-overhaul`), pushed. Chain:
+  `main` ← … ← `cleanup-audit` ← `people-overhaul` ← `chapters-4-5`. **Nothing of this is on `main`**;
   merge only with the owner's yes.
-- Engine is **UE 5.8.4** (the Launcher updated it with the MetaHuman content). Rebuild:
-  `"/Users/Shared/Epic Games/UE_5.8/Engine/Build/BatchFiles/Mac/Build.sh" HeistEditor Mac Development -Project="$PWD/Heist.uproject"`
-- In-game checks: `Tools/Test/quickshots.sh <sections> [-HeistNoTraffic -HeistNoParked]` (sections: people,
-  driving, interstate, chapters, traffic, vehicles, admin, city). Screenshots in `Saved/Screenshots/MacEditor`,
-  log in `Saved/Logs/Quick.txt`. The script snapshots and restores the save slots.
+- Engine UE 5.8.4. Rebuild: `"/Users/Shared/Epic Games/UE_5.8/Engine/Build/BatchFiles/Mac/Build.sh" HeistEditor Mac Development -Project="$PWD/Heist.uproject"`
+- Checks: `Tools/Test/quickshots.sh <sections> [-HeistNoTraffic -HeistNoParked]`. Sections: admin, vehicles,
+  driving, interstate, traffic, city, people, chapters, **finale** (new). A comma list now really runs every
+  section (it used to stop at the first comma). `people -HeistSwimOnly` = just swimming, water hidden.
+- `Docs/OVERNIGHT.md` is the overnight log (what ran when); can be deleted after reading.
 
-## Done in the last session
-- **People**: 30 Rocketbox bodies on the mannequin skeleton, sidewalk crowd (`HeistPeople.cpp`, `HeistCrowd.cpp`).
-- **MetaHumans** for Eli, June, Kenji, Dominic, Mara, Alex, Harlan (`Tools/Characters/CreateMetaHumans.py`,
-  built into `/Game/Characters/MetaHumans/Built`). In game they copy the Rocketbox pose
-  (`HeistPeople::AttachMetaHuman`, `UHeistFollowAnimInstance`); Rocketbox takes over beyond 35 m.
-  Steps and engine pitfalls: `Tools/Characters/README.md`.
-- **Car get-in/out** rewritten (`Tools/Anims/BuildMannequinAnims.py` → `car_enter_pose`): stand in the door
-  gap facing along the car, right leg + right arm swing in, hips onto the seat ducking, left leg last.
-  Exit = reverse. Door-stand yaw is now -10° (`HeistVehicles::ExitClipTurn` = `ENTER_TURN`);
-  use `AHeistVehicle::GetDoorOutward()` for "away from the car".
-- **Swimming**: whip flutter kick (`swim_forward`).
-- **Handling** (`AHeistVehicle::UpdateDriving`): speed-limited steering lock, tyre curve with peak + fall-off,
-  load sensitivity, rear grip bias, yaw stability assist (eases off on handbrake), counter-steer lock.
-  Measured (interstate, no traffic): 124 km/h full-lock flick 3.9° slip; handbrake turn 24° slip, keeps 64 km/h.
-- **Black tyres / grey interiors**: every car's glb had a white COLOR_0; fixed (`Tools/Vehicles/FixGlbColours.py`,
-  `BuildVehicles.py` exports only "Col"), all 216 meshes reimported.
+## Done this session
+- **Swimming fixed.** The body lay flat but the legs hung straight down ("sitting, face down"): the
+  animation blueprint's leg IK pulls the feet to the `ik_foot_*` bones, which our procedural clips never
+  moved. `Tools/Anims/BuildMannequinAnims.py` now keys `ik_foot_*`/`ik_hand_*` onto the real feet/hands in
+  every clip (crawl, tread water, crouch, car seats). Checked: flat crawl with trailing kick, treading with
+  leg circles; car get-in/out unchanged.
+- **Chapter 4, The Meridian Job**: *Landfall* (gala or gate approach; Kenji, Dominic, Alex) and *The Meridian
+  Job* (gala night in the storm: car, keypad or Mara at the gala, cameras, breaker, 90 seconds to the
+  stairs, the vault cut-away with the **crown or ledger** choice, the timed run, Alex's boat).
+- **Chapter 5, Open Water**: *Undertow* (Rosa's confession: forgive or cut her off; Det. Bell in Parque
+  Delphine; June) and *Open Water* (crown: the buyer, the marina, the boat; ledger: Varga led out of the
+  Meridian Tower, Bell).
+- **Two endings**, full-screen card after the last mission, then free roam: **Open Water** (crown) and
+  **Daylight** (ledger). Each paragraph follows the player's crew and choices.
+- Code: `HeistStoryFinale.cpp`, `HeistStoryStage.*` (new people/objects placed at runtime, no city rebuild),
+  `HeistFinaleShots.cpp`, step branches `OnlyIfDecision`, `StartConversationWith`, vault cut-away in the
+  controller, ending card in `SHeistHUD`. Story bible updated (`Docs/STORY.md`).
 
-## Not checked / open
-- **Look over (owner)**: get-in/out and swimming were only checked in the fixed-camera shots
-  (`HeistPeople_12/14/17*`), and drifting feel only by numbers. Needs a real play with keyboard.
-- The swim kick was not looked at after the rebuild (the water is opaque from the side camera).
-- MetaHumans all wear the one wardrobe garment (white tee and shorts); no facial animation;
-  crowd is still Rocketbox (MetaHuman Crowd plugin untried).
-- `chapters` check is timing-flaky (different single failures per run).
-- **Story**: Chapters 1–3 done; **Chapter 4 (the heist) and 5 not started.** Ask the owner before starting
-  one (they build one chapter at a time). Story: `Docs/STORY.md`. Island (Stage 16) parked; stages 17–19 paused.
+## Verified
+- `quickshots.sh finale`: both roads to both endings, every step, with screenshots (`HeistCh4_*`, `HeistCh5_*`).
+- `quickshots.sh chapters`: all checks pass (the old flaky marina check now waits on the dock, not its edge).
+- Full regression across all 9 sections: 74 checks ok; the finale's second road then failed only because
+  the test car's door was blocked at the gate (fixed in the test; finale re-run 40/40 with traffic on).
+- Pre-existing, not from this work: in the full run some cars can't be exited where the test parks them
+  (`people exit started=0`, traffic "still in traffic after the pull-out=0"); worth a look in play.
 
-## Owner's plan
-Finish the game after these quick fixes. Likely next: Chapter 4 (the heist), then 5; play-test feedback on
-cars, swimming and get-in/out first.
+## Not checked / open (owner's eyes)
+- **Play it with the keyboard**: Chapters 4-5 were only driven by the automated check (teleports, no real
+  driving of the escape run). Timers: 60 s back to a car, 90 s to the I-9, 60 s to Exit 2, 150 s to the marina.
+- The vault cut-away reuses the start-screen vault (door opening, then the choice). It is bright and gold
+  once the door opens; there is no walkable vault interior.
+- New people (Bell, Varga, Calloway) are Rocketbox bodies, no MetaHumans. Varga wears the party outfit.
+- No rain effect on gala night: the storm is a darker sun and a cold colour grade.
+- Parked from the expansion brief: the island (stage 16), performance pass (17), polish/test (18-19).
+
+## Next
+Owner play-test of Chapters 4-5 and the swim; then merging the chain into `main` (owner's yes), or the
+parked island/performance stages.

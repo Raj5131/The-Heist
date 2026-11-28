@@ -761,7 +761,7 @@ void AHeistPlayerController::UpdateVaultCutscene(float DeltaTime)
 		SetViewTargetWithBlend(Vault, 0.f);
 		return;
 	}
-	if (DialogueView.bActive) { return; }
+	if (DialogueView.bActive || IsPaused()) { return; }
 	const float Before = VaultCutTime;
 	VaultCutTime += DeltaTime;
 	// A beat in the dark, then the dial, the wheel, the bolts and the door; then the choice.

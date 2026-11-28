@@ -104,7 +104,7 @@ void AHeistWorldGameMode::RunWorldShots()
 	TSharedRef<HeistDevShots::FSequence> Seq = HeistDevShots::FSequence::Create(this);
 	// -HeistOnly=a,b: only the named expansion sections (quick checks while building a feature).
 	FString OnlyList;
-	if (FParse::Value(FCommandLine::Get(), TEXT("HeistOnly="), OnlyList))
+	if (FParse::Value(FCommandLine::Get(), TEXT("HeistOnly="), OnlyList, false))
 	{
 		TArray<FString> Only;
 		OnlyList.ParseIntoArray(Only, TEXT(","));

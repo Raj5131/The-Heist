@@ -23,3 +23,9 @@ The owner left the session open overnight with three asks, in order:
   Undertow, Open Water. Branch steps (`OnlyIfDecision`), new people/objects placed at runtime
   (`HeistStoryStage`), vault cut-away (start-screen vault reused), ending card (HUD). Builds; not yet
   played through. Next: `HeistFinaleShots.cpp` (`quickshots.sh finale`), both endings.
+- 05:20Z Finale check (`quickshots.sh finale`) plays both roads to both endings; all checks pass.
+- 05:50Z Found `-HeistOnly=a,b` only ever ran the first section (FParse stops at commas); fixed.
+  Full regression, all 9 sections: 74 checks ok; the only failures were the finale's road B after the car
+  door was blocked at the gate (test harness). Test now brakes and retries the exit from a clear spot.
+- 06:10Z Finale re-run with traffic on: 40/40 ok. Vault cut-away no longer advances while paused.
+  Handoff written (`Docs/HANDOFF.md`). Work for tonight is done; the hourly cron only checks in.
