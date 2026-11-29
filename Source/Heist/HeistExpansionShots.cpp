@@ -1,4 +1,4 @@
-// Automated checks for the expansion-2 features (Docs/EXPANSION_BRIEF.md), part of -HeistShots.
+// Automated checks for the admin mode, vehicles, driving, interstate, traffic and city features, part of -HeistShots.
 #include "HeistWorldGameMode.h"
 
 #if !UE_BUILD_SHIPPING
