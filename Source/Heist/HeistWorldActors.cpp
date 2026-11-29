@@ -408,7 +408,20 @@ bool AHeistUsableActor::CanInteract(const AHeistPlayerController* PC) const
 void AHeistUsableActor::Interact(AHeistPlayerController* PC)
 {
 	if (!CanInteract(PC)) { return; }
-	if (UHeistStorySubsystem* Story = StoryOf(this)) { Story->NotifyInteracted(UsableId); }
+	if (bSafeCrack && PC) { PC->BeginSafeCrack(UsableId); return; }
+	if (UHeistStorySubsystem* Story = StoryOf(this))
+	{
+		if (!ChoiceDecision.IsNone())
+		{
+			FHeistDialogueChoice Choice;
+			Choice.DecisionId = ChoiceDecision;
+			Choice.DecisionValue = ChoiceValue;
+			Story->ApplyChoice(Choice);
+			if (PC) { PC->OnStoryObjectTaken(ChoiceValue); }
+		}
+		Story->NotifyInteracted(UsableId);
+	}
+	if (bTeleports && PC) { PC->TeleportWithFade(TeleportLocation, TeleportYaw); }
 	SetActorTickEnabled(LidMesh != nullptr);
 }
 

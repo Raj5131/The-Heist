@@ -125,6 +125,26 @@ public:
 	/** A cut-away is playing (the vault): the HUD steps aside, only the conversation shows. */
 	bool IsInCutscene() const { return VaultCutTime >= 0.f; }
 
+	// The vault dial: set three tumblers by pressing E as the needle crosses the lit notch.
+	void BeginSafeCrack(FName ObjectId);
+	void CancelSafeCrack();
+	bool IsCracking() const { return bCracking; }
+	float GetDialNeedle() const { return DialNeedle; }
+	float GetDialTarget() const { return DialTarget; }
+	float GetDialZone() const { return DialZone; }
+	int32 GetTumblersSet() const { return TumblersSet; }
+	/** Seconds since the last press, and whether it set a tumbler (for the click / slip flash). */
+	float GetDialFeedbackAge() const { return DialFeedbackAge; }
+	bool WasDialHit() const { return bDialHit; }
+	static constexpr int32 TumblerCount = 3;
+#if !UE_BUILD_SHIPPING
+	void DevCrackAll() { while (bCracking) { DialNeedle = DialTarget; PressDial(); } }
+#endif
+	/** Fade out, put Eli at Location facing Yaw, fade back in. */
+	void TeleportWithFade(const FVector& Location, float Yaw);
+	/** The crew on the radio after the crown or the ledger is taken. */
+	void OnStoryObjectTaken(FName Value);
+
 private:
 	void BuildInput();
 	void OnMove(const FInputActionValue& Value);
@@ -194,6 +214,20 @@ private:
 	TWeakObjectPtr<AHeistNPC> TalkingTo;
 	FName TalkingId;
 	float VaultCutTime = -1.f;
+	void PressDial();
+	void NewTumbler();
+	bool bCracking = false;
+	FName CrackObject;
+	float DialNeedle = 0.f;
+	float DialTarget = 0.f;
+	float DialZone = 14.f;
+	float DialSpeed = 150.f;
+	int32 TumblersSet = 0;
+	float DialFeedbackAge = 100.f;
+	bool bDialHit = false;
+	FTimerHandle TeleportTimer;
+	TArray<FHeistDialogueLine> RadioLines;
+	float RadioTime = 0.f;
 	bool bEndingShowing = false;
 	float EndingTime = 0.f;
 	FHeistConversation Conversation;

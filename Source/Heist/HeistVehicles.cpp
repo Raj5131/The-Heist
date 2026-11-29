@@ -161,7 +161,7 @@ namespace
 		return C;
 	}
 
-	constexpr float Gravity = 980.f;    // cm/s^2
+	constexpr float GravityCm = 980.f;    // cm/s^2
 }
 
 AHeistVehicle::AHeistVehicle()
@@ -717,7 +717,7 @@ void AHeistVehicle::UpdateDriving(float Dt)
 	// little for the tyres' slip), so a tap at 150 km/h is a lane change, not a spin. Counter-steering
 	// into a slide (or drifting on the handbrake) opens the lock up so the slide can be held and caught.
 	const float Wb = FMath::Max(Spec->Wheelbase, 150.f);
-	const float GripSteer = FMath::RadiansToDegrees(FMath::Atan(1.6f * Gravity * Wb / FMath::Max(Speed * Speed, 1.f))) + 1.5f;
+	const float GripSteer = FMath::RadiansToDegrees(FMath::Atan(1.6f * GravityCm * Wb / FMath::Max(Speed * Speed, 1.f))) + 1.5f;
 	float MaxSteer = FMath::Clamp(GripSteer, 2.5f, 36.f);
 	if (bDrifting || bCounter) { MaxSteer = FMath::Max(MaxSteer, FMath::Min(FMath::Abs(BetaDeg) + 10.f, 32.f)); }
 	const float SteerRate = FMath::Lerp(150.f, 45.f, FMath::Clamp(SpeedKmh / 140.f, 0.f, 1.f)) * ((bDrifting || bCounter) ? 2.5f : 1.f);
@@ -741,13 +741,13 @@ void AHeistVehicle::UpdateDriving(float Dt)
 	const float PowerUU = Spec->PowerKW * 1000.f * 1.0e4f;            // W -> kg cm^2 / s^3
 	const float GripBase = Spec->IsSuper() ? 1.25f : (Spec->IsTruck() ? 0.92f : 1.05f);
 	const float AccelCap = Spec->IsSuper() ? 0.95f : (Spec->PowerKW > 300 ? 0.75f : 0.5f);
-	const float DriveForce = Drive * FMath::Min(Mass * Gravity * AccelCap, PowerUU / FMath::Max(FMath::Abs(Speed), 400.f));
+	const float DriveForce = Drive * FMath::Min(Mass * GravityCm * AccelCap, PowerUU / FMath::Max(FMath::Abs(Speed), 400.f));
 	const int32 NumDriven = Spec->Drive == EHeistDrive::AWD ? 4 : 2;
 
 	const float T = SuspensionTravel;
 	const float R = Spec->WheelRadius;
 	const float RestC = T * 0.5f;
-	const float K = (Mass * Gravity * 0.25f) / RestC;
+	const float K = (Mass * GravityCm * 0.25f) / RestC;
 	const float Damp = 2.f * 0.45f * FMath::Sqrt(K * Mass * 0.25f);
 
 	FCollisionQueryParams Q(TEXT("HeistWheel"), false, this);
@@ -764,7 +764,7 @@ void AHeistVehicle::UpdateDriving(float Dt)
 		W.Compression = bHit ? FMath::Clamp(T + R - Hit.Distance, 0.f, T) : 0.f;
 		if (!bHit) { continue; }
 		const float CompVel = (W.Compression - W.LastCompression) / Dt;
-		const float Load = FMath::Max(0.f, K * W.Compression + Damp * CompVel + (W.Compression >= T ? Mass * Gravity * 0.25f * 0.5f : 0.f));
+		const float Load = FMath::Max(0.f, K * W.Compression + Damp * CompVel + (W.Compression >= T ? Mass * GravityCm * 0.25f * 0.5f : 0.f));
 		const FVector Contact = Hit.ImpactPoint;
 		const FVector N = Hit.ImpactNormal;
 		Box->AddForceAtLocation(Up * Load, Start - Up * (Hit.Distance - R));
@@ -781,7 +781,7 @@ void AHeistVehicle::UpdateDriving(float Dt)
 		// Tyres: grip falls a little as the load on a tyre rises (weight transfer cannot glue the outside
 		// tyres down), the rears hold slightly more than the fronts (stable at speed: the car pushes wide
 		// before the tail steps out), and the handbrake breaks the rears loose for a drift.
-		const float StaticLoad = Mass * Gravity * 0.25f;
+		const float StaticLoad = Mass * GravityCm * 0.25f;
 		float Mu = GripBase * FMath::Clamp(1.f - 0.12f * (Load / StaticLoad - 1.f), 0.8f, 1.1f);
 		float MuLat = Mu * (bRear ? 1.1f : 1.f);
 		if (bHand && bRear && bDriven) { MuLat *= 0.45f; }

@@ -52,6 +52,7 @@ private:
 	TSharedRef<SWidget> MakeAdminBar();
 	TSharedRef<SWidget> MakeSpeedometer();
 	TSharedRef<SWidget> MakeEnding();
+	TSharedRef<SWidget> MakeSafeDial();
 
 	FText ObjectiveTitle() const;
 	FText ObjectiveLine() const;

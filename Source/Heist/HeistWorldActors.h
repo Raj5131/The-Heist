@@ -154,6 +154,15 @@ public:
 	/** Optional lid that hinges open (around its own pivot, about local Y) once used. */
 	UPROPERTY(EditAnywhere, Category = "Heist") TObjectPtr<UStaticMesh> LidMesh;
 	UPROPERTY(EditAnywhere, Category = "Heist") FVector LidOffset = FVector::ZeroVector;
+	/** Takes Eli somewhere (a stairwell, a storm drain): a short fade, and he's there, facing TeleportYaw. */
+	UPROPERTY(EditAnywhere, Category = "Heist") bool bTeleports = false;
+	UPROPERTY(EditAnywhere, Category = "Heist") FVector TeleportLocation = FVector::ZeroVector;
+	UPROPERTY(EditAnywhere, Category = "Heist") float TeleportYaw = 0.f;
+	/** Using it records a story choice (in the vault: the crown or the ledger). */
+	UPROPERTY(EditAnywhere, Category = "Heist") FName ChoiceDecision;
+	UPROPERTY(EditAnywhere, Category = "Heist") FName ChoiceValue;
+	/** Opens the safe-cracking dial; the step completes when the last tumbler sets. */
+	UPROPERTY(EditAnywhere, Category = "Heist") bool bSafeCrack = false;
 
 	UPROPERTY(VisibleAnywhere) UStaticMeshComponent* Body;
 	UPROPERTY(VisibleAnywhere) UStaticMeshComponent* Lid;

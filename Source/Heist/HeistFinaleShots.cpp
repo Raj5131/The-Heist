@@ -212,31 +212,31 @@ void AHeistWorldGameMode::AddFinaleShots(TSharedRef<HeistDevShots::FSequence> Se
 		Seq->WaitUntil([PC]() { const AHeistPlayerCharacter* C = PC() ? Cast<AHeistPlayerCharacter>(PC()->GetPawn()) : nullptr; return C && !C->IsInVehicle(); }, 6.f)
 		.Wait(0.5f);
 	};
-	// The vault: the cut-away plays, the door opens, then the crew asks which one you carry.
-	auto Vault = [Seq, PC, Story](const FString& Pick, const TCHAR* ShotPrefix)
+	// The vault level (40 m down, Tools/City/vault_kit.py): stand on a spot (local metres), face south, use what's in focus.
+	auto VL = [City](double X, double Y, double Z) { return City(-592.0 + X, 180.0 + Y, -40.0 + Z); };
+	auto StandUse = [Seq, PC, Place, VL](FName Id, double X, double Y, double Z, const TCHAR* ShotName)
 	{
-		const FString P(ShotPrefix);
-		Seq->WaitUntil([PC]() { return PC() && PC()->DevIsCutscene(); }, 5.f)
-		.Do([PC]() { UE_LOG(LogTemp, Display, TEXT("HeistShots: check vault cut-away started: %s"), PC() && PC()->DevIsCutscene() ? TEXT("ok") : TEXT("FAILED")); })
-		.Wait(0.8f).Shot(*(P + TEXT("_a")))
-		.Wait(2.2f).Shot(*(P + TEXT("_b")))
-		.WaitUntil([PC]() { return PC() && PC()->DevIsDialogueActive(); }, 10.f)
-		.Wait(0.3f).Shot(*(P + TEXT("_c")))
-		.Do([PC, Pick]()
+		const FString Shot(ShotName);
+		Seq->Do([Place, VL, X, Y, Z, PC]() { Place(VL(X, Y, Z + 1.0), 90.f); if (PC()) { PC()->SetControlRotation(FRotator(-12.f, 90.f, 0.f)); } })
+		.Wait(1.0f)
+		.Do([PC, Id]()
 		{
-			for (int32 i = 0; i < 20 && PC() && PC()->DevIsDialogueActive() && PC()->GetDialogueView().Choices.Num() == 0; ++i) { PC()->DevInteract(); }
+			const IHeistInteractable* F = PC() ? PC()->GetFocusedInteractable() : nullptr;
+			UE_LOG(LogTemp, Display, TEXT("HeistShots:   %s in focus=%d prompt '%s'"), *Id.ToString(), F && F->GetInteractId() == Id, F ? *F->GetInteractPrompt(PC()).ToString() : TEXT(""));
 		})
-		.Wait(0.3f).Shot(*(P + TEXT("_choice")))
-		.Do([PC, Pick]()
+		.Shot(*Shot)
+		.Do([PC, Id]() { const IHeistInteractable* F = PC() ? PC()->GetFocusedInteractable() : nullptr; if (F && F->GetInteractId() == Id) { PC()->DevInteract(); } })
+		.Wait(0.6f);
+	};
+	auto Where = [Seq, Pawn](const TCHAR* What)
+	{
+		const FString W(What);
+		Seq->Do([Pawn, W]()
 		{
-			if (!PC()) { return; }
-			const TArray<FText>& Choices = PC()->GetDialogueView().Choices;
-			for (int32 k = 0; k < Choices.Num(); ++k) { if (Choices[k].ToString().Contains(Pick)) { UE_LOG(LogTemp, Display, TEXT("HeistShots:     picked \"%s\""), *Choices[k].ToString()); PC()->PickDialogueChoice(k); break; } }
-			for (int32 i = 0; i < 12 && PC()->DevIsDialogueActive(); ++i) { PC()->DevInteract(); }
-		})
-		.Wait(0.8f)
-		.Do([PC, Story]() { UE_LOG(LogTemp, Display, TEXT("HeistShots: check back from the vault: %s (cut-away %d, vault %s)"), PC() && !PC()->DevIsCutscene() ? TEXT("ok") : TEXT("FAILED"),
-			PC() && PC()->DevIsCutscene(), *Story()->GetDecision(TEXT("Vault_Take")).ToString()); });
+			const APawn* P = Pawn();
+			const FVector L = P ? P->GetActorLocation() : FVector::ZeroVector;
+			UE_LOG(LogTemp, Display, TEXT("HeistShots:   %s: at (%.1f, %.1f, %.1f) m"), *W, L.X / 100.f, -L.Y / 100.f, L.Z / 100.f);
+		});
 	};
 	auto Ending = [Seq, PC, Story](const TCHAR* Expected, const TCHAR* ShotName)
 	{
@@ -322,21 +322,52 @@ void AHeistWorldGameMode::AddFinaleShots(TSharedRef<HeistDevShots::FSequence> Se
 	Use(TEXT("Breaker"), City(-605.0, 205.0, 1.0), TEXT("HeistCh4_Breaker"));
 	Expect(TEXT("Job: ninety seconds to the stairs"), AtStep(TEXT("C4_MeridianJob"), 8));
 	Seq->Wait(2.0f).Shot(TEXT("HeistCh4_StormNight"));
-	Use(TEXT("VaultHatch"), City(-593.0, 196.5, 1.0), TEXT("HeistCh4_Stairs"));
-	Expect(TEXT("Job: the vault"), AtStep(TEXT("C4_MeridianJob"), 9));
-	Vault(TEXT("crown"), TEXT("HeistCh4_Vault"));
-	Expect(TEXT("Job: took the crown, now the run"), [](const UHeistStorySubsystem* S)
+	// Down the service stairs (the head-house door on the forecourt), walking the steps for real.
+	Use(TEXT("VaultHatch"), City(-595.0, 195.5, 1.0), TEXT("HeistCh4_Kiosk"));
+	Seq->Wait(1.0f).WaitUntil(Streamed, 30.f).Wait(1.0f);
+	Where(TEXT("after the head-house door"));
+	Seq->Shot(TEXT("HeistCh4_StairsTop"))
+	.Do([Pawn]() { if (AHeistPlayerCharacter* C = Cast<AHeistPlayerCharacter>(Pawn())) { C->SetDevMoveInput(FVector(0.f, 1.f, 0.f)); } })
+	.Wait(2.2f).Shot(TEXT("HeistCh4_StairsDown"))
+	.Wait(1.6f)
+	.Do([Pawn]() { if (AHeistPlayerCharacter* C = Cast<AHeistPlayerCharacter>(Pawn())) { C->SetDevMoveInput(FVector::ZeroVector); } });
+	Where(TEXT("walked down the stairs"));
+	Seq->Do([Pawn]()
+	{
+		const APawn* P = Pawn();
+		UE_LOG(LogTemp, Display, TEXT("HeistShots: check walked down to the vault level: %s"), P && P->GetActorLocation().Z < -3900.f && P->GetActorLocation().Z > -3950.f + -100.f ? TEXT("ok") : TEXT("FAILED"));
+	});
+	Seq->Do([Place, VL]() { Place(VL(0.0, -6.0, 1.0), 90.f); }).Wait(0.8f).Shot(TEXT("HeistCh4_Antechamber"));
+	// The dial.
+	StandUse(TEXT("VaultDoor"), 0.0, -12.3, 0.0, TEXT("HeistCh4_VaultDoor"));
+	Seq->Do([PC]() { UE_LOG(LogTemp, Display, TEXT("HeistShots: check the dial is up: %s"), PC() && PC()->IsCracking() ? TEXT("ok") : TEXT("FAILED")); })
+	.Wait(0.5f).Shot(TEXT("HeistCh4_Dial"))
+	.Do([PC]() { if (PC()) { PC()->DevCrackAll(); } })
+	.Wait(0.5f);
+	Expect(TEXT("Job: cracked, take the loot"), AtStep(TEXT("C4_MeridianJob"), 9));
+	Seq->Wait(3.5f).Do([Place, VL]() { Place(VL(0.0, -8.5, 1.0), 90.f); }).Wait(0.6f).Shot(TEXT("HeistCh4_VaultOpen"))
+	.Do([Place, VL]() { Place(VL(0.0, -15.6, 1.0), 90.f); }).Wait(0.8f).Shot(TEXT("HeistCh4_VaultRoom"));
+	StandUse(TEXT("Loot"), 0.0, -17.3, 0.0, TEXT("HeistCh4_Crown"));
+	Expect(TEXT("Job: took the crown, out through the tunnel"), [](const UHeistStorySubsystem* S)
 	{
 		const FHeistMissionDef* M = S->GetActiveMission();
 		return M && M->Id == TEXT("C4_MeridianJob") && S->GetState().MissionStep == 10 && S->GetDecision(TEXT("Vault_Take")) == TEXT("Crown") && S->GetDecision(TEXT("Sale")) == TEXT("Self");
 	});
+	Seq->Wait(1.0f)
+	.Do([Place, VL]() { Place(VL(2.6, -18.5, 1.0), 0.f); }).Wait(0.8f).Shot(TEXT("HeistCh4_TunnelDoor"))
+	.Do([Place, VL]() { Place(VL(7.0, -30.0, 1.0), 90.f); }).Wait(0.8f).Shot(TEXT("HeistCh4_Tunnel"));
+	StandUse(TEXT("TunnelExit"), 7.0, -82.4, 4.5, TEXT("HeistCh4_DrainStairs"));
+	Seq->Wait(1.2f).WaitUntil(Streamed, 30.f).Wait(0.8f);
+	Where(TEXT("out of the storm drain"));
+	Seq->Shot(TEXT("HeistCh4_DrainExit"));
+	Expect(TEXT("Job: out, get a car"), AtStep(TEXT("C4_MeridianJob"), 11));
 	GetInCar(TEXT("SorrentoFiamma"), -575.0, 228.0, -90.f);
-	Expect(TEXT("Job: on the clock to the I-9"), AtStep(TEXT("C4_MeridianJob"), 11));
+	Expect(TEXT("Job: on the clock to the I-9"), AtStep(TEXT("C4_MeridianJob"), 12));
 	Drive(-228.0, -276.0, 9.0, 0.f);
 	Drive(437.0, -290.0, 0.0, 0.f);
-	Expect(TEXT("Job: the marina"), AtStep(TEXT("C4_MeridianJob"), 13));
+	Expect(TEXT("Job: the marina"), AtStep(TEXT("C4_MeridianJob"), 14));
 	Drive(-576.0, -62.0, 0.0, 90.f);
-	Expect(TEXT("Job: Alex's boat"), AtStep(TEXT("C4_MeridianJob"), 14));
+	Expect(TEXT("Job: Alex's boat"), AtStep(TEXT("C4_MeridianJob"), 15));
 	GetOut();
 	GoTo(TEXT("Alex"), AtAlex);
 	Talk(TEXT(""));
@@ -412,11 +443,13 @@ void AHeistWorldGameMode::AddFinaleShots(TSharedRef<HeistDevShots::FSequence> Se
 	.WaitUntil([Story]() { return Story()->GetState().MissionStep != 8; }, 30.f)
 	.Do([this]() { UGameplayStatics::SetGlobalTimeDilation(this, 1.f); });
 	Expect(TEXT("B: missed the ninety seconds, back to the breaker"), AtStep(TEXT("C4_MeridianJob"), 7));
-	Seq->Do([Story]() { Story()->NotifyInteracted(TEXT("Breaker")); Story()->NotifyInteracted(TEXT("VaultHatch")); });
-	Vault(TEXT("ledger"), TEXT("HeistCh4_VaultB"));
+	Seq->Do([Story]() { Story()->NotifyInteracted(TEXT("Breaker")); Story()->NotifyInteracted(TEXT("VaultDoor")); });
+	Seq->Wait(0.6f);
+	StandUse(TEXT("Loot"), 2.6, -19.6, 0.0, TEXT("HeistCh4_Ledger"));
 	Seq->Do([Story]()
 	{
 		UHeistStorySubsystem* S = Story();
+		S->NotifyInteracted(TEXT("TunnelExit"));
 		S->NotifyEnteredVehicle(200.f);
 		S->NotifyReachedArea(TEXT("I9Deck"));
 		S->NotifyReachedArea(TEXT("Exit2"));

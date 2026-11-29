@@ -147,6 +147,7 @@ public:
 
 	bool HasFlag(FName Flag) const { return State.Flags.Contains(Flag); }
 	void SetFlag(FName Flag) { if (!Flag.IsNone()) { State.Flags.AddUnique(Flag); } }
+	void ClearFlag(FName Flag) { State.Flags.Remove(Flag); }
 
 	/** The conversation an NPC offers in the current state. */
 	FHeistConversation GetConversation(FName NpcId) const;

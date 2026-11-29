@@ -155,7 +155,7 @@
 15.4,
 5.55
 ],
-"hash": "4e79bde0c0a591cb465c985101289657"
+"hash": "701dadf35106608a83db786630e53fac"
 },
 "SM_TrafficSignal_Long": {
 "tris": 1400,
@@ -173,7 +173,7 @@
 10.82,
 7.0
 ],
-"hash": "3a7ada2b0ed99d9b85e41dca6e869a55"
+"hash": "fa15186cf08e10a959bcc1c8ca8edd0b"
 },
 "SM_WoodFence_10m": {
 "tris": 588,
@@ -212,7 +212,7 @@
 6.8,
 1.04
 ],
-"hash": "e6712bd2d22ffa5adf2ef13f460326a7"
+"hash": "fc48cf3935206f762f1a8b3ae314934d"
 },
 "SM_Shed": {
 "tris": 32,
@@ -239,7 +239,7 @@
 4.944,
 6.739
 ],
-"hash": "1a940b745baaeebf1440be556f7b3024"
+"hash": "21085afd4f32c04b6db40f3b02648190"
 },
 "SM_ShadeTree_B": {
 "tris": 1296,
@@ -252,7 +252,7 @@
 4.711,
 8.254
 ],
-"hash": "6c8dfa3921480d4e18c6f0cd757ffb43"
+"hash": "c7fbe9688b53963235efb86a6f2ee186"
 },
 "SM_SeaGrape": {
 "tris": 1296,
@@ -265,7 +265,7 @@
 5.697,
 4.795
 ],
-"hash": "295e7b956e3d3849ffcef5d4acda733f"
+"hash": "bc7d408fd3e2741ff042728e11358b78"
 },
 "SM_Bougainvillea": {
 "tris": 384,
@@ -278,7 +278,7 @@
 1.46,
 1.565
 ],
-"hash": "81077f91f1cea2f171f65a9626547b09"
+"hash": "e2aa244dabc58556478714dfea81cb42"
 },
 "SM_Mailbox": {
 "tris": 132,
@@ -346,7 +346,7 @@
 1.5,
 1.106
 ],
-"hash": "fe5f80ec8a92c53061e0bc4a170005fc"
+"hash": "247132db884571c005aba670f58dab4e"
 },
 "SM_BikeRack": {
 "tris": 972,
@@ -358,7 +358,7 @@
 0.65,
 0.75
 ],
-"hash": "b4579e2e6c6f91d3e9cb3122bb6df0fc"
+"hash": "54b60a8437770424de38471246c296de"
 },
 "SM_ParkingMeter": {
 "tris": 156,
@@ -403,7 +403,7 @@
 6.32,
 7.0
 ],
-"hash": "0599a0c328c980d5cbffd36fa3b5d225"
+"hash": "367b73e20faffa917abeae9b92266417"
 },
 "SM_RoyalPalm": {
 "tris": 676,
@@ -431,7 +431,7 @@
 6.467,
 9.509
 ],
-"hash": "b3700486cddb9c5c40dd3788a4c4f2d6"
+"hash": "0fc44dffffa40c73486ac93a010a8acf"
 },
 "SM_Bench": {
 "tris": 972,
@@ -485,7 +485,7 @@
 0.48,
 4.44
 ],
-"hash": "ad9e086d35b089e25c1887eee408f755"
+"hash": "c07c90e16d294309fd72d7209e30bce3"
 },
 "SM_Boat": {
 "tris": 348,
@@ -1664,7 +1664,7 @@
 18.469,
 9.866
 ],
-"hash": "99cfa6c2887f56cb398510dd2bac7179"
+"hash": "cfdc535c910059ca52e6c32903bacc9f"
 },
 "SM_City_LRb_5_0_1": {
 "tris": 3096,
@@ -1723,7 +1723,7 @@
 18.191,
 8.397
 ],
-"hash": "e1302469f730e5a64a4ff08e017f6935"
+"hash": "e60b8043035b0752d97cb86c211e549d"
 },
 "SM_City_Apts_8_0_S_0": {
 "tris": 8004,
@@ -1751,7 +1751,7 @@
 17.905,
 8.834
 ],
-"hash": "7f11acc87728462728be951752ce446a"
+"hash": "dc4133bbdaf8da1077854984bbc87a4c"
 },
 "SM_City_Apts_8_0_S_1": {
 "tris": 11720,
@@ -1808,7 +1808,7 @@
 19.553,
 8.834
 ],
-"hash": "e1f44f5437d9f517fa7ce05728f1fd15"
+"hash": "4f3d092cbe425d7b8991cf7fddcbfdac"
 },
 "SM_City_Apts_9_0_S_0": {
 "tris": 8012,
@@ -1864,7 +1864,7 @@
 17.326,
 8.834
 ],
-"hash": "d89bf64cd89dade517b4ec5a9bc862d4"
+"hash": "ebeca560491a65cca2d2b4c3c3fd1b91"
 },
 "SM_City_Apts_9_0_S_2": {
 "tris": 7460,
@@ -1892,7 +1892,7 @@
 16.776,
 9.866
 ],
-"hash": "54ea482007a52e84792a194d1e58c081"
+"hash": "00efcf0abe6b42c8fc15bad4cf3e5ab8"
 },
 "SM_City_Apts_9_0_S_3": {
 "tris": 9804,
@@ -1923,7 +1923,7 @@
 15.754,
 8.834
 ],
-"hash": "cfcb7f5c4129632d23352e1b70b45ec6"
+"hash": "a68cb64e4b29c17a51b0208739507590"
 },
 "SM_City_Mass_42_48_6_Pink": {
 "tris": 36,
@@ -2030,7 +2030,7 @@
 16.826,
 9.4
 ],
-"hash": "8975601b360c3c2ceb764808aee46eb5"
+"hash": "1942f18e78e48eb2a1f850606a71b6ef"
 },
 "SM_City_CalusaTrust": {
 "tris": 13908,
@@ -2097,7 +2097,7 @@
 54.3,
 124.45
 ],
-"hash": "9a2870da5e4ef440ae47efeeaaebec4e"
+"hash": "f5684078a283cd01c53fc5e8847de0b3"
 },
 "SM_City_Garage_1_1": {
 "tris": 1082,
@@ -2633,7 +2633,7 @@
 54.8,
 54.05
 ],
-"hash": "1487c1dce4f9195803594930d0e92348"
+"hash": "b868cdff79aceb067984698748fccb4d"
 },
 "SM_City_Sandpiper": {
 "tris": 9964,
@@ -2662,7 +2662,7 @@
 49.8,
 47.35
 ],
-"hash": "be2d97e06ee93e93c86294be6d75eb44"
+"hash": "e35251d31f7629f3522baaad73655300"
 },
 "SM_City_Garage_2_2": {
 "tris": 914,
@@ -3023,7 +3023,7 @@
 15.414,
 8.834
 ],
-"hash": "fd0ba5149e85735638d768b18bb9f4ee"
+"hash": "4ca776cd3e64193a21601da117283a07"
 },
 "SM_City_Apts_6_2_S_3": {
 "tris": 9564,
@@ -3052,7 +3052,7 @@
 17.833,
 8.834
 ],
-"hash": "207ba52f145a7cc1b8d3abd2334b3834"
+"hash": "257486d28f8482c39ccccfed0f429b33"
 },
 "SM_City_Apts_6_2_S_4": {
 "tris": 5636,
@@ -3081,7 +3081,7 @@
 20.694,
 8.834
 ],
-"hash": "05b22f078ff0497c56ded576e7857ae1"
+"hash": "fbc338ad22cbdd6244f58c4560976e45"
 },
 "SM_City_Apts_6_2_S_5": {
 "tris": 4912,
@@ -3108,7 +3108,7 @@
 19.645,
 9.4
 ],
-"hash": "dd705306bd2904f1152e2087ddfa2a84"
+"hash": "3f5d7d33052bd80c72669784cfd4e92d"
 },
 "SM_City_Apts_6_2_S_6": {
 "tris": 6396,
@@ -3137,7 +3137,7 @@
 16.427,
 9.866
 ],
-"hash": "f70eb689d831722cf2b61c236fc67d86"
+"hash": "50d5c752707b3e04993a79d6cfd0df93"
 },
 "SM_City_Apts_6_2_S_7": {
 "tris": 8988,
@@ -3226,7 +3226,7 @@
 18.293,
 6.666
 ],
-"hash": "c86e7e789e2303129f007e11e6d95766"
+"hash": "a45f4b8e42baaf17c86e72a2e69f2e76"
 },
 "SM_City_Shops_6_2_N_2": {
 "tris": 8026,
@@ -3299,7 +3299,7 @@
 16.146,
 8.41
 ],
-"hash": "88cb3fc6f217ed8fd97fbeb3fe17bf24"
+"hash": "16830087c65560ef458b9a35aa0b4d8b"
 },
 "SM_City_Shops_6_2_N_4": {
 "tris": 4446,
@@ -3457,7 +3457,7 @@
 19.567,
 9.4
 ],
-"hash": "7a93fe4802d952570de98e84c645824f"
+"hash": "87dac5b3a067f9156a5e60a05a38f8d3"
 },
 "SM_City_Shops_7_2_N_2": {
 "tris": 9190,
@@ -3494,7 +3494,7 @@
 19.591,
 8.41
 ],
-"hash": "f8ff29ec5276b41c8e1004fc54931f47"
+"hash": "dbb6230e2703c55853303e011ba8dca9"
 },
 "SM_City_Shops_8_2_N_0": {
 "tris": 3894,
@@ -3767,7 +3767,7 @@
 17.087,
 6.666
 ],
-"hash": "58a6d6c06001531b39118529d8f35a10"
+"hash": "802f68efde528fa73fbcbe78c4f42533"
 },
 "SM_City_Shops_9_2_N_2": {
 "tris": 9642,
@@ -3836,7 +3836,7 @@
 17.231,
 9.866
 ],
-"hash": "57bdd39f0ceddd603c5a108325cc619e"
+"hash": "34111d49ec20654d35572127cbf2d95e"
 },
 "SM_City_Apts_10_2_S_1": {
 "tris": 5172,
@@ -3895,7 +3895,7 @@
 16.138,
 8.397
 ],
-"hash": "be98c614ed30d2cc0520f3170baf6970"
+"hash": "9b91a49b4c490785111b84c0b3102463"
 },
 "SM_City_Apts_10_2_S_3": {
 "tris": 6672,
@@ -3924,7 +3924,7 @@
 16.252,
 8.41
 ],
-"hash": "6d5f8fb1a95145d4ee0dc9b4ff0f06aa"
+"hash": "4fca7ddaa7da2fa48db538dcd97dff57"
 },
 "SM_City_Shops_10_2_N_0": {
 "tris": 7302,
@@ -3954,7 +3954,7 @@
 18.338,
 9.866
 ],
-"hash": "ad2e0dc5e42ad28e25735a56f0043b02"
+"hash": "bbcad6e52bac1ecf517926c569d6fe1a"
 },
 "SM_City_Shops_10_2_N_1": {
 "tris": 4814,
@@ -4094,7 +4094,7 @@
 18.182,
 9.866
 ],
-"hash": "04784dead9969e35cc6ea3d48702c184"
+"hash": "8c315031694308d1a7e19b01e538beb4"
 },
 "SM_City_Mass_42_42_6_White": {
 "tris": 36,
@@ -4268,7 +4268,7 @@
 82.8,
 189.05
 ],
-"hash": "de6870416bef57a9c3973154390b3a25"
+"hash": "21369eea02a96d520e784233beeebfc5"
 },
 "SM_City_Office_2_3_0": {
 "tris": 7184,
@@ -4531,7 +4531,7 @@
 17.77,
 6.666
 ],
-"hash": "79832c9cd41624d72c8a2d9fd9aafa74"
+"hash": "f7891ffb8221c7855691f0a66595d68e"
 },
 "SM_City_Shops_6_3_S_2": {
 "tris": 6394,
@@ -4570,7 +4570,7 @@
 20.208,
 9.866
 ],
-"hash": "5fb051955143ba3425225a9c2df7c3a8"
+"hash": "4f24f62c32686820c1391d41baf36c9d"
 },
 "SM_City_Shops_6_3_S_3": {
 "tris": 7678,
@@ -4607,7 +4607,7 @@
 14.727,
 9.866
 ],
-"hash": "d68e345e35f85dcfb5cd957aae0cbbe7"
+"hash": "ce2edf9f4d3b39b77b3908621425c75a"
 },
 "SM_City_Shops_6_3_S_4": {
 "tris": 3342,
@@ -4729,7 +4729,7 @@
 17.622,
 9.4
 ],
-"hash": "6ab791e0c1781b6872f6e539b654d7bb"
+"hash": "c6a23f212d740f864e3e4b897daa3bfd"
 },
 "SM_City_Shops_7_3_S_2": {
 "tris": 6610,
@@ -4819,7 +4819,7 @@
 16.134,
 8.41
 ],
-"hash": "64c9d0e15f7f2cd53490858ca7054347"
+"hash": "66f532d7a654303d2b627cf84960e04c"
 },
 "SM_City_Shops_9_3_S_1": {
 "tris": 5442,
@@ -5016,7 +5016,7 @@
 18.609,
 6.666
 ],
-"hash": "51e700bb5cc8ff7b321995237446aadc"
+"hash": "fc070d1b28f89b9d9b9e06618b9a3e0e"
 },
 "SM_City_Mass_42_42_9_Pink": {
 "tris": 36,
@@ -5089,7 +5089,7 @@
 43.009,
 101.85
 ],
-"hash": "605828b048608b43c9d396763db5b5a4"
+"hash": "e1be3c45025117c5eb23ca8b89c190aa"
 },
 "SM_City_Condo_1_4_0": {
 "tris": 8838,
@@ -5324,7 +5324,7 @@
 15.343,
 6.666
 ],
-"hash": "8904566d393b2e8578c5dded741c9ca1"
+"hash": "9f1f09689f59441b688ffa2249a9d42e"
 },
 "SM_City_LR_4_4_2": {
 "tris": 9902,
@@ -5422,7 +5422,7 @@
 15.178,
 8.41
 ],
-"hash": "820e1a29ce667b893279a62101b0fe19"
+"hash": "599bd4b1e727154d599dcf7fc950cdb0"
 },
 "SM_City_LRb_4_4_2": {
 "tris": 5572,
@@ -5599,7 +5599,7 @@
 19.392,
 8.834
 ],
-"hash": "90ae05c65b7549d3c56ad482c408675e"
+"hash": "f11b8e7d6b09ce2edd8e1e9cb8cdb9c2"
 },
 "SM_City_Apts_8_4_S_1": {
 "tris": 6116,
@@ -5713,7 +5713,7 @@
 20.058,
 8.397
 ],
-"hash": "1644b3165e8f1d361f41cca803a7eaf9"
+"hash": "604f404aa1276aff456dc9674f08fc42"
 },
 "SM_City_Apts_10_4_S_1": {
 "tris": 5648,
@@ -5742,7 +5742,7 @@
 17.555,
 9.866
 ],
-"hash": "9e107b636b2496f09fe7d17fd8e88b49"
+"hash": "3d76d101869029fc611ce880e6902236"
 },
 "SM_City_Apts_10_4_S_2": {
 "tris": 7264,
@@ -5828,7 +5828,7 @@
 19.713,
 9.866
 ],
-"hash": "712188ea0bb6b012767c94dbbc86f676"
+"hash": "1ec122f89f646d801d40bf59af841e0e"
 },
 "SM_City_Mass_42_42_6_Cream": {
 "tris": 36,
@@ -6834,7 +6834,7 @@
 5.55,
 10.45
 ],
-"hash": "077310b7927b8fc48ff4872485fbd89c"
+"hash": "57113ae01efa084f1395d086fdfd3ea4"
 },
 "SM_I9_Gantry_EB": {
 "tris": 64,
@@ -6891,7 +6891,7 @@
 14.858,
 9.885
 ],
-"hash": "0e6f78f5b651992e88f7f49e5a8547c7"
+"hash": "024e05e2e7d0b60270222a971b4f6649"
 },
 "SM_I9_Ramp_1_eb_on": {
 "tris": 4802,
@@ -6906,7 +6906,7 @@
 17.356,
 9.885
 ],
-"hash": "5ad2d15dbf17a8c155a5ec942e00d861"
+"hash": "70c0a08a0a94ab88b49de8d390a3f7f0"
 },
 "SM_I9_Ramp_2_eb_off": {
 "tris": 4956,
@@ -6921,7 +6921,7 @@
 17.357,
 9.885
 ],
-"hash": "8d082084b0375a365ccc622cefc2d9d3"
+"hash": "9b108396b466025bc8cde7714a190374"
 },
 "SM_I9_Ramp_2_wb_on": {
 "tris": 4792,
@@ -6936,7 +6936,7 @@
 14.858,
 9.885
 ],
-"hash": "a8aa6793ab30f3595cabc4a1085f3ccc"
+"hash": "e3abf036e11687c3614536b16388bc0c"
 },
 "SM_I9_Apron_wb_off_446": {
 "tris": 19,
@@ -6989,6 +6989,143 @@
 0.462
 ],
 "hash": "80d5e264ab4195a7b6b1cb779ada6b55"
+},
+"SM_Vault_Level": {
+"tris": 60760,
+"slots": [
+"Concrete_Floor",
+"Concrete_Raw",
+"Metal_Brushed",
+"Metal_PaintedGrey",
+"Light_Emergency",
+"Metal_Chrome",
+"Metal_PaintedBlack",
+"Signal_Red",
+"Screen_CCTV",
+"Metal_Gold",
+"Fabric_Velvet",
+"Glass_Display",
+"Light_Gold",
+"Glass_Water"
+],
+"size": [
+13.9,
+103.6,
+8.36
+],
+"hash": "4a6c3869d894a8f7149599441de08586"
+},
+"SM_Vault_Kiosk": {
+"tris": 72,
+"slots": [
+"Concrete_White",
+"Metal_PaintedGrey",
+"Metal_Brushed",
+"Plastic_Black",
+"Light_Emergency"
+],
+"size": [
+2.8,
+2.22,
+2.95
+],
+"hash": "5924560f9851d43446bf90493d6b994b"
+},
+"SM_Vault_DrainHatch": {
+"tris": 300,
+"slots": [
+"Metal_PaintedBlack",
+"Metal_Brushed"
+],
+"size": [
+1.1,
+1.1,
+0.08
+],
+"hash": "e93ab6b42fa453ece7b6a911c506e072"
+},
+"SM_Vault_DoorBig": {
+"tris": 2016,
+"slots": [
+"Metal_PaintedGrey",
+"Metal_Brushed",
+"Metal_Chrome",
+"Metal_PaintedBlack"
+],
+"size": [
+3.817,
+0.695,
+3.601
+],
+"hash": "da4a15861a12776bcf899b49a6cc56d0"
+},
+"SM_Vault_WheelBig": {
+"tris": 620,
+"slots": [
+"Metal_Chrome"
+],
+"size": [
+1.2,
+0.16,
+1.2
+],
+"hash": "13499f2e10f97d9ff97e8d971aa533ec"
+},
+"SM_Vault_Crown": {
+"tris": 4100,
+"slots": [
+"Metal_Gold",
+"Fabric_Velvet",
+"Plastic_White",
+"Gem_Emerald",
+"Gem_Ruby"
+],
+"size": [
+0.26,
+0.26,
+0.282
+],
+"hash": "3632c38e1bd2b13426522f37aa2fe159"
+},
+"SM_Vault_LedgerCase": {
+"tris": 156,
+"slots": [
+"Metal_Aluminum",
+"Metal_PaintedBlack",
+"Metal_Chrome"
+],
+"size": [
+0.52,
+0.385,
+0.11
+],
+"hash": "0a2e1b149fcbe263381eb3e090ed7112"
+},
+"SM_Vault_TunnelGate": {
+"tris": 120,
+"slots": [
+"Metal_PaintedGrey",
+"Metal_Brushed"
+],
+"size": [
+0.1,
+2.0,
+2.5
+],
+"hash": "4dda9d18a21f5d7f5369b54fc72a2c30"
+},
+"SM_Cast_Sneaker": {
+"tris": 620,
+"slots": [
+"Plastic_White",
+"Plastic_Case"
+],
+"size": [
+0.112,
+0.302,
+0.125
+],
+"hash": "b893ebf3d8cdefe49ac417214c71e261"
 },
 "SM_City_Ground_15_16": {
 "tris": 396,
@@ -161789,6 +161926,195 @@
 "cull": null,
 "shadow": true,
 "collision": "complex",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_Vault_Level",
+"loc": [
+-592.0,
+180.0,
+-40.0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": 0,
+"shadow": true,
+"collision": "complex",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_Vault_Kiosk",
+"loc": [
+-595.0,
+198.4,
+0.0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": 0,
+"shadow": true,
+"collision": "complex",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_Vault_DrainHatch",
+"loc": [
+-600.0,
+100.0,
+0.0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": 300,
+"shadow": true,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_Vault_DoorBig",
+"loc": [
+-592.0,
+180.0,
+-55.0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": 0,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_Vault_WheelBig",
+"loc": [
+-587.0,
+180.0,
+-55.0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": 0,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_Vault_Crown",
+"loc": [
+-582.0,
+180.0,
+-55.0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": 0,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_Vault_LedgerCase",
+"loc": [
+-577.0,
+180.0,
+-55.0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": 0,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_Vault_TunnelGate",
+"loc": [
+-572.0,
+180.0,
+-55.0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": 0,
+"shadow": false,
+"collision": "none",
+"hlod": false,
+"always_loaded": false
+},
+{
+"mesh": "SM_Cast_Sneaker",
+"loc": [
+-567.0,
+180.0,
+-55.0
+],
+"yaw": 0.0,
+"scale": [
+1,
+1,
+1
+],
+"overrides": {},
+"physics": null,
+"cull": 0,
+"shadow": false,
+"collision": "none",
 "hlod": false,
 "always_loaded": false
 },

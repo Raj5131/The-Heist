@@ -1,4 +1,8 @@
 #include "HeistPeople.h"
+#include "GroomComponent.h"
+#include "Engine/StaticMesh.h"
+#include "Components/StaticMeshComponent.h"
+#include "AnimationRuntime.h"
 
 #include "Animation/AnimNodeBase.h"
 #include "Animation/AnimSequence.h"
@@ -462,6 +466,42 @@ bool HeistPeople::AttachMetaHuman(USkeletalMeshComponent* Leader, FName Who)
 	Body->SetAnimInstanceClass(UHeistFollowAnimInstance::StaticClass());
 	if (UHeistFollowAnimInstance* Anim = Cast<UHeistFollowAnimInstance>(Body->GetAnimInstance())) { Anim->Source = Leader; }
 	Body->AddTickPrerequisiteComponent(Leader);   // copy this frame's pose, not last frame's
+	// Shoes: the cast's MetaHumans wear only their one wardrobe garment, so give everyone a pair of
+	// sneakers on the foot bones, sized and placed from this body's own feet (heel, ankle and ball).
+	if (UStaticMesh* Shoe = LoadObject<UStaticMesh>(nullptr, TEXT("/Game/Art/City/Meshes/SM_Cast_Sneaker/StaticMeshes/SM_Cast_Sneaker.SM_Cast_Sneaker"), nullptr, LOAD_NoWarn | LOAD_Quiet))
+	{
+		const FReferenceSkeleton& Ref = Body->GetSkeletalMeshAsset()->GetRefSkeleton();
+		for (const TCHAR* Side : { TEXT("l"), TEXT("r") })
+		{
+			const FName FootName(*FString::Printf(TEXT("foot_%s"), Side));
+			const int32 Foot = Ref.FindBoneIndex(FootName);
+			const int32 Ball = Ref.FindBoneIndex(FName(*FString::Printf(TEXT("ball_%s"), Side)));
+			if (Foot == INDEX_NONE || Ball == INDEX_NONE) { continue; }
+			const FTransform FootCS = FAnimationRuntime::GetComponentSpaceTransformRefPose(Ref, Foot);
+			const FTransform BallCS = FAnimationRuntime::GetComponentSpaceTransformRefPose(Ref, Ball);
+			// The shoe is built for a 13.5 cm ankle-to-ball foot: scale to this one, sole on the ground
+			// under the ankle, pointing the way the foot points.
+			const FVector Along = (BallCS.GetLocation() - FootCS.GetLocation()) * FVector(1.f, 1.f, 0.f);
+			const float Scale = FMath::Clamp(Along.Size() / 13.5f, 0.8f, 1.25f);
+			const FTransform ShoeCS(FRotator(0.f, Along.Rotation().Yaw - 90.f, 0.f), FVector(FootCS.GetLocation().X, FootCS.GetLocation().Y, 0.f), FVector(Scale * 1.04f, Scale, Scale));
+			UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(Body, NAME_None, RF_Transient);
+			C->SetStaticMesh(Shoe);
+			C->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			C->SetupAttachment(Body, FootName);
+			C->SetRelativeTransform(ShoeCS.GetRelativeTransform(FootCS));
+			C->RegisterComponent();
+		}
+	}
+	// Hair, brows and lashes: no strand simulation (it trailed behind the head at driving speed), and
+	// they update after physics has moved the car or the body this frame, never a frame late.
+	TArray<UGroomComponent*> Grooms;
+	MH->GetComponents(Grooms);
+	for (UGroomComponent* G : Grooms)
+	{
+		G->SetEnableSimulation(false);
+		G->SetTickGroup(TG_PostUpdateWork);
+		G->AddTickPrerequisiteComponent(Body);
+	}
 	for (USkeletalMeshComponent* C : Meshes)
 	{
 		C->VisibilityBasedAnimTickOption = EVisibilityBasedAnimTickOption::OnlyTickPoseWhenRendered;

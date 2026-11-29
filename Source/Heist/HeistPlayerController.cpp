@@ -22,6 +22,7 @@
 #include "HeistVehicles.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Camera/PlayerCameraManager.h"
+#include "TimerManager.h"
 #include "InputAction.h"
 #include "InputMappingContext.h"
 #include "InputModifiers.h"
@@ -349,6 +350,7 @@ void AHeistPlayerController::OnCrouch()
 void AHeistPlayerController::OnInteract()
 {
 	if (!bWorldReady || IsMenuOpen()) { return; }
+	if (bCracking) { PressDial(); return; }
 	if (bEndingShowing)
 	{
 		// The ending card closes after a moment; then Port Alamar is yours.
@@ -374,6 +376,7 @@ void AHeistPlayerController::OnInteract()
 void AHeistPlayerController::OnPause()
 {
 	if (CarPicker.IsValid()) { CloseCarPicker(); return; }
+	if (bCracking) { CancelSafeCrack(); return; }
 	if (Journal.IsValid()) { CloseJournal(); return; }
 	if (PauseMenu.IsValid()) { ClosePauseMenu(); return; }
 	if (bWorldReady) { OpenPauseMenu(); }
@@ -520,6 +523,20 @@ void AHeistPlayerController::PlayerTick(float DeltaTime)
 	}
 	UpdateVaultCutscene(DeltaTime);
 	if (bEndingShowing) { EndingTime += DeltaTime; }
+	if (bCracking && !IsPaused())
+	{
+		DialNeedle = FMath::Fmod(DialNeedle + DialSpeed * DeltaTime, 360.f);
+		// The vault's window closed (the step timed out and went back to the breaker): stop.
+		if (UHeistStorySubsystem* S = GetStory(); !S || !S->IsInteractStep(CrackObject)) { CancelSafeCrack(); }
+	}
+	DialFeedbackAge += DeltaTime;
+	if (RadioLines.Num() > 0 && (RadioTime -= DeltaTime) <= 0.f)
+	{
+		const FHeistDialogueLine L = RadioLines[0];
+		RadioLines.RemoveAt(0);
+		ShowSpeech(L.Speaker, L.Text);
+		RadioTime = 3.6f;
+	}
 	UpdateFocus();
 	if (AHeistVehicle* V = GetDrivenVehicle())
 	{
@@ -783,6 +800,89 @@ void AHeistPlayerController::UpdateVaultCutscene(float DeltaTime)
 	{
 		StartConversationWith(TEXT("Vault"));
 	}
+}
+
+void AHeistPlayerController::BeginSafeCrack(FName ObjectId)
+{
+	if (bCracking || DialogueView.bActive) { return; }
+	bCracking = true;
+	CrackObject = ObjectId;
+	TumblersSet = 0;
+	DialSpeed = 150.f;
+	DialZone = 14.f;
+	DialNeedle = 0.f;
+	DialFeedbackAge = 100.f;
+	NewTumbler();
+	if (AHeistPlayerCharacter* C = GetHeistCharacter()) { C->SetMovementLocked(true); }
+}
+
+void AHeistPlayerController::CancelSafeCrack()
+{
+	if (!bCracking) { return; }
+	bCracking = false;
+	if (AHeistPlayerCharacter* C = GetHeistCharacter()) { C->SetMovementLocked(false); }
+}
+
+void AHeistPlayerController::NewTumbler()
+{
+	// The notch lands well away from the needle, so every tumbler takes a moment's attention.
+	DialTarget = FMath::Fmod(DialNeedle + FMath::FRandRange(110.f, 250.f), 360.f);
+}
+
+void AHeistPlayerController::PressDial()
+{
+	if (!bCracking) { return; }
+	bDialHit = FMath::Abs(FMath::FindDeltaAngleDegrees(DialNeedle, DialTarget)) <= DialZone;
+	DialFeedbackAge = 0.f;
+	if (!bDialHit) { return; }       // slipped: try again on the next pass
+	if (++TumblersSet < TumblerCount)
+	{
+		DialSpeed *= 1.3f;
+		DialZone *= 0.85f;
+		NewTumbler();
+		return;
+	}
+	bCracking = false;
+	if (AHeistPlayerCharacter* C = GetHeistCharacter()) { C->SetMovementLocked(false); }
+	if (UHeistStorySubsystem* Story = GetStory())
+	{
+		const bool bDom = Story->GetCrewStatus(TEXT("Dominic")) == EHeistCrewStatus::Recruited;
+		RadioLines = {
+			{ bDom ? LOCTEXT("RadioDom", "Dominic") : LOCTEXT("RadioJune", "June"), bDom ? LOCTEXT("Crack1", "Bolts are open. Told you. Get in there.") : LOCTEXT("Crack1b", "Dominic was right about that door. Get in there.") },
+			{ LOCTEXT("RadioJune2", "June"), LOCTEXT("Crack2", "The crown's on the plinth, the ledger's in the archive. One of them, Eli. You can't run with both.") },
+		};
+		RadioTime = 0.f;
+		Story->NotifyInteracted(CrackObject);
+	}
+}
+
+void AHeistPlayerController::OnStoryObjectTaken(FName Value)
+{
+	const bool bCrown = Value == TEXT("Crown");
+	RadioLines = {
+		{ LOCTEXT("RadioJune3", "June"), bCrown ? LOCTEXT("Took1", "Then we're rich. Harlan's on the stairs. Don't go back that way.") : LOCTEXT("Took1b", "...Then we're honest. God help us. Harlan's on the stairs, don't go back that way.") },
+		{ LOCTEXT("RadioDom2", "Dominic"), LOCTEXT("Took2", "Behind the archive there's the old service tunnel. It comes up in the storm drain on the promenade. Go.") },
+	};
+	RadioTime = 0.f;
+}
+
+void AHeistPlayerController::TeleportWithFade(const FVector& Location, float Yaw)
+{
+	AHeistPlayerCharacter* C = GetHeistCharacter();
+	if (!C || GetDrivenVehicle()) { return; }
+	C->SetMovementLocked(true);
+	if (PlayerCameraManager) { PlayerCameraManager->StartCameraFade(0.f, 1.f, 0.25f, FLinearColor::Black, false, true); }
+	TWeakObjectPtr<AHeistPlayerCharacter> WeakC = C;
+	GetWorldTimerManager().SetTimer(TeleportTimer, FTimerDelegate::CreateWeakLambda(this, [this, WeakC, Location, Yaw]()
+	{
+		if (AHeistPlayerCharacter* Eli = WeakC.Get())
+		{
+			Eli->TeleportTo(Location, FRotator(0.f, Yaw, 0.f), false, true);
+			Eli->SetMovementLocked(false);
+			SetControlRotation(FRotator(-8.f, Yaw, 0.f));
+		}
+		if (PlayerCameraManager) { PlayerCameraManager->StartCameraFade(1.f, 0.f, 0.5f, FLinearColor::Black, false, false); }
+	}), 0.3f, false);
 }
 
 void AHeistPlayerController::HandleStoryEnded(const FHeistEnding& Ending)

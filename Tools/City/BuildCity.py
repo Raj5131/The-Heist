@@ -26,6 +26,7 @@ import city_kit as CK  # noqa: E402
 import lowrise_kit as LK  # noqa: E402
 import Interstate as I9  # noqa: E402
 import interstate_kit as I9K  # noqa: E402
+import vault_kit as VK  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(ROOT, "ArtSource", "City")
@@ -958,6 +959,8 @@ furniture()
 streetscape()
 # I-9, the Port Alamar Spur (Stage 15): deck, ramps, terminals, the strip below it.
 I9K.build(place, finish, Asset, parking_lot, blockers, lambda: instances[-1].__setitem__("signal", True))
+# The Pavilion's vault level underground, its head-house and storm drain, the pieces the game moves.
+VK.build(place, finish, Asset)
 
 # ===================================================================== playable edge
 P0, P1, Q0, Q1 = CP.PLAY

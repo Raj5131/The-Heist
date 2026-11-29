@@ -13,6 +13,8 @@
 #include "Widgets/Layout/SSpacer.h"
 #include "Widgets/SBoxPanel.h"
 #include "Widgets/SOverlay.h"
+#include "Widgets/SLeafWidget.h"
+#include "Rendering/DrawElements.h"
 #include "Widgets/Text/STextBlock.h"
 
 #define LOCTEXT_NAMESPACE "HeistHUD"
@@ -163,6 +165,7 @@ void SHeistHUD::Construct(const FArguments& InArgs)
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0.f, 0.f, 0.f, 200.f)[MakePrompt()]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0.f, 0.f, 0.f, 64.f)[MakeDialogue()]
 		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Bottom).Padding(0.f, 0.f, 0.f, 34.f)[MakeAdminBar()]
+		+ SOverlay::Slot().HAlign(HAlign_Center).VAlign(VAlign_Center)[MakeSafeDial()]
 		+ SOverlay::Slot()[MakeEnding()]
 		+ SOverlay::Slot()
 		[
@@ -307,6 +310,101 @@ void SHeistHUD::ShowChapterComplete(const FHeistChapterDef& Chapter)
 	PendingChapterHeading = FText::Format(LOCTEXT("ChapterDone", "CHAPTER {0} COMPLETE"), FText::AsNumber(Chapter.Number));
 	PendingChapterTitle = Chapter.Title;
 	if (PassedTime < 0.f) { PassedHeading = PendingChapterHeading; PassedTitle = PendingChapterTitle; PendingChapterTitle = FText::GetEmpty(); PassedTime = 0.f; }
+}
+
+namespace HeistDial
+{
+	/** The vault's dial: tick marks, the lit notch to hit, and the sweeping needle. */
+	class SDial : public SLeafWidget
+	{
+	public:
+		SLATE_BEGIN_ARGS(SDial) {}
+			SLATE_ARGUMENT(TWeakObjectPtr<AHeistPlayerController>, Owner)
+		SLATE_END_ARGS()
+		void Construct(const FArguments& InArgs) { Owner = InArgs._Owner; }
+		virtual FVector2D ComputeDesiredSize(float) const override { return FVector2D(300.f, 300.f); }
+		virtual int32 OnPaint(const FPaintArgs& Args, const FGeometry& G, const FSlateRect& Clip, FSlateWindowElementList& Out, int32 Layer, const FWidgetStyle& Style, bool bParentEnabled) const override
+		{
+			const AHeistPlayerController* PC = Owner.Get();
+			if (!PC) { return Layer; }
+			const FVector2D C = G.GetLocalSize() * 0.5f;
+			const float R = 130.f;
+			auto P = [C](float Deg, float Rad) { const float A = FMath::DegreesToRadians(Deg - 90.f); return FVector2D(C.X + Rad * FMath::Cos(A), C.Y + Rad * FMath::Sin(A)); };
+			const FPaintGeometry PG = G.ToPaintGeometry();
+			// The dial face.
+			TArray<FVector2D> Ring;
+			for (int32 i = 0; i <= 72; ++i) { Ring.Add(P(i * 5.f, R)); }
+			FSlateDrawElement::MakeLines(Out, Layer, PG, Ring, ESlateDrawEffect::None, HeistStyle::White.CopyWithNewOpacity(0.35f), true, 2.f);
+			for (int32 i = 0; i < 60; ++i)
+			{
+				const float Len = i % 5 == 0 ? 16.f : 8.f;
+				FSlateDrawElement::MakeLines(Out, Layer, PG, { P(i * 6.f, R - 4.f), P(i * 6.f, R - 4.f - Len) }, ESlateDrawEffect::None, HeistStyle::White.CopyWithNewOpacity(0.55f), true, i % 5 == 0 ? 2.f : 1.f);
+			}
+			// The notch: where this tumbler drops.
+			TArray<FVector2D> Arc;
+			for (float a = PC->GetDialTarget() - PC->GetDialZone(); a <= PC->GetDialTarget() + PC->GetDialZone() + 0.01f; a += 1.f) { Arc.Add(P(a, R + 10.f)); }
+			const bool bFlash = PC->GetDialFeedbackAge() < 0.25f;
+			const FLinearColor Notch = bFlash ? (PC->WasDialHit() ? HeistStyle::White : HeistStyle::DeepRed) : HeistStyle::Turquoise;
+			FSlateDrawElement::MakeLines(Out, Layer + 1, PG, Arc, ESlateDrawEffect::None, Notch, true, 10.f);
+			// The needle.
+			FSlateDrawElement::MakeLines(Out, Layer + 2, PG, { P(PC->GetDialNeedle() + 180.f, 18.f), P(PC->GetDialNeedle(), R + 14.f) }, ESlateDrawEffect::None, HeistStyle::White, true, 4.f);
+			TArray<FVector2D> Hub;
+			for (int32 i = 0; i <= 24; ++i) { Hub.Add(P(i * 15.f, 12.f)); }
+			FSlateDrawElement::MakeLines(Out, Layer + 2, PG, Hub, ESlateDrawEffect::None, HeistStyle::DeepRed, true, 5.f);
+			return Layer + 3;
+		}
+	private:
+		TWeakObjectPtr<AHeistPlayerController> Owner;
+	};
+}
+
+TSharedRef<SWidget> SHeistHUD::MakeSafeDial()
+{
+	TSharedRef<SHorizontalBox> Pips = SNew(SHorizontalBox);
+	for (int32 i = 0; i < AHeistPlayerController::TumblerCount; ++i)
+	{
+		Pips->AddSlot().AutoWidth().Padding(5.f, 0.f)
+		[
+			SNew(SBox).WidthOverride(34.f).HeightOverride(6.f)
+			[
+				SNew(SBorder).BorderImage(HeistStyle::Solid())
+				.BorderBackgroundColor_Lambda([this, i]() { return Owner.IsValid() && Owner->GetTumblersSet() > i ? HeistStyle::Turquoise : HeistStyle::White.CopyWithNewOpacity(0.25f); })
+			]
+		];
+	}
+	return SNew(SBorder)
+		.Visibility_Lambda([this]() { return Owner.IsValid() && Owner->IsCracking() ? EVisibility::HitTestInvisible : EVisibility::Collapsed; })
+		.BorderImage(HeistStyle::Solid())
+		.BorderBackgroundColor(HeistStyle::Black.CopyWithNewOpacity(0.72f))
+		.Padding(FMargin(40.f, 26.f))
+		[
+			SNew(SVerticalBox)
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
+			[
+				SNew(STextBlock).Text(LOCTEXT("CrackTitle", "CRACK THE VAULT")).Font(HeistStyle::Font("BlackItalic", 26, 40)).ColorAndOpacity(HeistStyle::White)
+			]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 4.f, 0.f, 10.f)
+			[
+				SNew(STextBlock).Font(HeistStyle::Font("Regular", 14)).ColorAndOpacity(HeistStyle::Grey)
+				.Text_Lambda([this]()
+				{
+					if (Owner.IsValid() && Owner->GetDialFeedbackAge() < 0.8f) { return Owner->WasDialHit() ? LOCTEXT("CrackClick", "Click. That one's set.") : LOCTEXT("CrackSlip", "Slipped. Wait for it to come round."); }
+					return LOCTEXT("CrackHint", "Feel for the tumbler: press E as the needle crosses the notch.");
+				})
+			]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)[SNew(HeistDial::SDial).Owner(Owner)]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 14.f, 0.f, 0.f)[Pips]
+			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 14.f, 0.f, 0.f)
+			[
+				SNew(SHorizontalBox)
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[KeyChip(LOCTEXT("CrackKey", "E"))]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(8.f, 0.f, 18.f, 0.f)
+				[SNew(STextBlock).Text(LOCTEXT("CrackSet", "Set tumbler")).Font(HeistStyle::Font("Bold", 12, 60)).ColorAndOpacity(HeistStyle::White)]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center)[KeyChip(LOCTEXT("CrackEsc", "Esc"))]
+				+ SHorizontalBox::Slot().AutoWidth().VAlign(VAlign_Center).Padding(8.f, 0.f, 0.f, 0.f)
+				[SNew(STextBlock).Text(LOCTEXT("CrackLeave", "Step back")).Font(HeistStyle::Font("Bold", 12, 60)).ColorAndOpacity(HeistStyle::White)]
+			]
+		];
 }
 
 void SHeistHUD::ShowEnding(const FHeistEnding& Ending)

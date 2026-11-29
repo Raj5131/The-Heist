@@ -7,6 +7,9 @@
 
 #include "Engine/World.h"
 #include "EngineUtils.h"
+#include "Camera/CameraActor.h"
+#include "Camera/CameraComponent.h"
+#include "Components/SkeletalMeshComponent.h"
 #include "Engine/OverlapResult.h"
 #include "Engine/HitResult.h"
 #include "Engine/StaticMesh.h"
@@ -72,6 +75,47 @@ void AHeistWorldGameMode::AddGarageShots(TSharedRef<HeistDevShots::FSequence> Se
 			bOk && C && !C->IsAdminFlying() && CarCount() == *Before + 1 ? TEXT("ok") : TEXT("FAILED"), bOk, C && C->IsAdminFlying(), *Before, CarCount());
 	})
 	.Wait(1.5f).Shot(TEXT("HeistGarageFromAir"));
+	// Hair at speed: get in, floor it down the street, and look at Eli's head from beside the car.
+	TSharedRef<TWeakObjectPtr<ACameraActor>> Cam = MakeShared<TWeakObjectPtr<ACameraActor>>();
+	Seq->Do([this, PC]()
+	{
+		AHeistVehicle* Near = nullptr;
+		for (TActorIterator<AHeistVehicle> It(GetWorld()); It; ++It) { Near = *It; }
+		if (PC() && Near) { PC()->BeginEnterVehicle(Near); }
+	})
+	.WaitUntil([PC]() { return PC() && PC()->GetDrivenVehicle() != nullptr; }, 8.f)
+	.Wait(0.5f)
+	.Do([PC]() { if (PC()) { PC()->DevSetDriveInput(1.f, 0.f, false); } })
+	.Wait(3.5f)
+	.Do([this, Cam]()
+	{
+		ACameraActor* C = GetWorld()->SpawnActor<ACameraActor>(FVector::ZeroVector, FRotator::ZeroRotator);
+		if (C) { C->GetCameraComponent()->SetFieldOfView(40.f); C->GetCameraComponent()->bConstrainAspectRatio = false; }
+		*Cam = C;
+		if (APlayerController* P = UGameplayStatics::GetPlayerController(this, 0)) { P->SetViewTargetWithBlend(C, 0.f); }
+	});
+	auto Follow = [this, Cam, PC]()
+	{
+		const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr;
+		AHeistPlayerCharacter* Eli = nullptr;
+		for (TActorIterator<AHeistPlayerCharacter> It(GetWorld()); It; ++It) { Eli = *It; }
+		if (!V || !Eli || !Cam->IsValid()) { return; }
+		const FVector Head = Eli->GetMesh()->GetSocketLocation(TEXT("head"));
+		const FVector From = Head - V->GetActorRightVector() * 260.f + V->GetActorForwardVector() * 120.f + FVector(0.f, 0.f, 30.f);
+		Cam->Get()->SetActorLocationAndRotation(From, (Head - From).Rotation());
+	};
+	Seq->Repeat(0.6f, Follow)
+	.Do([PC]() { const AHeistVehicle* V = PC() ? PC()->GetDrivenVehicle() : nullptr; UE_LOG(LogTemp, Display, TEXT("HeistShots: hair check at %.0f km/h"), V ? V->GetSpeedKmh() : -1.f); })
+	.Shot(TEXT("HeistHairAtSpeed_a"))
+	.Repeat(0.5f, Follow).Shot(TEXT("HeistHairAtSpeed_b"))
+	.Do([this, PC, Cam]()
+	{
+		if (PC()) { PC()->DevSetDriveInput(-1.f, 0.f, true); }
+		if (APlayerController* P = UGameplayStatics::GetPlayerController(this, 0)) { P->SetViewTargetWithBlend(P->GetPawn(), 0.f); }
+		if (Cam->IsValid()) { Cam->Get()->Destroy(); }
+	})
+	.Wait(2.5f)
+	.Do([PC]() { if (PC()) { PC()->DevClearDriveInput(); } });
 }
 
 void AHeistWorldGameMode::AddRampShots(TSharedRef<HeistDevShots::FSequence> Seq)

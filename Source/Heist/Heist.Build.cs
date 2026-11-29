@@ -8,7 +8,7 @@ public class Heist : ModuleRules
 
 		PublicDependencyModuleNames.AddRange(new string[]
 		{
-			"Core", "CoreUObject", "Engine", "InputCore", "ApplicationCore", "Slate", "SlateCore", "UMG", "EnhancedInput", "RenderCore", "RHI"
+			"Core", "CoreUObject", "Engine", "InputCore", "ApplicationCore", "Slate", "SlateCore", "UMG", "EnhancedInput", "RenderCore", "RHI", "HairStrandsCore"
 		});
 	}
 }

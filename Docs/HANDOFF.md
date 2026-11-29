@@ -12,6 +12,21 @@ Read this first, then `DEVELOPMENT_PROGRESS.md` only for detail. Delete this fil
   section (it used to stop at the first comma). `people -HeistSwimOnly` = just swimming, water hidden.
 - `Docs/OVERNIGHT.md` is the overnight log (what ran when); can be deleted after reading.
 
+## Final additions (branch `final-heist`, merged into `main` with the owner's go-ahead)
+- **The vault level** (`Tools/City/vault_kit.py`): built underground 40 m below the Pavilion forecourt. A
+  service-stair head-house on the forecourt (fade) puts Eli at the top of 25 real steps; corridor, the
+  antechamber (guard post, the round vault door), the vault (gold racks, deposit boxes, the Delphine Crown
+  on its plinth, Varga's ledger in the archive), then the old service tunnel south to the storm-drain stairs,
+  which come up on the promenade (fade). Lamps, the door, bars, crown and ledger are placed by
+  `AHeistStoryStage::RefreshVaultLevel`; the door swings when the dial is cracked, the bars lift after the loot.
+- **The Meridian Job** steps 8-10 now: get down and crack the vault (90 s, dial mini-game: press E as the
+  needle crosses the notch, three tumblers), take the crown or the ledger (the choice), out through the
+  tunnel (120 s); then the car run as before. The old vault cut-away is no longer used.
+- **Hair** no longer trails at speed: MetaHuman grooms have strand simulation off and update after physics.
+- **Shoes** on every MetaHuman (sneaker mesh on the foot bones, sized from each body's own feet).
+- Checks: `quickshots.sh finale` (walks the stairs, cracks, takes the loot, the tunnel, both endings),
+  `quickshots.sh garage` (includes a hair close-up at ~100 km/h).
+
 ## Play-test fixes (branch `playtest-fixes`, cut from `chapters-4-5`)
 - **Highway ramps**: the ramp surface faced down, so physics only met the seams between pieces (walls),
   and ramps reached the deck 0.5 m low into its edge barrier. Now one continuous upward-facing strip,
@@ -52,8 +67,10 @@ Read this first, then `DEVELOPMENT_PROGRESS.md` only for detail. Delete this fil
   (`people exit started=0`, traffic "still in traffic after the pull-out=0"); worth a look in play.
 
 ## Not checked / open (owner's eyes)
-- **Play it with the keyboard**: Chapters 4-5 were only driven by the automated check (teleports, no real
-  driving of the escape run). Timers: 60 s back to a car, 90 s to the I-9, 60 s to Exit 2, 150 s to the marina.
+- **Play it with the keyboard**: Chapters 4-5 were driven by the automated check (it walks the stairs, the
+  rest is teleports and no real driving of the escape run). The dial's speed and notch size are untuned.
+- The vault level is lit by red emergency lamps and gold vault lights; tune brightness in play if needed.
+- Shoes are one rigid sneaker (they don't bend at the toes); MetaHuman wardrobe is still one garment. Timers: 60 s back to a car, 90 s to the I-9, 60 s to Exit 2, 150 s to the marina.
 - The vault cut-away reuses the start-screen vault (door opening, then the choice). It is bright and gold
   once the door opens; there is no walkable vault interior.
 - New people (Bell, Varga, Calloway) are Rocketbox bodies, no MetaHumans. Varga wears the party outfit.

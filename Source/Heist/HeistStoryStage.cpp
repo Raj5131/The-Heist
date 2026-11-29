@@ -10,6 +10,11 @@
 #include "Components/DirectionalLightComponent.h"
 #include "Components/PostProcessComponent.h"
 #include "Engine/DirectionalLight.h"
+#include "Engine/PointLight.h"
+#include "Engine/StaticMeshActor.h"
+#include "Components/PointLightComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Components/BoxComponent.h"
 
 #define LOCTEXT_NAMESPACE "HeistStoryStage"
 
@@ -24,6 +29,11 @@ namespace HeistStage
 	const FVector2D BuyerAlcazar(-557.0, 266.0);
 	const FVector2D MaraGala(-591.0, 178.0);
 	const FVector2D VaultAt(-625.0, 180.0);
+	// The vault level (Tools/City/vault_kit.py): ORIGIN in city metres; local x east, y north, z up.
+	const FVector VaultOrigin(-592.0, 180.0, -40.0);
+	const FVector2D KioskFront(-595.0, 197.1);
+	const FVector2D DrainExit(-600.0, 101.5);
+	FString CityMesh(const TCHAR* Name) { return FString::Printf(TEXT("/Game/Art/City/Meshes/%s/StaticMeshes/%s.%s"), Name, Name, Name); }
 	constexpr float CapsuleLift = 92.f;
 }
 
@@ -82,13 +92,180 @@ UHeistStorySubsystem* AHeistStoryStage::Story() const
 	return GI ? GI->GetSubsystem<UHeistStorySubsystem>() : nullptr;
 }
 
+AHeistVaultDoor::AHeistVaultDoor()
+{
+	PrimaryActorTick.bCanEverTick = true;
+	SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Root")));
+	Hinge = CreateDefaultSubobject<USceneComponent>(TEXT("Hinge"));
+	Hinge->SetupAttachment(GetRootComponent());
+	Door = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Door"));
+	Door->SetupAttachment(Hinge);
+	Wheel = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel"));
+	Wheel->SetupAttachment(Door);
+	Wheel->SetRelativeLocation(FVector(175.f, -37.f, 0.f));      // the door's centre, on its face
+	Wheel->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	Door->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, *HeistStage::CityMesh(TEXT("SM_Vault_DoorBig"))));
+	Wheel->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, *HeistStage::CityMesh(TEXT("SM_Vault_WheelBig"))));
+}
+
+void AHeistVaultDoor::SetOpen(bool bOpen, bool bInstant)
+{
+	if (bOpen == bWantOpen && !bInstant) { return; }
+	bWantOpen = bOpen;
+	Time = bInstant ? 10.f : 0.f;
+}
+
+void AHeistVaultDoor::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	Time += DeltaSeconds;
+	// Open: the wheel spins for a second, then the door swings 100 degrees into the antechamber.
+	const float WantSwing = bWantOpen ? FMath::InterpEaseInOut(0.f, 1.f, FMath::Clamp((Time - 1.0f) / 2.2f, 0.f, 1.f), 2.2f) : 0.f;
+	Swing = bWantOpen ? WantSwing : FMath::FInterpConstantTo(Swing, 0.f, DeltaSeconds, 0.5f);
+	if (bWantOpen && Time < 1.3f) { WheelAngle += DeltaSeconds * 540.f * FMath::Sin(FMath::Clamp(Time / 1.3f, 0.f, 1.f) * PI); }
+	Hinge->SetRelativeRotation(FRotator(0.f, -100.f * Swing, 0.f));
+	Wheel->SetRelativeRotation(FRotator(WheelAngle, 0.f, 0.f));     // about the door's axis (Y)
+}
+
+FVector AHeistStoryStage::VaultLocal(double X, double Y, double Z)
+{
+	return CityToWorld(HeistStage::VaultOrigin.X + X, HeistStage::VaultOrigin.Y + Y, (HeistStage::VaultOrigin.Z + Z) * 100.0);
+}
+
+void AHeistStoryStage::RefreshVaultLevel()
+{
+	using namespace HeistStage;
+	UHeistStorySubsystem* S = Story();
+	if (!S) { return; }
+	UWorld* W = GetWorld();
+	if (!bVaultLevelBuilt)
+	{
+		bVaultLevelBuilt = true;
+		auto Usable = [this, W](const TCHAR* Key, const TCHAR* Id, const FText& Prompt, const FVector& At, bool bObjective) -> AHeistUsableActor*
+		{
+			const FTransform X(FRotator::ZeroRotator, At);
+			AHeistUsableActor* U = W->SpawnActorDeferred<AHeistUsableActor>(AHeistUsableActor::StaticClass(), X, this, nullptr, ESpawnActorCollisionHandlingMethod::AlwaysSpawn);
+			if (!U) { return nullptr; }
+			U->UsableId = FName(Id);
+			U->Prompt = Prompt;
+			U->bObjectiveOnly = bObjective;
+			U->FinishSpawning(X);
+			U->SetActorEnableCollision(false);
+			Things.Add(FName(Key), U);
+			return U;
+		};
+		const FVector TopLanding = VaultLocal(0.0, 16.6, 4.5) + FVector(0.f, 0.f, CapsuleLift + 5.f);
+		// Into the vault level: the head-house door on the forecourt, while the job is on.
+		FVector KioskGround = CityToWorld(KioskFront.X, KioskFront.Y, 0.0);
+		if (AHeistUsableActor* U = Usable(TEXT("VaultHatch"), TEXT("VaultHatch"), LOCTEXT("Hatch", "Take the service stairs down"), KioskGround + FVector(0.f, 0.f, 100.f), false))
+		{
+			U->RequiredFlag = TEXT("Heist_Open");
+			U->bTeleports = true;
+			U->TeleportLocation = TopLanding;
+			U->TeleportYaw = 90.f;             // facing south, down the stairs
+		}
+		if (AHeistUsableActor* U = Usable(TEXT("StairsUp"), TEXT("StairsUp"), LOCTEXT("Up", "Back up to the forecourt"), VaultLocal(0.0, 18.2, 4.5) + FVector(0.f, 0.f, 110.f), false))
+		{
+			U->bTeleports = true;
+			U->TeleportLocation = KioskGround + FVector(0.f, 250.f, CapsuleLift + 20.f);
+			U->TeleportYaw = 90.f;
+		}
+		if (AHeistUsableActor* U = Usable(TEXT("VaultDoor"), TEXT("VaultDoor"), LOCTEXT("Crack", "Crack the vault"), VaultLocal(0.0, -13.5, 1.4), true)) { U->bSafeCrack = true; }
+		if (AHeistUsableActor* U = Usable(TEXT("LootCrown"), TEXT("Loot"), LOCTEXT("TakeCrown", "Take the Delphine Crown"), VaultLocal(0.0, -18.15, 1.3), true))
+		{
+			U->ChoiceDecision = TEXT("Vault_Take");
+			U->ChoiceValue = TEXT("Crown");
+		}
+		if (AHeistUsableActor* U = Usable(TEXT("LootLedger"), TEXT("Loot"), LOCTEXT("TakeLedger", "Take Varga's ledger"), VaultLocal(2.6, -20.45, 1.1), true))
+		{
+			U->ChoiceDecision = TEXT("Vault_Take");
+			U->ChoiceValue = TEXT("Ledger");
+		}
+		if (AHeistUsableActor* U = Usable(TEXT("TunnelExit"), TEXT("TunnelExit"), LOCTEXT("Climb", "Climb out through the storm drain"), VaultLocal(7.0, -83.8, 4.5) + FVector(0.f, 0.f, 120.f), true))
+		{
+			U->bTeleports = true;
+			U->TeleportLocation = CityToWorld(DrainExit.X, DrainExit.Y, 0.0) + FVector(0.f, 0.f, CapsuleLift + 30.f);
+			U->TeleportYaw = -90.f;            // facing north, back toward the Pavilion
+		}
+		// The door, the bars across the tunnel, the crown and the ledger case.
+		VaultDoor = W->SpawnActor<AHeistVaultDoor>(AHeistVaultDoor::StaticClass(), FTransform(FRotator::ZeroRotator, VaultLocal(-1.75, -14.05, 1.8)));
+		auto Prop = [W](const TCHAR* Mesh, const FVector& At, bool bCollide) -> AStaticMeshActor*
+		{
+			AStaticMeshActor* A = W->SpawnActor<AStaticMeshActor>(AStaticMeshActor::StaticClass(), FTransform(FRotator::ZeroRotator, At));
+			if (!A) { return nullptr; }
+			A->GetStaticMeshComponent()->SetMobility(EComponentMobility::Movable);
+			A->GetStaticMeshComponent()->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, *CityMesh(Mesh)));
+			A->GetStaticMeshComponent()->SetCollisionProfileName(bCollide ? TEXT("BlockAll") : TEXT("NoCollision"));
+			return A;
+		};
+		TunnelGate = Prop(TEXT("SM_Vault_TunnelGate"), VaultLocal(4.15, -18.5, 0.0), true);
+		CrownProp = Prop(TEXT("SM_Vault_Crown"), VaultLocal(0.0, -18.8, 1.025), false);
+		LedgerProp = Prop(TEXT("SM_Vault_LedgerCase"), VaultLocal(2.6, -21.0, 0.9), false);
+		// Lamps: the power is cut on the night, so the emergency circuit (red) and the vault's own gold.
+		auto Lamp = [W](const FVector& At, const FLinearColor& Color, float Candela, float Radius, bool bShadows)
+		{
+			APointLight* L = W->SpawnActor<APointLight>(APointLight::StaticClass(), FTransform(FRotator::ZeroRotator, At));
+			if (!L) { return; }
+			UPointLightComponent* C = Cast<UPointLightComponent>(L->GetLightComponent());
+			C->SetMobility(EComponentMobility::Movable);
+			C->SetIntensityUnits(ELightUnits::Candelas);
+			C->SetIntensity(Candela);
+			C->SetLightColor(Color);
+			C->SetAttenuationRadius(Radius);
+			C->SetCastShadows(bShadows);
+		};
+		// The city's exposure is set for daylight, so the lamps are bright enough to read the room by.
+		const FLinearColor Red(1.f, 0.28f, 0.14f), Amber(1.f, 0.6f, 0.32f), Gold(1.f, 0.74f, 0.42f), Cold(0.6f, 0.75f, 1.f);
+		const float K = 7.f;
+		Lamp(VaultLocal(0.0, 16.5, 7.2), Red, 60.f * K, 1100.f, true);
+		Lamp(VaultLocal(0.0, 9.0, 4.5), Red, 45.f * K, 1000.f, false);
+		Lamp(VaultLocal(0.0, 5.0, 2.2), Amber, 25.f * K, 700.f, false);
+		Lamp(VaultLocal(0.0, 0.0, 2.8), Amber, 30.f * K, 800.f, false);
+		Lamp(VaultLocal(-2.5, -8.0, 4.2), Red, 55.f * K, 1100.f, true);
+		Lamp(VaultLocal(3.6, -7.0, 1.6), Cold, 15.f * K, 500.f, false);       // the guard's monitors
+		Lamp(VaultLocal(0.0, -11.5, 4.0), Amber, 45.f * K, 900.f, false);
+		Lamp(VaultLocal(0.0, -18.8, 3.4), Gold, 90.f * K, 1000.f, true);
+		Lamp(VaultLocal(-2.5, -20.5, 3.0), Gold, 45.f * K, 800.f, false);
+		Lamp(VaultLocal(2.5, -20.5, 3.0), Gold, 40.f * K, 800.f, false);
+		Lamp(VaultLocal(0.0, -16.0, 3.0), Gold, 35.f * K, 700.f, false);
+		for (double Y = -24.0; Y > -75.0; Y -= 10.0) { Lamp(VaultLocal(7.0, Y, 2.2), Red, 26.f * K, 800.f, false); }
+		Lamp(VaultLocal(7.0, -79.0, 6.8), Red, 45.f * K, 1000.f, false);
+		Lamp(VaultLocal(7.0, -83.0, 7.0), Cold, 30.f * K, 700.f, false);       // street light through the drain grate
+		// Indoors: the city's sky light stays out.
+		AHeistInteriorVolume* V = W->SpawnActor<AHeistInteriorVolume>(AHeistInteriorVolume::StaticClass(), FTransform(FRotator::ZeroRotator, VaultLocal(1.5, -33.0, 3.5)));
+		if (V && V->Box)
+		{
+			V->InteriorSkyScale = 0.02f;
+			V->Box->SetBoxExtent(FVector(1100.f, 5400.f, 700.f));
+		}
+	}
+	// Open while the job is on: the head-house door; after the dial: the vault door; after the loot: the tunnel.
+	const FHeistMissionDef* M = S->GetActiveMission();
+	const bool bJob = M && M->Id == TEXT("C4_MeridianJob");
+	const int32 Step = S->GetState().MissionStep;
+	const bool bJobDone = S->GetState().CompletedMissions.Contains(TEXT("C4_MeridianJob"));
+	if (bJob && Step >= 8 && Step <= 10) { S->SetFlag(TEXT("Heist_Open")); } else { S->ClearFlag(TEXT("Heist_Open")); }
+	const bool bDoorOpen = bJobDone || (bJob && Step >= 9);
+	if (VaultDoor && VaultDoor->IsOpen() != bDoorOpen) { VaultDoor->SetOpen(bDoorOpen, !(bJob && Step == 9)); }
+	const bool bGateOpen = bJobDone || (bJob && Step >= 10);
+	if (TunnelGate)
+	{
+		TunnelGate->SetActorHiddenInGame(bGateOpen);
+		TunnelGate->SetActorEnableCollision(!bGateOpen);
+	}
+	const FName Took = S->GetDecision(TEXT("Vault_Take"));
+	if (CrownProp) { CrownProp->SetActorHiddenInGame(Took == TEXT("Crown")); }
+	if (LedgerProp) { LedgerProp->SetActorHiddenInGame(Took == TEXT("Ledger")); }
+}
+
 void AHeistStoryStage::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	UpdateStorm(DeltaSeconds);
 	if ((NextCheck -= DeltaSeconds) > 0.f) { return; }
-	NextCheck = 0.5f;
+	NextCheck = 0.25f;
 	Refresh();
+	RefreshVaultLevel();
 }
 
 void AHeistStoryStage::EndPlay(const EEndPlayReason::Type Reason)
@@ -139,7 +316,6 @@ void AHeistStoryStage::Refresh()
 	// The heist's objects (only usable while their step is active, like the city's own story objects).
 	const FThing Objects[] = {
 		{ TEXT("Breaker"), LOCTEXT("Breaker", "Pull the breaker"), CabinetMesh, FVector2D(-607.5, 205.0), 90.f },
-		{ TEXT("VaultHatch"), LOCTEXT("Hatch", "Take the service stairs down"), KeypadMesh, FVector2D(-595.0, 196.5), 0.f },
 	};
 	for (const FThing& T : Objects)
 	{

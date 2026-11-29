@@ -18,6 +18,10 @@
 		{
 			"Name": "MetaHumanSDK",
 			"Enabled": true
+		},
+		{
+			"Name": "HairStrands",
+			"Enabled": true
 		}
 	]
 }

@@ -19,6 +19,14 @@ the plan for the next session.
 | 7 | Initial playable experience (spawn, objective box, controls, Rosa, interactions, pause menu) | **Done** |
 | 8 | Two gameplay modes + storyline | **Done**: Free Roam / Storyline; **all five chapters playable, two endings** |
 
+## Final additions (2026-11-28): the walkable vault, hair, shoes; ramps, garage, delete save
+
+- Highway ramps rebuilt (continuous up-facing surface, climb then merge level through a barrier gap,
+  turn-ins and median openings); admin garage (B); delete save on the title screen; title centred.
+- The Pavilion's vault level underground (stairs, antechamber, dial-cracked vault, crown or ledger, the old
+  tunnel out to the storm drain); MetaHuman hair no longer trails while driving; sneakers on the cast.
+- Everything merged into `main`. Details: `Docs/HANDOFF.md`.
+
 ## The finale: Chapters 4 and 5, two endings (2026-11-28, branch `chapters-4-5`)
 
 - **Swimming fixed**: the leg IK in `ABP_Unarmed` reaches for the `ik_foot_*` bones; the procedural clips
