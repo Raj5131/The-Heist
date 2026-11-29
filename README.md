@@ -1,4 +1,4 @@
-# THE HEIST (Unreal Engine 5.8, C++, macOS)
+# THE HEIST (Unreal Engine 5.8, C++)
 
 An open-world crime game set in Port Alamar, a fictional Gulf Coast city in Florida, building toward
 one major heist. Story, characters and setting are original: see `Docs/STORY.md`.
@@ -22,22 +22,9 @@ Development builds only: **N admin mode** (fly anywhere: wheel or +/- speed, Shi
 Empty slot = new game (written to the slot at once). Used slot = continue where you saved. Every save
 (pause menu, F5, autosave at each mission and chapter end) goes to the slot you picked.
 
-## Build on your Mac
+## Build on PC instructions
 
-1. Copy this `Heist` folder somewhere permanent, e.g. `~/Documents/UnrealProjects/Heist`.
-2. Generate the Xcode project (Terminal):
-
-   "/Users/Shared/Epic Games/UE_5.8/Engine/Build/BatchFiles/Mac/GenerateProjectFiles.sh" -project="$HOME/Documents/UnrealProjects/Heist/Heist.uproject" -game -engine
-
-   (You can also right-click Heist.uproject and choose Services > Generate Xcode Project.)
-3. Compile the editor target from Terminal:
-
-   "/Users/Shared/Epic Games/UE_5.8/Engine/Build/BatchFiles/Mac/Build.sh" HeistEditor Mac Development -project="$HOME/Documents/UnrealProjects/Heist/Heist.uproject"
-
-   (Or open the generated .xcworkspace in Xcode, pick the "HeistEditor - Mac" scheme, and press Cmd+B.)
-4. Double-click Heist.uproject to open the editor.
-5. The maps are generated (see "City pipeline" below). Game Default Map is /Game/Maps/MainMenu and the
-   editor opens /Game/Maps/PortAlamar. Play from MainMenu for the full flow.
+IN THE READ.ME WORD DOC I SENT YA
 
 ## City pipeline (Port Alamar)
 
@@ -104,43 +91,3 @@ longer reachable from the menu.
 Config/DefaultEngine.ini turns off Lumen, virtual shadow maps, Nanite and static lighting. Mesh distance
 fields are on, only for sky occlusion indoors. See `Docs/TECHNICAL_DESIGN.md` for the full list.
 
-## Vault start-screen art
-
-The editable vault backdrop is in `Content/Art/VaultStartScreen/VaultStartScene.blend`.
-It uses simple geometry and procedural materials only (no texture downloads), and the
-two recessed ceiling bars have a subtle 72-frame flicker animation in Blender.
-
-- Use `SM_VaultStartScene.glb` when importing the geometry to Unreal.
-- Keep the final flicker in Unreal with a small emissive-material and light-intensity
-  animation; that is more efficient than importing Blender's material animation.
-- `Tools/CreateVaultStartScene.py` rebuilds the asset and preview if the Blender scene
-  needs a clean reset. Open the file in Blender's Scripting workspace and press Run.
-
-### Start screen pipeline
-
-The 3D start screen uses the Blender vault directly, split into animatable parts:
-
-0. `/Applications/Blender.app/Contents/MacOS/Blender -b --python Tools/CreateVaultStartScene.py`
-   rebuilds the detailed vault (frame, hinges, dial, spoked wheel, locking bolts, keypad) and exports the GLB.
-   Object-name prefixes decide what moves: `Door `, `Handle `, `Dial knob`, `Locking bolt`.
-1. `python3 Tools/SplitVaultGLB.py`: splits `SM_VaultStartScene.glb` into room, door, wheel, dial,
-   bolts and light-bar meshes in `Content/Art/VaultStartScreen/Parts/`, each with its own pivot.
-2. `python3 Tools/MakeTitleArt.py`: renders the grunge "THE HEIST" logo to `Content/Art/UI/T_HeistTitle.png` (2048x512).
-3. Import both into `/Game` (close the editor first):
-
-   "/Users/Shared/Epic Games/UE_5.8/Engine/Binaries/Mac/UnrealEditor-Cmd" "$PWD/Heist.uproject" -run=pythonscript -script="$PWD/Tools/ImportStartScreenAssets.py" -EnablePlugins=PythonScriptPlugin -unattended
-
-4. Realistic surfaces: `python3 Tools/MakeVaultTextures.py` (procedural brushed/machined steel,
-   powder-coat, painted plate and concrete maps), then run `Tools/BuildVaultMaterials.py` the same way
-   as step 3. It builds `M_VaultSurface` (object-space triplanar PBR with floor grime) plus one
-   instance per surface, assigns them to the meshes and turns Nanite off (its fallback mesh makes
-   the round parts polygonal on this Mac). Re-run it after any mesh reimport.
-
-`AHeistVaultBackdropActor` animates it: the wheel rocks, the strips replay Blender's flicker keys,
-and after a slot is picked the dial turns, the wheel spins, the bolts retract and the door swings open. To capture test screenshots,
-launch with `-game -HeistShots` (add `-HeistSlot=B` for Slot B). The check is driven by state, not timers:
-it hovers and clicks PLAY, checks CONFIRM is greyed out, selects the slot, confirms, captures the vault and
-loading screens, then in the world: spawn, Rosa's prompt, the conversation, the next objective, the pause
-menu (and saves), the Journal, and every review camera tagged `HeistShot_*`. Screenshots go to
-`Saved/Screenshots/MacEditor/`; results are `HeistShots:` lines in `~/Library/Logs/Heist/Heist.log`.
-Note: the check plays Mission 1 and saves, so it changes the slot it uses.
