@@ -650,16 +650,16 @@ FHeistSlotInfo UHeistCampaignSubsystem::GetSlotInfo(int32 SlotIndex) const
 	Info.Cash = Save->Money;
 	if (Info.bLegacy)
 	{
-		Info.MissionTitle = TEXT("Prototype planning save");
-		Info.ModeName = TEXT("Story restarts at Mission 1");
+		Info.MissionTitle = TEXT("An early test save");
+		Info.ModeName = TEXT("The story starts over from the top");
 		Info.AreaName = FString::Printf(TEXT("Planning day %d"), Save->Day);
 		return Info;
 	}
 	Info.MissionTitle = Save->MissionTitle;
-	Info.ModeName = Save->World.PlayMode == EHeistPlayMode::FreeRoam ? TEXT("Free Roam") : TEXT("Storyline");
+	Info.ModeName = Save->World.PlayMode == EHeistPlayMode::FreeRoam ? TEXT("Exploring") : TEXT("On the story");
 	int32 CrewIn = 0;
 	for (const TPair<FName, EHeistCrewStatus>& P : Save->World.Crew) { CrewIn += P.Value == EHeistCrewStatus::Recruited ? 1 : 0; }
-	if (CrewIn > 0) { Info.ModeName += FString::Printf(TEXT("  ·  crew of %d"), CrewIn); }
+	if (CrewIn > 0) { Info.ModeName += FString::Printf(TEXT("  ·  %d in your crew"), CrewIn); }
 	Info.AreaName = Save->World.AreaName;
 	Info.PlayTimeSeconds = Save->World.PlayTimeSeconds;
 	Info.StoryProgress = Save->StoryProgress;

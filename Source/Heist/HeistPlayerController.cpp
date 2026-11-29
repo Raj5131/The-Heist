@@ -1070,7 +1070,7 @@ bool AHeistPlayerController::SaveGame()
 	const bool bOk = Campaign->SaveActiveSlot();
 	HandleToast(bOk ? LOCTEXT("Saved", "Game saved") : LOCTEXT("SaveFailed", "Save failed"),
 		bOk ? FText::Format(LOCTEXT("SavedBody", "Slot {0}"), FText::FromString(UHeistCampaignSubsystem::SlotLetter(Campaign->GetActiveSlot())))
-			: LOCTEXT("SaveFailedBody", "The save file could not be written."));
+			: LOCTEXT("SaveFailedBody", "Couldn't save just now. Give it a second and try again."));
 	UE_LOG(LogTemp, Display, TEXT("Heist: save to Slot %s %s"), *UHeistCampaignSubsystem::SlotLetter(Campaign->GetActiveSlot()), bOk ? TEXT("succeeded") : TEXT("FAILED"));
 	return bOk;
 }

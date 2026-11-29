@@ -169,7 +169,7 @@ TSharedRef<SWidget> SHeistStartScreen::MakeDeleteDialog()
 						{
 							const UHeistCampaignSubsystem* C = Campaign.Get();
 							const FHeistSlotInfo Info = C && SelectedSlot != INDEX_NONE ? C->GetSlotInfo(SelectedSlot) : FHeistSlotInfo();
-							return FText::Format(LOCTEXT("DeleteBody", "{0}, {1} played. This save is gone for good once you delete it. There's no undo."),
+							return FText::Format(LOCTEXT("DeleteBody", "{0}, {1} in. Once it's gone, it's gone. There's no getting it back."),
 								FText::FromString(Info.MissionTitle.IsEmpty() ? FString(TEXT("Your progress")) : Info.MissionTitle),
 								FText::FromString(HeistStyle::FormatPlayTime(Info.PlayTimeSeconds)));
 						})
@@ -391,7 +391,7 @@ TSharedRef<SWidget> SHeistStartScreen::MakeSlotsPage()
 			]
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 8.f, 0.f, 30.f)
 			[
-				SNew(STextBlock).Text(LOCTEXT("SelectSlot", "CHOOSE A SAVE SLOT")).Font(HeistStyle::Font("Bold", 15, 140)).ColorAndOpacity(HeistStyle::Mist)
+				SNew(STextBlock).Text(LOCTEXT("SelectSlot", "WHERE DO YOU WANT TO PLAY?")).Font(HeistStyle::Font("Bold", 15, 140)).ColorAndOpacity(HeistStyle::Mist)
 			]
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center)
 			[
@@ -399,7 +399,7 @@ TSharedRef<SWidget> SHeistStartScreen::MakeSlotsPage()
 			]
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 40.f, 0.f, 0.f)
 			[
-				MakeButton(LOCTEXT("Confirm", "CONFIRM"), [this]() { Confirm(); }, 340.f, 66.f, 22,
+				MakeButton(LOCTEXT("Confirm", "LET'S GO"), [this]() { Confirm(); }, 340.f, 66.f, 22,
 					TAttribute<bool>::CreateLambda([this]() { return SelectedSlot != INDEX_NONE; }))
 			]
 			+ SVerticalBox::Slot().AutoHeight().HAlign(HAlign_Center).Padding(0.f, 12.f, 0.f, 0.f)
@@ -409,10 +409,10 @@ TSharedRef<SWidget> SHeistStartScreen::MakeSlotsPage()
 				.ColorAndOpacity(HeistStyle::Mist)
 				.Text_Lambda([this]()
 				{
-					if (SelectedSlot == INDEX_NONE) { return LOCTEXT("PickFirst", "Select a slot to continue"); }
+					if (SelectedSlot == INDEX_NONE) { return LOCTEXT("PickFirst", "Pick a slot to get going."); }
 					const UHeistCampaignSubsystem* C = Campaign.Get();
 					const bool bUsed = C && C->GetSlotInfo(SelectedSlot).bUsed;
-					return FText::Format(bUsed ? LOCTEXT("WillLoad", "Continue the game saved in Slot {0}") : LOCTEXT("WillStart", "Start a new game in Slot {0}"),
+					return FText::Format(bUsed ? LOCTEXT("WillLoad", "Pick up right where you left off in Slot {0}.") : LOCTEXT("WillStart", "Start fresh in Slot {0}."),
 						FText::FromString(UHeistCampaignSubsystem::SlotLetter(SelectedSlot)));
 				})
 			]
@@ -480,22 +480,22 @@ TSharedRef<SWidget> SHeistStartScreen::MakeSlotCard(int32 SlotIndex)
 		];
 		Body->AddSlot().AutoHeight().Padding(0.f, 14.f, 0.f, 0.f)
 		[
-			Text(FText::FromString(Info.SavedAt.IsEmpty() ? FString(TEXT("Saved by an earlier build")) : FString::Printf(TEXT("Last saved  %s"), *Info.SavedAt)), "Regular", 12, HeistStyle::Dim)
+			Text(FText::FromString(Info.SavedAt.IsEmpty() ? FString(TEXT("Saved in an older version of the game")) : FString::Printf(TEXT("Last played  %s"), *Info.SavedAt)), "Regular", 12, HeistStyle::Dim)
 		];
 	}
 	else
 	{
 		const bool bBroken = Info.bUsed && !Info.bReadable;
-		Body->AddSlot().AutoHeight()[Text(bBroken ? LOCTEXT("Unreadable", "SAVE UNREADABLE") : LOCTEXT("Empty", "EMPTY SLOT"), "Bold", 24, HeistStyle::Bone)];
+		Body->AddSlot().AutoHeight()[Text(bBroken ? LOCTEXT("Unreadable", "THIS SAVE IS DAMAGED") : LOCTEXT("Empty", "NOTHING HERE YET"), "Bold", 24, HeistStyle::Bone)];
 		Body->AddSlot().AutoHeight().Padding(0.f, 6.f, 0.f, 0.f)
 		[
 			SNew(STextBlock)
-			.Text(bBroken ? LOCTEXT("UnreadableBody", "This file could not be read. Confirming starts a new game in this slot.")
-				: LOCTEXT("EmptyBody", "Four years inside. One bus ride home. Port Alamar didn't wait for Eli Navarro."))
+			.Text(bBroken ? LOCTEXT("UnreadableBody", "We couldn't open this one. Pick it and you'll start over here.")
+				: LOCTEXT("EmptyBody", "Start from the very beginning in Port Alamar."))
 			.Font(HeistStyle::Font("Regular", 14)).ColorAndOpacity(HeistStyle::Mist).AutoWrapText(true)
 		];
 		Body->AddSlot().FillHeight(1.f)[SNew(SSpacer)];
-		Body->AddSlot().AutoHeight()[Text(LOCTEXT("NewGame", "NEW GAME"), "Bold", 15, HeistStyle::Turquoise, 120)];
+		Body->AddSlot().AutoHeight()[Text(LOCTEXT("NewGame", "START FRESH"), "Bold", 15, HeistStyle::Turquoise, 120)];
 	}
 
 	TSharedPtr<SButton> Button;
@@ -540,7 +540,7 @@ TSharedRef<SWidget> SHeistStartScreen::MakeSlotCard(int32 SlotIndex)
 							.Text_Lambda([this, SlotIndex, bUsed]()
 							{
 								if (SelectedSlot == SlotIndex) { return LOCTEXT("Selected", "SELECTED"); }
-								return bUsed ? LOCTEXT("Saved", "SAVED GAME") : LOCTEXT("Free", "EMPTY");
+								return bUsed ? LOCTEXT("Saved", "IN PROGRESS") : LOCTEXT("Free", "EMPTY");
 							})
 							.ColorAndOpacity_Lambda([this, SlotIndex]() { return FSlateColor(SelectedSlot == SlotIndex ? HeistStyle::Turquoise : HeistStyle::Grey); })
 						]
@@ -589,7 +589,7 @@ TSharedRef<SWidget> SHeistStartScreen::MakeFooter()
 				.Text_Lambda([this]()
 				{
 					return Page == EPage::Slots
-						? LOCTEXT("SlotHints", "←  →   SELECT        ENTER   CONFIRM        DEL   DELETE SAVE        ESC   BACK")
+						? LOCTEXT("SlotHints", "←  →   PICK        ENTER   PLAY        DEL   DELETE        ESC   BACK")
 						: LOCTEXT("TitleHints", "ENTER   PLAY");
 				})
 			]
@@ -634,7 +634,7 @@ void SHeistStartScreen::Confirm()
 		UE_LOG(LogTemp, Error, TEXT("Heist: could not open Slot %s"), *UHeistCampaignSubsystem::SlotLetter(SelectedSlot));
 		return;
 	}
-	LoadingSubheading = FText::Format(bContinue ? LOCTEXT("Continuing", "CONTINUING  ·  SLOT {0}") : LOCTEXT("NewIn", "NEW GAME  ·  SLOT {0}"),
+	LoadingSubheading = FText::Format(bContinue ? LOCTEXT("Continuing", "WELCOME BACK  ·  SLOT {0}") : LOCTEXT("NewIn", "A FRESH START  ·  SLOT {0}"),
 		FText::FromString(UHeistCampaignSubsystem::SlotLetter(SelectedSlot)));
 	ShowPage(EPage::Loading);
 	OnLoadingStarted.ExecuteIfBound();

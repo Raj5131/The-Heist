@@ -187,44 +187,44 @@ FHeistEnding UHeistStorySubsystem::GetEnding() const
 	{
 		E.Id = TEXT("OpenWater");
 		E.Title = LOCTEXT("EndA", "Open Water");
-		E.Subtitle = LOCTEXT("EndAS", "Eli took the crown.");
+		E.Subtitle = LOCTEXT("EndAS", "You took the crown, and you got away with it.");
 		E.Paragraphs.Add(bAlex
-			? LOCTEXT("EndA1a", "Alex ran the Saltgrass channels with the lights off and the last of Ines at their backs. By sunrise the boat was forty miles out, and Port Alamar was a smudge on the horizon.")
-			: LOCTEXT("EndA1b", "A charter captain who asked no questions ran the Saltgrass channels with the lights off. By sunrise, Port Alamar was a smudge on the horizon."));
+			? LOCTEXT("EndA1a", "Alex ran you through the Saltgrass channels with the lights off and the last of the storm at your back. By sunrise you were forty miles out, and Port Alamar was a smudge on the horizon.")
+			: LOCTEXT("EndA1b", "A charter captain who didn't ask questions ran you through the Saltgrass channels with the lights off. By sunrise, Port Alamar was a smudge on the horizon."));
 		E.Paragraphs.Add(GetDecision(TEXT("Sale")) == TEXT("Benny")
-			? LOCTEXT("EndA2a", "Benny's buyer paid eighty cents on the dollar, and Benny took his twenty percent off the top, smiling the whole time.")
+			? LOCTEXT("EndA2a", "Benny's buyer paid eighty cents on the dollar. Benny took his twenty percent off the top and smiled the whole time. You let him.")
 			: LOCTEXT("EndA2b", "Mr. Calloway paid in full, in three currencies, and never once said the word \"crown\"."));
 		E.Paragraphs.Add(bJune
-			? LOCTEXT("EndA3a", "June wired her share to a bank in Montevideo and sent one postcard: a beach, no message. It was enough.")
-			: LOCTEXT("EndA3b", "June Lindquist stayed in Port Alamar, still trying to clear her name the slow way."));
+			? LOCTEXT("EndA3a", "June wired her share to a bank in Montevideo and sent you one postcard: a beach, no message. It was enough.")
+			: LOCTEXT("EndA3b", "June stayed behind in Port Alamar, still trying to clear her name the slow way."));
 		E.Paragraphs.Add(bKenjiLeak
-			? LOCTEXT("EndA4a", "Kenji copied the ledger anyway. Six months later it turned up on every news site in Florida. Celeste Varga resigned from her own foundation. Nobody ever proved where the files came from.")
-			: LOCTEXT("EndA4b", "Celeste Varga gave a statement on the Pavilion steps about resilience. The insurance covered the crown. Meridian Shores Phase Two broke ground in the spring."));
+			? LOCTEXT("EndA4a", "Kenji copied the ledger anyway. Six months later it was on every news site in Florida and Varga was out of her own foundation. Nobody ever proved where the files came from.")
+			: LOCTEXT("EndA4b", "Varga gave a speech on the Pavilion steps about resilience. Insurance covered the crown. Phase Two broke ground in the spring, like nothing happened."));
 		E.Paragraphs.Add(bForgave
 			? LOCTEXT("EndA5a", "Rosa got a parcel with no return address: thirty-eight thousand dollars and a note. \"For the shop. Eat something.\"")
-			: LOCTEXT("EndA5b", "Rosa kept the shop open till nine, every night. Eli never called."));
-		E.Paragraphs.Add(LOCTEXT("EndA6", "Eli Navarro lives somewhere warm now, under a name that isn't his. Nobody there has ever heard of Meridian Shores. Most nights, he sleeps fine."));
+			: LOCTEXT("EndA5b", "Rosa still keeps the shop open till nine every night. You never called."));
+		E.Paragraphs.Add(LOCTEXT("EndA6", "You escaped with all the money, and you're living the good life somewhere warm, under a name that isn't yours. Nobody there has ever heard of Meridian Shores. Most nights, you sleep just fine."));
 	}
 	else
 	{
 		E.Id = TEXT("Daylight");
 		E.Title = LOCTEXT("EndB", "Daylight");
-		E.Subtitle = LOCTEXT("EndBS", "Eli took the ledger.");
-		E.Paragraphs.Add(LOCTEXT("EndB1", "Detective Bell walked the ledger into the state attorney's office himself. Forty-one counts. Celeste Varga was led out of her own tower in front of the cameras she paid for."));
-		E.Paragraphs.Add(LOCTEXT("EndB2", "The court froze the Meridian Foundation. Six hundred deposits came back with interest, Unit 14C among them. Thirty-eight thousand dollars, the hard way."));
+		E.Subtitle = LOCTEXT("EndBS", "You took the ledger, and you brought her down.");
+		E.Paragraphs.Add(LOCTEXT("EndB1", "Detective Bell carried your ledger into the state attorney's office himself. Forty-one counts. Celeste Varga was walked out of her own tower in front of the cameras she paid for."));
+		E.Paragraphs.Add(LOCTEXT("EndB2", "The court froze the Meridian Foundation. Six hundred deposits came back with interest, yours among them. Thirty-eight thousand dollars, the hard way."));
 		E.Paragraphs.Add(GetDecision(TEXT("Alex_Harlan")) == TEXT("Revenge") && bAlex
-			? LOCTEXT("EndB3a", "Wade Harlan was arrested on the marina dock. Alex was there to watch. He said it was better than hitting him. Mostly.")
-			: LOCTEXT("EndB3b", "Sentinel Gulf lost every contract in Calusa County inside a month. Wade Harlan moved to Houston."));
+			? LOCTEXT("EndB3a", "Wade Harlan was arrested on the marina dock. Alex was there to watch. He said it beat hitting him. Mostly.")
+			: LOCTEXT("EndB3b", "Sentinel Gulf lost every contract in the county inside a month. Wade Harlan quietly moved to Houston."));
 		E.Paragraphs.Add(bJune
 			? LOCTEXT("EndB4a", "June's name was cleared on page nine of the indictment, in one sentence. She had the page framed.")
-			: LOCTEXT("EndB4b", "June Lindquist read about it in the paper, and laughed out loud at the ventanita."));
+			: LOCTEXT("EndB4b", "June read about it in the paper and laughed out loud at the ventanita."));
 		E.Paragraphs.Add(bForgave
-			? LOCTEXT("EndB5a", "Rosa testified about the survey she sold. It cost her. Eli sat in the front row.")
-			: LOCTEXT("EndB5b", "Rosa closed the shop for a week after the arrest. When she opened again, Eli didn't come by."));
+			? LOCTEXT("EndB5a", "Rosa told the court about the survey she sold. It cost her. You sat in the front row.")
+			: LOCTEXT("EndB5b", "Rosa closed the shop for a week after the arrest. When she opened again, you didn't stop by."));
 		E.Paragraphs.Add(bDominic
-			? LOCTEXT("EndB6a", "Dominic Reyes went back to fixing locks for people who'd lost their keys. Nobody owns him now.")
-			: LOCTEXT("EndB6b", "The Pavilion's vault door was replaced. The new one doesn't forget anything."));
-		E.Paragraphs.Add(LOCTEXT("EndB7", "Eli Navarro never left Port Alamar after all. Some mornings he's still not sure that counts as winning. Most mornings, it does."));
+			? LOCTEXT("EndB6a", "Dominic went back to fixing locks for people who'd lost their keys. Nobody owns him now.")
+			: LOCTEXT("EndB6b", "The Pavilion got a new vault door. This one doesn't forget anything."));
+		E.Paragraphs.Add(LOCTEXT("EndB7", "You never left Port Alamar after all. Some mornings you're not sure that counts as winning. Most mornings, it does."));
 	}
 	return E;
 }
