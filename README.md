@@ -2,7 +2,6 @@
 
 An open-world crime game set in Port Alamar, a fictional Gulf Coast city in Florida, building toward
 one major heist. Story, characters and setting are original: see `Docs/STORY.md`.
-Progress, known bugs and next steps live in `DEVELOPMENT_PROGRESS.md`.
 
 ## Current playable build
 
